@@ -223,7 +223,10 @@
   const googleChoiceKey = "hb-google-tag-choice-v1";
   const visitKey = "hb-metrics-visit-v1";
   const navigationKey = "hb-metrics-navigation-v2";
-  const endpoint = host + "/api/hb-metrics";
+  // Coleta interna desativada na saída do ChatGPT Sites (o painel antigo ficava lá).
+  // O aviso de preferências continua ativo porque também controla o consentimento do Google Analytics.
+  // Para religar a coleta, coloque aqui o endereço do novo endpoint.
+  const endpoint = "";
   const read = (store, key) => { try { return window[store].getItem(key); } catch { return null; } };
   const write = (store, key, value) => {
     try { if (value === null) window[store].removeItem(key); else window[store].setItem(key, value); } catch {}
@@ -256,6 +259,7 @@
   function flush(exiting = false) {
     clearTimeout(timer);
     timer = 0;
+    if (!endpoint) { pending = []; return; }
     if (!allowed || !pending.length || (sending && !exiting)) return;
     write("sessionStorage", visitKey, JSON.stringify({ id: visit, last: lastEvent }));
     const events = pending.splice(0, 20);
