@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hbnets-site.lucaacsd.chatgpt.site/sitemap.xml

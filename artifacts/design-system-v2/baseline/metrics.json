@@ -1,0 +1,63 @@
+{
+  "capturedAt": "2026-08-28T16:30:00-03:00",
+  "branch": "refactor/design-system-v2",
+  "baseCommit": "594720d5f47cb628f2947a7ae49d1d0782ab32fc",
+  "css": {
+    "file": "styles.css",
+    "bytes": 719381,
+    "lines": 26936,
+    "importantCount": 424,
+    "mediaQueryCount": 235,
+    "uniqueMediaQueries": 35,
+    "fontSizeDeclarations": 693,
+    "uniqueFontSizes": 227,
+    "radiusDeclarations": 435,
+    "uniqueRadii": 68,
+    "shadowDeclarations": 258,
+    "uniqueShadows": 150,
+    "customPropertyDeclarations": 560
+  },
+  "javascript": {
+    "files": [
+      "script.js",
+      "theme.js",
+      "quiz-plano/quiz.js"
+    ],
+    "totalLines": 8138,
+    "nodeCheck": "passed"
+  },
+  "build": {
+    "command": "npm run build",
+    "status": "passed"
+  },
+  "dependencies": {
+    "command": "npm ci",
+    "status": "passed",
+    "audit": {
+      "moderate": 2,
+      "high": 1
+    }
+  },
+  "screenshots": {
+    "count": 48,
+    "directory": "artifacts/design-system-v2/baseline/screenshots",
+    "homeViewports": [
+      "360x800",
+      "390x844",
+      "430x932",
+      "768x1024",
+      "1024x768",
+      "1280x800",
+      "1440x900",
+      "1920x1080"
+    ],
+    "routeViewports": [
+      "390x844",
+      "1440x900"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ]
+  }
+}

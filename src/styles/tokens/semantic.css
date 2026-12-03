@@ -1,0 +1,31 @@
+:root {
+  --hb-surface-canvas: var(--hb-color-neutral-25);
+  --hb-surface-default: var(--hb-color-neutral-0);
+  --hb-surface-subtle: var(--hb-color-neutral-50);
+  --hb-surface-muted: var(--hb-color-neutral-100);
+  --hb-surface-inverse: var(--hb-color-neutral-950);
+
+  --hb-text-primary: var(--hb-color-neutral-900);
+  --hb-text-secondary: var(--hb-color-neutral-700);
+  --hb-text-muted: var(--hb-color-neutral-500);
+  --hb-text-inverse: var(--hb-color-neutral-0);
+
+  --hb-border-subtle: var(--hb-color-neutral-100);
+  --hb-border-default: var(--hb-color-neutral-200);
+  --hb-border-strong: var(--hb-color-neutral-400);
+
+  --hb-action-primary: var(--hb-color-purple-700);
+  --hb-action-primary-hover: var(--hb-color-purple-800);
+  --hb-action-primary-active: var(--hb-color-purple-900);
+  --hb-action-on-primary: var(--hb-color-neutral-0);
+
+  --hb-feedback-success: var(--hb-color-green-700);
+  --hb-feedback-danger: var(--hb-color-error-700);
+  --hb-feedback-warning: var(--hb-color-warning-700);
+  --hb-feedback-info: var(--hb-color-blue-600);
+  --hb-focus-ring: var(--hb-color-blue-600);
+
+  --hb-state-disabled-opacity: 0.48;
+  --hb-state-hover-overlay: rgba(9, 11, 16, 0.06);
+  --hb-state-active-overlay: rgba(9, 11, 16, 0.1);
+}

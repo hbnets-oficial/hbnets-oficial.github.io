@@ -1,0 +1,61 @@
+{
+  "verifiedOn": "2026-09-15",
+  "reviews": [
+    {
+      "name": "marcello",
+      "file": "imgs/review-google-marcello.png",
+      "image": "https://lh3.googleusercontent.com/a-/ALV-UjXhBitHO3Dw2kBvtI8Zw3S7AwCgH8RKvbb-a16P1TRWy_VMU6iR3A=s64-c-rp-mo-ba12-br100",
+      "profile": "https://www.google.com/maps/contrib/102939728012396248388/reviews",
+      "review": "https://www.google.com/maps/reviews/data=!4m5!14m4!1m3!1m2!1s102939728012396248388!2s0x94ce5d7cd25bf44b:0xb1dcc34886ba3d0b"
+    },
+    {
+      "name": "napstablook",
+      "file": "imgs/review-google-napstablook.png",
+      "image": "https://lh3.googleusercontent.com/a-/ALV-UjXAl0cz6s_k4_h8cWqQU2porA3Zc-_Woe-nUjuDxkwlkt56bz6Dfg=s64-c-rp-mo-ba12-br100",
+      "profile": "https://www.google.com/maps/contrib/102768546108179647159/reviews",
+      "review": "https://www.google.com/maps/reviews/data=!4m5!14m4!1m3!1m2!1s102768546108179647159!2s0x94ce5d7cd25bf44b:0xb1dcc34886ba3d0b"
+    },
+    {
+      "name": "bruno",
+      "file": "imgs/review-google-bruno.png",
+      "image": "https://lh3.googleusercontent.com/a-/ALV-UjVCQs2NXdzgjjWnq-QJBLn45AezCT-LZ9L8EGQjfCl8szVEQ75X=s64-c-rp-mo-br100",
+      "profile": "https://www.google.com/maps/contrib/107739661316054397363/reviews",
+      "review": "https://www.google.com/maps/reviews/data=!4m5!14m4!1m3!1m2!1s107739661316054397363!2s0x94ce5d7cd25bf44b:0xb1dcc34886ba3d0b"
+    },
+    {
+      "name": "elaine",
+      "file": "imgs/review-google-elaine.png",
+      "image": "https://lh3.googleusercontent.com/a-/ALV-UjUj8hP-mduJmRwz16a9uk9ZDJwwTLAcBQieiWeBKjOk2-tQwqcKTQ=s64-c-rp-mo-br100",
+      "profile": "https://www.google.com/maps/contrib/117460797661873257769/reviews",
+      "review": "https://www.google.com/maps/reviews/data=!4m5!14m4!1m3!1m2!1s117460797661873257769!2s0x94ce5d7cd25bf44b:0xb1dcc34886ba3d0b"
+    },
+    {
+      "name": "lucio",
+      "file": "imgs/review-google-lucio.png",
+      "image": "https://lh3.googleusercontent.com/a-/ALV-UjWbnbeWqGsYh6iDLOK19Ti_D2_ezCxgWXSZGgOQ56Ai0OVUmuPb=s64-c-rp-mo-br100",
+      "profile": "https://www.google.com/maps/contrib/105860529000309569839/reviews",
+      "review": "https://www.google.com/maps/reviews/data=!4m5!14m4!1m3!1m2!1s105860529000309569839!2s0x94ce5d7cd25bf44b:0xb1dcc34886ba3d0b"
+    },
+    {
+      "name": "geovanna",
+      "file": "imgs/review-google-geovanna.png",
+      "image": "https://lh3.googleusercontent.com/a-/ALV-UjXpvFwWwbt2YhF08xQaIhQeztT9XMvN0D3vA-fkmyZ_NvdLA6sL=s64-c-rp-mo-br100",
+      "profile": "https://www.google.com/maps/contrib/104579713974893421850/reviews",
+      "review": "https://www.google.com/maps/reviews/data=!4m5!14m4!1m3!1m2!1s104579713974893421850!2s0x94ce5d7cd25bf44b:0xb1dcc34886ba3d0b"
+    },
+    {
+      "name": "kauane",
+      "file": "imgs/review-google-kauane.png",
+      "image": "https://lh3.googleusercontent.com/a-/ALV-UjVifGODZROT9Q0LMJqHSIQd-6Ia6JjKiKhPLpA1C_HDJZPX038=s64-c-rp-mo-br100",
+      "profile": "https://www.google.com/maps/contrib/113828036317889353625/reviews",
+      "review": "https://www.google.com/maps/reviews/data=!4m5!14m4!1m3!1m2!1s113828036317889353625!2s0x94ce5d7cd25bf44b:0xb1dcc34886ba3d0b"
+    },
+    {
+      "name": "diego",
+      "file": "imgs/review-google-diego.png",
+      "image": "https://lh3.googleusercontent.com/a-/ALV-UjXZTcuWNSZ_mgCmoFRdqxZVOW7ocV5c7E_udpUKWMa81jzqHi58lA=w36-h36-p-rp-mo-br100",
+      "profile": "https://www.google.com/maps/contrib/111194631666967287704/reviews",
+      "review": "https://www.google.com/maps/reviews/data=!4m5!14m4!1m3!1m2!1s111194631666967287704!2s0x94ce5d7cd25bf44b:0xb1dcc34886ba3d0b"
+    }
+  ]
+}

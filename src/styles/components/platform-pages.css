@@ -1,0 +1,143 @@
+/* Individual platform identities, sharing HBnets typography and controls. */
+.platform-page { --platform-accent: #aa66ff; --platform-soft: #d9b8ff; --platform-surface: #171120; background: #08090d; color: #fff; }
+.platform-page--prime { --platform-accent: #21b9ed; --platform-soft: #a8eaff; --platform-surface: #0c2232; }
+.platform-page--disney { --platform-accent: #36d9e0; --platform-soft: #a9f2f5; --platform-surface: #062b3c; }
+.platform-page--globoplay { --platform-accent: #ff5d38; --platform-soft: #ffb389; --platform-surface: #321310; }
+.platform-page--apple { --platform-accent: #fff; --platform-soft: #d9dce3; --platform-surface: #1d2026; }
+.platform-page--watch { --platform-accent: #7edbff; --platform-soft: #c7efff; --platform-surface: #132332; }
+.platform-page--deezer { --platform-accent: #c475ff; --platform-soft: #e7baff; --platform-surface: #281338; }
+.platform-page--exitlag { --platform-accent: #ff444e; --platform-soft: #ffb4b8; --platform-surface: #291116; }
+.platform-shell { width: min(1240px, calc(100% - 80px)); margin-inline: auto; }
+.platform-hero { position: relative; isolation: isolate; overflow: hidden; padding: calc(var(--site-header-height, 70px) + 48px) 0 68px; background: #08090d; }
+.platform-hero::before { content: ''; position: absolute; inset: 0; z-index: -2; background: var(--platform-wall, none) center / cover; opacity: .26; }
+.platform-hero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, #08090d 5%, #08090de8 38%, #08090d24 100%); }
+.platform-hero__shell { display: grid; grid-template-columns: 1.08fr .92fr; align-items: center; gap: 52px; min-height: 510px; }
+.platform-hero__logo { width: 86px; height: 86px; border-radius: 19px; object-fit: cover; margin-bottom: 26px; }
+.platform-headline-slide.hero-slide { position: relative; flex: none; width: 100%; height: auto; min-height: 0; overflow: visible; pointer-events: auto; }
+.platform-page .streaming-typewriter-root .hero-slide__title { max-width: 18ch; min-height: 0; margin: 0; font-size: clamp(44px, 4.9vw, 70px); line-height: 1.02; clip-path: none; animation: none; }
+.platform-page .hero-slide__wave-letter { --hero-letter-final-color: #fff; }
+.platform-page .hero-slide__wave-letter:nth-child(7n + 1) { --hero-wave-color: #6a00b8; }
+.platform-page .hero-slide__wave-letter:nth-child(7n + 2) { --hero-wave-color: #e400d0; }
+.platform-page .hero-slide__wave-letter:nth-child(7n + 3) { --hero-wave-color: #c4f20a; }
+.platform-page .hero-slide__wave-letter:nth-child(7n + 4) { --hero-wave-color: #438c12; }
+.platform-page .hero-slide__wave-letter:nth-child(7n + 5) { --hero-wave-color: #0168ee; }
+.platform-page .hero-slide__wave-letter:nth-child(7n + 6) { --hero-wave-color: #a400c3; }
+.platform-page .hero-slide__wave-letter:nth-child(7n) { --hero-wave-color: #ff00d5; }
+.platform-hero__lead { max-width: 520px; margin: 24px 0 28px; color: #d4d4dc; font-size: 18px; line-height: 1.6; }
+.platform-button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 50px; padding: 0 24px; border: 0; border-radius: 9px; background: var(--platform-accent); color: #08090d; font-weight: 700; font-size: 16px; text-decoration: none; transition: none; }
+.platform-button svg { width: 20px; height: 20px; fill: currentColor; }
+.platform-button:hover { background: var(--platform-soft); transform: none; }
+.platform-button:focus-visible { outline: 3px solid #fff; outline-offset: 5px; }
+.platform-hero__note { font-size: 13px; line-height: 1.5; color: #bdbdc8; margin: 16px 0 0; }
+.platform-art { position: relative; min-width: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; align-items: center; }
+.platform-art img { width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 16px; }
+.platform-art img:nth-child(2) { margin-top: 80px; }
+.platform-page--hbo { --platform-wall: none; }
+.platform-page--prime { --platform-wall: none; }
+.platform-page--disney { --platform-wall: none; }
+.platform-page--globoplay { --platform-wall: none; }
+.platform-page--apple { --platform-wall: none; }
+.platform-page--prime .platform-art { transform: rotate(-5deg); gap: 9px; }
+.platform-page--prime .platform-art img { border-radius: 6px; }
+.platform-page--disney .platform-art { padding: 32px 15px 0; border-top: 2px solid var(--platform-accent); border-radius: 50% 50% 0 0; }
+.platform-page--disney .platform-art img:nth-child(2) { margin-top: 0; margin-bottom: 45px; }
+.platform-page--globoplay .platform-art { gap: 8px; transform: rotate(4deg); }
+.platform-page--globoplay .platform-art img { border-radius: 64px 8px 64px 8px; }
+.platform-page--apple .platform-hero__shell { grid-template-columns: 1fr 1fr; }
+.platform-page--apple .platform-art { grid-template-columns: 1fr 1fr; gap: 18px; }
+.platform-page--apple .platform-art img:first-child { grid-row: span 2; }
+.platform-page--apple .platform-art img:not(:first-child) { aspect-ratio: 1.35; margin: 0; }
+.platform-page--watch .platform-art { padding: 24px; gap: 8px; border: 9px solid #262b32; border-bottom-width: 28px; border-radius: 24px; background: #010101; }
+.platform-page--watch .platform-art img { border-radius: 5px; margin: 0; }
+.platform-player { position: relative; padding: 30px; border: 1px solid #b875ff48; border-radius: 30px; background: linear-gradient(145deg, #35194a, #100d18); }
+.platform-player__cover { width: 100%; height: 270px; object-fit: cover; object-position: top; border-radius: 16px; }
+.platform-player__track { display: flex; align-items: center; gap: 15px; margin-top: 22px; font-size: 20px; font-weight: 700; }
+.platform-player__track img { width: 48px; height: 48px; border-radius: 10px; }
+.platform-player__waves { display: flex; gap: 7px; align-items: center; height: 60px; margin-top: 20px; }
+.platform-player__waves i { flex: 1; height: var(--bar); background: var(--platform-accent); border-radius: 5px; }
+.platform-arena { position: relative; padding: 42px 30px; border: 1px solid #ff444e55; background: linear-gradient(145deg, #34161b, #08090d); border-radius: 12px; }
+.platform-arena__target { width: 160px; height: 160px; margin: 10px auto 35px; display: grid; place-items: center; border: 1px solid #ff444e88; border-radius: 50%; outline: 1px solid #ff444e33; outline-offset: 20px; }
+.platform-arena__target svg { width: 120px; height: 120px; fill: none; stroke: var(--platform-accent); stroke-width: 1; }
+.platform-arena__status { display: flex; align-items: center; justify-content: space-between; padding: 17px 0; border-top: 1px solid #ffffff20; font-size: 16px; }
+.platform-arena__status strong { color: var(--platform-soft); }
+.platform-showcase { padding: 82px 0; background: var(--platform-surface); }
+.platform-section-heading { display: flex; justify-content: space-between; align-items: end; gap: 36px; margin-bottom: 34px; }
+.platform-page h2 { font-size: clamp(32px, 3.8vw, 48px); line-height: 1.08; font-weight: 800; letter-spacing: -.04em; margin: 0; }
+.platform-section-heading h2 { max-width: 19ch; }
+.platform-section-heading p { max-width: 380px; color: #d0ced6; line-height: 1.6; font-size: 17px; margin: 0; }
+.platform-poster-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+.platform-poster-grid figure { margin: 0; min-width: 0; }
+.platform-poster-grid img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 14px; }
+.platform-poster-grid figcaption { margin-top: 12px; color: #e5e3ec; font-size: 15px; font-weight: 600; }
+.platform-page--apple .platform-poster-grid img { border-radius: 4px; }
+.platform-page--globoplay .platform-showcase { background: linear-gradient(130deg, #35140e, #1b0b15); }
+.platform-moments { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.platform-moment { min-height: 190px; padding: 28px; border: 1px solid #ffffff23; border-radius: 18px; background: #08090d55; }
+.platform-moment svg { width: 38px; height: 38px; stroke: var(--platform-accent); fill: none; stroke-width: 1.5; margin-bottom: 24px; }
+.platform-moment h3 { font-size: 23px; margin: 0 0 10px; }
+.platform-moment p { color: #d4cedb; font-size: 16px; line-height: 1.6; margin: 0; }
+.platform-connection { padding: 84px 0; }
+.platform-connection__shell { display: grid; grid-template-columns: 1fr 1fr; gap: 90px; align-items: center; }
+.platform-connection h2 span { color: var(--platform-accent); }
+.platform-connection p { color: #c5c5ce; font-size: 18px; line-height: 1.6; margin: 22px 0 0; }
+.platform-connection__list { list-style: none; padding: 0; margin: 0; }
+.platform-connection__list li { padding: 20px 0; border-bottom: 1px solid #ffffff24; }
+.platform-connection__list strong { display: block; font-size: 21px; margin-bottom: 7px; }
+.platform-connection__list span { color: #c5c5ce; font-size: 16px; line-height: 1.5; }
+.platform-final { padding: 0 0 80px; }
+.platform-final__panel { padding: 48px; border: 1px solid color-mix(in srgb, var(--platform-accent) 45%, transparent); border-radius: 24px; background: var(--platform-surface); display: grid; grid-template-columns: 1fr 1fr; gap: 45px; align-items: center; }
+.platform-final__panel p { color: #d4d4dc; font-size: 17px; line-height: 1.6; margin: 20px 0 0; }
+.platform-offer { display: flex; align-items: center; flex-wrap: wrap; gap: 18px; margin: 0 0 24px; }
+.platform-offer__speed { display: grid; text-align: center; line-height: 1; }
+.platform-offer__speed strong { font-size: 58px; letter-spacing: -.05em; }
+.platform-offer__speed small { font-size: 14px; font-weight: 800; margin-top: 4px; }
+.platform-offer__plus { color: var(--platform-accent); font-size: 28px; font-weight: 700; }
+.platform-offer__logo { width: 66px; height: 66px; border-radius: 14px; object-fit: cover; }
+.platform-offer__price { display: grid; grid-template-columns: auto auto auto; align-items: baseline; gap: 3px; }
+.platform-offer__price strong { font-size: 34px; letter-spacing: -.045em; }
+.platform-offer__price span { font-size: 13px; font-weight: 700; }
+.platform-offer__price small { grid-column: 1 / -1; font-size: 12px; color: #c9c5d2; }
+.platform-final__fineprint { font-size: 13px !important; max-width: 430px; margin-top: 18px !important; }
+@media (max-width: 980px) {
+  .platform-shell { width: calc(100% - 48px); }
+  .platform-hero__shell { gap: 25px; }
+  .platform-hero__shell, .platform-page--apple .platform-hero__shell { grid-template-columns: 1.1fr .9fr; }
+  .platform-page .streaming-typewriter-root .hero-slide__title { font-size: 48px; }
+  .platform-connection__shell { gap: 40px; }
+  .platform-final__panel { padding: 30px; gap: 25px; }
+  .platform-offer { gap: 12px; }
+}
+@media (max-width: 767px) {
+  .platform-shell { width: calc(100% - 40px); }
+  .platform-hero { padding: calc(var(--site-header-height, 66px) + 32px) 0 42px; }
+  .platform-hero__shell, .platform-page--apple .platform-hero__shell { grid-template-columns: 1fr; min-height: 0; gap: 36px; }
+  .platform-hero__logo { width: 68px; height: 68px; margin-bottom: 22px; }
+  .platform-page .streaming-typewriter-root .hero-slide__title { font-size: clamp(36px, 10vw, 48px); max-width: 18ch; }
+  .platform-hero__lead { font-size: 16px; margin: 20px 0 24px; }
+  .platform-art { width: min(100%, 440px); margin-inline: auto; gap: 10px; }
+  .platform-art img { border-radius: 10px; }
+  .platform-art img:nth-child(2) { margin-top: 32px; }
+  .platform-page--watch .platform-art img { margin: 0; }
+  .platform-player { padding: 22px; }
+  .platform-player__cover { height: 240px; }
+  .platform-section-heading { display: block; }
+  .platform-section-heading p { margin-top: 18px; }
+  .platform-showcase, .platform-connection { padding: 48px 0; }
+  .platform-poster-grid { grid-template-columns: repeat(2, 1fr); gap: 22px 14px; }
+  .platform-poster-grid figcaption { font-size: 14px; }
+  .platform-moments { grid-template-columns: 1fr; }
+  .platform-moment { min-height: 0; }
+  .platform-connection__shell, .platform-final__panel { grid-template-columns: 1fr; gap: 24px; }
+  .platform-connection__list strong { font-size: 19px; }
+  .platform-final { padding-bottom: 46px; }
+  .platform-final__panel { padding: 26px 20px; border-radius: 18px; }
+  .platform-offer { gap: 10px; }
+  .platform-offer__speed strong { font-size: 44px; }
+  .platform-offer__logo { width: 54px; height: 54px; border-radius: 11px; }
+  .platform-offer__price strong { font-size: 29px; }
+  .platform-offer__plus { font-size: 22px; }
+  .platform-button { min-height: 48px; font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .platform-page .hero-slide__wave-letter { animation: none !important; opacity: 1; transform: none; color: #fff; }
+}

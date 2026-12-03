@@ -1,0 +1,26 @@
+.hb-container {
+  width: min(var(--hb-container-content), calc(100% - (var(--hb-gutter) * 2)));
+  margin-inline: auto;
+}
+
+.hb-container--wide {
+  width: min(var(--hb-container-wide), calc(100% - (var(--hb-gutter) * 2)));
+}
+
+.hb-section {
+  padding-block: var(--hb-section-space);
+}
+
+.hb-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--hb-grid-columns), minmax(0, 1fr));
+  gap: var(--hb-grid-gap);
+}
+
+.hb-text-block {
+  max-width: var(--hb-text-max);
+}
+
+.hb-text-block--narrow {
+  max-width: var(--hb-text-narrow);
+}

@@ -1,0 +1,11 @@
+.hb-accordion__item {
+  border-radius: var(--hb-control-radius);
+}
+
+.hb-accordion__summary {
+  min-height: 44px;
+}
+
+.hb-accordion__panel {
+  color: var(--hb-text-secondary);
+}

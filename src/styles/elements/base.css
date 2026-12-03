@@ -1,0 +1,21 @@
+body {
+  background: var(--hb-surface-canvas);
+  color: var(--hb-text-primary);
+  font-family: var(--hb-font-family-interface);
+  font-size: var(--hb-font-size-body-md);
+  line-height: var(--hb-line-height-body-md);
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  text-wrap: pretty;
+}
+
+img,
+svg,
+video {
+  max-width: 100%;
+}

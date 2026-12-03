@@ -1,0 +1,23 @@
+/* Expand the native link target without changing its visible dimensions. */
+.hb-plan__subscribe-btn { overflow: visible; z-index: 3; }
+.hb-plan__subscribe-btn::before {
+  all: initial;
+  content: "";
+  display: block;
+  position: absolute;
+  inset: -8px;
+  border-radius: inherit;
+  pointer-events: auto;
+  cursor: inherit;
+}
+/* Keep the existing pointer glow clipped to the original pill silhouette. */
+.hb-plan__subscribe-btn::after {
+  inset: 0;
+  width: auto;
+  height: auto;
+  transform: none;
+  border-radius: inherit;
+  background: radial-gradient(circle 98.9949493661px at var(--plan-hover-x, 50%) var(--plan-hover-y, 50%), rgba(255, 255, 255, .12), rgba(255, 255, 255, .04) 32%, transparent 70%);
+}
+.hb-plan__subscribe-btn:hover::before,
+.hb-plan.is-current-plan .hb-plan__subscribe-btn::before { opacity: 1; animation: none; }

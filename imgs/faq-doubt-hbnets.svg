@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="768" height="768" viewBox="104 92 584 584" role="img" aria-labelledby="faq-doubt-title faq-doubt-description">
+  <title id="faq-doubt-title">Ilustração de ajuda com uma interrogação</title>
+  <desc id="faq-doubt-description">Uma interrogação roxa cercada por um balão de conversa, uma lupa e elementos coloridos da HBnets.</desc>
+
+  <g fill="none" fill-rule="evenodd">
+    <path d="M139 259c-22-85 25-171 110-201 86-31 179 2 224 66 47 68 122 67 145 142 27 91-41 184-126 201-89 18-168-26-239-20-67 5-95-90-114-188Z" fill="#6BC8E8" opacity=".18"/>
+    <circle cx="586" cy="185" r="90" fill="#FF01D5" opacity=".11"/>
+    <circle cx="154" cy="568" r="50" fill="#B6FF00" opacity=".16"/>
+
+    <g transform="rotate(-7 382 385)">
+      <rect x="174" y="174" width="416" height="394" rx="48" fill="#FFFFFF" stroke="#E8E1F0" stroke-width="8"/>
+      <path d="M220 360h324M220 382h167" stroke="#EAE7F0" stroke-linecap="round" stroke-width="10"/>
+      <rect x="220" y="421" width="112" height="78" rx="20" fill="#F4F7FB"/>
+      <rect x="350" y="421" width="164" height="78" rx="20" fill="#F4F7FB"/>
+      <path d="M247 455h58M247 474h36M380 455h103M380 474h72" stroke="#B9B1C6" stroke-linecap="round" stroke-width="9"/>
+    </g>
+
+    <g transform="rotate(-5 319 218)">
+      <path d="M197 193c0-39 32-71 71-71h126c39 0 71 32 71 71v13c0 39-32 71-71 71h-54l-48 39 13-39h-37c-39 0-71-32-71-71v-13Z" fill="#FFFFFF" stroke="#1A8CFF" stroke-width="8"/>
+      <circle cx="269" cy="199" r="14" fill="#1A8CFF"/>
+      <circle cx="315" cy="199" r="14" fill="#5A00D6"/>
+      <circle cx="361" cy="199" r="14" fill="#FF01D5"/>
+    </g>
+
+    <path d="M323 344c0-58 45-97 104-97 62 0 103 38 103 92 0 45-25 70-63 93-31 19-47 40-47 76" stroke="#1A8CFF" stroke-linecap="round" stroke-linejoin="round" stroke-width="78" opacity=".96"/>
+    <path d="M323 332c0-58 45-97 104-97 62 0 103 38 103 92 0 45-25 70-63 93-31 19-47 40-47 76" stroke="#5A00D6" stroke-linecap="round" stroke-linejoin="round" stroke-width="66"/>
+    <path d="M330 323c8-40 43-66 86-66 43 0 75 24 82 62" stroke="#A100FF" stroke-linecap="round" stroke-width="11" opacity=".9"/>
+
+    <circle cx="410" cy="566" r="38" fill="#1A8CFF"/>
+    <circle cx="402" cy="557" r="28" fill="#FF01D5"/>
+
+    <g transform="rotate(-15 239 516)">
+      <rect x="185" y="461" width="108" height="108" rx="25" fill="#B6FF00"/>
+      <path d="M212 503h54M212 527h31" stroke="#376100" stroke-linecap="round" stroke-width="10"/>
+      <circle cx="267" cy="527" r="7" fill="#376100"/>
+    </g>
+
+    <g transform="rotate(12 552 485)">
+      <circle cx="535" cy="466" r="67" fill="#FFFFFF" stroke="#1A8CFF" stroke-width="17"/>
+      <circle cx="535" cy="466" r="46" fill="#6BC8E8" opacity=".36"/>
+      <path d="M581 515l70 70" stroke="#5A00D6" stroke-linecap="round" stroke-width="28"/>
+      <path d="M584 519l57 57" stroke="#FF01D5" stroke-linecap="round" stroke-width="8"/>
+      <circle cx="513" cy="444" r="12" fill="#FFFFFF" opacity=".9"/>
+    </g>
+
+    <g stroke-linecap="round">
+      <path d="M153 344h34M170 327v34" stroke="#FF661A" stroke-width="10"/>
+      <path d="M594 302h38M613 283v38" stroke="#B6FF00" stroke-width="10"/>
+      <path d="M164 401l21-12M177 417l8-22" stroke="#FF01D5" stroke-width="9"/>
+    </g>
+
+    <circle cx="618" cy="238" r="17" fill="#B6FF00"/>
+    <circle cx="167" cy="297" r="15" fill="#FF01D5"/>
+    <circle cx="642" cy="402" r="12" fill="#6BC8E8"/>
+    <circle cx="148" cy="631" r="10" fill="#1A8CFF"/>
+  </g>
+</svg>

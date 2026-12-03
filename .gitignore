@@ -1,0 +1,13 @@
+dist/
+node_modules/
+.wrangler/
+.codex/
+.codex-tmp-*/
+.agents/
+*.log
+artifacts/design-system-v2/playwright-report/
+artifacts/design-system-v2/test-results/
+
+# Original partner downloads are retained locally; web assets have a provenance manifest.
+materiais-oficiais/
+.sites-runtime/

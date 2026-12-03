@@ -1,0 +1,144 @@
+{
+  "capturedAt": "2026-08-29T15:15:34-03:00",
+  "branch": "refactor/design-system-v2",
+  "baseCommit": "594720d5f47cb628f2947a7ae49d1d0782ab32fc",
+  "validatedCommit": "94aaa1c242dbf8cda533597d32dc46d805cb7bc3",
+  "css": {
+    "legacyEntry": {
+      "file": "styles.css",
+      "baseline": {
+        "bytes": 719381,
+        "nonEmptyLines": 26936,
+        "importantCount": 424,
+        "mediaQueryCount": 235,
+        "uniquePrimaryMediaConditions": 35,
+        "fontSizeDeclarations": 693,
+        "uniqueFontSizes": 227,
+        "radiusDeclarations": 435,
+        "uniqueRadii": 68,
+        "shadowDeclarations": 258,
+        "uniqueShadows": 150,
+        "customPropertyDeclarations": 560
+      },
+      "final": {
+        "bytes": 529759,
+        "physicalLines": 24970,
+        "nonEmptyLines": 19794,
+        "importantCount": 0,
+        "mediaQueryCount": 199,
+        "uniquePrimaryMediaConditions": 21,
+        "uniqueFullMediaQueries": 29,
+        "fontSizeDeclarations": 440,
+        "uniqueFontSizes": 151,
+        "radiusDeclarations": 285,
+        "uniqueRadii": 62,
+        "shadowDeclarations": 193,
+        "uniqueShadows": 87,
+        "customPropertyDeclarations": 477
+      },
+      "reductionPercent": {
+        "bytes": 26.4,
+        "nonEmptyLines": 26.5,
+        "importantCount": 100,
+        "mediaQueryCount": 15.3,
+        "uniquePrimaryMediaConditions": 40,
+        "fontSizeDeclarations": 36.5,
+        "uniqueFontSizes": 33.5,
+        "radiusDeclarations": 34.5,
+        "uniqueRadii": 8.8,
+        "shadowDeclarations": 25.2,
+        "uniqueShadows": 42,
+        "customPropertyDeclarations": 14.8
+      }
+    },
+    "bundle": {
+      "file": "dist/styles.css",
+      "bytes": 411991,
+      "importantCount": 7,
+      "importantScope": "excecoes controladas de acessibilidade, foco, reducao de movimento e conteudo inativo"
+    },
+    "modules": {
+      "directory": "src/styles",
+      "fileCount": 20,
+      "nonEmptyLines": 569,
+      "uniqueTokenNames": 130,
+      "cascadeLayers": [
+        "tokens",
+        "reset",
+        "base",
+        "objects",
+        "components",
+        "utilities",
+        "legacy"
+      ]
+    }
+  },
+  "javascript": {
+    "baselineComparableLines": 8138,
+    "finalComparableLines": 6604,
+    "comparableReductionLines": 1534,
+    "comparableReductionPercent": 18.8,
+    "finalLinesIncludingEntrypointsAndSharedCarousel": 7122,
+    "sharedCarouselLines": 515,
+    "nodeCheck": {
+      "status": "passed",
+      "files": 20
+    }
+  },
+  "tests": {
+    "command": "npm test",
+    "status": "passed",
+    "passed": 139,
+    "failed": 0,
+    "duration": "4.3m",
+    "axe": {
+      "routes": 9,
+      "violations": 0
+    },
+    "keyboardSmoke": 4,
+    "visualRegression": 57,
+    "coverageChecker": 7
+  },
+  "build": {
+    "command": "npm run build",
+    "status": "passed"
+  },
+  "dependencies": {
+    "productionAudit": {
+      "vulnerabilities": 0
+    },
+    "developmentAudit": {
+      "moderate": 2,
+      "high": 1,
+      "source": "wrangler > miniflare > undici"
+    }
+  },
+  "screenshots": {
+    "baseline": 48,
+    "milestoneEvidence": 50,
+    "automatedRegression": 57,
+    "snapshotDirectory": "tests/__snapshots__/visual.spec.js",
+    "homeViewports": [
+      "360x800",
+      "390x844",
+      "430x932",
+      "768x1024",
+      "1024x768",
+      "1280x800",
+      "1440x900",
+      "1920x1080"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ]
+  },
+  "git": {
+    "productionTextFiles": 37,
+    "productionInsertions": 6154,
+    "productionDeletions": 15330,
+    "productionNetLines": -9176,
+    "pushPerformed": false,
+    "deployPerformed": false
+  }
+}

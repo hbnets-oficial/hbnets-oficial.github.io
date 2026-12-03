@@ -1,0 +1,10 @@
+.hb-proof-strip__shell,
+.hb-proof-stat__value,
+.hb-proof-stat__label {
+  margin: 0;
+}
+
+.hb-proof-stat__value,
+.hb-proof-stat__label {
+  padding: 0;
+}

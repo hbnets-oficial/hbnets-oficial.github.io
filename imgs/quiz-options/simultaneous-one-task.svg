@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" role="img" aria-labelledby="title desc">
+  <title id="title">Uma atividade por vez</title>
+  <desc id="desc">Um computador portátil com uma única tarefa ativa</desc>
+  <rect x="54" y="22" width="212" height="128" rx="14" fill="#17131F"/>
+  <rect x="68" y="36" width="184" height="100" rx="7" fill="#F4F1FA"/>
+  <rect x="84" y="54" width="72" height="10" rx="5" fill="#6B21A8"/>
+  <rect x="84" y="74" width="136" height="8" rx="4" fill="#D3C5E4"/>
+  <rect x="84" y="91" width="110" height="8" rx="4" fill="#D3C5E4"/>
+  <circle cx="220" cy="108" r="16" fill="#16D978"/>
+  <path d="m212 108 6 6 11-13" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+  <path d="M38 158h244l18 22H20z" fill="#17131F"/>
+  <rect x="128" y="163" width="64" height="7" rx="3.5" fill="#6B21A8"/>
+</svg>

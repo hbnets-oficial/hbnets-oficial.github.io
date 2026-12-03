@@ -1,0 +1,16 @@
+:root {
+  --hb-control-radius: var(--hb-radius-2);
+  --hb-card-radius: var(--hb-radius-3);
+  --hb-panel-radius: var(--hb-radius-4);
+  --hb-large-radius: var(--hb-radius-5);
+  --hb-pill-radius: var(--hb-radius-pill);
+
+  --hb-button-height: 48px;
+  --hb-button-height-compact: 44px;
+  --hb-button-padding-inline: var(--hb-space-5);
+  --hb-icon-button-size: 44px;
+  --hb-field-height: 52px;
+  --hb-field-padding-inline: var(--hb-space-4);
+  --hb-card-padding: var(--hb-space-6);
+  --hb-plan-card-padding: var(--hb-space-6);
+}

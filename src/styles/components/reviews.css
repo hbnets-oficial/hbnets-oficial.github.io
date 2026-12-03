@@ -1,0 +1,7 @@
+.hb-review-card {
+  border-radius: var(--hb-card-radius);
+}
+
+.home-reviews__control.hb-button {
+  padding: 0;
+}

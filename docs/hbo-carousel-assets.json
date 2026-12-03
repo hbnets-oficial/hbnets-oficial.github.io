@@ -1,0 +1,119 @@
+{
+  "reference": "https://www.sejaamigo.com.br/hbomax?pgid=mkzblr5z-215661b2-8d79-41c1-89b0-3c3cb55b0291",
+  "retrieved": "2026-10-05",
+  "conversion": "WebP, quality 94, proportional resize to at most 1280 by 720, no crop or color effects",
+  "assets": [
+    {
+      "index": 1,
+      "url": "https://static.wixstatic.com/media/517651_c17a7dc152d848d8bba6feb8c221a0a1~mv2.jpg/v1/fit/w_1919,h_1080,q_90,enc_avif,quality_auto/517651_c17a7dc152d848d8bba6feb8c221a0a1~mv2.jpg",
+      "file": "hbo-amigo-01.webp",
+      "title": "Oscars",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "index": 2,
+      "url": "https://static.wixstatic.com/media/517651_c616b6d183e54de892e75999e787cd6c~mv2.png/v1/fit/w_1919,h_1080,q_90,enc_avif,quality_auto/517651_c616b6d183e54de892e75999e787cd6c~mv2.png",
+      "file": "hbo-amigo-02.webp",
+      "title": "UEFA Champions League",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "index": 3,
+      "url": "https://static.wixstatic.com/media/517651_89d09430384d4b0ab351dc085a14e8aa~mv2.jpg/v1/fit/w_3145,h_1770,q_90,enc_avif,quality_auto/517651_89d09430384d4b0ab351dc085a14e8aa~mv2.jpg",
+      "file": "hbo-amigo-03.webp",
+      "title": "O Cavaleiro dos Sete Reinos",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "index": 4,
+      "url": "https://static.wixstatic.com/media/517651_928a58ecbcc74cefa6184faa1ff37cf6~mv2.jpg/v1/fit/w_3145,h_1770,q_90,enc_avif,quality_auto/517651_928a58ecbcc74cefa6184faa1ff37cf6~mv2.jpg",
+      "file": "hbo-amigo-04.webp",
+      "title": "The Pitt",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "index": 5,
+      "url": "https://static.wixstatic.com/media/517651_7701c9e87bdd47199488ecdebc948c9b~mv2.jpg/v1/fit/w_3145,h_1770,q_90,enc_avif,quality_auto/517651_7701c9e87bdd47199488ecdebc948c9b~mv2.jpg",
+      "file": "hbo-amigo-05.webp",
+      "title": "Rivalidade Ardente",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "index": 6,
+      "url": "https://static.wixstatic.com/media/517651_cc98d2c916304d269bf9c070047392c3~mv2.jpg/v1/fit/w_3145,h_1770,q_90,enc_avif,quality_auto/517651_cc98d2c916304d269bf9c070047392c3~mv2.jpg",
+      "file": "hbo-amigo-06.webp",
+      "title": "O Mundo Maravilhosamente Estranho de Gumball",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "index": 7,
+      "url": "https://static.wixstatic.com/media/517651_b04a08cef6404ff29b4309e85f2c2170~mv2.jpg/v1/fit/w_3145,h_1770,q_90,enc_avif,quality_auto/517651_b04a08cef6404ff29b4309e85f2c2170~mv2.jpg",
+      "file": "hbo-amigo-07.webp",
+      "title": "It: Bem Vindos a Derry",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "index": 8,
+      "url": "https://static.wixstatic.com/media/517651_bc2ddfbeebae4bc198f70f01d4297aa5~mv2.jpg/v1/fit/w_3145,h_1770,q_90,enc_avif,quality_auto/517651_bc2ddfbeebae4bc198f70f01d4297aa5~mv2.jpg",
+      "file": "hbo-amigo-08.webp",
+      "title": "I Love LA",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "index": 9,
+      "url": "https://static.wixstatic.com/media/517651_b12c7b418c284264ad7bfbcee50f1ff9~mv2.jpg/v1/fit/w_3145,h_1770,q_90,enc_avif,quality_auto/517651_b12c7b418c284264ad7bfbcee50f1ff9~mv2.jpg",
+      "file": "hbo-amigo-09.webp",
+      "title": "María que se jodan todas",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "index": 10,
+      "url": "https://static.wixstatic.com/media/517651_f83fde59071a484ca397ab1f44d96abb~mv2.jpg/v1/fit/w_1919,h_1080,q_90,enc_avif,quality_auto/517651_f83fde59071a484ca397ab1f44d96abb~mv2.jpg",
+      "file": "hbo-amigo-10.webp",
+      "title": "Dona Beja",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "index": 11,
+      "url": "https://static.wixstatic.com/media/517651_84f2c87fcf954712a8fb9dde02874253~mv2.jpg/v1/fit/w_3145,h_1770,q_90,enc_avif,quality_auto/517651_84f2c87fcf954712a8fb9dde02874253~mv2.jpg",
+      "file": "hbo-amigo-11.webp",
+      "title": "Como Água para Chocolate",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "index": 12,
+      "url": "https://static.wixstatic.com/media/517651_49a4a7b51f674a428fa1d50576408bbd~mv2.png/v1/fit/w_1277,h_719,q_90,enc_avif,quality_auto/517651_49a4a7b51f674a428fa1d50576408bbd~mv2.png",
+      "file": "hbo-amigo-12.webp",
+      "title": "Operação Fronteira Brasil",
+      "width": 1275,
+      "height": 719
+    },
+    {
+      "index": 13,
+      "url": "https://static.wixstatic.com/media/517651_6845c9bf85274248b2fb79e702bedde6~mv2.jpg/v1/fit/w_3145,h_1770,q_90,enc_avif,quality_auto/517651_6845c9bf85274248b2fb79e702bedde6~mv2.jpg",
+      "file": "hbo-amigo-13.webp",
+      "title": "MasterChef Celebridades",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "index": 14,
+      "url": "https://static.wixstatic.com/media/517651_55a50f7bf0f44691b01ce445568ddcbb~mv2.png/v1/fit/w_1919,h_1080,q_90,enc_avif,quality_auto/517651_55a50f7bf0f44691b01ce445568ddcbb~mv2.png",
+      "file": "hbo-amigo-14.webp",
+      "title": "Invocação do Mal 4: O Último Ritual",
+      "width": 1280,
+      "height": 720
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+:root {
+  --hb-color-neutral-0: #ffffff;
+  --hb-color-neutral-25: #fcfcfd;
+  --hb-color-neutral-50: #f7f8fa;
+  --hb-color-neutral-100: #f0f2f5;
+  --hb-color-neutral-200: #e1e4e9;
+  --hb-color-neutral-400: #98a0ad;
+  --hb-color-neutral-500: #68717f;
+  --hb-color-neutral-700: #343a45;
+  --hb-color-neutral-900: #171b24;
+  --hb-color-neutral-950: #090b10;
+
+  --hb-color-purple-500: #8a3fc0;
+  --hb-color-purple-700: #621b91;
+  --hb-color-purple-800: #521675;
+  --hb-color-purple-900: #42105f;
+  --hb-color-blue-600: #005fcc;
+  --hb-color-green-700: #087749;
+  --hb-color-orange-700: #a94d0c;
+  --hb-color-error-700: #b42318;
+  --hb-color-warning-700: #765900;
+
+  --hb-space-0: 0;
+  --hb-space-1: 4px;
+  --hb-space-2: 8px;
+  --hb-space-3: 12px;
+  --hb-space-4: 16px;
+  --hb-space-5: 20px;
+  --hb-space-6: 24px;
+  --hb-space-8: 32px;
+  --hb-space-10: 40px;
+  --hb-space-12: 48px;
+  --hb-space-14: 56px;
+  --hb-space-16: 64px;
+  --hb-space-18: 72px;
+  --hb-space-20: 80px;
+  --hb-space-24: 96px;
+  --hb-space-30: 120px;
+
+  --hb-radius-1: 6px;
+  --hb-radius-2: 10px;
+  --hb-radius-3: 16px;
+  --hb-radius-4: 20px;
+  --hb-radius-5: 24px;
+  --hb-radius-pill: 999px;
+
+  --hb-shadow-sm: 0 1px 3px rgba(9, 11, 16, 0.1), 0 1px 2px rgba(9, 11, 16, 0.06);
+  --hb-shadow-md: 0 10px 24px rgba(9, 11, 16, 0.12), 0 2px 6px rgba(9, 11, 16, 0.08);
+  --hb-shadow-lg: 0 24px 56px rgba(9, 11, 16, 0.16), 0 6px 16px rgba(9, 11, 16, 0.1);
+
+  --hb-motion-instant: 0ms;
+  --hb-motion-fast: 120ms;
+  --hb-motion-base: 180ms;
+  --hb-motion-slow: 280ms;
+  --hb-motion-emphasis: 420ms;
+  --hb-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --hb-ease-emphasis: cubic-bezier(0.22, 1, 0.36, 1);
+}

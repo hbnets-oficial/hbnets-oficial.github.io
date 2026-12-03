@@ -1,0 +1,971 @@
+{
+  "checked": "2026-11-04",
+  "review": "streaming-review-20261104.md",
+  "external_approval": "Not granted or implied. The user authorized technical publication; external brand review remains separate.",
+  "assets": [
+    {
+      "path": "imgs/streaming/official-20261104/hbo-dona-beja-16x9.webp",
+      "role": "KV",
+      "original": "materiais-oficiais/2026-11-04/originais/hbo-dona-beja-16x9.jpg",
+      "source_url": "https://warnerbros.ent.box.com/s/8f8zorhmkr9xnx1uewhhplc6fcbpl0b7/file/2107330437429",
+      "source_library": "Official HBO Box library supplied by user",
+      "source_file": "DonaBeja_S1_MO_LATAM_POR_KA_16x9_Continuity_A.jpg",
+      "original_sha256": "1870e52cb2f9ed87d32414c1a65673f9cb7601f1ab99172ef6dac986ea2e8538",
+      "sha256": "c5d3e7b9ff804300840e76c771effef1376979fc8f1ab4bea8594ce799f3f151",
+      "bytes": 229486,
+      "processing": "Proportionally resized and encoded as WebP. Complete frame, including embedded marks and legal text.",
+      "service": "hbo",
+      "title": "Dona Beja",
+      "dimensions": [
+        1600,
+        900
+      ],
+      "optimization": {
+        "mode": "full-frame-webp",
+        "original_dimensions": [
+          1920,
+          1080
+        ],
+        "quality": 90
+      }
+    },
+    {
+      "path": "imgs/streaming/official-20261104/hbo-casa-do-dragao-t3-16x9.webp",
+      "role": "KV",
+      "original": "materiais-oficiais/2026-11-04/originais/hbo-casa-do-dragao-t3-16x9.jpg",
+      "source_url": "https://warnerbros.ent.box.com/s/8f8zorhmkr9xnx1uewhhplc6fcbpl0b7/file/2289288671088",
+      "source_library": "Official HBO Box library supplied by user",
+      "source_file": "HOTD-S3-TRAILER_KA_16x9_LAUNCH_BRA.jpg",
+      "original_sha256": "819aa2eb91664ec7f8e51515cb8a190c23b01ed8aa5e676e259f63b245c59e40",
+      "sha256": "23968862ec193af878f6f98892800d1658ebd8e0ea569e8f657da16b16a0932c",
+      "bytes": 332106,
+      "processing": "Proportionally resized and encoded as WebP. Complete frame, including embedded marks and legal text.",
+      "service": "hbo",
+      "title": "A Casa do Dragão, temporada 3",
+      "dimensions": [
+        1600,
+        900
+      ],
+      "optimization": {
+        "mode": "full-frame-webp",
+        "original_dimensions": [
+          3840,
+          2160
+        ],
+        "quality": 90
+      }
+    },
+    {
+      "path": "imgs/streaming/official-20261104/hbo-idade-dourada-t4-16x9.webp",
+      "role": "KV",
+      "original": "materiais-oficiais/2026-11-04/originais/hbo-idade-dourada-t4-16x9.jpg",
+      "source_url": "https://warnerbros.ent.box.com/s/8f8zorhmkr9xnx1uewhhplc6fcbpl0b7/file/2507650059955",
+      "source_library": "Official HBO Box library supplied by user",
+      "source_file": "THE GILDED AGE_KA_16x9_LAUNCH_BRA.jpg",
+      "original_sha256": "efe5393e0928c39e0260afd6c43e97c63d97d83527da0a864394c178a6e1764f",
+      "sha256": "e752bbd68f62a3ab368e2eda17bb1e6c65a8e99c5ae1cc5aa5c08140e31547e7",
+      "bytes": 408778,
+      "processing": "Proportionally resized and encoded as WebP. Complete frame, including embedded marks and legal text.",
+      "service": "hbo",
+      "title": "A Idade Dourada, temporada 4",
+      "dimensions": [
+        1600,
+        900
+      ],
+      "optimization": {
+        "mode": "full-frame-webp",
+        "original_dimensions": [
+          3840,
+          2160
+        ],
+        "quality": 90
+      }
+    },
+    {
+      "path": "imgs/streaming/official-20261104/hbo-cidade-de-deus-t2-16x9.webp",
+      "role": "KV",
+      "original": "materiais-oficiais/2026-11-04/originais/hbo-cidade-de-deus-t2-16x9.jpg",
+      "source_url": "https://warnerbros.ent.box.com/s/8f8zorhmkr9xnx1uewhhplc6fcbpl0b7/file/2526610813803",
+      "source_library": "Official HBO Box library supplied by user",
+      "source_file": "CDD_KA_LATAM_POR_OP_B_16x9_Continuity_A.jpg",
+      "original_sha256": "9c5de19eb01d3accb4e58bd616ca039a2c170f71290f2e1028ed98ba4f20a5dd",
+      "sha256": "f6f2706cf71889b56092c76810c5c69c2efb2b11cd4ab3af040e555b60c1338d",
+      "bytes": 494158,
+      "processing": "Proportionally resized and encoded as WebP. Complete frame, including embedded marks and legal text.",
+      "service": "hbo",
+      "title": "Cidade de Deus: A Luta Não Para, temporada 2",
+      "dimensions": [
+        1600,
+        900
+      ],
+      "optimization": {
+        "mode": "full-frame-webp",
+        "original_dimensions": [
+          3840,
+          2160
+        ],
+        "quality": 90
+      }
+    },
+    {
+      "path": "imgs/streaming/official-20261104/hbo-guerra-16x9.webp",
+      "role": "KV",
+      "original": "materiais-oficiais/2026-11-04/originais/hbo-guerra-16x9.jpg",
+      "source_url": "https://warnerbros.ent.box.com/s/8f8zorhmkr9xnx1uewhhplc6fcbpl0b7/file/2480206233024",
+      "source_library": "Official HBO Box library supplied by user",
+      "source_file": "WAR_KA_16x9_LAUNCH_BRA.jpg",
+      "original_sha256": "c4f73f537698b5b0da019cf4d66ed3e87fcae9e1740825c898ed4f03f6775cc6",
+      "sha256": "1ed7bbc84846ee1b2374cb5f416944f4301fcfde3e02aa615bf0bb9ff0a4222f",
+      "bytes": 248050,
+      "processing": "Proportionally resized and encoded as WebP. Complete frame, including embedded marks and legal text.",
+      "service": "hbo",
+      "title": "Guerra",
+      "dimensions": [
+        1600,
+        900
+      ],
+      "optimization": {
+        "mode": "full-frame-webp",
+        "original_dimensions": [
+          3840,
+          2160
+        ],
+        "quality": 90
+      }
+    },
+    {
+      "path": "imgs/streaming/official-20261104/hbo-romance-de-outro-mundo-16x9.webp",
+      "role": "KV",
+      "original": "materiais-oficiais/2026-11-04/originais/hbo-romance-de-outro-mundo-16x9.jpg",
+      "source_url": "https://warnerbros.ent.box.com/s/8f8zorhmkr9xnx1uewhhplc6fcbpl0b7/file/2289327961489",
+      "source_library": "Official HBO Box library supplied by user",
+      "source_file": "Amarte_NA_LATAM_POR_KA_16x9_Continuity_A.jpg",
+      "original_sha256": "24891894cfd51545fcbee18860d5c8b960eb3241470caa73a927ceac2f3c78b3",
+      "sha256": "bc4e6e915d5938a1aaedac7e4011469e03996f0f222721c12ca6d4c1167cdaac",
+      "bytes": 248674,
+      "processing": "Proportionally resized and encoded as WebP. Complete frame, including embedded marks and legal text.",
+      "service": "hbo",
+      "title": "Romance de Outro Mundo",
+      "dimensions": [
+        1600,
+        900
+      ],
+      "optimization": {
+        "mode": "full-frame-webp",
+        "original_dimensions": [
+          3840,
+          2160
+        ],
+        "quality": 90
+      }
+    },
+    {
+      "path": "imgs/streaming/official-20261104/disney-greys-anatomy-t22.webp",
+      "role": "KV",
+      "original": "materiais-oficiais/2026-11-04/originais/disney-greys-anatomy-t22.png",
+      "source_url": "https://playhub365.sharepoint.com/Parceiros/MATERIAL_PARCEIROS_DISNEY+/CONTEÚDOS (Filmes, Séries, Esportes)/2026/10. OUTUBRO/GREYS ANATOMY - T22/KV/16x9/greys-anatomy-t22_kv-16x9-907379.png",
+      "source_library": "Disney partner library supplied by user",
+      "source_file": "disney-greys-anatomy-t22.png",
+      "original_sha256": "8dc58e0d9a8823630d47589c8c7f01b2e5e10601f1ca5771c392d06177568a27",
+      "sha256": "3a5eead3fa3c6c18928d0b080a899b8dd4974f941c14a6af8863553bce76dd23",
+      "bytes": 1249316,
+      "processing": "Proportionally resized and encoded as WebP. Complete frame, including embedded marks and legal text.",
+      "service": "disney",
+      "title": "Grey’s Anatomy, temporada 22",
+      "dimensions": [
+        1600,
+        900
+      ],
+      "optimization": {
+        "mode": "full-frame-lossless-webp",
+        "original_dimensions": [
+          1920,
+          1080
+        ],
+        "reference_rgba_sha256": "6c89a00f37204eb8bd59b566e5bf87de30915e0800ae8c59acedc6cf4d38dcf4",
+        "published_rgba_sha256": "6c89a00f37204eb8bd59b566e5bf87de30915e0800ae8c59acedc6cf4d38dcf4"
+      }
+    },
+    {
+      "path": "imgs/streaming/official-20261104/tudo-e-justo_kv-16x9-772459.webp",
+      "role": "KV",
+      "original": "materiais-oficiais/2026-11-04/originais/tudo-e-justo_kv-16x9-772459.png",
+      "source_url": "https://playhub365.sharepoint.com/Parceiros/MATERIAL_PARCEIROS_DISNEY+/CONTEÚDOS (Filmes, Séries, Esportes)/2026/11. NOVEMBRO/Tudo É Justo - Temporada 2/KV/POS/tudo-e-justo_kv-16x9-772459.png",
+      "source_library": "Disney partner library supplied by user",
+      "source_file": "tudo-e-justo_kv-16x9-772459.png",
+      "original_sha256": "75d5d3805dd2f6f3b33aae86452a43bfb104430e8947336ffa1fe346b51cd10d",
+      "sha256": "b863a5a9ff870f458b1d6b5bda2a42ba3dc7a5dea740c9b06e23f2369fbff141",
+      "bytes": 1341450,
+      "processing": "Proportionally resized and encoded as WebP. Complete frame, including embedded marks and legal text.",
+      "service": "disney",
+      "title": "Tudo É Justo",
+      "dimensions": [
+        1600,
+        900
+      ],
+      "optimization": {
+        "mode": "full-frame-lossless-webp",
+        "original_dimensions": [
+          1920,
+          1080
+        ],
+        "reference_rgba_sha256": "c01484bf9a1632bbad5289b64688e088c260bab8e89cbe9502f4ac2f5885e4d2",
+        "published_rgba_sha256": "c01484bf9a1632bbad5289b64688e088c260bab8e89cbe9502f4ac2f5885e4d2"
+      }
+    },
+    {
+      "path": "imgs/streaming/official-20261104/disney-percy-jackson-t3-16x9.webp",
+      "role": "KV",
+      "original": "materiais-oficiais/2026-11-04/originais/disney-percy-jackson-t3-16x9.png",
+      "source_url": "https://playhub365.sharepoint.com/Parceiros/MATERIAL_PARCEIROS_DISNEY+/CONTEÚDOS (Filmes, Séries, Esportes)/2026/11. NOVEMBRO/Percy Jackson e os Olimpianos - Temporada 3/KV/POS/16x9/D+ digital 16x9 - 1920x1080.png",
+      "source_library": "Disney partner library supplied by user",
+      "source_file": "disney-percy-jackson-t3-16x9.png",
+      "original_sha256": "f516743c06614abb17745d6e1fe313edade0f5d47405a98d425fce947e7f264f",
+      "sha256": "2a922715fc2401a17cea9eb54cac2a24d67798185b3336166c4dd549a86a072b",
+      "bytes": 1658372,
+      "processing": "Proportionally resized and encoded as WebP. Complete frame, including embedded marks and legal text.",
+      "service": "disney",
+      "title": "Percy Jackson e os Olimpianos, nova temporada",
+      "dimensions": [
+        1600,
+        900
+      ],
+      "optimization": {
+        "mode": "full-frame-lossless-webp",
+        "original_dimensions": [
+          1920,
+          1080
+        ],
+        "reference_rgba_sha256": "b9d138c0af58e7e0aa317a659bdb8753abd03d3c35acce2ed5b995a65b5be6ed",
+        "published_rgba_sha256": "b9d138c0af58e7e0aa317a659bdb8753abd03d3c35acce2ed5b995a65b5be6ed"
+      }
+    },
+    {
+      "path": "imgs/streaming/official-20261104/universal-elis-e-eu-16x9.webp",
+      "role": "KV",
+      "original": "materiais-oficiais/2026-11-04/originais/universal-elis-e-eu-16x9.jpg",
+      "source_url": "https://playhub365.sharepoint.com/Parceiros/MATERIAL_PARCEIROS/BANCO_DE_IMAGENS/UNIVERSAL+/02. CONTEÚDOS/03. SÉRIES/Elis & Eu/U+_ELIS & EU_BRANDEDSEASONLANDSCAPE16x9.jpg.jpeg",
+      "source_library": "General PlayHub materials supplied by user",
+      "source_file": "universal-elis-e-eu-16x9.jpg",
+      "original_sha256": "9a3cc7e7051c423eede53fc840294a5fbce5c957870c37ab3a7e19437aceb6da",
+      "sha256": "220c81641887bba5d31109fd75d06ff41b73da3580edb4b2ffaaa374ddf2a8d7",
+      "bytes": 163258,
+      "processing": "Proportionally resized and encoded as WebP. Complete frame, including embedded marks and legal text.",
+      "service": "universal",
+      "title": "Elis & Eu",
+      "dimensions": [
+        1600,
+        900
+      ],
+      "optimization": {
+        "mode": "full-frame-webp",
+        "original_dimensions": [
+          1920,
+          1080
+        ],
+        "quality": 90
+      }
+    },
+    {
+      "path": "imgs/streaming/official-20261104/universal-chicago-fire-16x9.webp",
+      "role": "KV",
+      "original": "materiais-oficiais/2026-11-04/originais/universal-chicago-fire-16x9.jpg",
+      "source_url": "https://playhub365.sharepoint.com/Parceiros/MATERIAL_PARCEIROS/BANCO_DE_IMAGENS/UNIVERSAL+/02. CONTEÚDOS/03. SÉRIES/CHICAGO_FIRE/U+_CHICAGO FIRE S14_BRANDEDSEASONLANDSCAPE16x9.jpg.jpeg",
+      "source_library": "General PlayHub materials supplied by user",
+      "source_file": "universal-chicago-fire-16x9.jpg",
+      "original_sha256": "3999225ad8b952bade844dd5346a0ea332f71900b3a22cb3e1501f0ffc6dbb76",
+      "sha256": "a94bec873d155af0d4aac5c7084619a15aee277d23ec15421d4d01484d5c7899",
+      "bytes": 251244,
+      "processing": "Proportionally resized and encoded as WebP. Complete frame, including embedded marks and legal text.",
+      "service": "universal",
+      "title": "Chicago Fire",
+      "dimensions": [
+        1600,
+        900
+      ],
+      "optimization": {
+        "mode": "full-frame-webp",
+        "original_dimensions": [
+          1920,
+          1080
+        ],
+        "quality": 90
+      }
+    },
+    {
+      "path": "imgs/streaming/official-20261104/universal-oppenheimer-16x9.webp",
+      "role": "KV",
+      "original": "materiais-oficiais/2026-11-04/originais/universal-oppenheimer-16x9.jpg",
+      "source_url": "https://playhub365.sharepoint.com/Parceiros/MATERIAL_PARCEIROS/BANCO_DE_IMAGENS/UNIVERSAL+/02. CONTEÚDOS/02. FILMES/OPPENHEIMER/U+_OPPENHEIMER_BRANDEDSEASONLANDSCAPE16x9.jpg",
+      "source_library": "General PlayHub materials supplied by user",
+      "source_file": "universal-oppenheimer-16x9.jpg",
+      "original_sha256": "e0923a433e753a0cfbf849567f927a51a375d2a1bb89e5644923656ee37d5213",
+      "sha256": "39a095937fbe5418f5404280b4bb79a47b77f0fecbc4943e2756a9deb7e8a18c",
+      "bytes": 270974,
+      "processing": "Proportionally resized and encoded as WebP. Complete frame, including embedded marks and legal text.",
+      "service": "universal",
+      "title": "Oppenheimer",
+      "dimensions": [
+        1600,
+        900
+      ],
+      "optimization": {
+        "mode": "full-frame-webp",
+        "original_dimensions": [
+          1920,
+          1080
+        ],
+        "quality": 90
+      }
+    },
+    {
+      "path": "imgs/streaming/official-20261104/universal-super-mario-16x9.webp",
+      "role": "KV",
+      "original": "materiais-oficiais/2026-11-04/originais/universal-super-mario-16x9.jpg",
+      "source_url": "https://playhub365.sharepoint.com/Parceiros/MATERIAL_PARCEIROS/BANCO_DE_IMAGENS/UNIVERSAL+/02. CONTEÚDOS/02. FILMES/SUPER_MARIO_BROS/U+_SUPER MARIO BROS_BRANDEDMOVIELANDSCAPE16X9.jpg",
+      "source_library": "General PlayHub materials supplied by user",
+      "source_file": "universal-super-mario-16x9.jpg",
+      "original_sha256": "379ba3f99d5abd064fccb788dfd9df17c29475e78a296d7d1d568738f1956b75",
+      "sha256": "04fc10f575669865ee67bc629ad637c7612fe2f0d5efcc9577b6bfb11a8f3bcb",
+      "bytes": 275360,
+      "processing": "Proportionally resized and encoded as WebP. Complete frame, including embedded marks and legal text.",
+      "service": "universal",
+      "title": "Super Mario Bros.",
+      "dimensions": [
+        1600,
+        900
+      ],
+      "optimization": {
+        "mode": "full-frame-webp",
+        "original_dimensions": [
+          1920,
+          1080
+        ],
+        "quality": 90
+      }
+    },
+    {
+      "path": "imgs/streaming-logos/hbo-max-app.webp",
+      "role": "logo",
+      "original": "attachment:codex-clipboard-8cfc8f59-406e-4107-95af-d0eb1a6e353a.png",
+      "source_library": "User-supplied square artwork",
+      "source_file": "codex-clipboard-8cfc8f59-406e-4107-95af-d0eb1a6e353a.png",
+      "original_sha256": "7900054510956feaae7875288c6eff088815b9969e2b494ed1a079b20a681287",
+      "sha256": "9c03414de8243e7f950204b5f7e482998e8a04181e410396f9059b85341ec35c",
+      "bytes": 103202,
+      "dimensions": [
+        512,
+        512
+      ],
+      "service": "hbo",
+      "processing": "Complete attachment scaled proportionally and encoded as lossless WebP. Interface applies the shared app radius."
+    },
+    {
+      "path": "imgs/streaming-logos/universal-plus-wordmark-white.webp",
+      "role": "logo",
+      "original": "materiais-oficiais/2026-11-04/originais/UNIVERSAL+_ASSINATURA_BRANCO.png",
+      "source_url": "https://playhub365.sharepoint.com/Parceiros/MATERIAL_PARCEIROS/BANCO_DE_IMAGENS/UNIVERSAL+/03. LOGO/UNIVERSAL+_ASSINATURA_BRANCO.png",
+      "source_library": "General PlayHub materials supplied by user",
+      "source_file": "UNIVERSAL+_ASSINATURA_BRANCO.png",
+      "original_sha256": "b196b7bd0b592ae5adf1a35eac74d1b4f5be7324308b1c9c0faeec68886ccfee",
+      "sha256": "b79337093756cde1b8798b9d4534239bd0e32ff321d05a1b9654810f599af844",
+      "bytes": 10712,
+      "processing": "Original PNG; no editing.",
+      "service": "universal",
+      "dimensions": [
+        1080,
+        1350
+      ]
+    },
+    {
+      "path": "imgs/streaming-logos/watch-tv-official.webp",
+      "role": "logo",
+      "original": "materiais-oficiais/2026-11-04/originais/watch-tv-04.png",
+      "source_url": "https://drive.google.com/file/d/14idxdZ4elVoVm_AqhgJ-Sts7mF9OCzQS/view",
+      "source_library": "https://backoffice-portal.watch.tv.br/materiais",
+      "source_file": "watch-tv-04.png",
+      "original_sha256": "29fc1ced3619fac0c39c3e1d027b4863cc2eda076cf4e266178954b35f572a9a",
+      "sha256": "c011f7564df62ae1d395bdac538cf1f6b3d245c260183e69eb55bde051558764",
+      "bytes": 10154,
+      "processing": "Lossless WebP of the existing SVG viewport, proportionally reduced. The original PNG and viewport are preserved in source.",
+      "service": "watch",
+      "viewBox": "646 1459 6711 1582",
+      "original_dimensions": [
+        8000,
+        4500
+      ],
+      "dimensions": [
+        1200,
+        283
+      ]
+    },
+    {
+      "path": "imgs/streaming-logos/streaming-by-watch-tv-official.svg",
+      "role": "logo",
+      "original": "materiais-oficiais/2026-11-04/originais/streaming-by-watch-tv-7.svg",
+      "source_url": "https://drive.google.com/file/d/1fMVVZhvJd1N2SO3wUnLI4XU-Q4lV_zZX/view",
+      "source_library": "https://drive.google.com/drive/folders/15AJwK3Q-q7zCGoRou7Y-QtkVv3q6RIir",
+      "source_file": "streaming-by-watch-tv-7.svg",
+      "original_sha256": "030f5b272869b62e83b7c41b61eb226dc131e416fa5def130e7b74ddc9474607",
+      "sha256": "44fed1116d99b363d3d662dd3dd8f2f562369e45c4c0c4471007299127f78ccc",
+      "bytes": 6245,
+      "processing": "Original vector paths, classes and colors unchanged. Removed Illustrator metadata and excess empty canvas only; clear space of one visible letter height preserved.",
+      "service": "watch",
+      "viewBox": "70 236 702 123"
+    },
+    {
+      "path": "imgs/streaming-logos/streaming-by-watch-tv-white.svg",
+      "role": "logo",
+      "original": "materiais-oficiais/2026-11-04/originais/streaming-by-watch-tv-5.svg",
+      "source_url": "https://drive.google.com/file/d/15RhQZkLrCYlYWnrDQ2i2FfKO3GWncZoQ/view",
+      "source_library": "https://drive.google.com/drive/folders/15AJwK3Q-q7zCGoRou7Y-QtkVv3q6RIir",
+      "source_file": "streaming-by-watch-tv-5.svg",
+      "original_sha256": "626dbd29aa64944b8c2ede9da9f0cdb1993a890a1798b2178405e4fa5913b3ba",
+      "sha256": "d7e2f5fd487c11d7c716c9a1a89087e7ed8beb26142fd16ba44121486228ab3a",
+      "bytes": 6246,
+      "processing": "Original vector paths, classes and colors unchanged. Removed Illustrator metadata and excess empty canvas only; clear space of one visible letter height preserved.",
+      "service": "watch",
+      "viewBox": "75 262 702 123"
+    },
+    {
+      "path": "imgs/streaming/official-20261104/globoplay-vermelho-sangue-t2.webp",
+      "role": "KV",
+      "original": "materiais-oficiais/2026-11-04/novos-acervos/selecionadas/g0700.jpg",
+      "source_url": "https://playhub365.sharepoint.com/Parceiros/GLOBOPLAY/CONTEÚDOS/Plano Padrão/2026/10. OUTUBRO/Vermelho Sangue - 2° Temp/KV/KV_VermelhoSangue_120x68cm.jpg",
+      "source_library": "Globoplay materials supplied by user",
+      "source_file": "KV_VermelhoSangue_120x68cm.jpg",
+      "original_sha256": "33fe53d12e3f716e1e1228ba045fea83a47acebb757b4f7762d21e3a6ac746c9",
+      "sha256": "f536b83e49bdf60afddd9a5330fce276bbf5bd931ed813a356fa5c7ca9b9fddf",
+      "bytes": 3116512,
+      "processing": "Full frame scaled proportionally for web, then lossless WebP; no crop, overlay, filter, recoloring or repositioning. Original preserved.",
+      "service": "globoplay",
+      "title": "Vermelho Sangue, segunda temporada",
+      "dimensions": [
+        1920,
+        1088
+      ],
+      "optimization": {
+        "mode": "full-frame-lossless-webp",
+        "original_dimensions": [
+          9449,
+          5354
+        ],
+        "reference_rgba_sha256": "686ac9d8c7c655fec54d750fe59fce97ef39dbda7311b47c7647b3bad96f758d",
+        "published_rgba_sha256": "686ac9d8c7c655fec54d750fe59fce97ef39dbda7311b47c7647b3bad96f758d"
+      }
+    },
+    {
+      "path": "imgs/streaming/official-20261104/globoplay-emergencia-53.webp",
+      "role": "KV",
+      "original": "materiais-oficiais/2026-11-04/novos-acervos/selecionadas/g0419.jpg",
+      "source_url": "https://playhub365.sharepoint.com/Parceiros/GLOBOPLAY/CONTEÚDOS/Plano Padrão/2026/08. AGOSTO/Emergência 53/Emergencia_53_KV_Principal_Hori.jpg",
+      "source_library": "Globoplay materials supplied by user",
+      "source_file": "Emergencia_53_KV_Principal_Hori.jpg",
+      "original_sha256": "326ea25e6ebe8ba6332ac0fbb2afc7fab97354e09b2351441e7193c03be38056",
+      "sha256": "d18f82f3ab068c0cb00ce386a33f307f770fb2d95a74f90cc98d128b84bf208e",
+      "bytes": 2357550,
+      "processing": "Full frame scaled proportionally for web, then lossless WebP; no crop, overlay, filter, recoloring or repositioning. Original preserved.",
+      "service": "globoplay",
+      "title": "Emergência 53",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "optimization": {
+        "mode": "full-frame-lossless-webp",
+        "original_dimensions": [
+          1920,
+          1080
+        ],
+        "reference_rgba_sha256": "12c782c7e7e38a89e39ccb6547cbcadb5be824fc7b03a48a30e2745ca3148187",
+        "published_rgba_sha256": "12c782c7e7e38a89e39ccb6547cbcadb5be824fc7b03a48a30e2745ca3148187"
+      }
+    },
+    {
+      "path": "imgs/streaming/official-20261104/globoplay-jogada-de-risco.webp",
+      "role": "KV",
+      "original": "materiais-oficiais/2026-11-04/novos-acervos/selecionadas/g0408.jpg",
+      "source_url": "https://playhub365.sharepoint.com/Parceiros/GLOBOPLAY/CONTEÚDOS/Plano Padrão/2026/07. JULHO/Jogada de Risco/KV-Grupo_JogadaRisco_120x68cm (1).jpg",
+      "source_library": "Globoplay materials supplied by user",
+      "source_file": "KV-Grupo_JogadaRisco_120x68cm (1).jpg",
+      "original_sha256": "8d6373397a53e445f8b0b8594fc78cdb89b92ec4e0872a908c3b35145ccba51e",
+      "sha256": "ce8fe3ea6b63ade711d8b4780a921ce30c04467cb9981fbf067d9890cbcc7e6f",
+      "bytes": 2770916,
+      "processing": "Full frame scaled proportionally for web, then lossless WebP; no crop, overlay, filter, recoloring or repositioning. Original preserved.",
+      "service": "globoplay",
+      "title": "Jogada de Risco",
+      "dimensions": [
+        1920,
+        1088
+      ],
+      "optimization": {
+        "mode": "full-frame-lossless-webp",
+        "original_dimensions": [
+          8336,
+          4724
+        ],
+        "reference_rgba_sha256": "a2b79f18251cce45f9474ce1cdbc2a9f8041c14e956f29125bb2c844d5c9e724",
+        "published_rgba_sha256": "a2b79f18251cce45f9474ce1cdbc2a9f8041c14e956f29125bb2c844d5c9e724"
+      }
+    },
+    {
+      "path": "imgs/streaming/official-20261104/globoplay-quem-ama-cuida.webp",
+      "role": "KV",
+      "original": "materiais-oficiais/2026-11-04/novos-acervos/selecionadas/g0365.jpg",
+      "source_url": "https://playhub365.sharepoint.com/Parceiros/GLOBOPLAY/CONTEÚDOS/Plano Padrão/2026/06. JUNHO/Quem ama cuida/KV_Trio_QAC_120x68cm.jpg",
+      "source_library": "Globoplay materials supplied by user",
+      "source_file": "KV_Trio_QAC_120x68cm.jpg",
+      "original_sha256": "e90c09c1e3e1f694d188dbd8bc8c8b327f8dff9bfd88ccc8b10b3a41beff4011",
+      "sha256": "1d410f0c748021931132abf0870fae180fd0ab55a03e148b211ee87b78488776",
+      "bytes": 2255168,
+      "processing": "Full frame scaled proportionally for web, then lossless WebP; no crop, overlay, filter, recoloring or repositioning. Original preserved.",
+      "service": "globoplay",
+      "title": "Quem Ama Cuida",
+      "dimensions": [
+        1920,
+        1088
+      ],
+      "optimization": {
+        "mode": "full-frame-lossless-webp",
+        "original_dimensions": [
+          9449,
+          5354
+        ],
+        "reference_rgba_sha256": "3d907536fd488b3226b214ae12dbff61b4bd24ae2e242fdb5695e7e76bee8481",
+        "published_rgba_sha256": "3d907536fd488b3226b214ae12dbff61b4bd24ae2e242fdb5695e7e76bee8481"
+      }
+    },
+    {
+      "path": "imgs/streaming/official-20261104/globoplay-coracao-acelerado.webp",
+      "role": "KV",
+      "original": "materiais-oficiais/2026-11-04/novos-acervos/selecionadas/g0335.jpg",
+      "source_url": "https://playhub365.sharepoint.com/Parceiros/GLOBOPLAY/CONTEÚDOS/Plano Padrão/2026/02. FEVEREIRO/Conteúdos/Coração Acelerado/KV_CoracaoAcelerado_120x68cm.jpg",
+      "source_library": "Globoplay materials supplied by user",
+      "source_file": "KV_CoracaoAcelerado_120x68cm.jpg",
+      "original_sha256": "dc540a622f1c0bd2cf18909e0b2973495f4eff55ba7526398f1906c77246e433",
+      "sha256": "431acff9ea811e5d4f16c5e565359cce55a2681e2fcd50b50fa570f25ab43cc2",
+      "bytes": 2220606,
+      "processing": "Full frame scaled proportionally for web, then lossless WebP; no crop, overlay, filter, recoloring or repositioning. Original preserved.",
+      "service": "globoplay",
+      "title": "Coração Acelerado",
+      "dimensions": [
+        1920,
+        1088
+      ],
+      "optimization": {
+        "mode": "full-frame-lossless-webp",
+        "original_dimensions": [
+          8504,
+          4820
+        ],
+        "reference_rgba_sha256": "2798651b4a5840cc8633beeffb5fee4a0897401e942945d07843ab83a054ab02",
+        "published_rgba_sha256": "2798651b4a5840cc8633beeffb5fee4a0897401e942945d07843ab83a054ab02"
+      }
+    },
+    {
+      "path": "imgs/streaming/official-20261104/globoplay-voepass-2283.webp",
+      "role": "KV",
+      "original": "materiais-oficiais/2026-11-04/novos-acervos/selecionadas/g0678.jpg",
+      "source_url": "https://playhub365.sharepoint.com/Parceiros/GLOBOPLAY/CONTEÚDOS/Plano Padrão/2026/08. AGOSTO/Voepass 2283 - A Queda/KV_VOEPASS_120x68cm.jpg",
+      "source_library": "Globoplay materials supplied by user",
+      "source_file": "KV_VOEPASS_120x68cm.jpg",
+      "original_sha256": "01a3368fbb417673e1967e0347b6d6b0beee574da7f1ac77f3a35c3a8561d3c4",
+      "sha256": "49ea3ac0e62abe25ffc9492edae537e61ab968380287f42247487fd9ce2fe4f6",
+      "bytes": 3801678,
+      "processing": "Full frame scaled proportionally for web, then lossless WebP; no crop, overlay, filter, recoloring or repositioning. Original preserved.",
+      "service": "globoplay",
+      "title": "Voepass 2283: A Queda",
+      "dimensions": [
+        1920,
+        1088
+      ],
+      "optimization": {
+        "mode": "full-frame-lossless-webp",
+        "original_dimensions": [
+          8504,
+          4819
+        ],
+        "reference_rgba_sha256": "f35651319e3a6e64c4c2bfb4644d16552f4a19b66efffd154437d9d47668fbc3",
+        "published_rgba_sha256": "f35651319e3a6e64c4c2bfb4644d16552f4a19b66efffd154437d9d47668fbc3"
+      }
+    },
+    {
+      "path": "imgs/streaming/official-20261104/apple-f1-o-filme.webp",
+      "role": "KV",
+      "original": "materiais-oficiais/2026-11-04/novos-acervos/selecionadas/a0021.png",
+      "source_url": "https://playhub365.sharepoint.com/Parceiros/APPLE_TV/CONTEÚDOS/2026/02. FEVEREIRO/F1_O_FILME/KEY_ART/F1TheMovie_Ensemble_BRA_Screen_16x9.png",
+      "source_library": "Apple TV materials supplied by user",
+      "source_file": "F1TheMovie_Ensemble_BRA_Screen_16x9.png",
+      "original_sha256": "c2c66cce8ca26b66d6f802011945fe22861be6edaedf7a0ce91e970feba3c81f",
+      "sha256": "ea6fd0ef25bc9753cb145e05ada7c9aab52bff239619ce6db82fe5c372e56efa",
+      "bytes": 2357188,
+      "processing": "Full frame scaled proportionally for web, then lossless WebP; no crop, overlay, filter, recoloring or repositioning. Original preserved.",
+      "service": "apple",
+      "title": "F1 O Filme",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "optimization": {
+        "mode": "full-frame-lossless-webp",
+        "original_dimensions": [
+          3840,
+          2160
+        ],
+        "reference_rgba_sha256": "2e3583416647c86949144d086a8824be15ccb6c90f539f20be7de3bda72ef08c",
+        "published_rgba_sha256": "2e3583416647c86949144d086a8824be15ccb6c90f539f20be7de3bda72ef08c"
+      }
+    },
+    {
+      "path": "imgs/streaming/official-20261104/apple-ruptura.webp",
+      "role": "KV",
+      "original": "materiais-oficiais/2026-11-04/novos-acervos/selecionadas/a0076.png",
+      "source_url": "https://playhub365.sharepoint.com/Parceiros/APPLE_TV/CONTEÚDOS/2026/02. FEVEREIRO/RUPTURA/KEY_ART/SEV2_Hero_Elevator_BR-PT_16x9_3840x2160_wBranding_ALT_flat.png",
+      "source_library": "Apple TV materials supplied by user",
+      "source_file": "SEV2_Hero_Elevator_BR-PT_16x9_3840x2160_wBranding_ALT_flat.png",
+      "original_sha256": "f7ea93d8b3e670ad421b60582b37bf51aaa40a4ae3ed0bd3605037c1905573d0",
+      "sha256": "8051e0520da11558bc5f77bd99343755dc00115ea40a39b817cde30b120cdc7d",
+      "bytes": 2299882,
+      "processing": "Full frame scaled proportionally for web, then lossless WebP; no crop, overlay, filter, recoloring or repositioning. Original preserved.",
+      "service": "apple",
+      "title": "Ruptura",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "optimization": {
+        "mode": "full-frame-lossless-webp",
+        "original_dimensions": [
+          3840,
+          2160
+        ],
+        "reference_rgba_sha256": "6024ab8aa588d46356f596c340f8e67ebc3b660f43b143621d5f334f0080993d",
+        "published_rgba_sha256": "6024ab8aa588d46356f596c340f8e67ebc3b660f43b143621d5f334f0080993d"
+      }
+    },
+    {
+      "path": "imgs/streaming/official-20261104/apple-monarch.webp",
+      "role": "KV",
+      "original": "materiais-oficiais/2026-11-04/novos-acervos/selecionadas/a0055.png",
+      "source_url": "https://playhub365.sharepoint.com/Parceiros/APPLE_TV/CONTEÚDOS/2026/02. FEVEREIRO/MONARCH/KEY_ART/MON2_Hero_Ensemble_BRA_Screen_16x9.png",
+      "source_library": "Apple TV materials supplied by user",
+      "source_file": "MON2_Hero_Ensemble_BRA_Screen_16x9.png",
+      "original_sha256": "3c98e78e883d02646c9434d0d1e6f713174f0ffc8b4468d506ad51cb0b11ca4e",
+      "sha256": "f68d1929038496017e16a02aba0ad5c9a6c0cd8cab941e05abe716d936fd4868",
+      "bytes": 2945826,
+      "processing": "Full frame scaled proportionally for web, then lossless WebP; no crop, overlay, filter, recoloring or repositioning. Original preserved.",
+      "service": "apple",
+      "title": "Monarch: Legado de Monstros",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "optimization": {
+        "mode": "full-frame-lossless-webp",
+        "original_dimensions": [
+          3840,
+          2160
+        ],
+        "reference_rgba_sha256": "7dbcbe6425925baf6571e633feb7c6595c631fd6c65cdf090297474e8ab12f44",
+        "published_rgba_sha256": "7dbcbe6425925baf6571e633feb7c6595c631fd6c65cdf090297474e8ab12f44"
+      }
+    },
+    {
+      "path": "imgs/streaming/official-20261104/apple-ted-lasso.webp",
+      "role": "KV",
+      "original": "materiais-oficiais/2026-11-04/novos-acervos/selecionadas/a0214.png",
+      "source_url": "https://playhub365.sharepoint.com/Parceiros/APPLE_TV/CONTEÚDOS/2026/08. AGOSTO/TED LASSO 4ª TEMPORADA/TED4_KA_ENG_Screen_16x9.png",
+      "source_library": "Apple TV materials supplied by user",
+      "source_file": "TED4_KA_ENG_Screen_16x9.png",
+      "original_sha256": "43bb95460a6cc19a6ab944b9c39eb2b184e80abca32a103da7b3030ddaf79251",
+      "sha256": "33fc0f5c07797ea7101e67f07b240e1d5fe33ed585d9a29c518e8f03de333bee",
+      "bytes": 2338532,
+      "processing": "Full frame scaled proportionally for web, then lossless WebP; no crop, overlay, filter, recoloring or repositioning. Original preserved.",
+      "service": "apple",
+      "title": "Ted Lasso",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "optimization": {
+        "mode": "full-frame-lossless-webp",
+        "original_dimensions": [
+          3840,
+          2160
+        ],
+        "reference_rgba_sha256": "8037b462f1ccc27a7b0148071e610b124e3cb9fb14277b55a20ad0c869a6595b",
+        "published_rgba_sha256": "8037b462f1ccc27a7b0148071e610b124e3cb9fb14277b55a20ad0c869a6595b"
+      }
+    },
+    {
+      "path": "imgs/streaming/official-20261104/apple-snoopy-musical.webp",
+      "role": "KV",
+      "original": "materiais-oficiais/2026-11-04/novos-acervos/selecionadas/a0097.png",
+      "source_url": "https://playhub365.sharepoint.com/Parceiros/APPLE_TV/CONTEÚDOS/2026/02. FEVEREIRO/SNOOPY_PRESENTS_A_SUMMER_MUSICAL/KEY ARTE/SPSM_Hero_Singing_16x9_3840x2160_BRA-PRT.png",
+      "source_library": "Apple TV materials supplied by user",
+      "source_file": "SPSM_Hero_Singing_16x9_3840x2160_BRA-PRT.png",
+      "original_sha256": "7e7b16df0725f3e1de9d00fda1a50d56df050fcbb40b1061c83214481f7ccf53",
+      "sha256": "e34a01dcf8ee9562150c039407ab7a1251fe1af93a96e6f8dd1d1aabcea68708",
+      "bytes": 1674870,
+      "processing": "Full frame scaled proportionally for web, then lossless WebP; no crop, overlay, filter, recoloring or repositioning. Original preserved.",
+      "service": "apple",
+      "title": "Snoopy Apresenta: Um Musical de Verão",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "optimization": {
+        "mode": "full-frame-lossless-webp",
+        "original_dimensions": [
+          3840,
+          2160
+        ],
+        "reference_rgba_sha256": "e110970fe770b03349ebe822af93fc932f5c87255487c47d6e95129826a86dec",
+        "published_rgba_sha256": "e110970fe770b03349ebe822af93fc932f5c87255487c47d6e95129826a86dec"
+      }
+    },
+    {
+      "path": "imgs/streaming/official-20261104/apple-entre-montanhas.webp",
+      "role": "KV",
+      "original": "materiais-oficiais/2026-11-04/novos-acervos/selecionadas/a0009.png",
+      "source_url": "https://playhub365.sharepoint.com/Parceiros/APPLE_TV/CONTEÚDOS/2026/02. FEVEREIRO/ENTRE_MONTANHAS/KEY ARTS/GOR_CS_FacingForward_CVR_16x9_RGB_BRA.png",
+      "source_library": "Apple TV materials supplied by user",
+      "source_file": "GOR_CS_FacingForward_CVR_16x9_RGB_BRA.png",
+      "original_sha256": "aed397e46c11c442f00c2f956764da385ba27ec7450463d3ebf62835b921b7a2",
+      "sha256": "665deb9909cabc27af10004f4a19a529d0d6f03de90bda3da6e52b4234c5c01d",
+      "bytes": 2984470,
+      "processing": "Full frame scaled proportionally for web, then lossless WebP; no crop, overlay, filter, recoloring or repositioning. Original preserved.",
+      "service": "apple",
+      "title": "Entre Montanhas",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "optimization": {
+        "mode": "full-frame-lossless-webp",
+        "original_dimensions": [
+          3840,
+          2160
+        ],
+        "reference_rgba_sha256": "15ba9b18981044f223a3d1da0a14fc38798d58ddbf89a31d9c60bdd442d53300",
+        "published_rgba_sha256": "15ba9b18981044f223a3d1da0a14fc38798d58ddbf89a31d9c60bdd442d53300"
+      }
+    },
+    {
+      "path": "imgs/streaming-logos/sky-amazon-prime-compact.webp",
+      "role": "logo",
+      "original": "materiais-oficiais/2026-11-04/prime-originais/sky-amazon-prime-compact.png",
+      "source_library": "User supplied joint SKY+ and Amazon Prime brand asset",
+      "source_file": "codex-clipboard-83092322-9f72-466e-b2f7-0a8d84316c73.png",
+      "original_sha256": "f16407d3f6f6892fa5b2561582e18521202d2bcc08e6483f580dcf4943dab9a4",
+      "sha256": "57dd0781cc98b9d7148d1bd400f673b69f798e786d40b9c123c1d167499ef3ef",
+      "bytes": 25792,
+      "processing": "Original user supplied bytes; complete joint logo retained.",
+      "service": "prime",
+      "dimensions": [
+        521,
+        252
+      ]
+    },
+    {
+      "path": "imgs/streaming-logos/sky-amazon-prime-white.webp",
+      "role": "logo",
+      "original": "materiais-oficiais/2026-11-04/prime-originais/sky-amazon-prime-white.png",
+      "source_library": "User supplied joint SKY+ and Amazon Prime brand asset",
+      "source_file": "SKY+_AmazonPrime_branco (1).png",
+      "original_sha256": "4b5a5a0ea96190fa6a5a24e1a63d6ecae4729e4887b0291db73790658d054204",
+      "sha256": "342254511c037d40ac5f0222462b0262530249df7c559e8663ab15b3666dc9f8",
+      "bytes": 66510,
+      "processing": "Original user supplied bytes; complete joint logo retained.",
+      "service": "prime",
+      "dimensions": [
+        1732,
+        529
+      ]
+    },
+    {
+      "path": "imgs/streaming-logos/sky-amazon-prime-color.webp",
+      "role": "logo",
+      "original": "materiais-oficiais/2026-11-04/prime-originais/sky-amazon-prime-color.png",
+      "source_library": "User supplied joint SKY+ and Amazon Prime brand asset",
+      "source_file": "SKY+_Amazon_Prime_azul.png",
+      "original_sha256": "af04f30f1948a47a19720fe4e211fa931ebf7c59ddf5dfecd524a942d93b305c",
+      "sha256": "59ca3e35f11147871870b2103a043a985356f6496f35db3161c943b0d3dd2b8f",
+      "bytes": 99862,
+      "processing": "Original user supplied bytes; complete joint logo retained.",
+      "service": "prime",
+      "dimensions": [
+        1695,
+        532
+      ]
+    },
+    {
+      "path": "imgs/streaming/official-20261104/prime-fallout.webp",
+      "role": "KV",
+      "original": "materiais-oficiais/2026-11-04/prime-originais/prime-fallout.png",
+      "source_url": "https://www.primevideo.com/-/pt/detail/0HAQAA7JM43QWX0H6GUD3IOF70",
+      "source_image_url": "https://m.media-amazon.com/images/S/pv-target-images/a68dae2d49d655b17f082fa17b88d3238feba4cb22154e88c0426e1739342629.png",
+      "source_library": "Prime Video official Brazilian title page; complete Open Graph artwork",
+      "source_file": "a68dae2d49d655b17f082fa17b88d3238feba4cb22154e88c0426e1739342629.png",
+      "original_sha256": "a68dae2d49d655b17f082fa17b88d3238feba4cb22154e88c0426e1739342629",
+      "sha256": "435aba08e0012a91d2f903872c4934de0d4f42e071c579687568500324aa04f9",
+      "bytes": 1150988,
+      "processing": "Full frame proportional resize; lossless WebP; no crop, overlays, recoloring, effects or retouching.",
+      "service": "prime",
+      "title": "Fallout",
+      "dimensions": [
+        1200,
+        900
+      ],
+      "optimization": {
+        "mode": "full-frame-lossless-webp",
+        "original_dimensions": [
+          2560,
+          1920
+        ],
+        "published_rgba_sha256": "d2d7c8947167865adc875511e2deac1c47e5f1235570e69fb1e6135b4f5bbbb0",
+        "reference_rgba_sha256": "d2d7c8947167865adc875511e2deac1c47e5f1235570e69fb1e6135b4f5bbbb0"
+      }
+    },
+    {
+      "path": "imgs/streaming/official-20261104/prime-the-boys.webp",
+      "role": "KV",
+      "original": "materiais-oficiais/2026-11-04/prime-originais/prime-the-boys.jpg",
+      "source_url": "https://www.primevideo.com/-/pt/detail/0S1FYJ3LY9KTL9C7WFFAGA9F6F",
+      "source_image_url": "https://m.media-amazon.com/images/S/pv-target-images/df1ffa967958ef4dd1d5794d239efd1c0273c02342042f50faad3cd22bc27025.jpg",
+      "source_library": "Prime Video official Brazilian title page; complete Open Graph artwork",
+      "source_file": "df1ffa967958ef4dd1d5794d239efd1c0273c02342042f50faad3cd22bc27025.jpg",
+      "original_sha256": "df1ffa967958ef4dd1d5794d239efd1c0273c02342042f50faad3cd22bc27025",
+      "sha256": "9445d2f7f9c7171e79277a749f2c00b3583141d048f6f16079df9064d8e7ef54",
+      "bytes": 1360788,
+      "processing": "Full frame proportional resize; lossless WebP; no crop, overlays, recoloring, effects or retouching.",
+      "service": "prime",
+      "title": "The Boys",
+      "dimensions": [
+        1200,
+        900
+      ],
+      "optimization": {
+        "mode": "full-frame-lossless-webp",
+        "original_dimensions": [
+          2560,
+          1920
+        ],
+        "published_rgba_sha256": "4912b2ad45ddf17ad44cb29085e1fdb9054e90010fe2de2af4d9aff5f1984eda",
+        "reference_rgba_sha256": "4912b2ad45ddf17ad44cb29085e1fdb9054e90010fe2de2af4d9aff5f1984eda"
+      }
+    },
+    {
+      "path": "imgs/streaming/official-20261104/prime-reacher.webp",
+      "role": "KV",
+      "original": "materiais-oficiais/2026-11-04/prime-originais/prime-reacher.png",
+      "source_url": "https://www.primevideo.com/-/pt/detail/0PW27PB7O60V7NZOIXFYF68ZG8",
+      "source_image_url": "https://m.media-amazon.com/images/S/pv-target-images/6f59557dec7c2fa4d838605c34d5ecdb52f847e6735dfc217de2c78d9f823681.png",
+      "source_library": "Prime Video official Brazilian title page; complete Open Graph artwork",
+      "source_file": "6f59557dec7c2fa4d838605c34d5ecdb52f847e6735dfc217de2c78d9f823681.png",
+      "original_sha256": "6f59557dec7c2fa4d838605c34d5ecdb52f847e6735dfc217de2c78d9f823681",
+      "sha256": "09f2600cacd29db985354b869b2e8ca92d8aac7beee990bd19f13ca57ff632d1",
+      "bytes": 1288814,
+      "processing": "Full frame proportional resize; lossless WebP; no crop, overlays, recoloring, effects or retouching.",
+      "service": "prime",
+      "title": "Reacher",
+      "dimensions": [
+        1200,
+        900
+      ],
+      "optimization": {
+        "mode": "full-frame-lossless-webp",
+        "original_dimensions": [
+          2560,
+          1920
+        ],
+        "published_rgba_sha256": "4e09f2db6478137fd0734c080f7b30bfa0476551562964a45dfe532fb3f7a7bc",
+        "reference_rgba_sha256": "4e09f2db6478137fd0734c080f7b30bfa0476551562964a45dfe532fb3f7a7bc"
+      }
+    },
+    {
+      "path": "imgs/streaming/official-20261104/prime-aneis-de-poder.webp",
+      "role": "KV",
+      "original": "materiais-oficiais/2026-11-04/prime-originais/prime-aneis-de-poder.jpg",
+      "source_url": "https://www.primevideo.com/-/pt/detail/0TUVXIO58IUNEPNBF8363Z7YGL",
+      "source_image_url": "https://m.media-amazon.com/images/S/pv-target-images/06a558d0056ba2bf866e9b64c6bd01ea2dd21fb5985a9e8c11c22e67a1920272.jpg",
+      "source_library": "Prime Video official Brazilian title page; complete Open Graph artwork",
+      "source_file": "06a558d0056ba2bf866e9b64c6bd01ea2dd21fb5985a9e8c11c22e67a1920272.jpg",
+      "original_sha256": "06a558d0056ba2bf866e9b64c6bd01ea2dd21fb5985a9e8c11c22e67a1920272",
+      "sha256": "98f05e18c0c0b347ce16965070e0cb996cdb392a3570452d947ebb929d3c2ffa",
+      "bytes": 1390628,
+      "processing": "Full frame proportional resize; lossless WebP; no crop, overlays, recoloring, effects or retouching.",
+      "service": "prime",
+      "title": "O Senhor dos Anéis: Os Anéis de Poder",
+      "dimensions": [
+        1200,
+        900
+      ],
+      "optimization": {
+        "mode": "full-frame-lossless-webp",
+        "original_dimensions": [
+          2560,
+          1920
+        ],
+        "published_rgba_sha256": "32efb52ff1dacddad5637a5cdf9f428674d3f89c190eac4d4fa4040fc1ae88b1",
+        "reference_rgba_sha256": "32efb52ff1dacddad5637a5cdf9f428674d3f89c190eac4d4fa4040fc1ae88b1"
+      }
+    },
+    {
+      "path": "imgs/streaming/official-20261104/prime-gen-v.webp",
+      "role": "KV",
+      "original": "materiais-oficiais/2026-11-04/prime-originais/prime-gen-v.png",
+      "source_url": "https://www.primevideo.com/-/pt/detail/0QL016992N86EED5P1FO3ER0P5",
+      "source_image_url": "https://m.media-amazon.com/images/S/pv-target-images/6d3ef69de2f86c0e227d8a817cfd271e1d84fbcca094f69f7b005c0cbaf2b591.png",
+      "source_library": "Prime Video official Brazilian title page; complete Open Graph artwork",
+      "source_file": "6d3ef69de2f86c0e227d8a817cfd271e1d84fbcca094f69f7b005c0cbaf2b591.png",
+      "original_sha256": "6d3ef69de2f86c0e227d8a817cfd271e1d84fbcca094f69f7b005c0cbaf2b591",
+      "sha256": "5be6f3dc101b5e08915e36cfb02c77bf653b377ef96675b36d8e9b5e7c1eee43",
+      "bytes": 1595288,
+      "processing": "Full frame proportional resize; lossless WebP; no crop, overlays, recoloring, effects or retouching.",
+      "service": "prime",
+      "title": "Gen V",
+      "dimensions": [
+        1200,
+        900
+      ],
+      "optimization": {
+        "mode": "full-frame-lossless-webp",
+        "original_dimensions": [
+          2560,
+          1920
+        ],
+        "published_rgba_sha256": "3bbe0c2ba5bfa88d398d63ce56f0688e70dd5f05eb06129c55b959d02c0d458e",
+        "reference_rgba_sha256": "3bbe0c2ba5bfa88d398d63ce56f0688e70dd5f05eb06129c55b959d02c0d458e"
+      }
+    },
+    {
+      "path": "imgs/streaming/official-20261104/prime-cangaco-novo.webp",
+      "role": "KV",
+      "original": "materiais-oficiais/2026-11-04/prime-originais/prime-cangaco-novo.png",
+      "source_url": "https://www.primevideo.com/-/pt/detail/0S0DCHRN1USVB4IGP6B6XNZ5H8",
+      "source_image_url": "https://m.media-amazon.com/images/S/pv-target-images/5421f5b9aad7d0158aae681bf647612a57f02633c06d6aa2a0cf00fb2423ee1c.png",
+      "source_library": "Prime Video official Brazilian title page; complete Open Graph artwork",
+      "source_file": "5421f5b9aad7d0158aae681bf647612a57f02633c06d6aa2a0cf00fb2423ee1c.png",
+      "original_sha256": "5421f5b9aad7d0158aae681bf647612a57f02633c06d6aa2a0cf00fb2423ee1c",
+      "sha256": "ff2f3f03d0b666d7184e30033eebd1062ba97d336c46ab8f024d90dc790f170b",
+      "bytes": 1220308,
+      "processing": "Full frame proportional resize; lossless WebP; no crop, overlays, recoloring, effects or retouching.",
+      "service": "prime",
+      "title": "Cangaço Novo",
+      "dimensions": [
+        1200,
+        900
+      ],
+      "optimization": {
+        "mode": "full-frame-lossless-webp",
+        "original_dimensions": [
+          2560,
+          1920
+        ],
+        "published_rgba_sha256": "c5361be65e5e89b623d75120b948639b96242b898951ac1ddcde74aa4d7e3cb9",
+        "reference_rgba_sha256": "c5361be65e5e89b623d75120b948639b96242b898951ac1ddcde74aa4d7e3cb9"
+      }
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "review_date": "2026-10-13",
+  "creative_approval": "Pending external PlayHub review; no submission made",
+  "assets": [
+    {
+      "path": "imgs/streaming-logos/hbo-max-official.webp",
+      "source_url": "https://playhub365.sharepoint.com/:b:/g/IQDus_Ig7WTsSo3wi1L_pIqkAYkKKDVmSdfaiz9HwTlZ3Mg?e=0jQ7L5",
+      "source_document": "00. ICONES_APLICATIVOS.pdf",
+      "resource": "page 2, X4.png",
+      "source_sha256": "c135dfe304642c344a1ed8c5ab15f0d7f835ab0c97ebb5399c77e713945bb946",
+      "sha256": "d6625489b1131e1b8037e288312261ad53fbc98b9ef396a2e3f5015f6c5e0996",
+      "processing": "Lossless WebP encoding of original embedded image, without resizing, crop or repaint",
+      "pixel_dimensions": [
+        600,
+        600
+      ]
+    },
+    {
+      "path": "imgs/streaming-logos/apple-tv-official.webp",
+      "source_url": "https://playhub365.sharepoint.com/:b:/g/IQDus_Ig7WTsSo3wi1L_pIqkAYkKKDVmSdfaiz9HwTlZ3Mg?e=0jQ7L5",
+      "source_document": "00. ICONES_APLICATIVOS.pdf",
+      "resource": "page 2, X9.png",
+      "source_sha256": "2c9211b0e479153bd1f8d1c17cb497098d3548fd7dee267ede4229f2af683840",
+      "sha256": "70f060ce964c5b75611e7c26eabd88a503c89a2d0c60508a0b8d4fcc08df2046",
+      "processing": "Lossless WebP encoding of original embedded image, without resizing, crop or repaint",
+      "pixel_dimensions": [
+        640,
+        640
+      ]
+    },
+    {
+      "path": "imgs/streaming-logos/globoplay-official.webp",
+      "source_url": "https://playhub365.sharepoint.com/:b:/g/IQDus_Ig7WTsSo3wi1L_pIqkAYkKKDVmSdfaiz9HwTlZ3Mg?e=0jQ7L5",
+      "source_document": "00. ICONES_APLICATIVOS.pdf",
+      "resource": "page 2, X11.png",
+      "source_sha256": "d2de7b2ff0f8c38ae683afafc90284db08bfd9d0ab9c27e590a9e2103d42402c",
+      "sha256": "c080875e53c8b57307ee8b19903caaf3d82b9f6b472f2fde4618f9682fe314e8",
+      "processing": "Lossless WebP encoding of original embedded image, without resizing, crop or repaint",
+      "pixel_dimensions": [
+        1009,
+        1009
+      ]
+    },
+    {
+      "path": "imgs/streaming-logos/universal-plus-official.webp",
+      "source_url": "https://playhub365.sharepoint.com/:b:/g/IQDus_Ig7WTsSo3wi1L_pIqkAYkKKDVmSdfaiz9HwTlZ3Mg?e=0jQ7L5",
+      "source_document": "00. ICONES_APLICATIVOS.pdf",
+      "resource": "page 2, X13.png",
+      "source_sha256": "8bedb686587cf402d2fa3fb90316b967fe0c82c18d5fafa3ea5ae4b11d63b9c4",
+      "sha256": "13c64ff1d9637bc47d51295008bb7b903fe1c401655f3e2605be2d405fd8551a",
+      "processing": "Lossless WebP encoding of original embedded image, without resizing, crop or repaint",
+      "pixel_dimensions": [
+        1181,
+        1181
+      ]
+    },
+    {
+      "path": "imgs/streaming-logos/disney-plus-official.webp",
+      "source_document": "MATERIAL_PARCEIROS_DISNEY+/LOGOS E ÍCONES/APP ICONS/Google - Play Store/MOBILE.png",
+      "source_url": "https://playhub365.sharepoint.com/:f:/g/Eur5SnTtmxVHjoblrm2ONp0BljS8be9oQxy9PuZ6FKOrrA?e=ycrCzK",
+      "sha256": "0110a7088d82794852fd6c4a39586c7f1be018cf387a63b0ae4ec1ec4065d626",
+      "processing": "Lossless WebP, original 512 × 512 dimensions"
+    },
+    {
+      "path": "imgs/streaming/official/hbo-guerra-launch.jpg",
+      "source_url": "https://warnerbros.ent.box.com/s/8f8zorhmkr9xnx1uewhhplc6fcbpl0b7/file/2480206233024",
+      "source_file": "WAR_KA_16x9_LAUNCH_BRA.jpg",
+      "sha256": "c4f73f537698b5b0da019cf4d66ed3e87fcae9e1740825c898ed4f03f6775cc6",
+      "pixel_dimensions": [
+        3840,
+        2160
+      ],
+      "processing": "Original downloaded bytes, without editing",
+      "availability_claim": "Disponível agora / Já disponível in supplied official art; not a guarantee of permanent catalogue availability"
+    },
+    {
+      "path": "imgs/streaming/official/hbo-romance-de-outro-mundo-launch.jpg",
+      "source_url": "https://warnerbros.ent.box.com/s/8f8zorhmkr9xnx1uewhhplc6fcbpl0b7/file/2289327961489",
+      "source_file": "Amarte_NA_LATAM_POR_KA_16x9_Continuity_A.jpg",
+      "sha256": "24891894cfd51545fcbee18860d5c8b960eb3241470caa73a927ceac2f3c78b3",
+      "pixel_dimensions": [
+        3840,
+        2160
+      ],
+      "processing": "Original downloaded bytes, without editing",
+      "availability_claim": "Disponível agora / Já disponível in supplied official art; not a guarantee of permanent catalogue availability"
+    },
+    {
+      "path": "imgs/streaming/official/disney-greys-anatomy-t22.png",
+      "source_url": "https://playhub365.sharepoint.com/:f:/g/Eur5SnTtmxVHjoblrm2ONp0BljS8be9oQxy9PuZ6FKOrrA?e=ycrCzK",
+      "source_file": "2026/10. OUTUBRO/GREYS ANATOMY - T22/KV/16x9/greys-anatomy-t22_kv-16x9-907379.png",
+      "sha256": "8dc58e0d9a8823630d47589c8c7f01b2e5e10601f1ca5771c392d06177568a27",
+      "pixel_dimensions": [
+        1920,
+        1080
+      ],
+      "processing": "Original downloaded bytes, without editing",
+      "availability_claim": "Disponível agora / Já disponível in supplied official art; not a guarantee of permanent catalogue availability"
+    },
+    {
+      "path": "imgs/streaming/official/disney-alien-romulus.jpeg",
+      "source_url": "https://playhub365.sharepoint.com/:f:/g/Eur5SnTtmxVHjoblrm2ONp0BljS8be9oQxy9PuZ6FKOrrA?e=ycrCzK",
+      "source_file": "2026/10. OUTUBRO/KVS - HULLUWEEN/ALIEN - ROMULUS/alien-romulus_posters-16x9-753989.jpeg",
+      "sha256": "00d37b1b423841ad5aec1d21a0f41d4b45d6fe4902d45670eae1a6799a9f5392",
+      "pixel_dimensions": [
+        1920,
+        1080
+      ],
+      "processing": "Original downloaded bytes, without editing",
+      "availability_claim": "Disponível agora / Já disponível in supplied official art; not a guarantee of permanent catalogue availability"
+    }
+  ]
+}

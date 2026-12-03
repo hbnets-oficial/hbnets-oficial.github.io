@@ -1,0 +1,223 @@
+const { expect, test } = require("@playwright/test");
+
+const themes = ["light"];
+const homeViewports = [
+  [360, 800],
+  [390, 844],
+  [430, 932],
+  [768, 1024],
+  [1024, 768],
+  [1280, 800],
+  [1440, 900],
+  [1920, 1080]
+];
+const secondaryViewports = [
+  [390, 844],
+  [1440, 900]
+];
+const secondaryRoutes = [
+  ["ajuda", "/central-de-ajuda/"],
+  ["quem-somos", "/quem-somos/"],
+  ["quiz", "/quiz-plano/"],
+  ["redes-sociais", "/redes-sociais/"],
+  ["trabalhe-conosco", "/trabalhe-conosco/"],
+  ["privacidade", "/politica-de-privacidade/"],
+  ["termos", "/termos-de-uso/"],
+  ["404", "/404.html"]
+];
+
+async function prepareVisualPage(page, route, theme, width, height) {
+  await page.setViewportSize({ width, height });
+  await page.emulateMedia({ colorScheme: theme, reducedMotion: "reduce" });
+  await page.goto(route, { waitUntil: "load" });
+  await page.evaluate(() => document.fonts.ready);
+  await page.locator("video").evaluateAll((videos) => {
+    videos.forEach((video) => {
+      const poster = video.poster;
+      if (!poster) {
+        video.pause();
+        if (video.matches("[data-social-post-video]")) {
+          video.style.visibility = "hidden";
+        }
+        return;
+      }
+
+      const image = document.createElement("img");
+      image.className = video.className;
+      image.src = poster;
+      image.alt = "";
+      image.setAttribute("aria-hidden", "true");
+      image.setAttribute("data-visual-video-poster", "");
+      image.width = video.width;
+      image.height = video.height;
+      image.style.objectFit = "cover";
+      image.style.objectPosition = getComputedStyle(video).objectPosition;
+      video.replaceWith(image);
+    });
+
+    document.querySelectorAll("[data-social-video-card]").forEach((card) => {
+      card.classList.remove("is-video-loading", "is-video-buffering", "is-video-error", "is-playing");
+      card.classList.add("is-video-ready");
+    });
+
+    const socialFeed = document.querySelector("[data-social-video-track]")?.parentElement;
+    if (socialFeed) {
+      const frozenFeed = socialFeed.cloneNode(true);
+      socialFeed.replaceWith(frozenFeed);
+      frozenFeed.scrollLeft = 0;
+    }
+  });
+  await page.locator("[data-visual-video-poster]").evaluateAll(async (images) => {
+    await Promise.all(images.map((image) => image.decode().catch(() => {})));
+  });
+  await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
+
+  if (route === "/quem-somos/") {
+    await expect(page.locator(".about-cover__title")).not.toHaveClass(/is-typewriter-pending/);
+  }
+}
+
+async function compareViewport(page, name) {
+  await expect(page).toHaveScreenshot(name, {
+    animations: "disabled",
+    caret: "hide",
+    maxDiffPixels: 20,
+    scale: "css"
+  });
+}
+
+async function compareElement(locator, name) {
+  await expect(locator).toHaveScreenshot(name, {
+    animations: "disabled",
+    caret: "hide",
+    maxDiffPixels: 20,
+    scale: "css"
+  });
+}
+
+test.describe("regressão visual da home", () => {
+  for (const theme of themes) {
+    for (const [width, height] of homeViewports) {
+      test(`${theme} em ${width}x${height}`, async ({ page }) => {
+        await prepareVisualPage(page, "/", theme, width, height);
+        await compareViewport(page, `home-${theme}-${width}x${height}.png`);
+      });
+    }
+  }
+});
+
+test.describe("regressão visual das páginas secundárias", () => {
+  for (const [name, route] of secondaryRoutes) {
+    for (const theme of themes) {
+      for (const [width, height] of secondaryViewports) {
+        test(`${name}, ${theme}, ${width}x${height}`, async ({ page }) => {
+          await prepareVisualPage(page, route, theme, width, height);
+          await compareViewport(page, `${name}-${theme}-${width}x${height}.png`);
+        });
+      }
+    }
+  }
+});
+
+test.describe("estados visuais da home", () => {
+  test("cabeçalho padrão", async ({ page }) => {
+    await prepareVisualPage(page, "/", "light", 1440, 900);
+    await compareElement(page.locator("[data-js-header]"), "state-header-default-1440x900.png");
+  });
+
+  test("menu móvel aberto", async ({ page }) => {
+    await prepareVisualPage(page, "/", "light", 390, 844);
+    await page.locator("[data-js-menu-trigger]").click();
+    await expect(page.locator("[data-js-primary-nav]")).toHaveAttribute("aria-hidden", "false");
+    await compareViewport(page, "state-mobile-menu-390x844.png");
+  });
+
+  test("busca aberta", async ({ page }) => {
+    await prepareVisualPage(page, "/", "light", 390, 844);
+    await page.locator("[data-js-header-search-trigger]").click();
+    await expect(page.locator("[data-js-header-search-panel]")).toHaveAttribute("aria-hidden", "false");
+    await expect(page.locator("[data-js-header-search-input]")).toBeVisible();
+    await compareViewport(page, "state-search-mode-390x844.png");
+  });
+
+  test("detalhes do plano abertos", async ({ page }) => {
+    await prepareVisualPage(page, "/", "light", 1440, 900);
+    const card = page.locator("[data-js-plan]").first();
+    await card.locator("[data-js-plan-details-toggle]").click();
+    await expect(card).toHaveClass(/\bis-details-open\b/);
+    await compareElement(card, "state-plan-details-1440x900.png");
+  });
+
+  test("erro da consulta de cobertura", async ({ page }) => {
+    await prepareVisualPage(page, "/", "light", 1440, 900);
+    const coverage = page.locator("[data-js-coverage]");
+    await coverage.locator("[data-js-coverage-cep]").fill("12345");
+    await coverage.locator("[data-js-coverage-number]").fill("10");
+    await coverage.locator("[data-js-coverage-submit]").click();
+    await expect(coverage.locator("[data-js-coverage-error]")).toBeHidden();
+    await compareElement(coverage, "state-coverage-error-1440x900.png");
+  });
+
+  test("carregamento da consulta de cobertura", async ({ page }) => {
+    let releaseAddress;
+    const addressGate = new Promise((resolve) => {
+      releaseAddress = resolve;
+    });
+
+    await page.route("https://viacep.com.br/**", async (route) => {
+      await addressGate;
+      await route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify({
+          cep: "04252-000",
+          logradouro: "Rua Silva Bueno",
+          bairro: "Ipiranga",
+          localidade: "São Paulo",
+          uf: "SP"
+        })
+      });
+    });
+    await page.route("https://api.whatsapp.com/**", async (route) => {
+      await route.fulfill({ status: 200, contentType: "text/html", body: "<!doctype html><title>WhatsApp</title>" });
+    });
+
+    await prepareVisualPage(page, "/", "light", 1440, 900);
+    const coverage = page.locator("[data-js-coverage]");
+    await coverage.locator("[data-js-coverage-cep]").fill("04252-000");
+    await coverage.locator("[data-js-coverage-number]").fill("120");
+    await coverage.locator("[data-js-coverage-submit]").click();
+    await expect(coverage.locator("[data-js-coverage-submit]")).toHaveAttribute("aria-busy", "true");
+    await compareElement(coverage, "state-coverage-loading-1440x900.png");
+
+    releaseAddress();
+    await expect(coverage.locator("[data-js-coverage-confirmation]")).toBeVisible();
+
+    const navigation = page.waitForURL(/api\.whatsapp\.com/);
+    await coverage.locator("[data-js-coverage-confirm]").click();
+    await navigation;
+  });
+
+  test("avaliações", async ({ page }) => {
+    await prepareVisualPage(page, "/", "light", 1440, 900);
+    await compareElement(page.locator("[data-home-reviews]"), "state-reviews-1440x900.png");
+  });
+
+  test("FAQ aberto", async ({ page }) => {
+    await prepareVisualPage(page, "/", "light", 1440, 900);
+    const faq = page.locator("[data-js-faq]");
+    await faq.locator("[data-js-faq-summary]").first().click();
+    await expect(faq.locator("[data-js-faq-item]").first()).toHaveAttribute("open", "");
+    await page.locator("[data-whatsapp-float]").evaluate((element) => {
+      element.style.visibility = "hidden";
+    });
+    await compareElement(faq, "state-faq-open-1440x900.png");
+  });
+
+  test("modal de contato aberto", async ({ page }) => {
+    await prepareVisualPage(page, "/", "light", 390, 844);
+    await page.locator("[data-whatsapp-float]").click();
+    await expect(page.locator("#contact-modal")).toHaveAttribute("aria-hidden", "false");
+    await compareViewport(page, "state-contact-modal-390x844.png");
+  });
+});

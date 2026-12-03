@@ -1,0 +1,53 @@
+{
+  "tool": "Built-in image_gen",
+  "images": [
+    {
+      "service": "prime",
+      "path": "imgs/streaming/lifestyle-20261104/prime.webp",
+      "source": "OpenAI built-in image generation, requested by user on 2026-11-04",
+      "prompt": "Família brasileira com pais e dois filhos em sofá claro, luz azul da TV e luminária âmbar; sessão de cinema descontraída, perspectiva frontal em três quartos. Fotografia editorial fotorrealista, 16:9, luz cinematográfica, anatomia natural. Sem logos, textos, interfaces, atores ou personagens existentes. Cena original de uso doméstico, sem alegação de arte oficial da plataforma.",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "sha256": "fefc91b302467fd9205771e7582fda93f52e5e0c4627ef8b5bae95fa1b340c15",
+      "processing": "WebP quality88; composition unchanged."
+    },
+    {
+      "service": "globoplay",
+      "path": "imgs/streaming/lifestyle-20261104/globoplay.webp",
+      "source": "OpenAI built-in image generation, requested by user on 2026-11-04",
+      "prompt": "Casal brasileiro maduro em sofá verde num início de noite chuvoso, composição lateral íntima, luminária avermelhada e reflexos suaves da televisão. Fotografia editorial fotorrealista, 16:9, luz cinematográfica, anatomia natural. Sem logos, textos, interfaces, atores ou personagens existentes. Cena original de uso doméstico, sem alegação de arte oficial da plataforma.",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "sha256": "5f0fb7ff469f509319932e29b3aa36215aff3d04f75ec952c3c52d37a1aaa340",
+      "processing": "WebP quality88; composition unchanged."
+    },
+    {
+      "service": "apple",
+      "path": "imgs/streaming/lifestyle-20261104/apple.webp",
+      "source": "OpenAI built-in image generation, requested by user on 2026-11-04",
+      "prompt": "Mulher brasileira em poltrona grafite com apoio para os pés, apartamento minimalista com madeira e janela urbana ao anoitecer, cena contemplativa de cinema individual. Fotografia editorial fotorrealista, 16:9, luz cinematográfica, anatomia natural. Sem logos, textos, interfaces, atores ou personagens existentes. Cena original de uso doméstico, sem alegação de arte oficial da plataforma.",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "sha256": "f5faf7a5b07f1f8e5b19fddd77319b8dd04ccb88458ee1e618f39b9213df050f",
+      "processing": "WebP quality88; composition unchanged."
+    },
+    {
+      "service": "watch",
+      "path": "imgs/streaming/lifestyle-20261104/watch.webp",
+      "source": "OpenAI built-in image generation, requested by user on 2026-11-04",
+      "prompt": "Três amigos adultos acompanhando esporte num loft à noite, sofá azul e cadeira lateral, entusiasmo natural e reflexos verdes discretos. Fotografia editorial fotorrealista, 16:9, luz cinematográfica, anatomia natural. Sem logos, textos, interfaces, atores ou personagens existentes. Cena original de uso doméstico, sem alegação de arte oficial da plataforma.",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "sha256": "f78c40db1779f920a126d4ec863c0f7a43c4a4fa804ba579c035b908e6b7b580",
+      "processing": "WebP quality88; composition unchanged."
+    }
+  ]
+}

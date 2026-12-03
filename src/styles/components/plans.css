@@ -1,0 +1,8 @@
+.hb-plan.hb-card {
+  padding: 0;
+}
+
+.hb-plan__details-toggle.hb-button,
+.hb-plan__details-back.hb-button {
+  min-height: 0;
+}

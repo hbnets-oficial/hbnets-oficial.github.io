@@ -1,0 +1,29 @@
+:root {
+  --hb-breakpoint-sm: 640px;
+  --hb-breakpoint-md: 768px;
+  --hb-breakpoint-lg: 1024px;
+  --hb-breakpoint-xl: 1280px;
+  --hb-breakpoint-2xl: 1536px;
+  --hb-container-content: 1200px;
+  --hb-container-wide: 1440px;
+  --hb-text-max: 720px;
+  --hb-text-narrow: 640px;
+  --hb-gutter: clamp(20px, 4vw, 64px);
+  --hb-section-space: 56px;
+  --hb-grid-columns: 4;
+  --hb-grid-gap: var(--hb-space-6);
+}
+
+@media (min-width: 768px) {
+  :root {
+    --hb-section-space: 72px;
+    --hb-grid-columns: 8;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --hb-section-space: 96px;
+    --hb-grid-columns: 12;
+  }
+}

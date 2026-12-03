@@ -1,0 +1,81 @@
+.hb-type-display-lg,
+.hb-type-display-md,
+.hb-type-heading-1,
+.hb-type-heading-2,
+.hb-type-heading-3,
+.hb-type-heading-4,
+.hb-type-body-lg,
+.hb-type-body-md,
+.hb-type-body-sm,
+.hb-type-label-md,
+.hb-type-caption {
+  margin: 0;
+  font-family: var(--hb-font-family-interface);
+  text-wrap: pretty;
+}
+
+.hb-type-display-lg {
+  font-size: var(--hb-font-size-display-lg);
+  font-weight: var(--hb-font-weight-extrabold);
+  line-height: var(--hb-line-height-display-lg);
+}
+
+.hb-type-display-md {
+  font-size: var(--hb-font-size-display-md);
+  font-weight: var(--hb-font-weight-extrabold);
+  line-height: var(--hb-line-height-display-md);
+}
+
+.hb-type-heading-1 {
+  font-size: var(--hb-font-size-heading-1);
+  font-weight: var(--hb-font-weight-extrabold);
+  line-height: var(--hb-line-height-heading-1);
+}
+
+.hb-type-heading-2 {
+  font-size: var(--hb-font-size-heading-2);
+  font-weight: var(--hb-font-weight-extrabold);
+  line-height: var(--hb-line-height-heading-2);
+}
+
+.hb-type-heading-3 {
+  font-size: var(--hb-font-size-heading-3);
+  font-weight: var(--hb-font-weight-bold);
+  line-height: var(--hb-line-height-heading-3);
+}
+
+.hb-type-heading-4 {
+  font-size: var(--hb-font-size-heading-4);
+  font-weight: var(--hb-font-weight-bold);
+  line-height: var(--hb-line-height-heading-4);
+}
+
+.hb-type-body-lg {
+  font-size: var(--hb-font-size-body-lg);
+  font-weight: var(--hb-font-weight-regular);
+  line-height: var(--hb-line-height-body-lg);
+}
+
+.hb-type-body-md {
+  font-size: var(--hb-font-size-body-md);
+  font-weight: var(--hb-font-weight-regular);
+  line-height: var(--hb-line-height-body-md);
+}
+
+.hb-type-body-sm {
+  font-size: var(--hb-font-size-body-sm);
+  font-weight: var(--hb-font-weight-regular);
+  line-height: var(--hb-line-height-body-sm);
+}
+
+.hb-type-label-md {
+  font-size: var(--hb-font-size-label-md);
+  font-weight: var(--hb-font-weight-semibold);
+  line-height: var(--hb-line-height-label-md);
+}
+
+.hb-type-caption {
+  font-size: var(--hb-font-size-caption);
+  font-weight: var(--hb-font-weight-medium);
+  line-height: var(--hb-line-height-caption);
+}

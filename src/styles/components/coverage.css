@@ -1,0 +1,17 @@
+.hb-coverage-field.hb-field {
+  gap: 0;
+}
+
+.hb-coverage-form__error {
+  min-height: var(--hb-space-5);
+  margin: var(--hb-space-8) var(--hb-space-5) 0;
+  padding: var(--hb-space-2) var(--hb-space-3);
+  border: 1px solid color-mix(in srgb, var(--hb-feedback-danger) 30%, transparent);
+  border-radius: var(--hb-radius-1);
+  background: color-mix(in srgb, var(--hb-feedback-danger) 8%, var(--hb-surface-default));
+  font-weight: var(--hb-font-weight-semibold);
+}
+
+.hb-coverage-form__error[hidden] {
+  display: none;
+}
