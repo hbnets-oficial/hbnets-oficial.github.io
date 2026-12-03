@@ -21,6 +21,16 @@ const PLANOS_HBNETS = {"250-tv": {"id": "250-tv", "name": "Combo 250 Mega TV + P
 const HBNETS_EXTRA_HEADERS = ['ID de envio', 'Hash de envio', 'Plano ID', 'Plano base', 'Streaming', 'TV', 'Valor mensal', 'CEP', 'Rua', 'Número', 'Complemento', 'Telefone adicional', 'Aceite do contrato'];
 
 const HBNETS_ENVIO_PREFIX = 'HB_ENVIO_';
+
+// Endereços de onde o formulário pode ser enviado.
+// Ao mudar o site de endereço, adicione o novo aqui (e só remova o antigo depois da migração).
+const ORIGENS_PERMITIDAS = [
+  'https://hbnets.com.br',
+  'https://www.hbnets.com.br',
+  'https://hbnets-site.lucaacsd.chatgpt.site',
+  'https://hbnets-formulario.com',
+  'https://www.hbnets-formulario.com'
+];
 function configurarIntegracaoHBnets() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   if (!ss) throw new Error('Execute esta função no Apps Script vinculado à planilha.');
@@ -72,7 +82,7 @@ function doGet() { return jsonResponse({status:'ready', schema_version:2, column
 function doPost(e) {
   let result, data = {};
   try {
-    if (e && e.parameter && e.parameter.response_mode === 'postMessage' && !['https://hbnets-site.lucaacsd.chatgpt.site', 'https://hbnets-formulario.com', 'https://www.hbnets-formulario.com'].includes(String(e.parameter.client_origin || ''))) throw new Error('Origem não permitida.');
+    if (e && e.parameter && e.parameter.response_mode === 'postMessage' && !ORIGENS_PERMITIDAS.includes(String(e.parameter.client_origin || ''))) throw new Error('Origem não permitida.');
     data = parseRequestPayload(e);
     result = handleFormSubmission(data);
   } catch (err) {
@@ -81,8 +91,7 @@ function doPost(e) {
   result.submission_id = String(data.submission_id || '');
   if (e && e.parameter && e.parameter.response_mode === 'postMessage') {
     const origin = String(e.parameter.client_origin || '');
-    const allowed = ['https://hbnets-site.lucaacsd.chatgpt.site', 'https://hbnets-formulario.com', 'https://www.hbnets-formulario.com'];
-    if (!allowed.includes(origin)) return jsonResponse({status:'error', message:'Origem não permitida.'});
+    if (!ORIGENS_PERMITIDAS.includes(origin)) return jsonResponse({status:'error', message:'Origem não permitida.'});
     result.type = 'hb-form-result'; result.nonce = String(e.parameter.nonce || '');
     const safe = JSON.stringify(result).replace(/</g, '\\u003c');
     return HtmlService.createHtmlOutput('<!doctype html><script>window.top.postMessage(' + safe + ',' + JSON.stringify(origin) + ');</script>')
