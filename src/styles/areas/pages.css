@@ -362,3 +362,9 @@
   min-height: 56px;
   font-size: 16px;
 }
+
+/* Redes sociais: o número de curtidas é branco e some sobre quadros claros do vídeo.
+   Uma sombra suave por trás mantém a leitura em qualquer quadro. */
+.social-reel__likes {
+  text-shadow: 0 1px 3px rgba(1, 1, 1, .8), 0 0 10px rgba(1, 1, 1, .5);
+}
