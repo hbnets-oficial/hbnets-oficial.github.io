@@ -2,7 +2,6 @@
 <html lang="pt-BR" class="site-booting" data-theme="light">
   <head>
     <script>document.documentElement.classList.add("js-enabled");</script>
-    <style>.js-enabled .hero-slide__title.is-typewriter-pending,.js-enabled .hero-slide__desc.is-typewriter-pending{visibility:hidden}</style>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
     <meta name="color-scheme" content="light">
@@ -115,10 +114,9 @@
     </script>
     <link rel="icon" type="image/webp" href="imgs/hbicon-transparent.webp?v=20260911-2">
     <link rel="preload" href="imgs/hbnets-logo.webp?v=20260928-15" as="image" type="image/webp">
-    <link rel="preload" href="imgs/hero-banners/filmes-e-series.webp" as="image" type="image/webp">
-    <link rel="preload" href="imgs/hero-banners/filmes-e-series.mp4" as="video" type="video/mp4" fetchpriority="high">
+    <link rel="preload" href="imgs/hero-banners/vem-ser-hb.webp" as="image" type="image/webp" fetchpriority="high">
     <script src="site-boot.js?v=20261004-02"></script>
-    <noscript><style>.hero-slide__title.is-typewriter-pending{visibility:visible}.site-booting .hb-plan-grid{opacity:1}</style></noscript>
+    <noscript><style>.site-booting .hb-plan-grid{opacity:1}</style></noscript>
     <link rel="stylesheet" href="styles.css?v=20261118-06">
     <script src="script.js?v=20261104-01" defer></script>
   </head>
@@ -129,114 +127,107 @@
     <main class="site-main home-page" id="conteudo">
       <div class="main-glow" aria-hidden="true"></div>
 
-      <!-- Hero Banner Slider -->
-      <section class="hero-slider" id="hero-slider" aria-label="Destaques HBnets" data-js-carousel data-js-hero-carousel>
-        <div class="hero-slider__container" id="hero-carousel-track" data-js-carousel-track tabindex="0" aria-label="Banners em destaque">
+      <!-- Destaques (banner principal) -->
+      <section class="hb-hero" id="hero-slider" aria-roledescription="carrossel" aria-label="Destaques da HBnets" data-js-hero data-js-carousel>
+        <div class="hb-hero__slides" data-js-carousel-track>
 
-          <!-- Slide 1 -->
-          <div class="hero-slide active" data-js-carousel-slide data-index="0" data-banner-slot="1" data-banner-duration="8" role="group" aria-roledescription="slide" aria-label="1 de 4" aria-hidden="false">
-            <div class="hero-slide__bg" aria-hidden="true">
-              <video class="hero-slide__video" width="1280" height="720" muted loop playsinline autoplay preload="auto" poster="imgs/hero-banners/filmes-e-series.webp" data-hero-video>
-                <source src="imgs/hero-banners/filmes-e-series.mp4" type="video/mp4">
+          <div class="hb-hero__slide hb-hero__slide--preco is-active" data-js-carousel-slide role="group" aria-roledescription="slide" aria-label="1 de 4">
+            <div class="hb-hero__media" aria-hidden="true">
+              <img class="hb-hero__poster" src="imgs/hero-banners/vem-ser-hb.webp" width="1280" height="720" alt="" fetchpriority="high" decoding="async">
+              <video class="hb-hero__video" width="1280" height="720" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback tabindex="-1" data-hero-video>
+                <source data-src="imgs/hero-banners/vem-ser-hb-mobile.mp4" type="video/mp4" data-hero-source="mobile">
+                <source data-src="imgs/hero-banners/vem-ser-hb.mp4" type="video/mp4" data-hero-source="desktop">
               </video>
             </div>
-            <div class="hero-slide__content-wrapper">
-              <div class="hero-slide__content">
-                <h1 class="hero-slide__title is-typewriter-pending" data-wave-pixelated-phrase="sem travar">Assista filmes e séries sem travar</h1>
-                <p class="hero-slide__desc is-typewriter-pending">Streaming em 4K, com imagem nítida e sem travar.</p>
-                <div class="hero-slide__actions">
-                  <a class="hero-slide__btn hero-slide__btn--primary hero-slide__btn--plans-blue" href="#combos">
-                    <svg class="hero-slide__btn-icon hero-slide__btn-icon--wifi wifi-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.07 2.93 1 9Zm8 8 3 3 3-3c-1.66-1.66-4.34-1.66-6 0Zm-4-4 2 2c2.76-2.76 7.24-2.76 10 0l2-2c-3.86-3.86-10.14-3.86-14 0Z"></path></svg>
-                    <span>Ver planos de internet</span>
-                  </a>
-                </div>
+            <div class="hb-hero__content">
+              <div class="hb-hero__copy">
+                <h1 class="hb-hero__title">Internet fibra a partir de <span class="hb-hero__accent">R$&nbsp;64,99</span> por m&ecirc;s</h1>
+                <p class="hb-hero__text">Sem fidelidade, com pre&ccedil;o fixo e instala&ccedil;&atilde;o gr&aacute;tis.</p>
+                <a class="hb-hero__cta" href="#combos">
+                  <span>Ver planos</span>
+                  <svg class="hb-hero__cta-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+                </a>
               </div>
             </div>
           </div>
 
-          <!-- Slide 2 -->
-          <div class="hero-slide" data-js-carousel-slide data-index="1" data-banner-slot="2" data-banner-duration="8" role="group" aria-roledescription="slide" aria-label="2 de 4" aria-hidden="true" inert>
-            <div class="hero-slide__bg" aria-hidden="true">
-              <video class="hero-slide__video" width="1280" height="720" muted loop playsinline preload="none" poster="imgs/hero-banners/conexao-estavel.webp" data-hero-video>
-                <source data-src="imgs/hero-banners/conexao-estavel.mp4" type="video/mp4">
+          <div class="hb-hero__slide hb-hero__slide--tv" data-js-carousel-slide role="group" aria-roledescription="slide" aria-label="2 de 4">
+            <div class="hb-hero__media" aria-hidden="true">
+              <img class="hb-hero__poster" src="imgs/hero-banners/filmes-e-series.webp" width="1920" height="1080" alt="" loading="lazy" decoding="async">
+              <video class="hb-hero__video" width="1920" height="1080" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback tabindex="-1" data-hero-video>
+                <source data-src="imgs/hero-banners/filmes-e-series-mobile.mp4" type="video/mp4" data-hero-source="mobile">
+                <source data-src="imgs/hero-banners/filmes-e-series.mp4" type="video/mp4" data-hero-source="desktop">
               </video>
             </div>
-            <div class="hero-slide__content-wrapper">
-              <div class="hero-slide__content">
-                <h2 class="hero-slide__title is-typewriter-pending" data-wave-constant-phrase="conectados">Todos os seus aparelhos conectados</h2>
-                <p class="hero-slide__desc is-typewriter-pending">Equipamentos de qualidade da HBnets para uma conexão estável na sua casa toda.</p>
-                <div class="hero-slide__actions">
-                  <a class="hero-slide__btn hero-slide__btn--primary hero-slide__btn--plans-green" href="#combos">
-                    <svg class="hero-slide__btn-icon hero-slide__btn-icon--wifi wifi-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.07 2.93 1 9Zm8 8 3 3 3-3c-1.66-1.66-4.34-1.66-6 0Zm-4-4 2 2c2.76-2.76 7.24-2.76 10 0l2-2c-3.86-3.86-10.14-3.86-14 0Z"></path></svg>
-                    <span>Conectar minha casa</span>
-                  </a>
-                </div>
+            <div class="hb-hero__content">
+              <div class="hb-hero__copy">
+                <h2 class="hb-hero__title">Internet, <span class="hb-hero__accent">TV e streaming</span> no mesmo plano</h2>
+                <p class="hb-hero__text">Combos com canais de TV ao vivo, futebol no Premiere e aplicativos de filmes e s&eacute;ries.</p>
+                <a class="hb-hero__cta" href="#combos">
+                  <span>Ver combos</span>
+                  <svg class="hb-hero__cta-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+                </a>
               </div>
             </div>
           </div>
 
-          <!-- Slide 3 -->
-          <div class="hero-slide" data-js-carousel-slide data-index="2" data-banner-slot="3" data-banner-duration="8" role="group" aria-roledescription="slide" aria-label="3 de 4" aria-hidden="true" inert>
-            <div class="hero-slide__bg" aria-hidden="true">
-              <video class="hero-slide__video" width="1280" height="720" muted loop playsinline preload="none" poster="imgs/hero-banners/atendimento-primeira-linha.webp" data-hero-video>
-                <source data-src="imgs/hero-banners/atendimento-primeira-linha.mp4" type="video/mp4">
+          <div class="hb-hero__slide hb-hero__slide--wifi" data-js-carousel-slide role="group" aria-roledescription="slide" aria-label="3 de 4">
+            <div class="hb-hero__media" aria-hidden="true">
+              <img class="hb-hero__poster" src="imgs/hero-banners/conexao-estavel.webp" width="1920" height="1080" alt="" loading="lazy" decoding="async">
+              <video class="hb-hero__video" width="1920" height="1080" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback tabindex="-1" data-hero-video>
+                <source data-src="imgs/hero-banners/conexao-estavel-mobile.mp4" type="video/mp4" data-hero-source="mobile">
+                <source data-src="imgs/hero-banners/conexao-estavel.mp4" type="video/mp4" data-hero-source="desktop">
               </video>
             </div>
-            <div class="hero-slide__content-wrapper">
-              <div class="hero-slide__content">
-                <h2 class="hero-slide__title is-typewriter-pending" data-wave-shining-phrase="primeira linha">Atendimento de primeira linha</h2>
-                <p class="hero-slide__desc is-typewriter-pending">Fale com uma equipe que entende seu problema e acompanha seu chamado até a solução.</p>
-                <div class="hero-slide__actions">
-                  <a class="hero-slide__btn hero-slide__btn--primary hero-slide__btn--whatsapp" href="https://api.whatsapp.com/send/?phone=5511969208983&amp;text=Ol%C3%A1%21+Quero+conhecer+os+planos+de+internet+da+HBnets.&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer">
-                    <svg class="hero-slide__btn-icon hero-slide__btn-icon--whatsapp" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16.02 3.2c-7.07 0-12.82 5.72-12.82 12.76 0 2.25.59 4.45 1.72 6.39L3.1 29l6.83-1.79a12.82 12.82 0 0 0 6.08 1.53h.01c7.07 0 12.82-5.72 12.82-12.77S23.09 3.2 16.02 3.2Zm0 23.39h-.01c-1.91 0-3.78-.51-5.42-1.48l-.39-.23-4.05 1.06 1.08-3.94-.25-.4a10.55 10.55 0 0 1-1.63-5.64c0-5.84 4.78-10.59 10.67-10.59 2.85 0 5.53 1.1 7.54 3.1a10.5 10.5 0 0 1 3.12 7.5c0 5.84-4.79 10.62-10.66 10.62Zm5.85-7.95c-.32-.16-1.89-.93-2.18-1.04-.29-.1-.5-.16-.71.16-.21.32-.82 1.04-1.01 1.25-.18.21-.37.24-.69.08-.32-.16-1.35-.5-2.58-1.59-.95-.85-1.59-1.9-1.78-2.22-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.71-1.72-.98-2.36-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.09-1.11 2.65s1.14 3.08 1.3 3.29c.16.21 2.24 3.42 5.43 4.8.76.33 1.35.52 1.81.67.76.24 1.46.21 2.01.13.61-.09 1.89-.77 2.15-1.51.27-.74.27-1.38.19-1.51-.08-.14-.29-.22-.61-.38Z"></path></svg>
-                    <span>Chamar no WhatsApp</span>
-                  </a>
-                </div>
+            <div class="hb-hero__content">
+              <div class="hb-hero__copy">
+                <h2 class="hb-hero__title">Roteador <span class="hb-hero__accent">Wi-Fi&nbsp;6</span> incluso em todos os planos</h2>
+                <p class="hb-hero__text">Conex&atilde;o Wi-Fi at&eacute; 4x mais r&aacute;pida e a mesma velocidade para baixar e para enviar.</p>
+                <a class="hb-hero__cta" href="#combos">
+                  <span>Ver planos</span>
+                  <svg class="hb-hero__cta-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+                </a>
               </div>
             </div>
           </div>
 
-          <!-- Slide 4 -->
-          <div class="hero-slide" data-js-carousel-slide data-index="3" data-banner-slot="4" data-banner-duration="8" role="group" aria-roledescription="slide" aria-label="4 de 4" aria-hidden="true" inert>
-            <div class="hero-slide__bg" aria-hidden="true">
-              <video class="hero-slide__video" width="1280" height="720" muted loop playsinline preload="none" poster="imgs/hero-banners/vem-ser-hb.webp" data-hero-video>
-                <source data-src="imgs/hero-banners/vem-ser-hb.mp4" type="video/mp4">
+          <div class="hb-hero__slide hb-hero__slide--atendimento" data-js-carousel-slide role="group" aria-roledescription="slide" aria-label="4 de 4">
+            <div class="hb-hero__media" aria-hidden="true">
+              <img class="hb-hero__poster" src="imgs/hero-banners/atendimento-primeira-linha.webp" width="1920" height="1080" alt="" loading="lazy" decoding="async">
+              <video class="hb-hero__video" width="1920" height="1080" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback tabindex="-1" data-hero-video>
+                <source data-src="imgs/hero-banners/atendimento-primeira-linha-mobile.mp4" type="video/mp4" data-hero-source="mobile">
+                <source data-src="imgs/hero-banners/atendimento-primeira-linha.mp4" type="video/mp4" data-hero-source="desktop">
               </video>
             </div>
-            <div class="hero-slide__content-wrapper">
-              <div class="hero-slide__content">
-                <h2 class="hero-slide__title hero-slide__title--hb-accent is-typewriter-pending">Vem ser da HB!</h2>
-                <p class="hero-slide__desc is-typewriter-pending">Internet completa para sua casa, do seu jeito.</p>
-                <div class="hero-slide__actions">
-                  <a class="hero-slide__btn hero-slide__btn--primary hero-slide__btn--plans-orange" href="#combos">
-                    <svg class="hero-slide__btn-icon hero-slide__btn-icon--wifi wifi-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.07 2.93 1 9Zm8 8 3 3 3-3c-1.66-1.66-4.34-1.66-6 0Zm-4-4 2 2c2.76-2.76 7.24-2.76 10 0l2-2c-3.86-3.86-10.14-3.86-14 0Z"></path></svg>
-                    <span>Ver planos de internet</span>
-                  </a>
-                </div>
+            <div class="hb-hero__content">
+              <div class="hb-hero__copy">
+                <h2 class="hb-hero__title">Atendimento <span class="hb-hero__accent">humano</span>, aqui no Sacom&atilde;</h2>
+                <p class="hb-hero__text">Fale com a nossa equipe pelo WhatsApp ou visite a central na Rua do Pacificador.</p>
+                <a class="hb-hero__cta hb-hero__cta--whatsapp" href="https://api.whatsapp.com/send/?phone=5511969208983&amp;text=Ol%C3%A1%21+Quero+conhecer+os+planos+de+internet+da+HBnets.&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer">
+                  <svg class="hb-hero__cta-icon hb-hero__cta-icon--whatsapp" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16.02 3.2c-7.07 0-12.82 5.72-12.82 12.76 0 2.25.59 4.45 1.72 6.39L3.1 29l6.83-1.79a12.82 12.82 0 0 0 6.08 1.53h.01c7.07 0 12.82-5.72 12.82-12.77S23.09 3.2 16.02 3.2Zm0 23.39h-.01c-1.91 0-3.78-.51-5.42-1.48l-.39-.23-4.05 1.06 1.08-3.94-.25-.4a10.55 10.55 0 0 1-1.63-5.64c0-5.84 4.78-10.59 10.67-10.59 2.85 0 5.53 1.1 7.54 3.1a10.5 10.5 0 0 1 3.12 7.5c0 5.84-4.79 10.62-10.66 10.62Zm5.85-7.95c-.32-.16-1.89-.93-2.18-1.04-.29-.1-.5-.16-.71.16-.21.32-.82 1.04-1.01 1.25-.18.21-.37.24-.69.08-.32-.16-1.35-.5-2.58-1.59-.95-.85-1.59-1.9-1.78-2.22-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.71-1.72-.98-2.36-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.09-1.11 2.65s1.14 3.08 1.3 3.29c.16.21 2.24 3.42 5.43 4.8.76.33 1.35.52 1.81.67.76.24 1.46.21 2.01.13.61-.09 1.89-.77 2.15-1.51.27-.74.27-1.38.19-1.51-.08-.14-.29-.22-.61-.38Z"></path></svg>
+                  <span>Chamar no WhatsApp</span>
+                </a>
               </div>
             </div>
           </div>
 
         </div>
 
-        <!-- Navigation Arrows -->
-        <button class="hero-slider__arrow hero-slider__arrow--prev" data-js-carousel-prev aria-label="Slide anterior" aria-controls="hero-carousel-track" type="button">
-          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
-        </button>
-        <button class="hero-slider__arrow hero-slider__arrow--next" data-js-carousel-next aria-label="Próximo slide" aria-controls="hero-carousel-track" type="button">
-          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
-        </button>
-
-        <!-- Banner progress navigation -->
-        <div class="hero-slider__dots" role="group" aria-label="Selecionar destaque" data-js-carousel-dots>
-          <button class="hero-slider__dot active" data-js-carousel-dot data-to="0" aria-label="Ir para slide 1" type="button"></button>
-          <button class="hero-slider__dot" data-js-carousel-dot data-to="1" aria-label="Ir para slide 2" type="button"></button>
-          <button class="hero-slider__dot" data-js-carousel-dot data-to="2" aria-label="Ir para slide 3" type="button"></button>
-          <button class="hero-slider__dot" data-js-carousel-dot data-to="3" aria-label="Ir para slide 4" type="button"></button>
-        </div>
-        <!-- Progress Bar -->
-        <div class="hero-slider__progress" role="progressbar" aria-label="Progresso dos banners" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="Banner 1 de 4">
-          <div class="hero-slider__progress-fill" aria-hidden="true"></div>
+        <div class="hb-hero__controls">
+          <div class="hb-hero__dots" role="group" aria-label="Escolher destaque" data-js-carousel-dots>
+            <button class="hb-hero__dot is-active" type="button" aria-label="Destaque 1 de 4" aria-current="true" data-js-carousel-dot><span class="hb-hero__dot-fill" aria-hidden="true"></span></button>
+            <button class="hb-hero__dot" type="button" aria-label="Destaque 2 de 4" data-js-carousel-dot><span class="hb-hero__dot-fill" aria-hidden="true"></span></button>
+            <button class="hb-hero__dot" type="button" aria-label="Destaque 3 de 4" data-js-carousel-dot><span class="hb-hero__dot-fill" aria-hidden="true"></span></button>
+            <button class="hb-hero__dot" type="button" aria-label="Destaque 4 de 4" data-js-carousel-dot><span class="hb-hero__dot-fill" aria-hidden="true"></span></button>
+          </div>
+          <div class="hb-hero__arrows">
+            <button class="hb-hero__arrow" type="button" aria-label="Destaque anterior" data-js-carousel-prev>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m15 18-6-6 6-6"></path></svg>
+            </button>
+            <button class="hb-hero__arrow" type="button" aria-label="Pr&oacute;ximo destaque" data-js-carousel-next>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"></path></svg>
+            </button>
+          </div>
         </div>
       </section>
 
@@ -288,7 +279,8 @@
         <div class="plans-shell">
           <div class="hb-plans-header">
             <h2>Qual combo combina mais com você?</h2>
-            <p>Compare os combos e escolha a opção ideal para a sua rotina.</p>
+            <p>Internet fibra com TV, futebol ou aplicativos de filmes e s&eacute;ries no mesmo plano.</p>
+            <p class="hb-combos-internet-link">S&oacute; quer internet? <a href="#planos">Veja os planos a partir de R$&nbsp;64,99<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></p>
           </div>
 
           <div class="hb-combo-speeds" role="group" aria-label="Escolha a velocidade dos combos">
@@ -299,8 +291,8 @@
           <div class="hb-plan-tier-stack" data-combo-speed-picker>
             <section class="hb-plan-tier hb-plan-tier--250" id="combo-panel-250" data-combo-speed-panel="250" aria-label="Combos de 250 Mega" hidden data-js-plan-carousel-root data-js-carousel>
               <div class="hb-plan-carousel-container">
-                <div class="hb-plan-grid" id="plan-carousel-track-250" data-js-plan-carousel data-js-carousel-track role="region" aria-label="Combos de 250 Mega" tabindex="0">
-      <article class="hb-plan hb-card hb-card--raised hb-plan--250 hb-plan--combo-premier" data-js-plan data-js-carousel-slide data-js-plan-speed="250" data-js-plan-combo="premier" aria-label="250 Mega com Premier, R$ 139,99 por mês, sem fidelidade">
+                <div class="hb-plan-grid" id="plan-carousel-track-250" data-js-plan-carousel data-js-carousel-track role="region" aria-label="Lista de combos de 250 Mega" tabindex="0">
+      <article class="hb-plan hb-card hb-card--raised hb-plan--250 hb-plan--combo-premier" data-js-plan data-js-carousel-slide data-js-plan-speed="250" data-js-plan-combo="premier" aria-label="250 Mega com Premiere, R$ 139,99 por mês, sem fidelidade">
         <span class="hb-plan__combo-name" aria-hidden="true">Combo Premiere</span>
         <div class="hb-plan__viewport">
           <div class="hb-plan__track">
@@ -316,13 +308,14 @@
               <span class="hb-plan__beam hb-plan__beam--7"></span>
               <span class="hb-plan__beam hb-plan__beam--8"></span>
                 </span>
-                <h4 class="hb-plan__speed" id="combo-250-3-speed"><strong>250</strong><span>MEGA</span></h4>
+                <h3 class="hb-plan__speed" id="combo-250-3-speed"><strong>250</strong><span>MEGA</span></h3>
               </header>
               <div class="hb-plan__body">
                 <span class="hb-plan__accent" aria-hidden="true"></span>
                 <span class="hb-plan__hbicon hbicon-background" aria-hidden="true"></span>
                 <div class="hb-plan__normal">
                   <div class="hb-plan__normal-inner">
+                    <p class="hb-plan__combo-fit">Para quem quer futebol no Premiere e canais de TV ao vivo.</p>
             <div class="hb-plan__offer">
                       <span class="hb-plan__price" aria-label="R$ 139,99 por m&ecirc;s"><span class="hb-plan__currency">R$</span><strong>139,99</strong><span class="hb-plan__period">/m&ecirc;s</span></span>
                     </div>
@@ -335,7 +328,7 @@
                 <img class="hb-plan__brand-image hb-plan__brand-image--streaming-watch" src="imgs/streaming-logos/streaming-by-watch-tv-official.svg" width="1200" height="95" alt="Streaming by Watch TV" loading="lazy" decoding="async">
               </div>
             </div>
-                    <a class="hb-plan__subscribe-btn hb-button hb-button--primary" href="https://api.whatsapp.com/send/?phone=5511969208983&amp;text=Bom%20dia!%20Vim%20do%20site%20e%20tenho%20interesse%20no%20combo%20de%20250%20Mega%20com%20Premier.&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer" data-js-plan-subscribe><svg class="hb-plan__subscribe-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 10.1a2 2 0 0 0 2 1.6h7.5a2 2 0 0 0 1.9-1.4L20 8H7"></path><circle cx="10" cy="20" r="1"></circle><circle cx="17" cy="20" r="1"></circle></svg>Selecionar plano</a>
+                    <a class="hb-plan__subscribe-btn hb-button hb-button--primary" href="https://api.whatsapp.com/send/?phone=5511969208983&amp;text=Bom%20dia!%20Vim%20do%20site%20e%20tenho%20interesse%20no%20combo%20de%20250%20Mega%20com%20Premiere.&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer" data-js-plan-subscribe><svg class="hb-plan__subscribe-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 10.1a2 2 0 0 0 2 1.6h7.5a2 2 0 0 0 1.9-1.4L20 8H7"></path><circle cx="10" cy="20" r="1"></circle><circle cx="17" cy="20" r="1"></circle></svg>Selecionar plano</a>
                   </div>
                 </div>
               </div>
@@ -359,13 +352,14 @@
               <span class="hb-plan__beam hb-plan__beam--7"></span>
               <span class="hb-plan__beam hb-plan__beam--8"></span>
                 </span>
-                <h4 class="hb-plan__speed" id="combo-250-2-speed"><strong>250</strong><span>MEGA</span></h4>
+                <h3 class="hb-plan__speed" id="combo-250-2-speed"><strong>250</strong><span>MEGA</span></h3>
               </header>
               <div class="hb-plan__body">
                 <span class="hb-plan__accent" aria-hidden="true"></span>
                 <span class="hb-plan__hbicon hbicon-background" aria-hidden="true"></span>
                 <div class="hb-plan__normal">
                   <div class="hb-plan__normal-inner">
+                    <p class="hb-plan__combo-fit">Para quem prefere filmes e s&eacute;ries no aplicativo que escolher.</p>
             <div class="hb-plan__offer">
                       <span class="hb-plan__price" aria-label="R$ 144,99 por m&ecirc;s"><span class="hb-plan__currency">R$</span><strong>144,99</strong><span class="hb-plan__period">/m&ecirc;s</span></span>
                     </div>
@@ -409,13 +403,14 @@
               <span class="hb-plan__beam hb-plan__beam--7"></span>
               <span class="hb-plan__beam hb-plan__beam--8"></span>
                 </span>
-                <h4 class="hb-plan__speed" id="combo-250-1-speed"><strong>250</strong><span>MEGA</span></h4>
+                <h3 class="hb-plan__speed" id="combo-250-1-speed"><strong>250</strong><span>MEGA</span></h3>
               </header>
               <div class="hb-plan__body">
                 <span class="hb-plan__accent" aria-hidden="true"></span>
                 <span class="hb-plan__hbicon hbicon-background" aria-hidden="true"></span>
                 <div class="hb-plan__normal">
                   <div class="hb-plan__normal-inner">
+                    <p class="hb-plan__combo-fit">Para quem assiste muita TV: 99 canais ao vivo e futebol no Premiere.</p>
             <div class="hb-plan__offer">
                       <span class="hb-plan__price" aria-label="R$ 154,99 por m&ecirc;s"><span class="hb-plan__currency">R$</span><strong>154,99</strong><span class="hb-plan__period">/m&ecirc;s</span></span>
                     </div>
@@ -442,7 +437,7 @@
           </div>
         </div>
       </article>
-      <article class="hb-plan hb-card hb-card--raised hb-plan--250 hb-plan--combo-apps-premier" data-js-plan data-js-carousel-slide data-js-plan-speed="250" data-js-plan-combo="apps-premier" aria-label="250 Mega com Aplicativos e Premier, R$ 174,99 por mês, sem fidelidade">
+      <article class="hb-plan hb-card hb-card--raised hb-plan--250 hb-plan--combo-apps-premier" data-js-plan data-js-carousel-slide data-js-plan-speed="250" data-js-plan-combo="apps-premier" aria-label="250 Mega com Aplicativos e Premiere, R$ 174,99 por mês, sem fidelidade">
         <span class="hb-plan__combo-name" aria-hidden="true">Combo Streaming + Premiere</span>
         <div class="hb-plan__viewport">
           <div class="hb-plan__track">
@@ -458,13 +453,14 @@
               <span class="hb-plan__beam hb-plan__beam--7"></span>
               <span class="hb-plan__beam hb-plan__beam--8"></span>
                 </span>
-                <h4 class="hb-plan__speed" id="combo-250-4-speed"><strong>250</strong><span>MEGA</span></h4>
+                <h3 class="hb-plan__speed" id="combo-250-4-speed"><strong>250</strong><span>MEGA</span></h3>
               </header>
               <div class="hb-plan__body">
                 <span class="hb-plan__accent" aria-hidden="true"></span>
                 <span class="hb-plan__hbicon hbicon-background" aria-hidden="true"></span>
                 <div class="hb-plan__normal">
                   <div class="hb-plan__normal-inner">
+                    <p class="hb-plan__combo-fit">Para quem quer filmes e s&eacute;ries, canais de TV e futebol no Premiere.</p>
             <div class="hb-plan__offer">
                       <span class="hb-plan__price" aria-label="R$ 174,99 por m&ecirc;s"><span class="hb-plan__currency">R$</span><strong>174,99</strong><span class="hb-plan__period">/m&ecirc;s</span></span>
                     </div>
@@ -491,7 +487,7 @@
                 <img class="hb-plan__brand-image hb-plan__brand-image--streaming-watch" src="imgs/streaming-logos/streaming-by-watch-tv-official.svg" width="1200" height="95" alt="Streaming by Watch TV" loading="lazy" decoding="async">
               </div>
             </div>
-                    <a class="hb-plan__subscribe-btn hb-button hb-button--primary" href="https://api.whatsapp.com/send/?phone=5511969208983&amp;text=Bom%20dia!%20Vim%20do%20site%20e%20tenho%20interesse%20no%20combo%20de%20250%20Mega%20com%20Aplicativos%20e%20Premier.&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer" data-js-plan-subscribe><svg class="hb-plan__subscribe-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 10.1a2 2 0 0 0 2 1.6h7.5a2 2 0 0 0 1.9-1.4L20 8H7"></path><circle cx="10" cy="20" r="1"></circle><circle cx="17" cy="20" r="1"></circle></svg>Selecionar plano</a>
+                    <a class="hb-plan__subscribe-btn hb-button hb-button--primary" href="https://api.whatsapp.com/send/?phone=5511969208983&amp;text=Bom%20dia!%20Vim%20do%20site%20e%20tenho%20interesse%20no%20combo%20de%20250%20Mega%20com%20Aplicativos%20e%20Premiere.&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer" data-js-plan-subscribe><svg class="hb-plan__subscribe-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 10.1a2 2 0 0 0 2 1.6h7.5a2 2 0 0 0 1.9-1.4L20 8H7"></path><circle cx="10" cy="20" r="1"></circle><circle cx="17" cy="20" r="1"></circle></svg>Selecionar plano</a>
                   </div>
                 </div>
               </div>
@@ -515,13 +511,14 @@
               <span class="hb-plan__beam hb-plan__beam--7"></span>
               <span class="hb-plan__beam hb-plan__beam--8"></span>
                 </span>
-                <h4 class="hb-plan__speed" id="combo-250-5-speed"><strong>250</strong><span>MEGA</span></h4>
+                <h3 class="hb-plan__speed" id="combo-250-5-speed"><strong>250</strong><span>MEGA</span></h3>
               </header>
               <div class="hb-plan__body">
                 <span class="hb-plan__accent" aria-hidden="true"></span>
                 <span class="hb-plan__hbicon hbicon-background" aria-hidden="true"></span>
                 <div class="hb-plan__normal">
                   <div class="hb-plan__normal-inner">
+                    <p class="hb-plan__combo-fit">Para quem quer tudo: 99 canais, futebol no Premiere, filmes e s&eacute;ries.</p>
             <div class="hb-plan__offer">
                       <span class="hb-plan__price" aria-label="R$ 194,99 por m&ecirc;s"><span class="hb-plan__currency">R$</span><strong>194,99</strong><span class="hb-plan__period">/m&ecirc;s</span></span>
                     </div>
@@ -578,7 +575,7 @@
                 </li>
                 <li class="hb-plan-tier__benefit easy-journey__payment-note">
                   <span class="hb-plan-tier__benefit-icon hb-plan-tier__benefit-icon--router" aria-hidden="true"></span>
-                  <span class="hb-plan-tier__benefit-text easy-journey__payment-note-copy">Roteador WiFi 6 incluso</span>
+                  <span class="hb-plan-tier__benefit-text easy-journey__payment-note-copy">Roteador Wi-Fi 6 incluso</span>
                 </li>
                 <li class="hb-plan-tier__benefit easy-journey__payment-note" data-benefit-confetti>
                   <span class="hb-plan-tier__benefit-icon easy-journey__payment-note-icon" aria-hidden="true">
@@ -611,8 +608,8 @@
             </section>
             <section class="hb-plan-tier hb-plan-tier--350" id="combo-panel-350" data-combo-speed-panel="350" aria-label="Combos de 350 Mega" data-js-plan-carousel-root data-js-carousel>
               <div class="hb-plan-carousel-container">
-                <div class="hb-plan-grid" id="plan-carousel-track-350" data-js-plan-carousel data-js-carousel-track role="region" aria-label="Combos de 350 Mega" tabindex="0">
-      <article class="hb-plan hb-card hb-card--raised hb-plan--350 hb-plan--combo-premier" data-js-plan data-js-carousel-slide data-js-plan-speed="350" data-js-plan-combo="premier" aria-label="350 Mega com Premier, R$ 159,99 por mês, sem fidelidade">
+                <div class="hb-plan-grid" id="plan-carousel-track-350" data-js-plan-carousel data-js-carousel-track role="region" aria-label="Lista de combos de 350 Mega" tabindex="0">
+      <article class="hb-plan hb-card hb-card--raised hb-plan--350 hb-plan--combo-premier" data-js-plan data-js-carousel-slide data-js-plan-speed="350" data-js-plan-combo="premier" aria-label="350 Mega com Premiere, R$ 159,99 por mês, sem fidelidade">
         <span class="hb-plan__combo-name" aria-hidden="true">Combo Premiere</span>
         <div class="hb-plan__viewport">
           <div class="hb-plan__track">
@@ -628,13 +625,14 @@
               <span class="hb-plan__beam hb-plan__beam--7"></span>
               <span class="hb-plan__beam hb-plan__beam--8"></span>
                 </span>
-                <h4 class="hb-plan__speed" id="combo-350-3-speed"><strong>350</strong><span>MEGA</span></h4>
+                <h3 class="hb-plan__speed" id="combo-350-3-speed"><strong>350</strong><span>MEGA</span></h3>
               </header>
               <div class="hb-plan__body">
                 <span class="hb-plan__accent" aria-hidden="true"></span>
                 <span class="hb-plan__hbicon hbicon-background" aria-hidden="true"></span>
                 <div class="hb-plan__normal">
                   <div class="hb-plan__normal-inner">
+                    <p class="hb-plan__combo-fit">Para quem quer futebol no Premiere e canais de TV ao vivo.</p>
             <div class="hb-plan__offer">
                       <span class="hb-plan__price" aria-label="R$ 159,99 por m&ecirc;s"><span class="hb-plan__currency">R$</span><strong>159,99</strong><span class="hb-plan__period">/m&ecirc;s</span></span>
                     </div>
@@ -647,7 +645,7 @@
                 <img class="hb-plan__brand-image hb-plan__brand-image--streaming-watch" src="imgs/streaming-logos/streaming-by-watch-tv-official.svg" width="1200" height="95" alt="Streaming by Watch TV" loading="lazy" decoding="async">
               </div>
             </div>
-                    <a class="hb-plan__subscribe-btn hb-button hb-button--primary" href="https://api.whatsapp.com/send/?phone=5511969208983&amp;text=Bom%20dia!%20Vim%20do%20site%20e%20tenho%20interesse%20no%20combo%20de%20350%20Mega%20com%20Premier.&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer" data-js-plan-subscribe><svg class="hb-plan__subscribe-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 10.1a2 2 0 0 0 2 1.6h7.5a2 2 0 0 0 1.9-1.4L20 8H7"></path><circle cx="10" cy="20" r="1"></circle><circle cx="17" cy="20" r="1"></circle></svg>Selecionar plano</a>
+                    <a class="hb-plan__subscribe-btn hb-button hb-button--primary" href="https://api.whatsapp.com/send/?phone=5511969208983&amp;text=Bom%20dia!%20Vim%20do%20site%20e%20tenho%20interesse%20no%20combo%20de%20350%20Mega%20com%20Premiere.&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer" data-js-plan-subscribe><svg class="hb-plan__subscribe-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 10.1a2 2 0 0 0 2 1.6h7.5a2 2 0 0 0 1.9-1.4L20 8H7"></path><circle cx="10" cy="20" r="1"></circle><circle cx="17" cy="20" r="1"></circle></svg>Selecionar plano</a>
                   </div>
                 </div>
               </div>
@@ -671,13 +669,14 @@
               <span class="hb-plan__beam hb-plan__beam--7"></span>
               <span class="hb-plan__beam hb-plan__beam--8"></span>
                 </span>
-                <h4 class="hb-plan__speed" id="combo-350-2-speed"><strong>350</strong><span>MEGA</span></h4>
+                <h3 class="hb-plan__speed" id="combo-350-2-speed"><strong>350</strong><span>MEGA</span></h3>
               </header>
               <div class="hb-plan__body">
                 <span class="hb-plan__accent" aria-hidden="true"></span>
                 <span class="hb-plan__hbicon hbicon-background" aria-hidden="true"></span>
                 <div class="hb-plan__normal">
                   <div class="hb-plan__normal-inner">
+                    <p class="hb-plan__combo-fit">Para quem prefere filmes e s&eacute;ries no aplicativo que escolher.</p>
             <div class="hb-plan__offer">
                       <span class="hb-plan__price" aria-label="R$ 164,99 por m&ecirc;s"><span class="hb-plan__currency">R$</span><strong>164,99</strong><span class="hb-plan__period">/m&ecirc;s</span></span>
                     </div>
@@ -721,13 +720,14 @@
               <span class="hb-plan__beam hb-plan__beam--7"></span>
               <span class="hb-plan__beam hb-plan__beam--8"></span>
                 </span>
-                <h4 class="hb-plan__speed" id="combo-350-1-speed"><strong>350</strong><span>MEGA</span></h4>
+                <h3 class="hb-plan__speed" id="combo-350-1-speed"><strong>350</strong><span>MEGA</span></h3>
               </header>
               <div class="hb-plan__body">
                 <span class="hb-plan__accent" aria-hidden="true"></span>
                 <span class="hb-plan__hbicon hbicon-background" aria-hidden="true"></span>
                 <div class="hb-plan__normal">
                   <div class="hb-plan__normal-inner">
+                    <p class="hb-plan__combo-fit">Para quem assiste muita TV: 99 canais ao vivo e futebol no Premiere.</p>
             <div class="hb-plan__offer">
                       <span class="hb-plan__price" aria-label="R$ 174,99 por m&ecirc;s"><span class="hb-plan__currency">R$</span><strong>174,99</strong><span class="hb-plan__period">/m&ecirc;s</span></span>
                     </div>
@@ -754,7 +754,7 @@
           </div>
         </div>
       </article>
-      <article class="hb-plan hb-card hb-card--raised hb-plan--350 hb-plan--combo-apps-premier" data-js-plan data-js-carousel-slide data-js-plan-speed="350" data-js-plan-combo="apps-premier" aria-label="350 Mega com Aplicativos e Premier, R$ 194,99 por mês, sem fidelidade">
+      <article class="hb-plan hb-card hb-card--raised hb-plan--350 hb-plan--combo-apps-premier" data-js-plan data-js-carousel-slide data-js-plan-speed="350" data-js-plan-combo="apps-premier" aria-label="350 Mega com Aplicativos e Premiere, R$ 194,99 por mês, sem fidelidade">
         <span class="hb-plan__combo-name" aria-hidden="true">Combo Streaming + Premiere</span>
         <div class="hb-plan__viewport">
           <div class="hb-plan__track">
@@ -770,13 +770,14 @@
               <span class="hb-plan__beam hb-plan__beam--7"></span>
               <span class="hb-plan__beam hb-plan__beam--8"></span>
                 </span>
-                <h4 class="hb-plan__speed" id="combo-350-4-speed"><strong>350</strong><span>MEGA</span></h4>
+                <h3 class="hb-plan__speed" id="combo-350-4-speed"><strong>350</strong><span>MEGA</span></h3>
               </header>
               <div class="hb-plan__body">
                 <span class="hb-plan__accent" aria-hidden="true"></span>
                 <span class="hb-plan__hbicon hbicon-background" aria-hidden="true"></span>
                 <div class="hb-plan__normal">
                   <div class="hb-plan__normal-inner">
+                    <p class="hb-plan__combo-fit">Para quem quer filmes e s&eacute;ries, canais de TV e futebol no Premiere.</p>
             <div class="hb-plan__offer">
                       <span class="hb-plan__price" aria-label="R$ 194,99 por m&ecirc;s"><span class="hb-plan__currency">R$</span><strong>194,99</strong><span class="hb-plan__period">/m&ecirc;s</span></span>
                     </div>
@@ -803,7 +804,7 @@
                 <img class="hb-plan__brand-image hb-plan__brand-image--streaming-watch" src="imgs/streaming-logos/streaming-by-watch-tv-official.svg" width="1200" height="95" alt="Streaming by Watch TV" loading="lazy" decoding="async">
               </div>
             </div>
-                    <a class="hb-plan__subscribe-btn hb-button hb-button--primary" href="https://api.whatsapp.com/send/?phone=5511969208983&amp;text=Bom%20dia!%20Vim%20do%20site%20e%20tenho%20interesse%20no%20combo%20de%20350%20Mega%20com%20Aplicativos%20e%20Premier.&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer" data-js-plan-subscribe><svg class="hb-plan__subscribe-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 10.1a2 2 0 0 0 2 1.6h7.5a2 2 0 0 0 1.9-1.4L20 8H7"></path><circle cx="10" cy="20" r="1"></circle><circle cx="17" cy="20" r="1"></circle></svg>Selecionar plano</a>
+                    <a class="hb-plan__subscribe-btn hb-button hb-button--primary" href="https://api.whatsapp.com/send/?phone=5511969208983&amp;text=Bom%20dia!%20Vim%20do%20site%20e%20tenho%20interesse%20no%20combo%20de%20350%20Mega%20com%20Aplicativos%20e%20Premiere.&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer" data-js-plan-subscribe><svg class="hb-plan__subscribe-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 10.1a2 2 0 0 0 2 1.6h7.5a2 2 0 0 0 1.9-1.4L20 8H7"></path><circle cx="10" cy="20" r="1"></circle><circle cx="17" cy="20" r="1"></circle></svg>Selecionar plano</a>
                   </div>
                 </div>
               </div>
@@ -827,13 +828,14 @@
               <span class="hb-plan__beam hb-plan__beam--7"></span>
               <span class="hb-plan__beam hb-plan__beam--8"></span>
                 </span>
-                <h4 class="hb-plan__speed" id="combo-350-5-speed"><strong>350</strong><span>MEGA</span></h4>
+                <h3 class="hb-plan__speed" id="combo-350-5-speed"><strong>350</strong><span>MEGA</span></h3>
               </header>
               <div class="hb-plan__body">
                 <span class="hb-plan__accent" aria-hidden="true"></span>
                 <span class="hb-plan__hbicon hbicon-background" aria-hidden="true"></span>
                 <div class="hb-plan__normal">
                   <div class="hb-plan__normal-inner">
+                    <p class="hb-plan__combo-fit">Para quem quer tudo: 99 canais, futebol no Premiere, filmes e s&eacute;ries.</p>
             <div class="hb-plan__offer">
                       <span class="hb-plan__price" aria-label="R$ 214,99 por m&ecirc;s"><span class="hb-plan__currency">R$</span><strong>214,99</strong><span class="hb-plan__period">/m&ecirc;s</span></span>
                     </div>
@@ -890,7 +892,7 @@
                 </li>
                 <li class="hb-plan-tier__benefit easy-journey__payment-note">
                   <span class="hb-plan-tier__benefit-icon hb-plan-tier__benefit-icon--router" aria-hidden="true"></span>
-                  <span class="hb-plan-tier__benefit-text easy-journey__payment-note-copy">Roteador WiFi 6 incluso</span>
+                  <span class="hb-plan-tier__benefit-text easy-journey__payment-note-copy">Roteador Wi-Fi 6 incluso</span>
                 </li>
                 <li class="hb-plan-tier__benefit easy-journey__payment-note" data-benefit-confetti>
                   <span class="hb-plan-tier__benefit-icon easy-journey__payment-note-icon" aria-hidden="true">
@@ -923,8 +925,8 @@
             </section>
             <section class="hb-plan-tier hb-plan-tier--650" id="combo-panel-650" data-combo-speed-panel="650" aria-label="Combos de 650 Mega" hidden data-js-plan-carousel-root data-js-carousel>
               <div class="hb-plan-carousel-container">
-                <div class="hb-plan-grid" id="plan-carousel-track-650" data-js-plan-carousel data-js-carousel-track role="region" aria-label="Combos de 650 Mega" tabindex="0">
-      <article class="hb-plan hb-card hb-card--raised hb-plan--650 hb-plan--combo-premier" data-js-plan data-js-carousel-slide data-js-plan-speed="650" data-js-plan-combo="premier" aria-label="650 Mega com Premier, R$ 169,99 por mês, sem fidelidade">
+                <div class="hb-plan-grid" id="plan-carousel-track-650" data-js-plan-carousel data-js-carousel-track role="region" aria-label="Lista de combos de 650 Mega" tabindex="0">
+      <article class="hb-plan hb-card hb-card--raised hb-plan--650 hb-plan--combo-premier" data-js-plan data-js-carousel-slide data-js-plan-speed="650" data-js-plan-combo="premier" aria-label="650 Mega com Premiere, R$ 169,99 por mês, sem fidelidade">
         <span class="hb-plan__combo-name" aria-hidden="true">Combo Premiere</span>
         <div class="hb-plan__viewport">
           <div class="hb-plan__track">
@@ -940,13 +942,14 @@
               <span class="hb-plan__beam hb-plan__beam--7"></span>
               <span class="hb-plan__beam hb-plan__beam--8"></span>
                 </span>
-                <h4 class="hb-plan__speed" id="combo-650-3-speed"><strong>650</strong><span>MEGA</span></h4>
+                <h3 class="hb-plan__speed" id="combo-650-3-speed"><strong>650</strong><span>MEGA</span></h3>
               </header>
               <div class="hb-plan__body">
                 <span class="hb-plan__accent" aria-hidden="true"></span>
                 <span class="hb-plan__hbicon hbicon-background" aria-hidden="true"></span>
                 <div class="hb-plan__normal">
                   <div class="hb-plan__normal-inner">
+                    <p class="hb-plan__combo-fit">Para quem quer futebol no Premiere e canais de TV ao vivo.</p>
             <div class="hb-plan__offer">
                       <span class="hb-plan__price" aria-label="R$ 169,99 por m&ecirc;s"><span class="hb-plan__currency">R$</span><strong>169,99</strong><span class="hb-plan__period">/m&ecirc;s</span></span>
                     </div>
@@ -959,7 +962,7 @@
                 <img class="hb-plan__brand-image hb-plan__brand-image--streaming-watch" src="imgs/streaming-logos/streaming-by-watch-tv-official.svg" width="1200" height="95" alt="Streaming by Watch TV" loading="lazy" decoding="async">
               </div>
             </div>
-                    <a class="hb-plan__subscribe-btn hb-button hb-button--primary" href="https://api.whatsapp.com/send/?phone=5511969208983&amp;text=Bom%20dia!%20Vim%20do%20site%20e%20tenho%20interesse%20no%20combo%20de%20650%20Mega%20com%20Premier.&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer" data-js-plan-subscribe><svg class="hb-plan__subscribe-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 10.1a2 2 0 0 0 2 1.6h7.5a2 2 0 0 0 1.9-1.4L20 8H7"></path><circle cx="10" cy="20" r="1"></circle><circle cx="17" cy="20" r="1"></circle></svg>Selecionar plano</a>
+                    <a class="hb-plan__subscribe-btn hb-button hb-button--primary" href="https://api.whatsapp.com/send/?phone=5511969208983&amp;text=Bom%20dia!%20Vim%20do%20site%20e%20tenho%20interesse%20no%20combo%20de%20650%20Mega%20com%20Premiere.&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer" data-js-plan-subscribe><svg class="hb-plan__subscribe-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 10.1a2 2 0 0 0 2 1.6h7.5a2 2 0 0 0 1.9-1.4L20 8H7"></path><circle cx="10" cy="20" r="1"></circle><circle cx="17" cy="20" r="1"></circle></svg>Selecionar plano</a>
                   </div>
                 </div>
               </div>
@@ -983,13 +986,14 @@
               <span class="hb-plan__beam hb-plan__beam--7"></span>
               <span class="hb-plan__beam hb-plan__beam--8"></span>
                 </span>
-                <h4 class="hb-plan__speed" id="combo-650-2-speed"><strong>650</strong><span>MEGA</span></h4>
+                <h3 class="hb-plan__speed" id="combo-650-2-speed"><strong>650</strong><span>MEGA</span></h3>
               </header>
               <div class="hb-plan__body">
                 <span class="hb-plan__accent" aria-hidden="true"></span>
                 <span class="hb-plan__hbicon hbicon-background" aria-hidden="true"></span>
                 <div class="hb-plan__normal">
                   <div class="hb-plan__normal-inner">
+                    <p class="hb-plan__combo-fit">Para quem prefere filmes e s&eacute;ries no aplicativo que escolher.</p>
             <div class="hb-plan__offer">
                       <span class="hb-plan__price" aria-label="R$ 174,99 por m&ecirc;s"><span class="hb-plan__currency">R$</span><strong>174,99</strong><span class="hb-plan__period">/m&ecirc;s</span></span>
                     </div>
@@ -1033,13 +1037,14 @@
               <span class="hb-plan__beam hb-plan__beam--7"></span>
               <span class="hb-plan__beam hb-plan__beam--8"></span>
                 </span>
-                <h4 class="hb-plan__speed" id="combo-650-1-speed"><strong>650</strong><span>MEGA</span></h4>
+                <h3 class="hb-plan__speed" id="combo-650-1-speed"><strong>650</strong><span>MEGA</span></h3>
               </header>
               <div class="hb-plan__body">
                 <span class="hb-plan__accent" aria-hidden="true"></span>
                 <span class="hb-plan__hbicon hbicon-background" aria-hidden="true"></span>
                 <div class="hb-plan__normal">
                   <div class="hb-plan__normal-inner">
+                    <p class="hb-plan__combo-fit">Para quem assiste muita TV: 99 canais ao vivo e futebol no Premiere.</p>
             <div class="hb-plan__offer">
                       <span class="hb-plan__price" aria-label="R$ 184,99 por m&ecirc;s"><span class="hb-plan__currency">R$</span><strong>184,99</strong><span class="hb-plan__period">/m&ecirc;s</span></span>
                     </div>
@@ -1066,7 +1071,7 @@
           </div>
         </div>
       </article>
-      <article class="hb-plan hb-card hb-card--raised hb-plan--650 hb-plan--combo-apps-premier" data-js-plan data-js-carousel-slide data-js-plan-speed="650" data-js-plan-combo="apps-premier" aria-label="650 Mega com Aplicativos e Premier, R$ 204,99 por mês, sem fidelidade">
+      <article class="hb-plan hb-card hb-card--raised hb-plan--650 hb-plan--combo-apps-premier" data-js-plan data-js-carousel-slide data-js-plan-speed="650" data-js-plan-combo="apps-premier" aria-label="650 Mega com Aplicativos e Premiere, R$ 204,99 por mês, sem fidelidade">
         <span class="hb-plan__combo-name" aria-hidden="true">Combo Streaming + Premiere</span>
         <div class="hb-plan__viewport">
           <div class="hb-plan__track">
@@ -1082,13 +1087,14 @@
               <span class="hb-plan__beam hb-plan__beam--7"></span>
               <span class="hb-plan__beam hb-plan__beam--8"></span>
                 </span>
-                <h4 class="hb-plan__speed" id="combo-650-4-speed"><strong>650</strong><span>MEGA</span></h4>
+                <h3 class="hb-plan__speed" id="combo-650-4-speed"><strong>650</strong><span>MEGA</span></h3>
               </header>
               <div class="hb-plan__body">
                 <span class="hb-plan__accent" aria-hidden="true"></span>
                 <span class="hb-plan__hbicon hbicon-background" aria-hidden="true"></span>
                 <div class="hb-plan__normal">
                   <div class="hb-plan__normal-inner">
+                    <p class="hb-plan__combo-fit">Para quem quer filmes e s&eacute;ries, canais de TV e futebol no Premiere.</p>
             <div class="hb-plan__offer">
                       <span class="hb-plan__price" aria-label="R$ 204,99 por m&ecirc;s"><span class="hb-plan__currency">R$</span><strong>204,99</strong><span class="hb-plan__period">/m&ecirc;s</span></span>
                     </div>
@@ -1115,7 +1121,7 @@
                 <img class="hb-plan__brand-image hb-plan__brand-image--streaming-watch" src="imgs/streaming-logos/streaming-by-watch-tv-official.svg" width="1200" height="95" alt="Streaming by Watch TV" loading="lazy" decoding="async">
               </div>
             </div>
-                    <a class="hb-plan__subscribe-btn hb-button hb-button--primary" href="https://api.whatsapp.com/send/?phone=5511969208983&amp;text=Bom%20dia!%20Vim%20do%20site%20e%20tenho%20interesse%20no%20combo%20de%20650%20Mega%20com%20Aplicativos%20e%20Premier.&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer" data-js-plan-subscribe><svg class="hb-plan__subscribe-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 10.1a2 2 0 0 0 2 1.6h7.5a2 2 0 0 0 1.9-1.4L20 8H7"></path><circle cx="10" cy="20" r="1"></circle><circle cx="17" cy="20" r="1"></circle></svg>Selecionar plano</a>
+                    <a class="hb-plan__subscribe-btn hb-button hb-button--primary" href="https://api.whatsapp.com/send/?phone=5511969208983&amp;text=Bom%20dia!%20Vim%20do%20site%20e%20tenho%20interesse%20no%20combo%20de%20650%20Mega%20com%20Aplicativos%20e%20Premiere.&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer" data-js-plan-subscribe><svg class="hb-plan__subscribe-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 10.1a2 2 0 0 0 2 1.6h7.5a2 2 0 0 0 1.9-1.4L20 8H7"></path><circle cx="10" cy="20" r="1"></circle><circle cx="17" cy="20" r="1"></circle></svg>Selecionar plano</a>
                   </div>
                 </div>
               </div>
@@ -1139,13 +1145,14 @@
               <span class="hb-plan__beam hb-plan__beam--7"></span>
               <span class="hb-plan__beam hb-plan__beam--8"></span>
                 </span>
-                <h4 class="hb-plan__speed" id="combo-650-5-speed"><strong>650</strong><span>MEGA</span></h4>
+                <h3 class="hb-plan__speed" id="combo-650-5-speed"><strong>650</strong><span>MEGA</span></h3>
               </header>
               <div class="hb-plan__body">
                 <span class="hb-plan__accent" aria-hidden="true"></span>
                 <span class="hb-plan__hbicon hbicon-background" aria-hidden="true"></span>
                 <div class="hb-plan__normal">
                   <div class="hb-plan__normal-inner">
+                    <p class="hb-plan__combo-fit">Para quem quer tudo: 99 canais, futebol no Premiere, filmes e s&eacute;ries.</p>
             <div class="hb-plan__offer">
                       <span class="hb-plan__price" aria-label="R$ 224,99 por m&ecirc;s"><span class="hb-plan__currency">R$</span><strong>224,99</strong><span class="hb-plan__period">/m&ecirc;s</span></span>
                     </div>
@@ -1202,7 +1209,7 @@
                 </li>
                 <li class="hb-plan-tier__benefit easy-journey__payment-note">
                   <span class="hb-plan-tier__benefit-icon hb-plan-tier__benefit-icon--router" aria-hidden="true"></span>
-                  <span class="hb-plan-tier__benefit-text easy-journey__payment-note-copy">Roteador WiFi 6 incluso</span>
+                  <span class="hb-plan-tier__benefit-text easy-journey__payment-note-copy">Roteador Wi-Fi 6 incluso</span>
                 </li>
                 <li class="hb-plan-tier__benefit easy-journey__payment-note" data-benefit-confetti>
                   <span class="hb-plan-tier__benefit-icon easy-journey__payment-note-icon" aria-hidden="true">
@@ -1234,6 +1241,33 @@
               </ul>
             </section>
           </div>
+          <div class="hb-combo-guide" role="region" aria-labelledby="combo-guide-title">
+            <h3 class="hb-combo-guide__title" id="combo-guide-title">Entenda o que vem nos combos</h3>
+            <ul class="hb-combo-guide__list">
+              <li class="hb-combo-guide__item">
+                <span class="hb-combo-guide__icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="5" width="18" height="12" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg></span>
+                <div class="hb-combo-guide__copy">
+                  <h4>Watch TV</h4>
+                  <p>Canais de TV ao vivo pelo aplicativo Watch TV: 34 canais no Pacote Basic ou 99 no Pacote Full. A HBnets libera o acesso e ajuda voc&ecirc; no primeiro uso.</p>
+                </div>
+              </li>
+              <li class="hb-combo-guide__item">
+                <span class="hb-combo-guide__icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="9"></circle><path d="m12 7.5 4.3 3.1-1.6 5h-5.4l-1.6-5Z"></path><path d="M12 3v4.5M16.3 10.6l4.3-1.4M14.7 15.6l2.7 3.7M9.3 15.6l-2.7 3.7M7.7 10.6 3.4 9.2"></path></svg></span>
+                <div class="hb-combo-guide__copy">
+                  <h4>Premiere</h4>
+                  <p>Canais com jogos e cobertura do futebol brasileiro. Eles v&ecirc;m junto com os canais do Watch TV nos combos com Premiere.</p>
+                </div>
+              </li>
+              <li class="hb-combo-guide__item">
+                <span class="hb-combo-guide__icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="4" width="18" height="16" rx="3"></rect><path d="m10 9 5 3-5 3Z"></path></svg></span>
+                <div class="hb-combo-guide__copy">
+                  <h4>Aplicativos de filmes e s&eacute;ries</h4>
+                  <p>Voc&ecirc; escolhe 1 aplicativo da lista do combo, como HBO Max, Globoplay ou Disney+, e pode trocar uma vez por m&ecirc;s sem custo adicional.</p>
+                </div>
+              </li>
+            </ul>
+            <a class="hb-combo-guide__link" href="/tv-e-streaming/como-acessar/">Veja como acessar a TV e os aplicativos<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+          </div>
 
 
 
@@ -1243,7 +1277,7 @@
         </div>
       </section>
 
-<section class="hb-section hb-plans" id="planos" aria-label="Planos de internet HBnets" data-js-plan-carousel-root data-js-plan-details-root data-js-carousel>
+<section class="hb-section hb-plans" id="planos" aria-label="Planos de internet HBnets" data-js-plan-carousel-root data-js-plan-details-root data-js-carousel data-plan-dialog-details>
         <div class="plans-shell">
           <div class="hb-plans-header">
             <h2>Planos de internet</h2>
@@ -1271,9 +1305,9 @@
                       <div class="hb-plan__offer">
                         <span class="hb-plan__price" aria-label="R$ 64,99 por m&ecirc;s, sem fidelidade"><span class="hb-plan__currency">R$</span><strong>64,99</strong><span class="hb-plan__period">/m&ecirc;s</span><small class="hb-plan__commitment">sem fidelidade</small></span>
                       </div>
-                      <a class="hb-plan__subscribe-btn hb-button hb-button--primary" href="https://api.whatsapp.com/send/?phone=5511969208983&amp;text=Bom+dia%21+Vim+do+site+e+tenho+interesse+do+plano+de+50+Mega.&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer" data-js-plan-subscribe><svg class="hb-plan__subscribe-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 10.1a2 2 0 0 0 2 1.6h7.5a2 2 0 0 0 1.9-1.4L20 8H7"></path><circle cx="10" cy="20" r="1"></circle><circle cx="17" cy="20" r="1"></circle></svg>Selecionar plano</a>
+                      <a class="hb-plan__subscribe-btn hb-button hb-button--primary" href="https://api.whatsapp.com/send/?phone=5511969208983&amp;text=Bom+dia%21+Vim+do+site+e+tenho+interesse+no+plano+de+50+Mega.&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer" data-js-plan-subscribe><svg class="hb-plan__subscribe-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 10.1a2 2 0 0 0 2 1.6h7.5a2 2 0 0 0 1.9-1.4L20 8H7"></path><circle cx="10" cy="20" r="1"></circle><circle cx="17" cy="20" r="1"></circle></svg>Selecionar plano</a>
                       <ul class="hb-plan__features" aria-label="Benef&iacute;cios inclusos no plano">
-                        <li class="feat-router"><span class="hb-plan__feature-copy"><span>Roteador Wi-Fi incluso</span></span></li>
+                        <li class="feat-router"><span class="hb-plan__feature-copy"><span>Roteador <strong>Wi-Fi 6</strong> incluso</span><small class="hb-plan__feature-note">mais estabilidade, melhor conexão</small></span></li>
                         <li class="feat-installation">Instala&ccedil;&atilde;o gr&aacute;tis</li>
                       </ul>
                       <div class="hb-plan__match">
@@ -1294,12 +1328,11 @@
                   <div class="hb-plan__details-panel" id="plan-details-basic" role="region" aria-labelledby="plan-details-title-basic" tabindex="-1" hidden inert data-js-plan-details-panel>
                     <div class="hb-plan__details-inner">
                       <ul class="hb-plan__details-list">
-                        <li class="detail-router"><strong>Conex&atilde;o ideal para o dia a dia</strong><small>Navegue, estude e assista com tranquilidade.</small></li>
+                        <li class="detail-router"><strong>Sua conex&atilde;o Wi-Fi at&eacute; 4x mais r&aacute;pida com <em>Wi-Fi 6</em></strong><small>Roteador Wi-Fi 6 incluso para conectar os aparelhos da sua casa com mais estabilidade.</small></li>
                         <li class="detail-symmetric"><strong>Download e upload sim&eacute;tricos</strong><small>A velocidade de 50 Mega vale tanto para baixar quanto para enviar dados.</small></li>
-                        <li class="detail-contract"><strong>Pre&ccedil;o fixo, sem fidelidade.</strong><small>O valor n&atilde;o muda, trazendo mais paz e tranquilidade para sua rotina.</small></li>
-                        <li class="detail-support"><strong>Suporte de primeira m&atilde;o</strong><small>Conte com atendimento humano, pr&oacute;ximo e &aacute;gil quando precisar.</small></li>
-                        <li class="detail-installation"><strong>Instala&ccedil;&atilde;o sem complica&ccedil;&atilde;o</strong><small>Deixamos tudo pronto para voc&ecirc; come&ccedil;ar a navegar sem preocupa&ccedil;&atilde;o.</small></li>
-                        <li class="detail-mesh"><strong>Conex&atilde;o est&aacute;vel em toda a casa com Wi-Fi Mesh</strong><small>Mais cobertura para navegar, trabalhar e assistir sem pontos fracos pela resid&ecirc;ncia.</small></li>
+                        <li class="detail-contract"><strong>Pre&ccedil;o fixo e sem fidelidade</strong><small>O valor da mensalidade n&atilde;o muda e n&atilde;o h&aacute; multa de cancelamento.</small></li>
+                        <li class="detail-support"><strong>Atendimento humano e pr&oacute;ximo</strong><small>Fale com a nossa equipe pelo WhatsApp ou na central, aqui no Sacom&atilde;.</small></li>
+                        <li class="detail-installation"><strong>Instala&ccedil;&atilde;o gr&aacute;tis</strong><small>O dia da instala&ccedil;&atilde;o &eacute; combinado com a nossa equipe pelo WhatsApp.</small></li>
                       </ul>
                       <button class="hb-plan__details-back hb-button hb-button--ghost" type="button" data-js-plan-details-back><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 10 4-4 4 4"></path></svg>Voltar ao plano</button>
                     </div>
@@ -1331,13 +1364,13 @@
                       <div class="hb-plan__offer">
                         <span class="hb-plan__price" aria-label="R$ 84,99 por m&ecirc;s, sem fidelidade"><span class="hb-plan__currency">R$</span><strong>84,99</strong><span class="hb-plan__period">/m&ecirc;s</span><small class="hb-plan__commitment">sem fidelidade</small></span>
                       </div>
-                      <a class="hb-plan__subscribe-btn hb-button hb-button--primary" href="https://api.whatsapp.com/send/?phone=5511969208983&amp;text=Bom+dia%21+Vim+do+site+e+tenho+interesse+do+plano+de+150+Mega.&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer" data-js-plan-subscribe><svg class="hb-plan__subscribe-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 10.1a2 2 0 0 0 2 1.6h7.5a2 2 0 0 0 1.9-1.4L20 8H7"></path><circle cx="10" cy="20" r="1"></circle><circle cx="17" cy="20" r="1"></circle></svg>Selecionar plano</a>
+                      <a class="hb-plan__subscribe-btn hb-button hb-button--primary" href="https://api.whatsapp.com/send/?phone=5511969208983&amp;text=Bom+dia%21+Vim+do+site+e+tenho+interesse+no+plano+de+150+Mega.&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer" data-js-plan-subscribe><svg class="hb-plan__subscribe-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 10.1a2 2 0 0 0 2 1.6h7.5a2 2 0 0 0 1.9-1.4L20 8H7"></path><circle cx="10" cy="20" r="1"></circle><circle cx="17" cy="20" r="1"></circle></svg>Selecionar plano</a>
                       <ul class="hb-plan__features" aria-label="Benef&iacute;cios inclusos no plano">
-                        <li class="feat-router"><span class="hb-plan__feature-copy"><span>Roteador Wi-Fi incluso</span></span></li>
+                        <li class="feat-router"><span class="hb-plan__feature-copy"><span>Roteador <strong>Wi-Fi 6</strong> incluso</span><small class="hb-plan__feature-note">mais estabilidade, melhor conexão</small></span></li>
                         <li class="feat-installation">Instala&ccedil;&atilde;o gr&aacute;tis</li>
                       </ul>
                       <div class="hb-plan__match">
-                        <strong>Para assistir, trabalhar home office e navegar com tranquilidade todos os dias.</strong>
+                        <strong>Para assistir, trabalhar de casa e navegar com tranquilidade todos os dias.</strong>
                       </div>
                     </div>
                   </div>
@@ -1354,12 +1387,11 @@
                   <div class="hb-plan__details-panel" id="plan-details-home" role="region" aria-labelledby="plan-details-title-home" tabindex="-1" hidden inert data-js-plan-details-panel>
                     <div class="hb-plan__details-inner">
                       <ul class="hb-plan__details-list">
-                        <li class="detail-router"><strong>Mais velocidade para a sua rotina</strong><small>Trabalhe, assista e navegue com estabilidade.</small></li>
+                        <li class="detail-router"><strong>Sua conex&atilde;o Wi-Fi at&eacute; 4x mais r&aacute;pida com <em>Wi-Fi 6</em></strong><small>Roteador Wi-Fi 6 incluso para conectar os aparelhos da sua casa com mais estabilidade.</small></li>
                         <li class="detail-symmetric"><strong>Download e upload sim&eacute;tricos</strong><small>A velocidade de 150 Mega vale tanto para baixar quanto para enviar dados.</small></li>
-                        <li class="detail-contract"><strong>Pre&ccedil;o fixo, sem fidelidade.</strong><small>O valor n&atilde;o muda, trazendo mais paz e tranquilidade para sua rotina.</small></li>
-                        <li class="detail-support"><strong>Suporte de primeira m&atilde;o</strong><small>Conte com atendimento humano, pr&oacute;ximo e &aacute;gil quando precisar.</small></li>
-                        <li class="detail-installation"><strong>Instala&ccedil;&atilde;o sem complica&ccedil;&atilde;o</strong><small>Deixamos tudo pronto para voc&ecirc; come&ccedil;ar a navegar sem preocupa&ccedil;&atilde;o.</small></li>
-                        <li class="detail-mesh"><strong>Conex&atilde;o est&aacute;vel em toda a casa com Wi-Fi Mesh</strong><small>Mais cobertura para navegar, trabalhar e assistir sem pontos fracos pela resid&ecirc;ncia.</small></li>
+                        <li class="detail-contract"><strong>Pre&ccedil;o fixo e sem fidelidade</strong><small>O valor da mensalidade n&atilde;o muda e n&atilde;o h&aacute; multa de cancelamento.</small></li>
+                        <li class="detail-support"><strong>Atendimento humano e pr&oacute;ximo</strong><small>Fale com a nossa equipe pelo WhatsApp ou na central, aqui no Sacom&atilde;.</small></li>
+                        <li class="detail-installation"><strong>Instala&ccedil;&atilde;o gr&aacute;tis</strong><small>O dia da instala&ccedil;&atilde;o &eacute; combinado com a nossa equipe pelo WhatsApp.</small></li>
                       </ul>
                       <button class="hb-plan__details-back hb-button hb-button--ghost" type="button" data-js-plan-details-back><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 10 4-4 4 4"></path></svg>Voltar ao plano</button>
                     </div>
@@ -1370,9 +1402,9 @@
               </article>
 
               <article class="hb-plan hb-card hb-card--raised hb-plan--250 hb-plan--featured" data-js-plan data-js-carousel-slide data-js-plan-speed="250">
-                <span class="hb-plan__featured-badge hb-badge hb-plan__featured-badge--animated is-animating" aria-label="Mais assinado">
+                <span class="hb-plan__featured-badge hb-badge hb-plan__featured-badge--animated is-animating">
                   <svg class="hb-plan__featured-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg>
-                  <span class="hb-plan__featured-text" aria-hidden="true">Mais assinado</span>
+                  <span class="hb-plan__featured-text">Mais assinado</span>
                 </span>
                 <div class="hb-plan__viewport">
                   <div class="hb-plan__track">
@@ -1397,7 +1429,7 @@
                       <div class="hb-plan__offer">
                         <span class="hb-plan__price" aria-label="R$ 104,99 por m&ecirc;s, sem fidelidade"><span class="hb-plan__currency">R$</span><strong>104,99</strong><span class="hb-plan__period">/m&ecirc;s</span><small class="hb-plan__commitment">sem fidelidade</small></span>
                       </div>
-                      <a class="hb-plan__subscribe-btn hb-button hb-button--primary" href="https://api.whatsapp.com/send/?phone=5511969208983&amp;text=Bom+dia%21+Vim+do+site+e+tenho+interesse+do+plano+de+250+Mega.&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer" data-js-plan-subscribe><svg class="hb-plan__subscribe-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 10.1a2 2 0 0 0 2 1.6h7.5a2 2 0 0 0 1.9-1.4L20 8H7"></path><circle cx="10" cy="20" r="1"></circle><circle cx="17" cy="20" r="1"></circle></svg>Selecionar plano</a>
+                      <a class="hb-plan__subscribe-btn hb-button hb-button--primary" href="https://api.whatsapp.com/send/?phone=5511969208983&amp;text=Bom+dia%21+Vim+do+site+e+tenho+interesse+no+plano+de+250+Mega.&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer" data-js-plan-subscribe><svg class="hb-plan__subscribe-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 10.1a2 2 0 0 0 2 1.6h7.5a2 2 0 0 0 1.9-1.4L20 8H7"></path><circle cx="10" cy="20" r="1"></circle><circle cx="17" cy="20" r="1"></circle></svg>Selecionar plano</a>
                       <ul class="hb-plan__features" aria-label="Benef&iacute;cios inclusos no plano">
                         <li class="feat-router"><span class="hb-plan__feature-copy"><span>Roteador <strong>Wi-Fi 6</strong> incluso</span><small class="hb-plan__feature-note">mais estabilidade, melhor conexão</small></span></li>
                         <li class="feat-mesh"><span class="hb-plan__feature-copy"><span>Ponto extra com Wi-Fi Mesh</span><small class="hb-plan__feature-note">alcance maior pela casa toda</small></span></li>
@@ -1423,9 +1455,9 @@
                       <ul class="hb-plan__details-list">
                         <li class="detail-router"><strong>Sua conex&atilde;o Wi-Fi at&eacute; 4x mais r&aacute;pida com <em>Wi-Fi 6</em></strong><small>Mais velocidade e estabilidade para todos os ambientes da sua casa.</small></li>
                         <li class="detail-symmetric"><strong>Download e upload sim&eacute;tricos</strong><small>A velocidade de 250 Mega vale tanto para baixar quanto para enviar dados.</small></li>
-                        <li class="detail-contract"><strong>Pre&ccedil;o fixo, sem fidelidade.</strong><small>O valor n&atilde;o muda, trazendo mais paz e tranquilidade para sua rotina.</small></li>
-                        <li class="detail-support"><strong>Suporte de primeira m&atilde;o</strong><small>Conte com atendimento humano, pr&oacute;ximo e &aacute;gil quando precisar.</small></li>
-                        <li class="detail-installation"><strong>Instala&ccedil;&atilde;o sem complica&ccedil;&atilde;o</strong><small>Deixamos tudo pronto para voc&ecirc; come&ccedil;ar a navegar sem preocupa&ccedil;&atilde;o.</small></li>
+                        <li class="detail-contract"><strong>Pre&ccedil;o fixo e sem fidelidade</strong><small>O valor da mensalidade n&atilde;o muda e n&atilde;o h&aacute; multa de cancelamento.</small></li>
+                        <li class="detail-support"><strong>Atendimento humano e pr&oacute;ximo</strong><small>Fale com a nossa equipe pelo WhatsApp ou na central, aqui no Sacom&atilde;.</small></li>
+                        <li class="detail-installation"><strong>Instala&ccedil;&atilde;o gr&aacute;tis</strong><small>O dia da instala&ccedil;&atilde;o &eacute; combinado com a nossa equipe pelo WhatsApp.</small></li>
                         <li class="detail-mesh"><strong>Conex&atilde;o est&aacute;vel em toda a casa com Wi-Fi Mesh</strong><small>Mais cobertura para navegar, trabalhar e assistir sem pontos fracos pela resid&ecirc;ncia.</small></li>
                       </ul>
                       <button class="hb-plan__details-back hb-button hb-button--ghost" type="button" data-js-plan-details-back><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 10 4-4 4 4"></path></svg>Voltar ao plano</button>
@@ -1462,7 +1494,7 @@
                       <div class="hb-plan__offer">
                         <span class="hb-plan__price" aria-label="R$ 124,99 por m&ecirc;s, sem fidelidade"><span class="hb-plan__currency">R$</span><strong>124,99</strong><span class="hb-plan__period">/m&ecirc;s</span><small class="hb-plan__commitment">sem fidelidade</small></span>
                       </div>
-                      <a class="hb-plan__subscribe-btn hb-button hb-button--primary" href="https://api.whatsapp.com/send/?phone=5511969208983&amp;text=Bom+dia%21+Vim+do+site+e+tenho+interesse+do+plano+de+350+Mega.&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer" data-js-plan-subscribe><svg class="hb-plan__subscribe-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 10.1a2 2 0 0 0 2 1.6h7.5a2 2 0 0 0 1.9-1.4L20 8H7"></path><circle cx="10" cy="20" r="1"></circle><circle cx="17" cy="20" r="1"></circle></svg>Selecionar plano</a>
+                      <a class="hb-plan__subscribe-btn hb-button hb-button--primary" href="https://api.whatsapp.com/send/?phone=5511969208983&amp;text=Bom+dia%21+Vim+do+site+e+tenho+interesse+no+plano+de+350+Mega.&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer" data-js-plan-subscribe><svg class="hb-plan__subscribe-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 10.1a2 2 0 0 0 2 1.6h7.5a2 2 0 0 0 1.9-1.4L20 8H7"></path><circle cx="10" cy="20" r="1"></circle><circle cx="17" cy="20" r="1"></circle></svg>Selecionar plano</a>
                       <ul class="hb-plan__features" aria-label="Benef&iacute;cios inclusos no plano">
                         <li class="feat-router"><span class="hb-plan__feature-copy"><span>Roteador <strong>Wi-Fi 6</strong> incluso</span><small class="hb-plan__feature-note">mais estabilidade, melhor conexão</small></span></li>
                         <li class="feat-mesh"><span class="hb-plan__feature-copy"><span>Ponto extra com Wi-Fi Mesh</span><small class="hb-plan__feature-note">alcance maior pela casa toda</small></span></li>
@@ -1488,9 +1520,9 @@
                       <ul class="hb-plan__details-list">
                         <li class="detail-router"><strong>Sua conex&atilde;o Wi-Fi at&eacute; 4x mais r&aacute;pida com <em>Wi-Fi 6</em></strong><small>Mais velocidade e estabilidade para todos os ambientes da sua casa.</small></li>
                         <li class="detail-symmetric"><strong>Download e upload sim&eacute;tricos</strong><small>A velocidade de 350 Mega vale tanto para baixar quanto para enviar dados.</small></li>
-                        <li class="detail-contract"><strong>Pre&ccedil;o fixo, sem fidelidade.</strong><small>O valor n&atilde;o muda, trazendo mais paz e tranquilidade para sua rotina.</small></li>
-                        <li class="detail-support"><strong>Suporte de primeira m&atilde;o</strong><small>Conte com atendimento humano, pr&oacute;ximo e &aacute;gil quando precisar.</small></li>
-                        <li class="detail-installation"><strong>Instala&ccedil;&atilde;o sem complica&ccedil;&atilde;o</strong><small>Deixamos tudo pronto para voc&ecirc; come&ccedil;ar a navegar sem preocupa&ccedil;&atilde;o.</small></li>
+                        <li class="detail-contract"><strong>Pre&ccedil;o fixo e sem fidelidade</strong><small>O valor da mensalidade n&atilde;o muda e n&atilde;o h&aacute; multa de cancelamento.</small></li>
+                        <li class="detail-support"><strong>Atendimento humano e pr&oacute;ximo</strong><small>Fale com a nossa equipe pelo WhatsApp ou na central, aqui no Sacom&atilde;.</small></li>
+                        <li class="detail-installation"><strong>Instala&ccedil;&atilde;o gr&aacute;tis</strong><small>O dia da instala&ccedil;&atilde;o &eacute; combinado com a nossa equipe pelo WhatsApp.</small></li>
                         <li class="detail-mesh"><strong>Conex&atilde;o est&aacute;vel em toda a casa com Wi-Fi Mesh</strong><small>Mais cobertura para navegar, trabalhar e assistir sem pontos fracos pela resid&ecirc;ncia.</small></li>
                       </ul>
                       <button class="hb-plan__details-back hb-button hb-button--ghost" type="button" data-js-plan-details-back><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 10 4-4 4 4"></path></svg>Voltar ao plano</button>
@@ -1502,9 +1534,9 @@
               </article>
 
               <article class="hb-plan hb-card hb-card--raised hb-plan--650 hb-plan--featured" data-js-plan data-js-carousel-slide data-js-plan-speed="650">
-                <span class="hb-plan__featured-badge hb-badge hb-plan__featured-badge--purple" aria-label="Melhor valor">
+                <span class="hb-plan__featured-badge hb-badge hb-plan__featured-badge--purple">
                   <svg class="hb-plan__featured-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg>
-                  <span class="hb-plan__featured-text" aria-hidden="true">Melhor valor</span>
+                  <span class="hb-plan__featured-text">Melhor valor</span>
                 </span>
                 <div class="hb-plan__viewport">
                   <div class="hb-plan__track">
@@ -1533,7 +1565,7 @@
                       <div class="hb-plan__offer">
                         <span class="hb-plan__price" aria-label="R$ 164,99 por m&ecirc;s, sem fidelidade"><span class="hb-plan__currency">R$</span><strong>164,99</strong><span class="hb-plan__period">/m&ecirc;s</span><small class="hb-plan__commitment">sem fidelidade</small></span>
                       </div>
-                      <a class="hb-plan__subscribe-btn hb-button hb-button--primary" href="https://api.whatsapp.com/send/?phone=5511969208983&amp;text=Bom+dia%21+Vim+do+site+e+tenho+interesse+do+plano+de+650+Mega.&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer" data-js-plan-subscribe><svg class="hb-plan__subscribe-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 10.1a2 2 0 0 0 2 1.6h7.5a2 2 0 0 0 1.9-1.4L20 8H7"></path><circle cx="10" cy="20" r="1"></circle><circle cx="17" cy="20" r="1"></circle></svg>Selecionar plano</a>
+                      <a class="hb-plan__subscribe-btn hb-button hb-button--primary" href="https://api.whatsapp.com/send/?phone=5511969208983&amp;text=Bom+dia%21+Vim+do+site+e+tenho+interesse+no+plano+de+650+Mega.&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer" data-js-plan-subscribe><svg class="hb-plan__subscribe-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 10.1a2 2 0 0 0 2 1.6h7.5a2 2 0 0 0 1.9-1.4L20 8H7"></path><circle cx="10" cy="20" r="1"></circle><circle cx="17" cy="20" r="1"></circle></svg>Selecionar plano</a>
                       <ul class="hb-plan__features" aria-label="Benef&iacute;cios inclusos no plano">
                         <li class="feat-router"><span class="hb-plan__feature-copy"><span>Roteador <strong>Wi-Fi 6</strong> incluso</span><small class="hb-plan__feature-note">mais estabilidade, melhor conexão</small></span></li>
                         <li class="feat-mesh"><span class="hb-plan__feature-copy"><span>Ponto extra com Wi-Fi Mesh</span><small class="hb-plan__feature-note">alcance maior pela casa toda</small></span></li>
@@ -1559,9 +1591,9 @@
                       <ul class="hb-plan__details-list">
                         <li class="detail-router"><strong>Sua conex&atilde;o Wi-Fi at&eacute; 4x mais r&aacute;pida com <em>Wi-Fi 6</em></strong><small>Mais velocidade e estabilidade para todos os ambientes da sua casa.</small></li>
                         <li class="detail-symmetric"><strong>Download e upload sim&eacute;tricos</strong><small>A velocidade de 650 Mega vale tanto para baixar quanto para enviar dados.</small></li>
-                        <li class="detail-contract"><strong>Pre&ccedil;o fixo, sem fidelidade.</strong><small>O valor n&atilde;o muda, trazendo mais paz e tranquilidade para sua rotina.</small></li>
-                        <li class="detail-support"><strong>Suporte de primeira m&atilde;o</strong><small>Conte com atendimento humano, pr&oacute;ximo e &aacute;gil quando precisar.</small></li>
-                        <li class="detail-installation"><strong>Instala&ccedil;&atilde;o sem complica&ccedil;&atilde;o</strong><small>Deixamos tudo pronto para voc&ecirc; come&ccedil;ar a navegar sem preocupa&ccedil;&atilde;o.</small></li>
+                        <li class="detail-contract"><strong>Pre&ccedil;o fixo e sem fidelidade</strong><small>O valor da mensalidade n&atilde;o muda e n&atilde;o h&aacute; multa de cancelamento.</small></li>
+                        <li class="detail-support"><strong>Atendimento humano e pr&oacute;ximo</strong><small>Fale com a nossa equipe pelo WhatsApp ou na central, aqui no Sacom&atilde;.</small></li>
+                        <li class="detail-installation"><strong>Instala&ccedil;&atilde;o gr&aacute;tis</strong><small>O dia da instala&ccedil;&atilde;o &eacute; combinado com a nossa equipe pelo WhatsApp.</small></li>
                         <li class="detail-mesh"><strong>Conex&atilde;o est&aacute;vel em toda a casa com Wi-Fi Mesh</strong><small>Mais cobertura para navegar, trabalhar e assistir sem pontos fracos pela resid&ecirc;ncia.</small></li>
                       </ul>
                       <button class="hb-plan__details-back hb-button hb-button--ghost" type="button" data-js-plan-details-back><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 10 4-4 4 4"></path></svg>Voltar ao plano</button>
@@ -1605,7 +1637,6 @@
                     <span class="hb-field__label">Digite seu CEP</span>
                     <input class="hb-field__control" id="coverage-cep" name="cep" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="9" placeholder="Digite seu CEP" enterkeyhint="search" aria-describedby="coverage-error" required data-js-coverage-cep>
                   </label>
-                  <a class="hb-coverage-cep-help" href="https://buscacepinter.correios.com.br/app/endereco/index.php" target="_blank" rel="noopener noreferrer">N&atilde;o sei meu CEP</a>
                 </div>
                 <label class="hb-coverage-field hb-coverage-field--street hb-field" for="coverage-street">
                   <span class="hb-field__label">Nome da rua</span>
@@ -1615,7 +1646,7 @@
                   <span class="hb-field__label">N&ordm; casa/pr&eacute;dio</span>
                   <input class="hb-field__control" id="coverage-number" name="numero" type="text" inputmode="text" autocomplete="address-line2" maxlength="20" placeholder="N&ordm; casa/pr&eacute;dio" enterkeyhint="done" aria-describedby="coverage-error" required data-js-coverage-number>
                 </label>
-                <button class="hb-coverage-submit hb-button hb-button--primary hb-button--icon" type="submit" aria-label="Identificar endereço" data-js-coverage-submit>
+                <button class="hb-coverage-submit hb-button hb-button--primary hb-button--icon" type="submit" data-js-coverage-submit>
                   <span data-js-coverage-submit-label>Enviar para o WhatsApp</span>
                   <span class="hb-coverage-submit__arrow" aria-hidden="true">
                     <svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg>
@@ -1634,7 +1665,7 @@
                   </div>
                 </div>
                 <div class="hb-coverage-confirmation__actions">
-                  <button class="hb-coverage-confirmation__button hb-coverage-confirmation__button--yes" type="button" aria-label="Confirmar endereço e ir para o WhatsApp" data-js-coverage-confirm>
+                  <button class="hb-coverage-confirmation__button hb-coverage-confirmation__button--yes" type="button" aria-label="Sim, confirmar endereço e ir para o WhatsApp" data-js-coverage-confirm>
                     <span class="hb-coverage-confirmation__button-label">Sim</span>
                     <span class="hb-coverage-confirmation__button-icon" aria-hidden="true">
                       <svg class="hb-coverage-confirmation__button-arrow" viewBox="0 0 24 24" focusable="false"><path d="M7 17 17 7"></path><path d="M9 7h8v8"></path></svg>
@@ -1650,6 +1681,7 @@
               </section>
             </div>
           </div>
+          <p class="hb-coverage-form__help"><a class="hb-coverage-cep-help" href="https://buscacepinter.correios.com.br/app/endereco/index.php" target="_blank" rel="noopener noreferrer">N&atilde;o sei meu CEP</a></p>
           <p class="hb-coverage-form__error hb-field__message hb-field__message--error" id="coverage-error" role="alert" data-js-coverage-error hidden></p>
         </form>
       </div>
@@ -1676,7 +1708,7 @@
                 <span class="why-home-benefit__icon-image why-home-benefit__icon-image--freedom" aria-hidden="true"></span>
               </span>
               <h3>Liberdade com contrato sem fidelidade</h3>
-              <p>Escolha a internet que faz sentido para você, sem contrato de fidelidade ou multa de cancelamento e atraso.</p>
+              <p>Escolha a internet que faz sentido para você, sem contrato de fidelidade e sem multa de cancelamento ou de atraso.</p>
             </article>
 
             <article class="why-home-benefit">
@@ -1684,7 +1716,7 @@
                 <span class="why-home-benefit__icon-image why-home-benefit__icon-image--support" aria-hidden="true"></span>
               </span>
               <h3>Suporte humano 5 estrelas</h3>
-              <p>Atendimento humano e preparado para ajudar sempre que você precisar, o dia todo.</p>
+              <p>Atendimento humano e preparado para ajudar você pelo WhatsApp todos os dias, inclusive domingos e feriados.</p>
             </article>
           </div>
 
@@ -1702,7 +1734,7 @@
         <div class="home-reviews-shell" data-home-reviews data-js-reviews>
           <div class="home-reviews__heading">
             <div class="home-reviews__heading-copy">
-              <h2>Quem &eacute; da HB, recomenda!</h2>
+              <h2>Quem &eacute; da HB recomenda!</h2>
               <a class="home-reviews__google-link" href="https://www.google.com/search?sca_esv=05e16821a1d41d04&amp;si=APYL9bs7Hg2KMLB-4tSoTdxuOx8BdRvHbByC_AuVpNyh0x2KzaT6WsBdvYSfnsqR9cBvHRC0uP82qwQOAMmhgOK__YnU6rUnQOLrCiE5KjEatP4p_eC4cKQGSA2yB4kxNEpDgH2CTagw&amp;q=HB+Nets+Coment%C3%A1rios&amp;sa=X&amp;ved=2ahUKEwjilpqX75CNAxVMqJUCHbR_ByYQ0bkNegQIMBAE&amp;cshid=1746604072155892&amp;biw=1920&amp;bih=911&amp;dpr=1" target="_blank" rel="noopener noreferrer">
                 <span class="home-reviews__google-mark" aria-hidden="true">G</span>
                 <span>Ver todas as opini&otilde;es no Google</span>
@@ -1714,7 +1746,7 @@
                 <span class="home-reviews__platform-button-content"><span class="home-reviews__platform-logo home-reviews__platform-logo--google" aria-hidden="true">G</span><span>Opini&otilde;es no Google</span><svg class="home-reviews__platform-button-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M9 7h8v8"></path></svg></span>
               </a>
               <a class="home-reviews__platform-button home-reviews__platform-button--reclame-aqui" data-review-platform-card href="https://www.reclameaqui.com.br/empresa/hb-nets/" target="_blank" rel="noopener noreferrer" aria-label="Ver o perfil da HB Nets no Reclame AQUI">
-                <span class="home-reviews__platform-button-content"><span class="home-reviews__platform-logo home-reviews__platform-logo--reclame-aqui" aria-hidden="true"><img src="imgs/RA.webp" width="1254" height="1254" alt=""></span><span>Perfil no Reclame AQUI</span><svg class="home-reviews__platform-button-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M9 7h8v8"></path></svg></span>
+                <span class="home-reviews__platform-button-content"><span class="home-reviews__platform-logo home-reviews__platform-logo--reclame-aqui" aria-hidden="true"><img src="imgs/RA.webp" width="1254" height="1254" alt="" loading="lazy" decoding="async"></span><span>Perfil no Reclame AQUI</span><svg class="home-reviews__platform-button-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M9 7h8v8"></path></svg></span>
               </a>
               <span class="home-reviews__platform-glow" aria-hidden="true"></span>
             </div>
@@ -1741,7 +1773,7 @@
                     </span>
                     <span class="home-review-item__google" aria-label="Google">G</span>
                   </header>
-                  <p>Moro no bairro do Ipiranga e contratamos o servi&ccedil;o de Internet da HB Nets&hellip;</p>
+                  <p>Moro no bairro do Ipiranga e contratamos o servi&ccedil;o de Internet da HB Nets.</p>
                 </article>
                 <article class="home-review-item hb-review-card" data-js-carousel-slide>
                   <header>
@@ -1756,7 +1788,7 @@
                     </span>
                     <span class="home-review-item__google" aria-label="Google">G</span>
                   </header>
-                  <p>Melhor empresa de internet em Heli&oacute;polis&hellip;</p>
+                  <p>Melhor empresa de internet em Heli&oacute;polis.</p>
                 </article>
                 <article class="home-review-item hb-review-card" data-js-carousel-slide>
                   <header>
@@ -1771,7 +1803,7 @@
                     </span>
                     <span class="home-review-item__google" aria-label="Google">G</span>
                   </header>
-                  <p>Melhor empresa de Internet que j&aacute; contratei&hellip;</p>
+                  <p>Melhor empresa de Internet que j&aacute; contratei.</p>
                 </article>
                 <article class="home-review-item hb-review-card" data-js-carousel-slide>
                   <header>
@@ -1806,7 +1838,7 @@
                     </span>
                     <span class="home-review-item__google" aria-label="Google">G</span>
                   </header>
-                  <p>Tive uma &oacute;tima experi&ecirc;ncia com a HB Nets! A conex&atilde;o sempre foi est&aacute;vel&hellip;</p>
+                  <p>Tive uma &oacute;tima experi&ecirc;ncia com a HB Nets! A conex&atilde;o sempre foi est&aacute;vel.</p>
                 </article>
                 <article class="home-review-item hb-review-card" data-js-carousel-slide>
                   <header>
@@ -1821,7 +1853,7 @@
                     </span>
                     <span class="home-review-item__google" aria-label="Google">G</span>
                   </header>
-                  <p>A HB Nets &eacute; excelente! A conex&atilde;o &eacute; est&aacute;vel e r&aacute;pida&hellip;</p>
+                  <p>A HB Nets &eacute; excelente! A conex&atilde;o &eacute; est&aacute;vel e r&aacute;pida.</p>
                 </article>
                 <article class="home-review-item hb-review-card" data-js-carousel-slide>
                   <header>
@@ -1876,8 +1908,8 @@
             <ol class="easy-journey" aria-label="Da escolha do dia à internet funcionando">
               <li class="easy-journey__step easy-journey__step--schedule">
                 <div class="easy-journey__copy">
-                  <h3><span>Você escolhe o dia.</span></h3>
-                  <p>Fale com a gente e combine a visita da equipe para instalar sua internet conforme a disponibilidade.</p>
+                  <h3><span>Você combina o dia.</span></h3>
+                  <p>Fale com a gente pelo WhatsApp e combine com a nossa equipe o melhor dia para a instalação, conforme a agenda.</p>
                 </div>
                 <div class="easy-journey__scene">
                   <img src="imgs/journey-schedule-phone.webp" width="1200" height="900" alt="Mulher escolhendo uma data no calendário do celular." loading="lazy" decoding="async">
@@ -1961,20 +1993,20 @@
               </li>
               <li class="home-app-benefit">
                 <span class="home-app-benefit__icon" aria-hidden="true">
-                  <img src="data:image/png;base64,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" alt="">
+                  <img src="data:image/png;base64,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" width="100" height="100" alt="" decoding="async">
                 </span>
                 <span class="home-app-benefit__copy"><strong>Rápido</strong><small>Tudo que você precisa em segundos</small></span>
               </li>
               <li class="home-app-benefit">
                 <span class="home-app-benefit__icon" aria-hidden="true">
-                  <img src="data:image/png;base64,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" alt="">
+                  <img src="data:image/png;base64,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" width="100" height="100" alt="" decoding="async">
                 </span>
                 <span class="home-app-benefit__copy"><strong>Fácil</strong><small>Interface leve e intuitiva</small></span>
               </li>
             </ul>
           </div>
 
-          <div class="home-app-visual" aria-label="Preview do aplicativo HBnets">
+          <div class="home-app-visual">
             <span class="home-app-phone-backdrop hbicon-background hbicon-background--magenta" aria-hidden="true"></span>
             <div class="home-app-phone-viewport">
               <div class="home-app-phone">
@@ -2030,18 +2062,76 @@
           </div>
           <div class="faq-home-list hb-accordion" data-js-faq>
             <details class="hb-accordion__item" data-js-faq-item>
-              <summary class="hb-accordion__summary" data-js-faq-summary><span class="faq-home-summary-icon faq-home-summary-icon--router" aria-hidden="true"><span class="faq-home-summary-icon__image"></span></span><span class="faq-home-summary-label">O roteador est&aacute; incluso?</span><svg class="faq-home-summary-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></summary>
+              <summary class="hb-accordion__summary" data-js-faq-summary><span class="faq-home-summary-icon faq-home-summary-icon--fidelity" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="5" y="10" width="14" height="10" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 7.3-2.2"></path><path d="M12 14v3"></path></svg></span><span class="faq-home-summary-label">Os planos t&ecirc;m fidelidade ou multa?</span><svg class="faq-home-summary-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></summary>
               <div class="faq-home-answer hb-accordion__panel">
                 <div class="faq-home-answer__content">
-                  <p><strong>Sim.</strong> Os planos residenciais incluem um roteador Wi-Fi 6, sem cobrança de aluguel adicional. O equipamento fica em comodato no nome do titular do plano, e nossa equipe o configura durante a instalação para você começar a usar a conexão.</p>
+                  <p><strong>N&atilde;o.</strong> A HBnets n&atilde;o trabalha com fidelidade, e os planos residenciais n&atilde;o t&ecirc;m multa de cancelamento. O pre&ccedil;o da mensalidade &eacute; fixo. Se um dia voc&ecirc; quiser cancelar, basta devolver os equipamentos em comodato.</p>
                 </div>
               </div>
             </details>
             <details class="hb-accordion__item" data-js-faq-item>
-              <summary class="hb-accordion__summary" data-js-faq-summary><span class="faq-home-summary-icon faq-home-summary-icon--fidelity" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="5" y="10" width="14" height="10" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 7.3-2.2"></path><path d="M12 14v3"></path></svg></span><span class="faq-home-summary-label">Quais planos t&ecirc;m fidelidade?</span><svg class="faq-home-summary-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></summary>
+              <summary class="hb-accordion__summary" data-js-faq-summary><span class="faq-home-summary-icon faq-home-summary-icon--installation" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="4" y="5.5" width="16" height="15" rx="2"></rect><path d="M8 3.5v4M16 3.5v4M4 10h16M9 15l2 2 4-4"></path></svg></span><span class="faq-home-summary-label">Quanto custa e quando &eacute; feita a instala&ccedil;&atilde;o?</span><svg class="faq-home-summary-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></summary>
               <div class="faq-home-answer hb-accordion__panel">
                 <div class="faq-home-answer__content">
-                  <p><strong>Nenhum.</strong> A HBnets n&atilde;o trabalha com fidelidade. Por isso, os planos residenciais n&atilde;o t&ecirc;m multa de cancelamento. Em caso de encerramento, &eacute; necess&aacute;rio apenas devolver os equipamentos em comodato.</p>
+                  <p><strong>A instala&ccedil;&atilde;o &eacute; gratuita.</strong> Depois que voc&ecirc; escolhe o plano, a nossa equipe combina o dia da instala&ccedil;&atilde;o com voc&ecirc; pelo WhatsApp. O prazo comum &eacute; de 1 a 3 dias &uacute;teis ap&oacute;s a confirma&ccedil;&atilde;o da contrata&ccedil;&atilde;o, conforme a agenda dos t&eacute;cnicos.</p>
+                  <p>No dia, a equipe conecta a fibra, configura o Wi-Fi e testa o sinal. Um adulto respons&aacute;vel, maior de 18 anos, precisa estar no local para acompanhar.</p>
+                </div>
+              </div>
+            </details>
+            <details class="hb-accordion__item" data-js-faq-item>
+              <summary class="hb-accordion__summary" data-js-faq-summary><span class="faq-home-summary-icon faq-home-summary-icon--documents" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"></rect><circle cx="9" cy="11" r="2"></circle><path d="M6 16c.6-1.4 1.7-2 3-2s2.4.6 3 2M14 10h4M14 13h3"></path></svg></span><span class="faq-home-summary-label">O que preciso para contratar?</span><svg class="faq-home-summary-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></summary>
+              <div class="faq-home-answer hb-accordion__panel">
+                <div class="faq-home-answer__content">
+                  <p>Tenha em m&atilde;os um <strong>documento com CPF e RG</strong> do titular. No cadastro, voc&ecirc; tamb&eacute;m informa a data de nascimento e o endere&ccedil;o da instala&ccedil;&atilde;o. A nossa equipe envia o link do cadastro pelo WhatsApp.</p>
+                </div>
+              </div>
+            </details>
+            <details class="hb-accordion__item" data-js-faq-item>
+              <summary class="hb-accordion__summary" data-js-faq-summary><span class="faq-home-summary-icon faq-home-summary-icon--payment" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="6" width="18" height="12" rx="2"></rect><path d="M3 10h18M7 15h3"></path></svg></span><span class="faq-home-summary-label">Quais s&atilde;o as formas de pagamento?</span><svg class="faq-home-summary-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></summary>
+              <div class="faq-home-answer hb-accordion__panel">
+                <div class="faq-home-answer__content">
+                  <p>Voc&ecirc; pode pagar a fatura por <strong>Pix</strong> ou <strong>boleto banc&aacute;rio</strong>. Tamb&eacute;m d&aacute; para cadastrar o <strong>cart&atilde;o de cr&eacute;dito</strong> no aplicativo HBnets e ativar o d&eacute;bito autom&aacute;tico. Na central, aceitamos cart&atilde;o de cr&eacute;dito e dinheiro.</p>
+                </div>
+              </div>
+            </details>
+            <details class="hb-accordion__item" data-js-faq-item>
+              <summary class="hb-accordion__summary" data-js-faq-summary><span class="faq-home-summary-icon faq-home-summary-icon--router" aria-hidden="true"><span class="faq-home-summary-icon__image"></span></span><span class="faq-home-summary-label">O roteador est&aacute; incluso?</span><svg class="faq-home-summary-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></summary>
+              <div class="faq-home-answer hb-accordion__panel">
+                <div class="faq-home-answer__content">
+                  <p><strong>Sim.</strong> Todos os planos residenciais incluem um roteador Wi-Fi 6, sem cobran&ccedil;a de aluguel. O equipamento fica em comodato no nome do titular do plano, e a nossa equipe configura tudo durante a instala&ccedil;&atilde;o.</p>
+                </div>
+              </div>
+            </details>
+            <details class="hb-accordion__item" data-js-faq-item>
+              <summary class="hb-accordion__summary" data-js-faq-summary><span class="faq-home-summary-icon faq-home-summary-icon--wifi6" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M2 8.5a15 15 0 0 1 20 0M5 12a10.5 10.5 0 0 1 14 0M8.5 15.5a5.5 5.5 0 0 1 7 0"></path><circle cx="12" cy="19" r="1"></circle></svg></span><span class="faq-home-summary-label">O que &eacute; Wi-Fi 6?</span><svg class="faq-home-summary-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></summary>
+              <div class="faq-home-answer hb-accordion__panel">
+                <div class="faq-home-answer__content">
+                  <p><strong>&Eacute; uma vers&atilde;o mais moderna do Wi-Fi</strong>, a rede sem fio da sua casa. Com o roteador Wi-Fi 6, que vem em todos os planos, a conex&atilde;o Wi-Fi fica at&eacute; 4x mais r&aacute;pida e mais est&aacute;vel. Celulares e computadores mais novos aproveitam melhor essa velocidade.</p>
+                </div>
+              </div>
+            </details>
+            <details class="hb-accordion__item" data-js-faq-item>
+              <summary class="hb-accordion__summary" data-js-faq-summary><span class="faq-home-summary-icon faq-home-summary-icon--tv" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="5" width="18" height="12" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg></span><span class="faq-home-summary-label">Como funciona a TV nos combos?</span><svg class="faq-home-summary-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></summary>
+              <div class="faq-home-answer hb-accordion__panel">
+                <div class="faq-home-answer__content">
+                  <p>Os combos com TV incluem o <strong>Watch TV</strong>, um aplicativo com canais de TV ao vivo: 34 canais no Pacote Basic ou 99 no Pacote Full. Nos combos com Premiere, os canais de futebol do Premiere v&ecirc;m junto.</p>
+                  <p>Depois da contrata&ccedil;&atilde;o, a HBnets libera o seu acesso e ajuda no primeiro uso. <a href="/tv-e-streaming/como-acessar/">Veja o passo a passo para acessar</a>.</p>
+                </div>
+              </div>
+            </details>
+            <details class="hb-accordion__item" data-js-faq-item>
+              <summary class="hb-accordion__summary" data-js-faq-summary><span class="faq-home-summary-icon faq-home-summary-icon--change" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 8h15l-4-4M20 16H5l4 4"></path></svg></span><span class="faq-home-summary-label">Posso mudar de plano depois?</span><svg class="faq-home-summary-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></summary>
+              <div class="faq-home-answer hb-accordion__panel">
+                <div class="faq-home-answer__content">
+                  <p><strong>Sim.</strong> Voc&ecirc; pode pedir para aumentar a velocidade ou trocar de plano quando quiser, falando com a nossa equipe pelo WhatsApp. N&atilde;o cobramos taxa para alterar o plano residencial. Na fatura seguinte, o valor &eacute; proporcional aos dias de cada plano.</p>
+                </div>
+              </div>
+            </details>
+            <details class="hb-accordion__item" data-js-faq-item>
+              <summary class="hb-accordion__summary" data-js-faq-summary><span class="faq-home-summary-icon faq-home-summary-icon--limit" aria-hidden="true"><svg class="wifi-icon" viewBox="0 0 24 24" focusable="false" aria-hidden="true" fill="currentColor"><path d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.07 2.93 1 9Zm8 8 3 3 3-3c-1.66-1.66-4.34-1.66-6 0Zm-4-4 2 2c2.76-2.76 7.24-2.76 10 0l2-2c-3.86-3.86-10.14-3.86-14 0Z"></path></svg></span><span class="faq-home-summary-label">A internet tem limite de uso?</span><svg class="faq-home-summary-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></summary>
+              <div class="faq-home-answer hb-accordion__panel">
+                <div class="faq-home-answer__content">
+                  <p><strong>N&atilde;o. A internet HBnets &eacute; 100% ilimitada.</strong> N&atilde;o h&aacute; franquia mensal nem cobran&ccedil;a extra por consumo. Voc&ecirc; pode navegar, assistir, jogar e baixar arquivos sem redu&ccedil;&atilde;o de velocidade por atingir um limite de dados.</p>
                 </div>
               </div>
             </details>
@@ -2054,7 +2144,7 @@
                       <h3 id="faq-hours-whatsapp-title"><span class="faq-home-answer__column-icon faq-home-answer__column-icon--whatsapp" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16.02 3.2c-7.07 0-12.82 5.72-12.82 12.76 0 2.25.59 4.45 1.72 6.39L3.1 29l6.83-1.79a12.82 12.82 0 0 0 6.08 1.53h.01c7.07 0 12.82-5.72 12.82-12.77S23.09 3.2 16.02 3.2Zm0 23.39h-.01c-1.91 0-3.78-.51-5.42-1.48l-.39-.23-4.05 1.06 1.08-3.94-.25-.4a10.55 10.55 0 0 1-1.63-5.64c0-5.84 4.78-10.59 10.67-10.59 2.85 0 5.53 1.1 7.54 3.1a10.5 10.5 0 0 1 3.12 7.5c0 5.84-4.79 10.62-10.66 10.62Zm5.85-7.95c-.32-.16-1.89-.93-2.18-1.04-.29-.1-.5-.16-.71.16-.21.32-.82 1.04-1.01 1.25-.18.21-.37.24-.69.08-.32-.16-1.35-.5-2.58-1.59-.95-.85-1.59-1.9-1.78-2.22-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.71-1.72-.98-2.36-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.09-1.11 2.65s1.14 3.08 1.3 3.29c.16.21 2.24 3.42 5.43 4.8.76.33 1.35.52 1.81.67.76.24 1.46.21 2.01.13.61-.09 1.89-.77 2.15-1.51.27-.74.27-1.38.19-1.51-.08-.14-.29-.22-.61-.38Z"></path></svg></span><span>Suporte via WhatsApp</span></h3>
                       <p>Atendimento online e vendas</p>
                       <div class="faq-home-answer__schedule">
-                        <div><span>Segunda a sexta</span><strong>08:30 às 20:30</strong></div>
+                        <div><span>Segunda a sexta</span><strong>8h30 às 20h30</strong></div>
                         <div><span>Sábados</span><strong>10h às 18h</strong></div>
                         <div><span>Domingos e feriados</span><strong>11h às 16h</strong></div>
                       </div>
@@ -2069,22 +2159,6 @@
                       </div>
                     </section>
                   </div>
-                </div>
-              </div>
-            </details>
-            <details class="hb-accordion__item" data-js-faq-item>
-              <summary class="hb-accordion__summary" data-js-faq-summary><span class="faq-home-summary-icon faq-home-summary-icon--limit" aria-hidden="true"><svg class="wifi-icon" viewBox="0 0 24 24" focusable="false" aria-hidden="true" fill="currentColor"><path d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.07 2.93 1 9Zm8 8 3 3 3-3c-1.66-1.66-4.34-1.66-6 0Zm-4-4 2 2c2.76-2.76 7.24-2.76 10 0l2-2c-3.86-3.86-10.14-3.86-14 0Z"></path></svg></span><span class="faq-home-summary-label">Qual o limite da internet?</span><svg class="faq-home-summary-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></summary>
-              <div class="faq-home-answer hb-accordion__panel">
-                <div class="faq-home-answer__content">
-                  <p><strong>A banda larga HBnets &eacute; 100% ilimitada.</strong> N&atilde;o h&aacute; franquia mensal ou cobran&ccedil;a extra por consumo. Voc&ecirc; pode navegar, assistir, jogar e fazer downloads sem redu&ccedil;&atilde;o de velocidade por atingir um limite de dados.</p>
-                </div>
-              </div>
-            </details>
-            <details class="hb-accordion__item" data-js-faq-item>
-              <summary class="hb-accordion__summary" data-js-faq-summary><span class="faq-home-summary-icon faq-home-summary-icon--installation" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M6 3h12v18l-2.5-1.6L13 21l-2.5-1.6L8 21l-2-1.5V3Z"></path><path d="M9 8h6M9 12h6M9 16h3"></path></svg></span><span class="faq-home-summary-label">Quanto custa a instala&ccedil;&atilde;o?</span><svg class="faq-home-summary-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></summary>
-              <div class="faq-home-answer hb-accordion__panel">
-                <div class="faq-home-answer__content">
-                  <p><strong>A instala&ccedil;&atilde;o &eacute; gratuita.</strong> N&atilde;o cobramos pela visita t&eacute;cnica, pela passagem do cabo ou pela configura&ccedil;&atilde;o do roteador. A equipe conecta a fibra, configura o Wi-Fi e testa o sinal para deixar tudo pronto.</p>
                 </div>
               </div>
             </details>

@@ -261,6 +261,7 @@ function createRenderer(checker) {
   }
 
   start.reset = () => stop(true);
+  start.pause = () => stop();
 
   // Restore the CSS image if the viewport or form size changes while at rest.
   const resize = new ResizeObserver(() => {
@@ -304,9 +305,20 @@ document.addEventListener("hb:coverage-confirming", event => {
   });
 });
 
+// The globe only turns while the coverage section is on screen (or about to be),
+// so it costs nothing while the visitor is reading the top of the page.
 function initializeAmbientRotation() {
   document.querySelectorAll("[data-js-coverage]").forEach(checker => {
-    checker.dispatchEvent(new CustomEvent("hb:coverage-editing", { bubbles: true }));
+    const startAmbient = () => checker.dispatchEvent(new CustomEvent("hb:coverage-editing", { bubbles: true }));
+    if (!("IntersectionObserver" in window)) {
+      startAmbient();
+      return;
+    }
+    new IntersectionObserver(entries => {
+      if (checker.classList.contains("is-globe-rotating")) return;
+      if (entries.some(entry => entry.isIntersecting)) startAmbient();
+      else renderers.get(checker)?.pause?.();
+    }, { rootMargin: "200px 0px" }).observe(checker);
   });
 }
 
