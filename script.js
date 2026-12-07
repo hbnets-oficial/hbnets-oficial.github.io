@@ -4885,6 +4885,16 @@ function performCloseHeaderSearch() {
    }
   });
 
+  // O link "Veja os planos a partir de R$ 64,99" (nos combos) leva aos planos de internet
+  // já mostrando o primeiro, o de R$ 64,99; sem isso o carrossel abriria no segundo cartão.
+  if (!isComboCarousel) {
+   Array.prototype.forEach.call(document.querySelectorAll("[data-js-show-first-plan]"), function (link) {
+    link.addEventListener("click", function () {
+     controller.goTo(0, { source: "link", manual: true, behavior: "auto" });
+    });
+   });
+  }
+
   planGrid.addEventListener("scroll", function () {
    if (Date.now() < programmaticScrollUntil) return;
    if (nativeScrollTimer !== null) window.clearTimeout(nativeScrollTimer);
