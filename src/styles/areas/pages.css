@@ -1,1 +1,242 @@
 /* Estilos das páginas internas (TV e streaming, central de ajuda, institucionais, 404). */
+
+/* ===== TV e streaming: página principal ===== */
+
+/* Explicação curta dos combos, logo depois do topo. */
+.streaming-guide {
+  padding: 72px 0;
+  color: #010101;
+  background: #f6f5f8;
+}
+
+.streaming-guide__shell {
+  width: min(1180px, calc(100% - 48px));
+  margin-inline: auto;
+}
+
+.streaming-guide__intro {
+  max-width: 760px;
+  margin-bottom: 36px;
+}
+
+.streaming-guide__intro h2 {
+  margin: 0 0 18px;
+  color: #010101;
+  font-size: clamp(30px, 3.1vw, 44px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.12;
+}
+
+.streaming-guide__intro p {
+  margin: 0 0 18px;
+  color: #4a4453;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.streaming-guide__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.streaming-guide__item {
+  padding-top: 24px;
+  border-top: 2px solid #6a00b8;
+}
+
+.streaming-guide__item h3 {
+  margin: 0 0 12px;
+  color: #010101;
+  font-size: 22px;
+  line-height: 1.25;
+}
+
+.streaming-guide__item p {
+  margin: 0;
+  color: #4a4453;
+  font-size: 17px;
+  line-height: 1.65;
+}
+
+.streaming-guide__item p + p {
+  margin-top: 14px;
+}
+
+.streaming-guide__item .streaming-guide__rule {
+  color: #010101;
+  font-weight: 700;
+}
+
+.streaming-guide__help {
+  margin: 36px 0 0;
+  color: #4a4453;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.streaming-guide a {
+  color: #6a00b8;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transition: none;
+}
+
+.streaming-guide a:hover {
+  color: #a400c3;
+}
+
+.streaming-guide a:focus-visible {
+  border-radius: 4px;
+}
+
+/* Faixa de velocidades e link para a página de cada serviço, dentro dos cards escuros. */
+.streaming-overview-page .streaming-combo p.streaming-combo__speeds {
+  margin-top: -8px;
+  margin-bottom: 24px;
+  color: #e9e5ef;
+  font-size: 16px;
+}
+
+.streaming-combo__speeds a,
+.streaming-combo__more {
+  color: #c4f20a;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transition: none;
+}
+
+.streaming-combo__more {
+  display: table;
+  margin: 20px auto 0;
+  font-size: 17px;
+}
+
+.streaming-combo__speeds a:hover,
+.streaming-combo__more:hover {
+  color: #ffffff;
+}
+
+.streaming-combo__speeds a:focus-visible,
+.streaming-combo__more:focus-visible {
+  border-radius: 4px;
+}
+
+/* O anel de foco do site é azul; nas áreas escuras ele fica branco para continuar visível. */
+.streaming-overview-page .streaming-overview-hero,
+.streaming-overview-page .streaming-combo,
+.streaming-overview-page .streaming-film-carousel {
+  --hb-focus-ring: #ffffff;
+}
+
+@media (min-width: 768px) {
+  .streaming-overview-page .streaming-combo--brand .streaming-combo__more {
+    margin-inline: 0;
+  }
+}
+
+/* Carrosséis de destaques: pausam sob o mouse e, sem animação, podem ser rolados pelo teclado. */
+.streaming-page .streaming-film-carousel__items:hover .streaming-film-carousel__track {
+  animation-play-state: paused;
+}
+
+/* Sem a preferência por menos movimento, a faixa não é uma área de rolagem: ela só anda como marquee.
+   Com menos movimento, ela rola de lado e recebe foco pelo teclado (streaming-film-marquee.mjs). */
+@media (prefers-reduced-motion: no-preference) {
+  .streaming-film-carousel__items {
+    overflow: hidden;
+  }
+}
+
+/* ===== TV e streaming: páginas de cada serviço ===== */
+
+.platform-page .platform-facts__link {
+  display: inline-block;
+  margin-top: 14px;
+  color: #6a00b8;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transition: none;
+}
+
+.platform-page .platform-facts__link:hover {
+  color: #a400c3;
+}
+
+.platform-page .platform-showcase a:focus-visible {
+  border-radius: 4px;
+}
+
+.platform-page .platform-hero,
+.platform-page .platform-final__panel {
+  --hb-focus-ring: #ffffff;
+}
+
+.platform-page .platform-facts__note {
+  max-width: 70ch;
+  margin: 32px 0 0;
+  color: #4a4453;
+  font-size: 17px;
+  line-height: 1.65;
+}
+
+.platform-page .platform-final__panel p.platform-offer__speeds {
+  margin: 0 0 24px;
+  color: #e9e5ef;
+  font-size: 16px;
+}
+
+.platform-offer__speeds a {
+  color: #c4f20a;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transition: none;
+}
+
+.platform-offer__speeds a:hover {
+  color: #ffffff;
+}
+
+@media (max-width: 767px) {
+  .streaming-guide {
+    padding: 48px 0;
+  }
+
+  .streaming-guide__shell {
+    width: calc(100% - 40px);
+  }
+
+  .streaming-guide__intro {
+    margin-bottom: 28px;
+  }
+
+  .streaming-guide__intro p {
+    font-size: 17px;
+  }
+
+  .streaming-guide__list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .streaming-guide__item h3 {
+    font-size: 21px;
+  }
+}
+
+/* ===== Foco nos vídeos dos tutoriais ===== */
+
+/* O vídeo não recebe o anel global: o anel vai na moldura em volta dele. */
+.app-guide__player:has(video:focus-visible) {
+  outline: 3px solid var(--hb-focus-ring);
+  outline-offset: 3px;
+}

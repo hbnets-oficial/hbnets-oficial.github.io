@@ -9,7 +9,8 @@ for (const carousel of carousels) {
   const originalGroup = document.createElement('div');
   originalGroup.className = 'streaming-film-carousel__group';
   originalGroup.setAttribute('role', 'list');
-  originalGroup.setAttribute('aria-label', carousel.getAttribute('aria-label') || 'Filmes em destaque');
+  const label = carousel.getAttribute('aria-label') || 'Filmes em destaque';
+  originalGroup.setAttribute('aria-label', label);
   originalGroup.append(...cards);
   const repeatedGroup = document.createElement('div');
   repeatedGroup.className = 'streaming-film-carousel__group';
@@ -17,6 +18,24 @@ for (const carousel of carousels) {
   repeatedGroup.inert = true;
   track.append(originalGroup, repeatedGroup);
   carousel.replaceChildren(track);
+  // The list role now lives on the group; the outer box is only the moving window.
+  carousel.removeAttribute('role');
+  carousel.removeAttribute('aria-label');
+  // With reduced motion the artwork scrolls sideways instead of moving: keyboard users need to reach it.
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const syncScrollAccess = () => {
+    if (reducedMotion.matches) {
+      carousel.tabIndex = 0;
+      carousel.setAttribute('role', 'region');
+      carousel.setAttribute('aria-label', label);
+    } else {
+      carousel.removeAttribute('tabindex');
+      carousel.removeAttribute('role');
+      carousel.removeAttribute('aria-label');
+    }
+  };
+  syncScrollAccess();
+  reducedMotion.addEventListener?.('change', syncScrollAccess);
 
   const duplicate = (card) => {
     const copy = card.cloneNode(true);
