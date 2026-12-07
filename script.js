@@ -2084,6 +2084,7 @@ function performCloseHeaderSearch() {
   searchButton.setAttribute("aria-expanded", "false");
   searchButton.setAttribute("aria-label", "Abrir busca");
   setMobileSearchTriggerState(false);
+  syncSearchClearButton();
 
   var closeDelay = reducedMotionMedia.matches ? 0 : 160;
   headerSearchCloseTimer = window.setTimeout(function () {
@@ -2131,7 +2132,15 @@ function performCloseHeaderSearch() {
   }
   searchClearButton.classList.toggle("is-visible", canClearSearch);
  searchClearButton.disabled = !canClearSearch;
+  // Fechada, a busca fica invisível: o campo e o "Fechar busca" saem da ordem do teclado
+  // (o botão "Abrir busca" continua lá para abri-la).
+  var searchIsOpen = root.classList.contains("header-search-open") && !root.classList.contains("header-search-closing");
+  searchInput.tabIndex = searchIsOpen ? 0 : -1;
+  if (searchCloseButton) {
+   searchCloseButton.tabIndex = searchIsOpen ? 0 : -1;
+  }
  }
+ syncSearchClearButton();
 
  function submitHeaderSearch() {
   if (!root.classList.contains("header-search-open")) {
@@ -3832,7 +3841,25 @@ function performCloseHeaderSearch() {
   });
 
   floatingWhatsapp.href = "https://api.whatsapp.com/send/?" + params.toString();
-  floatingWhatsapp.setAttribute("aria-label", "Chamar HBnets no WhatsApp");
+
+  // No celular o botão abre a janela de contato; no computador abre o WhatsApp em outra aba.
+  // O que o leitor de tela anuncia acompanha o que o toque ou clique vai fazer.
+  var syncFloatingWhatsapp = function () {
+   if (isMobileContactDevice()) {
+    floatingWhatsapp.setAttribute("aria-label", "Chamar HBnets no WhatsApp");
+    floatingWhatsapp.setAttribute("aria-haspopup", "dialog");
+    floatingWhatsapp.setAttribute("aria-controls", "contact-modal");
+    if (!floatingWhatsapp.hasAttribute("aria-expanded")) floatingWhatsapp.setAttribute("aria-expanded", "false");
+   } else {
+    floatingWhatsapp.setAttribute("aria-label", "Chamar HBnets no WhatsApp (abre em nova aba)");
+    floatingWhatsapp.removeAttribute("aria-haspopup");
+    floatingWhatsapp.removeAttribute("aria-controls");
+    floatingWhatsapp.removeAttribute("aria-expanded");
+   }
+  };
+  syncFloatingWhatsapp();
+  var floatingWhatsappQuery = window.matchMedia("(max-width: 767px)");
+  if (floatingWhatsappQuery.addEventListener) floatingWhatsappQuery.addEventListener("change", syncFloatingWhatsapp);
  }
 
  function fallbackCopyText(value) {
