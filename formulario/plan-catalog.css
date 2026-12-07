@@ -14,7 +14,8 @@
 .form-plan-catalog .is-form-selected .form-plan-catalog__selected { visibility: visible; }
 .form-plan-catalog__selection-outline { position: absolute; inset: 0; border-radius: inherit; box-sizing: border-box; border: 3px solid var(--plan-button-color); opacity: 0; pointer-events: none; transition: none; }
 .form-plan-catalog .is-form-selected .form-plan-catalog__selection-outline { opacity: 1; }
-.form-plan-catalog [data-form-plan-card]:focus-visible { outline: 2px solid var(--plan-button-color); outline-offset: 6px; }
+.form-plan-catalog [data-form-plan-card]:has(.hb-plan__header:focus-visible) { outline: 2px solid var(--plan-button-color); outline-offset: 6px; }
+.form-plan-catalog [data-form-plan-card] .hb-plan__header[role="radio"]:focus { outline: none; }
 .form-plan-catalog__benefits-shell { margin: 0 0 40px; }
 .form-plan-catalog__benefits-shell .hb-plan-tier__benefits { margin: 12px auto 0; width: 100%; }
 @media (max-width: 767px) {
@@ -468,14 +469,7 @@
 @media (prefers-reduced-motion: reduce) { .form-page__address-lookup-status[data-state="loading"]::before { animation: none; } }
 
 .form-page .form-page__address-input:disabled { opacity: .48; background: #f1f0f4; color: #767280; cursor: not-allowed; }
-.form-page__rooms-picker { position: relative; min-width: 0; height: 86px; border: 1px solid #e3d8ef; border-radius: 14px; background: #faf7fd; overflow: hidden; }
-.form-page__rooms-marker { position: absolute; top: 10px; bottom: 10px; left: 50%; width: 56px; transform: translateX(-50%); background: #f0e5fa; border: 1px solid #6a00b8; border-radius: 12px; pointer-events: none; }
-.form-page__rooms-reel { position: relative; display: flex; box-sizing: border-box; height: 100%; overflow-x: auto; overflow-y: hidden; padding-inline: calc(50% - 28px); align-items: center; scroll-snap-type: x mandatory; scrollbar-width: none; touch-action: pan-x; overscroll-behavior-x: contain; cursor: grab; user-select: none; }
-.form-page__rooms-reel::-webkit-scrollbar { display: none; }
-.form-page__rooms-reel.is-dragging { cursor: grabbing; scroll-snap-type: none; }
-.form-page__room-number { display: grid; flex: 0 0 56px; width: 56px; height: 64px; place-items: center; scroll-snap-align: center; font-size: 30px; font-weight: 700; color: #6a00b8; transform: scale(var(--room-scale, .49)); opacity: var(--room-opacity, .34); pointer-events: none; }
 
-@layer utilities { .form-page .form-page__rooms-reel:focus-visible { outline: 2px solid #6a00b8 !important; outline-offset: -3px !important; border-radius: 14px; } }
 
 @layer legacy {
  html body.form-page-body .form-page .form-page__contact-phones { min-width: 0; }
@@ -547,11 +541,6 @@
  html body.form-page-body .form-page .form-page__address-fields > .form-page__personal-field--wide { grid-column: 1 / -1 !important; }
  html body.form-page-body .form-page .form-page__address-field--street { grid-column: 1 !important; }
  html body.form-page-body .form-page .form-page__address-field--number { grid-column: 2 !important; }
- html body.form-page-body .form-page .form-page__rooms-picker { height: 100px !important; border: 0 !important; border-radius: 0 !important; background: transparent !important; }
- html body.form-page-body .form-page .form-page__rooms-marker { display: none !important; }
- html body.form-page-body .form-page .form-page__rooms-reel { align-items: flex-start !important; padding-top: 8px !important; }
- html body.form-page-body .form-page .form-page__room-number { transform: none !important; opacity: 1 !important; }
- html body.form-page-body .form-page .form-page__room-label { display: grid; width: 56px; height: 64px; place-items: center; font-size: 36px; opacity: var(--room-opacity, .34); transform: translateY(var(--room-y, 100px)) rotate(var(--room-angle, 0deg)) scale(var(--room-scale, .49)); }
  html body.form-page-body .form-page.is-address-details .form-page__step-content { max-height: calc(var(--form-visual-height, 100svh) - 140px); overflow-y: auto !important; scroll-padding-bottom: 16px; transition: max-height 280ms cubic-bezier(.22, .68, .25, 1); }
  html body.form-page-body .form-page.is-address-details.is-address-continue-visible .form-page__step-content { max-height: calc(var(--form-visual-height, 100svh) - 220px - env(safe-area-inset-bottom)); }
 }
@@ -666,8 +655,8 @@
 .form-page .form-page__gender-native { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; overflow: hidden !important; clip: rect(0, 0, 0, 0) !important; clip-path: inset(50%) !important; white-space: nowrap !important; border: 0 !important; }
 .form-page__gender-picker { --hb-focus-ring: #6a00b8; width: 100%; min-width: 0; overflow: hidden; border: 1px solid #dce4ef; border-radius: 12px; background: #fff; box-shadow: 0 1px 2px rgba(23, 35, 53, 0.06); }
 .form-page__gender-picker.is-open, .form-page__gender-picker:focus-within { border-color: #6a00b8; box-shadow: 0 0 0 3px rgba(106, 0, 184, 0.1); }
-.form-page__gender-picker:has(.form-page__gender-trigger[aria-invalid="true"]) { border-color: #e53935; box-shadow: 0 0 0 2px rgba(229, 57, 53, 0.1); }
-.form-page__gender-trigger { appearance: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 48px; padding: 12px 14px; border: 0; border-radius: 0; background: #fff; color: #98a0ad; font: inherit; font-size: 15px; line-height: 1.4; text-align: left; cursor: pointer; }
+.form-page__gender-picker:has(.form-page__gender-trigger[data-invalid="true"]) { border-color: #e53935; box-shadow: 0 0 0 2px rgba(229, 57, 53, 0.1); }
+.form-page__gender-trigger { appearance: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 48px; padding: 12px 14px; border: 0; border-radius: 0; background: #fff; color: #697383; font: inherit; font-size: 15px; line-height: 1.4; text-align: left; cursor: pointer; }
 .form-page__gender-trigger.has-value { color: #252331; }
 .form-page__gender-trigger svg { width: 20px; height: 20px; flex: 0 0 20px; fill: none; stroke: #6a00b8; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .form-page__gender-trigger:focus-visible { outline: 2px solid #eadcf5; outline-offset: -3px; }
@@ -735,7 +724,6 @@ body.hb-review-open { overflow: hidden; }
 .hb-confirm__content > h2 { margin: 0 0 10px; font-size: 36px; font-weight: 800; line-height: 1.2; letter-spacing: -.035em; }
 .hb-confirm__content > p { margin: 0; color: #697383; font-size: 16px; line-height: 1.5; }
 .hb-confirm__whatsapp { display: flex; justify-content: center; max-width: 420px; padding: 16px 20px; margin: 26px auto 12px; border-radius: 14px; background: #438c12; color: #fff; font-size: 17px; font-weight: 600; text-decoration: none; }
-.hb-confirm__content > .hb-confirm__hint { color: #438c12; font-size: 14px; }
 .hb-confirm__social { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 32px 0; }
 .hb-confirm__social > p { width: 100%; margin: 0 0 2px; color: #697383; font-size: 14px; }
 .hb-confirm__social a { padding: 10px 16px; border: 1px solid #e3e3ec; border-radius: 10px; color: #6a00b8; text-decoration: none; font-size: 14px; }
@@ -833,10 +821,6 @@ body.hb-review-open { overflow: hidden; }
  }
 }
 
-.hb-confirm__review-back { display: block; min-height: 44px; margin: 16px auto; padding: 10px 18px; border: 1px solid #d9c6e8; border-radius: 12px; background: #f5effa; color: #6a00b8; font: inherit; font-weight: 600; cursor: pointer; touch-action: manipulation; }
-.hb-confirm__review-back:focus-visible { outline: 2px solid #6a00b8; outline-offset: 3px; }
-.hb-confirm__review-back:disabled { cursor: default; }
-@media (hover: hover) and (pointer: fine) { .hb-confirm__review-back:hover { background: #ebe2f2; } }
 
 .form-plan-summary--card > h3 { margin: 0 0 8px; font-size: 16px; text-align: center; color: var(--summary-color); }
 .form-plan-summary--card .form-plan-summary__header { position: relative; justify-content: center; overflow: hidden; }
@@ -876,7 +860,6 @@ html body.form-page-body .form-page .form-plan-catalog [data-form-plan-card]:has
 .hb-confirm__content > h2 { color: #0f172a; font-size: 40px; font-weight: 700; letter-spacing: 0; }
 .hb-confirm__whatsapp { align-items: center; gap: 12px; width: fit-content; max-width: 100%; min-height: 56px; box-sizing: border-box; padding: 16px 32px; margin: 32px auto 16px; background: #22c55e; border-radius: 16px; font-size: 18px; }
 .hb-confirm__whatsapp svg { width: 24px; height: 24px; stroke: currentColor; stroke-width: 1.8; }
-.hb-confirm__content > .hb-confirm__hint { color: #079b39; font-weight: 600; }
 .hb-confirm__social { display: grid; grid-template-columns: minmax(0, 1fr); justify-content: stretch; gap: 12px; margin: 64px 0 32px; padding-top: 32px; border-top: 1px dashed #dce5ef; }
 .hb-confirm__social > p { margin-bottom: 22px; color: #64748b; font-size: 13px; letter-spacing: .5px; font-weight: 600; }
 .hb-confirm__social a { display: flex; align-items: center; justify-content: center; gap: 9px; min-height: 48px; box-sizing: border-box; padding: 12px 16px; border: 0; border-radius: 12px; color: #fff; font-weight: 600; }
@@ -892,9 +875,9 @@ html body.form-page-body .form-page .form-plan-catalog [data-form-plan-card]:has
 .hb-confirm__receipt time { padding: 3px 8px; border: 1px solid #dfe7f0; border-radius: 6px; background: #fff; color: #94a3b8; font-size: 12px; }
 .hb-confirm__receipt [data-receipt-groups] { padding: 26px 32px; }
 .hb-confirm__receipt-section + .hb-confirm__receipt-section { margin-top: 34px; }
-.hb-confirm__receipt-section h4 { margin: 0 0 14px; padding-bottom: 8px; border-bottom: 1px solid #edf1f6; font-size: 12px; font-weight: 600; text-transform: uppercase; color: #30005c; letter-spacing: .5px; }
+.hb-confirm__receipt-section h4 { margin: 0 0 14px; padding-bottom: 8px; border-bottom: 1px solid #edf1f6; font-size: 14px; font-weight: 700; color: #30005c; }
 .hb-confirm__receipt-section dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 32px; margin: 0; }
-.hb-confirm__receipt-section dt { margin-bottom: 4px; color: #94a3b8; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .4px; }
+.hb-confirm__receipt-section dt { margin-bottom: 4px; color: #64748b; font-size: 13px; font-weight: 500; }
 .hb-confirm__receipt-section dd { margin: 0; font-size: 14px; line-height: 1.4; overflow-wrap: anywhere; }
 .hb-confirm__receipt-wide { grid-column: 1 / -1; }
 .hb-confirm__receipt > footer { padding: 14px 20px; border-top: 1px solid #edf1f6; background: #f7f9fb; color: #94a3b8; text-align: center; font-size: 11px; }
@@ -1008,25 +991,6 @@ html body.form-page-body .form-page .form-plan-catalog [data-form-plan-card]:has
   html body.form-page-body .form-page .form-page__step-panel:is(.is-transitioning-out-active,.is-transitioning-in-active) { transition-duration: 0ms !important; }
  }
 }
-.form-rooms { width: min(560px,100%); margin: 0 auto; padding: 28px; border: 1px solid #e5dcec; border-radius: 24px; background: #faf7fd; }
-.form-rooms__counter { display: flex; align-items: center; justify-content: center; gap: 28px; margin-bottom: 28px; }
-.form-rooms__counter > div { display: grid; justify-items: center; min-width: 100px; }
-.form-rooms__counter output { color: #6a00b8; font-size: 64px; font-weight: 800; line-height: 1.1; }
-.form-rooms__counter span { color: #536077; font-size: 16px; }
-.form-rooms__counter button { display:grid;place-items:center;width:52px;height:52px;border:1px solid #d8c5e9;border-radius:50%;background:#fff;color:#6a00b8;touch-action:manipulation;cursor:pointer; }
-.form-rooms__counter svg { width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2; }
-.form-rooms > label { display:block;text-align:center;font-size:16px;color:#3c4353;margin-bottom:16px; }
-.form-rooms input[type="range"] { display:block;width:100%;height:44px;margin:0;appearance:none;-webkit-appearance:none;background:transparent;cursor:grab;touch-action:pan-y; }
-.form-rooms input[type="range"]::-webkit-slider-runnable-track { height:10px;border-radius:10px;background:linear-gradient(to right,#6a00b8 var(--rooms-position,10%),#e4d8ed var(--rooms-position,10%)); }
-.form-rooms input[type="range"]::-webkit-slider-thumb { appearance:none;-webkit-appearance:none;height:32px;width:32px;margin-top:-11px;border:4px solid white;border-radius:50%;background:#6a00b8;box-shadow:0 0 0 1px #6a00b8; }
-.form-rooms input[type="range"]::-moz-range-track { height:10px;border-radius:10px;background:#e4d8ed; }
-.form-rooms input[type="range"]::-moz-range-progress { height:10px;border-radius:10px;background:#6a00b8; }
-.form-rooms input[type="range"]::-moz-range-thumb { height:24px;width:24px;border:4px solid white;border-radius:50%;background:#6a00b8;box-shadow:0 0 0 1px #6a00b8; }
-.form-rooms input[type="range"]:focus-visible { outline:2px solid #6a00b8;outline-offset:4px;border-radius:12px; }
-.form-rooms__ticks { display:flex;justify-content:space-between;padding:0 10px;color:#626b7a;font-size:14px; }
-.form-rooms__manual { display:flex;align-items:center;justify-content:center;gap:16px;margin-top:24px;padding-top:22px;border-top:1px solid #e5dcec; }
-.form-rooms__manual label { color:#536077;font-size:14px; }
-.form-rooms__manual input { width:100px;text-align:center; }
 .form-plan-summary--internet .form-plan-summary__features { justify-content:center;padding:18px 22px;margin:0; }
 .form-plan-summary--internet dl { display:none; }
 /* Review: stable navigation, readable sections and clear edit controls. */
@@ -1051,8 +1015,7 @@ html body.form-page-body .form-page .form-plan-catalog [data-form-plan-card]:has
 .hb-review__group--plan .form-plan-summary__price strong { font-size:26px; }
 .hb-review__due { width:100%;justify-content:space-between;min-height:44px; }
 .hb-review__send { position:relative;overflow:hidden; }
-@media(max-width:639px) { .form-rooms { padding:24px 18px; } .hb-review__group { padding:18px; } .hb-review__group > dl > div { grid-template-columns:1fr;gap:4px;padding:12px 0; } }
-@media(prefers-reduced-motion:reduce) { .hb-review__send::after,.hb-review__send > svg { animation:none !important; } }
+@media(max-width:639px) { .hb-review__group { padding:18px; } .hb-review__group > dl > div { grid-template-columns:1fr;gap:4px;padding:12px 0; } }
 
 /* Navigation stays attached to the viewport in every form step. */
 @layer legacy {
@@ -1062,32 +1025,13 @@ html body.form-page-body .form-page .form-plan-catalog [data-form-plan-card]:has
  html body.form-page-body .form-page .form-page__question-shell { padding-top:60px !important; }
 }
 
-/* Simple room slider: native input handles touch and keyboard, visual rail eases motion. */
-.form-page .form-rooms { width:min(560px,100%); padding:0; border:0; border-radius:0; background:transparent; }
-.form-rooms__quantity { display:flex;align-items:baseline;justify-content:center;gap:10px;margin:12px 0 24px; }
-.form-rooms__quantity output { font-size:48px;font-weight:700;color:#6a00b8;line-height:1.2; }
-.form-rooms__quantity span { font-size:18px;color:#536077; }
-.form-rooms__slider { position:relative;height:56px;--rooms-position:10.345%; }
-.form-rooms__track { position:absolute;top:25px;left:16px;right:16px;height:6px;border-radius:6px;background:#e4d8ed;overflow:hidden;pointer-events:none; }
-.form-rooms__track span { display:block;width:var(--rooms-position);height:100%;background:#6a00b8;transition:width 90ms linear; }
-.form-rooms__thumb { position:absolute;top:14px;left:calc(16px + (100% - 32px) * var(--rooms-fraction,.10345));width:28px;height:28px;border-radius:50%;background:#6a00b8;transform:translateX(-50%);transition:left 90ms linear;pointer-events:none; }
-.form-page .form-rooms input[type="range"] { position:relative;z-index:1;height:56px;touch-action:pan-y;background:transparent; }
-.form-page .form-rooms input[type="range"]::-webkit-slider-runnable-track { height:6px;background:transparent; }
-.form-page .form-rooms input[type="range"]::-webkit-slider-thumb { height:32px;width:32px;margin-top:-13px;border:0;background:transparent;box-shadow:none; }
-.form-page .form-rooms input[type="range"]::-moz-range-track, .form-page .form-rooms input[type="range"]::-moz-range-progress { height:6px;background:transparent; }
-.form-page .form-rooms input[type="range"]::-moz-range-thumb { width:30px;height:30px;border:0;background:transparent;box-shadow:none; }
 .form-page__gender-trigger, .form-page__gender-choice { touch-action:manipulation;min-height:48px; }
-@media(prefers-reduced-motion:reduce) { .form-rooms__track span,.form-rooms__thumb { transition:none; } }
 
 /* Center the rooms icon on the title independently of the supporting paragraph. */
 .form-page .form-page__step-panel--rooms .form-page__question-heading { display:grid;grid-template-columns:26px minmax(0,1fr);column-gap:12px;row-gap:12px;align-items:center; }
 .form-page .form-page__step-panel--rooms .form-page__question-icon { grid-column:1;grid-row:1;align-self:center;margin:0;transform:none; }
 .form-page .form-page__step-panel--rooms h2 { grid-column:2;grid-row:1;margin:0;font-size:clamp(26px,3vw,36px);line-height:1.16; }
 .form-page .form-page__step-panel--rooms .form-page__question-heading > p { grid-column:2;grid-row:2;margin:0; }
-.form-rooms__quantity { flex-direction:column;align-items:center;gap:0; }
-.form-rooms__quantity output { font-size:72px;line-height:1.05; }
-.form-rooms__quantity span { font-size:18px; }
-.form-rooms__slider.is-dragging .form-rooms__track span, .form-rooms__slider.is-dragging .form-rooms__thumb { transition:none; }
 
 @media(min-width:640px) {
  .form-page .form-page__step-panel--rooms .form-page__question-heading { width:100%;grid-template-columns:26px auto;justify-content:center; }
@@ -1126,9 +1070,6 @@ html body.form-page-body .form-page .form-plan-catalog [data-form-plan-card]:has
  html body.form-page-body .form-page .form-page__step-panel:is(.is-transitioning-out,.is-transitioning-in):not([data-form-step-panel="plan"]):not([data-form-step-panel="rooms"]):not([data-form-step-panel$="-transition"]) { display:block !important; }
 }
 
-@layer legacy {
-  .form-page.is-address-transition-progress-running .form-page__transition-progress--address .form-page__transition-progress-fill { animation-duration: 4s; }
-}
 
 .hb-review__password { display:flex;align-items:center;justify-content:space-between;gap:12px; }
 .hb-review__password > span { min-width:0;overflow-wrap:anywhere; }
@@ -1142,7 +1083,6 @@ html body.form-page-body .form-page .form-plan-catalog [data-form-plan-card]:has
 .hb-review__send[aria-busy="true"] > span:first-child { display:inline; }
 .hb-review__retry { display:block;min-height:48px;padding:12px 20px;border:0;border-radius:12px;background:#6a00b8;color:white;font:inherit;cursor:pointer;margin:8px auto; }
 .hb-confirm__receipt .hb-review__password-toggle { display:inline-grid;vertical-align:middle;margin-left:12px; }
-[data-save-interactive] { display:block;margin:16px 20px;min-height:44px;border:1px solid #d9c6e8;border-radius:10px;background:#f5effa;color:#6a00b8;font:inherit;padding:10px 14px;cursor:pointer; }
 
 .hb-review [hidden] { display:none !important; }
 
@@ -1260,3 +1200,96 @@ html body.form-page-body .form-page .form-plan-catalog [data-form-plan-card]:has
  html body.form-page-body .form-page .form-plan-catalog .hb-plans--combos [data-form-plan-card] .hb-plan__combo-part--premier img.hb-plan__brand-image--streaming-watch { width: 92% !important; margin-top: -6px !important; }
  @media(prefers-reduced-motion:reduce) { html body.form-page-body .form-page .form-page__stage { transition: none !important; } }
 }
+/* Text only for screen readers. */
+.form-page__sr-only { position: absolute !important; width: 1px !important; height: 1px !important; margin: -1px !important; padding: 0 !important; overflow: hidden !important; clip: rect(0 0 0 0) !important; clip-path: inset(50%) !important; white-space: nowrap !important; border: 0 !important; }
+
+/* Field robots fill and people never see. */
+.form-page .form-page__hp { position: absolute !important; left: -10000px !important; top: auto !important; width: 1px !important; height: 1px !important; overflow: hidden !important; }
+
+/* Intro: privacy note under the start button and no empty gap above it on phones. */
+.form-page .form-page__start-slot { flex-direction: column; align-items: center; gap: 14px; height: auto; min-height: 0; }
+.form-page__privacy-note { max-width: 560px; margin: 0; color: #536077; font-size: 14px; line-height: 1.5; text-align: center; }
+.form-page__privacy-note a, .hb-review__privacy a { color: #4f02a0; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+@media (max-width: 767px) { .form-page .form-page__start-slot { margin-top: 24px; } }
+
+/* Transition screens: drawn icons instead of emoji. */
+.form-page .form-page__interlude-icon { display: inline-grid; place-items: center; width: 1em; height: 1em; border-radius: 50%; background: linear-gradient(135deg, #6a00b8, #e400d0); color: #fff; vertical-align: middle; }
+.form-page .form-page__interlude-icon svg { width: 50%; height: 50%; }
+.form-page .form-page__interlude-icon svg[fill="none"] { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.form-page .form-page__wifi-transition-icon .form-page__interlude-icon svg { fill: currentColor; stroke: none; }
+
+/* Optional fields and friendly errors. */
+.form-page .form-page__personal-label > .form-page__optional, .form-page .form-page__optional { color: #697383; font-weight: 400; }
+.form-page .form-page__validation-error, .form-page .form-page__cpf-error, .form-page .form-page__personal-error { margin: 6px 0 0; color: #c62828; font-size: 14px; font-weight: 500; line-height: 1.45; }
+.form-page .form-page__step-error { box-sizing: border-box; width: fit-content; max-width: calc(100% - 40px); margin: 12px auto 0; padding: 10px 16px; border-radius: 12px; background: #fdecec; text-align: center; }
+.form-page .form-page__step-error:focus { outline: none; }
+@layer legacy {
+ html body.form-page-body .form-page :is(.form-page__wifi-input, .form-page__personal-input, .form-page__personal-select, .form-page__address-input, .form-page__contact-input)[aria-invalid="true"]:focus { border-color: #c62828 !important; box-shadow: 0 0 0 3px rgba(198, 40, 40, .16) !important; }
+}
+
+/* Address: on phones the street and the house number get their own lines. */
+@media (max-width: 520px) {
+ @layer legacy {
+  html body.form-page-body .form-page .form-page__address-fields { grid-template-columns: minmax(0, 1fr); }
+  html body.form-page-body .form-page .form-page__address-field--street, html body.form-page-body .form-page .form-page__address-field--number { grid-column: 1 / -1 !important; }
+ }
+}
+
+/* Rooms: minus and plus buttons, the number in the middle and quick choices. */
+.form-page .form-rooms__hint { color: #536077; font-size: 16px; line-height: 1.45; }
+.form-page .form-rooms { display: grid; justify-items: center; gap: 20px; width: min(560px, 100%); margin: 0 auto; padding: 0; border: 0; background: transparent; }
+.form-rooms__stepper { display: grid; grid-template-columns: 60px minmax(120px, 1fr) 60px; align-items: center; gap: 16px; width: min(340px, 100%); }
+.form-rooms__step { display: grid; place-items: center; width: 60px; height: 60px; padding: 0; border: 2px solid #d8c5e9; border-radius: 50%; background: #fff; color: #6a00b8; cursor: pointer; touch-action: manipulation; }
+.form-rooms__step svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+.form-rooms__step:disabled { border-color: #e6e3ea; color: #b9b4c2; cursor: default; }
+.form-rooms__step:not(:disabled):active { background: #f3eafb; }
+.form-rooms__value { display: grid; justify-items: center; align-content: center; min-height: 104px; border-radius: 16px; color: #25212f; }
+.form-rooms__value strong { color: #6a00b8; font-size: 64px; font-weight: 800; line-height: 1; }
+.form-rooms__value span { color: #536077; font-size: 17px; line-height: 1.4; }
+.form-rooms__value.is-empty span { color: #6a00b8; font-size: 20px; font-weight: 600; }
+.form-rooms__value:focus { outline: none; }
+.form-rooms__value:focus-visible { outline: 2px solid #6a00b8; outline-offset: 4px; }
+.form-rooms__value[aria-invalid="true"] { box-shadow: inset 0 0 0 2px #e53935; }
+.form-rooms__chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.form-rooms__chip { min-width: 48px; height: 52px; padding: 0 12px; border: 1px solid #d8e1ec; border-radius: 14px; background: #fff; color: #25212f; font: inherit; font-size: 18px; font-weight: 600; cursor: pointer; touch-action: manipulation; }
+.form-rooms__chip[aria-pressed="true"] { border-color: #6a00b8; background: #6a00b8; color: #fff; }
+.form-rooms .form-page__validation-error { margin: 0; text-align: center; }
+@media (hover: hover) and (pointer: fine) {
+ .form-rooms__step:not(:disabled):hover, .form-rooms__chip:not([aria-pressed="true"]):hover { background: #f6f0fb; }
+}
+
+/* Device loan card: short summary first, details in smaller text. */
+.form-page .form-page__contract-copy > span, .form-page .form-page__contract-copy > strong { display: block; color: inherit; }
+.form-page .form-page__contract-title { margin-bottom: 4px; color: #25212f; font-size: 16px; font-weight: 700; }
+.form-page .form-page__contract-summary { color: #25212f; font-size: 15px; }
+.form-page .form-page__contract-detail { margin-top: 8px; color: #536077; font-size: 13px; }
+.form-page .form-page__contract-accept { margin-top: 12px; color: #4f02a0; font-size: 15px; font-weight: 700; }
+
+/* Review: privacy note, robot check and the WhatsApp fallback. */
+.hb-review__privacy { max-width: 900px; margin: 20px auto 0; color: #536077; font-size: 14px; line-height: 1.5; }
+.hb-review__captcha { display: grid; justify-items: start; gap: 8px; margin-top: 20px; padding: 16px 20px; border: 1px solid #e3e3ec; border-radius: 18px; }
+.hb-review__captcha > p { margin: 0; color: #25212f; font-size: 16px; font-weight: 600; }
+.hb-review__captcha-widget { min-height: 65px; }
+.hb-review__captcha-error { color: #c62828 !important; font-size: 14px !important; font-weight: 500 !important; }
+.hb-review__fallback { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; margin: 0 auto 10px; padding: 10px 16px; border: 2px solid #438c12; border-radius: 12px; background: #fff; color: #2f6a0b; font-size: 16px; font-weight: 600; text-decoration: none; }
+.hb-review__fallback svg { width: 22px; height: 22px; flex: 0 0 22px; color: #438c12; }
+.hb-review__fallback:focus-visible { outline: 2px solid #6a00b8; outline-offset: 3px; }
+.hb-review__error { text-align: center; }
+.hb-review__due > span:first-child { flex: 1; text-align: left; }
+@media (hover: hover) and (pointer: fine) { .hb-review__fallback:hover { background: #f2f9ec; } }
+
+/* Confirmation: one clear WhatsApp button. */
+.hb-confirm__whatsapp { position: relative; }
+.hb-confirm__whatsapp > span:not(.form-page__sr-only) { text-align: center; }
+.hb-confirm__social a { position: relative; }
+
+/* Readable contrast: white text sits on the darker palette green and blue. */
+.hb-review__send, .hb-review__send:disabled, .hb-confirm-fill { background: #438c12; }
+.hb-review__send { font-size: 19px !important; font-weight: 700 !important; }
+.hb-confirm__whatsapp { background: #438c12; font-size: 19px; font-weight: 700; }
+.hb-confirm__check { color: #438c12; }
+.hb-confirm__facebook { background: #0168ee; }
+@media (hover: hover) and (pointer: fine) { .hb-confirm__whatsapp:hover { background: #36720e; } }
+.form-plan-summary.form-plan-summary--card h3, .form-plan-summary.form-plan-summary--card .form-plan-summary__price strong { color: color-mix(in srgb, var(--summary-color) 70%, #010101); }
+/* Speed headings became h3 in the form; keep the size they had as h4. */
+.form-page .form-plan-catalog h3.hb-plan__speed { font-size: 1em; }

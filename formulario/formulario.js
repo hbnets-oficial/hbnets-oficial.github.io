@@ -4,6 +4,11 @@
     return;
   }
 
+  // O Apps Script publicado hoje recusa senha de Wi-Fi sem letra maiúscula e minúscula.
+  // Depois de publicar a versão nova do script (que pede só 8 caracteres, 1 letra e 1 número),
+  // troque para false: o site passa a pedir apenas letra e número.
+  var WIFI_SENHA_MAIUSCULA_OBRIGATORIA = true;
+
   var stage = page.querySelector("[data-form-stage]");
   var intro = page.querySelector("[data-form-intro]");
   var startButton = page.querySelector("[data-form-start]");
@@ -15,22 +20,21 @@
   var wifiTitle = page.querySelector("#form-wifi-title");
   var personalTitle = page.querySelector("#form-personal-title");
   var addressTitle = page.querySelector("#form-address-title");
+  var roomsTitle = page.querySelector("#form-rooms-title");
   var contactTitle = page.querySelector("#form-contact-title");
   var additionalTitle = page.querySelector("#form-additional-title");
   var isEditingReview = false;
   var transition = page.querySelector("[data-form-transition]");
-  var wifiTransition = page.querySelector("[data-form-wifi-transition]");
   var wifiTransitionPanel = page.querySelector('[data-form-step-panel="wifi-transition"]');
-  var personalTransition = page.querySelector("[data-form-personal-transition]");
   var personalTransitionPanel = page.querySelector('[data-form-step-panel="personal-transition"]');
   var addressTransitionPanel = page.querySelector('[data-form-step-panel="address-transition"]');
-  var addressTransition = page.querySelector("[data-form-address-transition]");
   var roomsPanel = page.querySelector('[data-form-step-panel="rooms"]');
-  var roomsRange = page.querySelector("[data-form-rooms-range]");
+  var roomsValue = page.querySelector("[data-form-rooms-value]");
   var roomsCount = page.querySelector("[data-form-rooms-count]");
+  var roomsUnit = page.querySelector("[data-form-rooms-unit]");
+  var roomsChips = Array.prototype.slice.call(page.querySelectorAll("[data-form-rooms-chip]"));
   var addressPanel = page.querySelector('[data-form-step-panel="address"]');
   var contactTransitionPanel = page.querySelector('[data-form-step-panel="contact-transition"]');
-  var contactTransition = page.querySelector("[data-form-contact-transition]");
   var contactPanel = page.querySelector('[data-form-step-panel="contact"]');
   var additionalTransitionPanel = page.querySelector('[data-form-step-panel="additional-transition"]');
   var additionalPanel = page.querySelector('[data-form-step-panel="additional"]');
@@ -56,30 +60,10 @@
     progress.transitionPanel = progress.closest("[data-form-step-panel]");
     page.appendChild(progress);
   });
-  var recommendationCard = page.querySelector("[data-form-recommendation]");
-  var recommendationHeading = page.querySelector(".form-page__recommendation-heading");
-  var recommendationHeadingBeams = page.querySelector("[data-form-recommendation-beams]");
-  var recommendationCopy = page.querySelector("[data-form-recommendation-copy]");
-  var recommendationImpact = page.querySelector("[data-form-recommendation-impact]");
-  var recommendationDetail = page.querySelector("[data-form-recommendation-detail]");
-  var recommendationCards = page.querySelector("[data-form-recommendation-cards]");
-  var recommendationSpeedDetail = page.querySelector("[data-form-recommendation-speed-detail]");
-  var recommendationThirdTitle = page.querySelector("[data-form-recommendation-third-title]");
-  var recommendationThirdDetail = page.querySelector("[data-form-recommendation-third-detail]");
-  var recommendationThirdCard = recommendationCards && recommendationCards.querySelector(".form-page__recommendation-benefit-card--use");
-  var recommendationThirdIcon = page.querySelector("[data-form-recommendation-third-icon]");
-  var recommendationSpotlight = page.querySelector("[data-form-recommendation-spotlight]");
-  var recommendationSpotlightSpeed = page.querySelector("[data-form-recommendation-spotlight-speed]");
-  var recommendationCloseButton = page.querySelector("[data-form-recommendation-close]");
-  var recommendedChoiceBadge = page.querySelector("[data-form-recommended-choice]");
-  var recommendedChoiceCopy = page.querySelector("[data-form-recommended-choice-copy]");
-  var selectRecommendedButton = page.querySelector("[data-form-select-recommended]");
   var chosenPlanCard = page.querySelector("[data-form-chosen-plan-card]");
-  var deviceButtons = Array.prototype.slice.call(page.querySelectorAll("[data-form-device-option]"));
   var planButtons = Array.prototype.slice.call(page.querySelectorAll("[data-form-plan-option]"));
   var appOptions = Array.prototype.slice.call(page.querySelectorAll("[data-form-app-option]"));
   var dueDateButtons = Array.prototype.slice.call(page.querySelectorAll("[data-form-due-option]"));
-  var deviceValue = page.querySelector("[data-form-device-value]");
   var planValue = page.querySelector("[data-form-plan-value]");
   var dueDateValue = page.querySelector("[data-form-due-value]");
   var wifiSsid = page.querySelector("[data-form-wifi-ssid]");
@@ -91,17 +75,17 @@
   var wifiPasswordStrength = page.querySelector("[data-form-wifi-password-strength]");
   var wifiPasswordStrengthTrack = page.querySelector("#form-wifi-password-strength");
   var wifiPasswordRules = Array.prototype.slice.call(page.querySelectorAll("[data-form-wifi-rule]"));
-  var wifiContinueButton = continueButton;
   var personalPartTwo = false;
   var personalPartAnimating = false;
   var personalFields = page.querySelector("[data-form-personal-fields]");
   var personalName = page.querySelector("[data-form-personal-name]");
+  var personalNameLabel = page.querySelector("[data-form-personal-name-label]");
+  var personalNameHint = page.querySelector("[data-form-personal-name-hint]");
   var personalCpf = page.querySelector("[data-form-personal-cpf]");
   var personalCnpj = page.querySelector("[data-form-personal-cnpj]");
   var personalRg = page.querySelector("[data-form-personal-rg]");
   var personalGender = page.querySelector("[data-form-personal-gender]");
   var personalBirthDate = page.querySelector("[data-form-personal-birth-date]");
-  var personalBirthError = page.querySelector("[data-form-personal-birth-error]");
   var personalIcms = page.querySelector("[data-form-personal-icms]");
   var personalCpfField = page.querySelector("[data-form-personal-cpf-field]");
   var personalCnpjField = page.querySelector("[data-form-personal-cnpj-field]");
@@ -111,63 +95,42 @@
   var personalIcmsField = page.querySelector("[data-form-personal-icms-field]");
   var useCnpjButton = page.querySelector("[data-form-use-cnpj]");
   var useCpfButton = page.querySelector("[data-form-use-cpf]");
-  var personalContinueButton = continueButton;
   var addressCep = page.querySelector("[data-form-address-cep]");
   var addressCepStatus = page.querySelector("[data-form-address-cep-status]");
   var addressNoCep = page.querySelector("[data-form-address-no-cep]");
+  var addressDistrict = page.querySelector("[data-form-address-district]");
+  var addressDistrictField = page.querySelector("[data-form-address-district-field]");
+  var addressCity = page.querySelector("[data-form-address-city]");
+  var addressCityField = page.querySelector("[data-form-address-city-field]");
   var addressStreet = page.querySelector("[data-form-address-street]");
   var addressNumber = page.querySelector("[data-form-address-number]");
   var addressComplement = page.querySelector("[data-form-address-complement]");
-  var addressNoComplement = page.querySelector("[data-form-address-no-complement]");
   var addressReference = page.querySelector("[data-form-address-reference]");
   var addressRooms = page.querySelector("[data-form-address-rooms]");
-  var addressContinueButton = continueButton;
   var contactPhone = page.querySelector("[data-form-contact-phone]");
-  var contactPhoneError = page.querySelector("[data-form-contact-phone-error]");
   var contactEmail = page.querySelector("[data-form-contact-email]");
-  var contactEmailError = page.querySelector("[data-form-contact-email-error]");
-  var contactEmailValidationReady = false;
   var contactEmailValidationTimer = null;
   var contactEmailSuggestions = page.querySelector("[data-form-email-suggestions]");
   var contactPhoneExtraField = page.querySelector("[data-form-contact-phone-extra]");
   var contactPhoneExtra = page.querySelector("[data-form-contact-phone-additional]");
-  var contactPhoneExtraError = page.querySelector("[data-form-contact-phone-additional-error]");
   var contactAddPhoneButton = page.querySelector("[data-form-contact-add-phone]");
   var contactRemovePhoneButton = page.querySelector("[data-form-contact-remove-phone]");
-  var contactContinueButton = continueButton;
   var sourceOther = page.querySelector("[data-form-source-other]");
   var sourceOtherField = page.querySelector("[data-form-source-other-field]");
   var sourceOtherText = page.querySelector("[data-form-source-other-text]");
   var sourceOptions = Array.prototype.slice.call(page.querySelectorAll(".form-page__source-option"));
+  var sourceGroup = page.querySelector(".form-page__source-options");
   var contractCheckbox = page.querySelector("[data-form-contract-checkbox]");
   var contractCard = page.querySelector("[data-form-contract-card]");
-  var personalNameTouched = false;
-  var personalCpfTouched = false;
-  var personalCnpjTouched = false;
-  var personalBirthTouched = false;
-  var addressCepTouched = false;
-  var addressRoomsTouched = false;
-  var contactPhoneTouched = false;
-  var contactPhoneExtraTouched = false;
   var addressCepLookupKey = "";
   var addressCepLookupRequest = 0;
   var addressCepController = null;
   var addressStreetTypingTimer = null;
-  var addressTransitionTimer = null;
-  var contactTransitionTimer = null;
-  var additionalTransitionTimer = null;
   var wifiViewportBaseHeight = 0;
   var wifiViewportBaseWidth = Math.round(window.innerWidth || 0);
-  var dueContinueButton = continueButton;
-  var activeContinueAction = null;
-  var pendingContinueExit = null;
-  var stationaryContinueTargetAction = null;
-  var planDeselectTimers = new WeakMap();
-  var planContinueTransitionCleanup = null;
-  var planContinueTransitionTimer = null;
   var hasStarted = false;
   var transitionTimer = null;
-  // Tempo que cada tela intermediária ("Vamos configurar sua rede de internet!" etc.) fica visível.
+  // Tempo que cada tela intermediária ("Agora, vamos criar sua rede Wi-Fi!" etc.) fica visível.
   // Casa com a barrinha de progresso dessas telas (3s no CSS) e dá tempo de as letras terminarem
   // de aparecer e de uma pessoa sem pressa ler a frase. Vale também com movimento reduzido:
   // menos animação não significa menos tempo para ler.
@@ -175,35 +138,10 @@
   var stepTransitionTimer = null;
   var stepTransitionFrame = null;
   var activeStepTransition = null;
-  var wifiTransitionTimer = null;
-  var personalTransitionTimer = null;
-  var recommendationDismissed = false;
-  var recommendationCloseTimer = null;
-  var recommendationExitGhost = null;
-  var recommendationUpgradeTimer = null;
-  var activeRecommendationUpgrade = null;
-  var recommendedChoiceRevealTimer = null;
-  var delayRecommendedChoiceReveal = false;
-  var recommendedChoiceAfterStepTransition = false;
-  var recommendedChoiceSpaceReserved = false;
-  var recommendedChoiceSpaceAnimation = null;
-  var recommendationUpgradeInProgress = false;
-  var recommendationUpgradeUsed = false;
-  var recommendedPlans = {
-    "1-3": "150",
-    "4-6": "250",
-    "7-9": "350",
-    "10-plus": "650"
-  };
-  var planOrder = ["50", "150", "250", "350", "650"];
+  var interludeTimer = null;
+  var activeInterlude = null;
+  var currentStepId = "plan";
   var usesPlanCatalog = Boolean(page.querySelector(".form-plan-catalog"));
-  var planDetails = {
-    "50": { speed: "50", name: "Básico", price: 64.99 },
-    "150": { speed: "150", name: "Básico+", price: 84.99 },
-    "250": { speed: "250", name: "Home", price: 104.99 },
-    "350": { speed: "350", name: "Ultra", price: 124.99 },
-    "650": { speed: "650", name: "Máximo", price: 164.99 }
-  };
 
   var selectedCatalogButton = null;
   if (usesPlanCatalog) {
@@ -218,185 +156,21 @@
       var header = card.querySelector(".hb-plan__header");
       button.__formPlanBackground = window.getComputedStyle(header).background;
       button.__formPlanBeams = header.querySelector(".hb-plan__beams").cloneNode(true);
-      var price = card.querySelector(".hb-plan__price strong").textContent.trim();
-      planDetails[button.getAttribute("data-value")] = { speed: button.dataset.planSpeed, name: card.dataset.formPlanName, price: Number(price.replace(".", "").replace(",", ".")) };
     });
   }
 
-  function formatPrice(value) {
-    return new Intl.NumberFormat("pt-BR", {
-      style: "currency",
-      currency: "BRL"
-    }).format(value);
-  }
-
-  function getPlanDetails(value) {
-    return planDetails[value] || null;
-  }
-
-  function isWifi6RouterInclusion(text) {
-    return /^roteador\s+wi-?fi\s*6\b/i.test(String(text || "").trim());
-  }
-
-  function planIncludesWifi6Router(value) {
-    var planButton = planButtons.filter(function (button) {
-      return button.getAttribute("data-value") === value;
-    })[0];
-
-    if (!planButton) {
-      return false;
-    }
-
-    return Array.prototype.some.call(
-      planButton.querySelectorAll(".form-page__plan-inclusion-item"),
-      function (item) {
-        return isWifi6RouterInclusion(item.textContent);
-      }
-    );
-  }
-
-  function getDeviceLabel(value) {
-    return {
-      "1-3": "1 a 3",
-      "4-6": "4 a 6",
-      "7-9": "7 a 9",
-      "10-plus": "10 ou mais"
-    }[value] || "a quantidade escolhida";
-  }
-
-  function getNextPlanValue(value) {
-    var currentIndex = planOrder.indexOf(String(value));
-    return currentIndex >= 0 && currentIndex < planOrder.length - 1
-      ? planOrder[currentIndex + 1]
-      : "";
-  }
-
-  function syncRecommendationButtonArt(targetValue) {
-    if (!selectRecommendedButton) {
-      return;
-    }
-
-    var currentArt = selectRecommendedButton.querySelector(".form-page__recommendation-plan-art");
-    if (!targetValue) {
-      selectRecommendedButton.style.removeProperty("--form-plan-glow");
-      if (currentArt) {
-        currentArt.remove();
-      }
-      return;
-    }
-
-    if (currentArt && currentArt.getAttribute("data-target-value") === targetValue) {
-      return;
-    }
-
-    if (currentArt) {
-      currentArt.remove();
-    }
-
-    var targetButton = planButtons.filter(function (button) {
-      return button.getAttribute("data-value") === targetValue;
-    })[0];
-    var sourceArt = targetButton && targetButton.querySelector(".form-page__plan-art");
-    if (!sourceArt) {
-      return;
-    }
-
-    var planStyle = window.getComputedStyle(targetButton);
-    var planGlow = planStyle.getPropertyValue("--form-plan-glow").trim();
-    if (planGlow) {
-      selectRecommendedButton.style.setProperty("--form-plan-glow", planGlow);
-    }
-    var art = sourceArt.cloneNode(true);
-    art.classList.add(
-      "form-page__recommendation-plan-art",
-      "form-page__plan-option--" + targetValue,
-      "hb-plan--" + targetValue
-    );
-    art.setAttribute("data-target-value", targetValue);
-    art.setAttribute("aria-hidden", "true");
-    for (var styleIndex = 0; styleIndex < planStyle.length; styleIndex += 1) {
-      var propertyName = planStyle[styleIndex];
-      if (propertyName.indexOf("--") === 0) {
-        art.style.setProperty(propertyName, planStyle.getPropertyValue(propertyName));
-      }
-    }
-    var artStyle = window.getComputedStyle(sourceArt);
-    art.style.background = artStyle.background;
-    art.style.boxShadow = artStyle.boxShadow;
-    var ripple = selectRecommendedButton.querySelector(".form-page__recommendation-ripple");
-    selectRecommendedButton.insertBefore(art, ripple || selectRecommendedButton.firstChild);
-  }
-
-  function syncRecommendationHeadingBeams(targetValue) {
-    if (!recommendationHeading || !recommendationHeadingBeams) {
-      return;
-    }
-
-    var themeValues = ["50", "150", "250", "350", "650"];
-    themeValues.forEach(function (value) {
-      recommendationHeading.classList.remove("hb-plan--" + value);
-    });
-
-    if (!targetValue) {
-      recommendationHeadingBeams.replaceChildren();
-      recommendationHeading.style.removeProperty("--plan-banner-start");
-      recommendationHeading.style.removeProperty("--plan-banner-end");
-      return;
-    }
-
-    var targetButton = planButtons.filter(function (button) {
-      return button.getAttribute("data-value") === targetValue;
-    })[0];
-    var targetButtonStyle = targetButton ? window.getComputedStyle(targetButton) : null;
-    var planBannerStart = targetButtonStyle
-      ? targetButtonStyle.getPropertyValue("--plan-banner-start").trim()
-      : "";
-    var planBannerEnd = targetButtonStyle
-      ? targetButtonStyle.getPropertyValue("--plan-banner-end").trim()
-      : "";
-    if (planBannerStart && planBannerEnd) {
-      recommendationHeading.style.setProperty("--plan-banner-start", planBannerStart);
-      recommendationHeading.style.setProperty("--plan-banner-end", planBannerEnd);
-    }
-    var sourceArt = targetButton && targetButton.querySelector(".form-page__plan-art");
-    if (!sourceArt) {
-      recommendationHeadingBeams.replaceChildren();
-      recommendationHeading.style.removeProperty("--plan-banner-start");
-      recommendationHeading.style.removeProperty("--plan-banner-end");
-      return;
-    }
-
-    recommendationHeading.classList.add("hb-plan--" + targetValue);
-    var currentArt = recommendationHeadingBeams.querySelector(".form-page__recommendation-heading-art");
-    if (currentArt && currentArt.getAttribute("data-target-value") === targetValue) {
-      return;
-    }
-
-    var headingArt = sourceArt.cloneNode(true);
-    Array.prototype.forEach.call(
-      headingArt.querySelectorAll(".hb-plan__beams, .hb-plan__beam"),
-      function (beamLayer) {
-        beamLayer.remove();
-      }
-    );
-    headingArt.classList.add(
-      "form-page__recommendation-heading-art",
-      "form-page__plan-option--" + targetValue,
-      "hb-plan--" + targetValue
-    );
-    headingArt.setAttribute("data-target-value", targetValue);
-    headingArt.setAttribute("aria-hidden", "true");
-    for (var styleIndex = 0; styleIndex < targetButtonStyle.length; styleIndex += 1) {
-      var propertyName = targetButtonStyle[styleIndex];
-      if (propertyName.indexOf("--") === 0) {
-        headingArt.style.setProperty(propertyName, targetButtonStyle.getPropertyValue(propertyName));
-      }
-    }
-    var headingArtStyle = window.getComputedStyle(sourceArt);
-    headingArt.style.background = headingArtStyle.background;
-    headingArt.style.boxShadow = headingArtStyle.boxShadow;
-    recommendationHeadingBeams.replaceChildren(headingArt);
-  }
+  // script.js troca o texto dos benefícios por letras animadas e põe o texto num aria-label,
+  // que não vale em <span>. Deixamos o texto num trecho só para leitores de tela.
+  Array.prototype.forEach.call(page.querySelectorAll(".easy-journey__payment-note-copy[aria-label]"), function (note) {
+    if (note.getAttribute("role")) return;
+    var label = note.getAttribute("aria-label");
+    note.removeAttribute("aria-label");
+    if (!label || note.querySelector(".form-page__sr-only")) return;
+    var readable = document.createElement("span");
+    readable.className = "form-page__sr-only";
+    readable.textContent = label;
+    note.appendChild(readable);
+  });
 
   function resetOuterFormScroll() {
     window.scrollTo(0, 0);
@@ -530,7 +304,7 @@
       }
       var chosenApp = appOptions.find(function (option) { return option.checked && !option.disabled; });
       if (card.querySelector(".hb-plan__combo-part--apps") && chosenApp) {
-        addSummaryRow("Streaming", chosenApp.value === "Globoplay" ? "Globoplay: Plano Premium" : chosenApp.value === "Universal+" ? "UNIVERSAL+" : chosenApp.value === "Disney+" ? "Disney+ Premium" : chosenApp.value, [chosenApp.closest(".form-page__app-option").querySelector("img")]);
+        addSummaryRow("Streaming", chosenApp.value === "Globoplay" ? "Globoplay: Plano Premium" : chosenApp.value === "Disney+" ? "Disney+ Premium" : chosenApp.value, [chosenApp.closest(".form-page__app-option").querySelector("img")]);
       }
       var tv = card.querySelector(".hb-plan__combo-part--tv");
       var premiere = card.querySelector(".hb-plan__combo-part--premier");
@@ -550,449 +324,93 @@
       chosenPlanCard.appendChild(summary);
       return;
     }
-    if (!chosenPlanCard) {
-      return;
-    }
-
-    chosenPlanCard.replaceChildren();
-
-    var selectedValue = planValue && planValue.value;
-    var selectedButton = planButtons.filter(function (button) {
-      return button.getAttribute("data-value") === selectedValue;
-    })[0];
-    var details = getPlanDetails(selectedValue);
-
-    if (!selectedButton || !details) {
-      return;
-    }
-
-    var previewButton = selectedButton.cloneNode(true);
-    previewButton.removeAttribute("data-form-plan-option");
-    previewButton.classList.remove("is-rippling");
-    Array.prototype.forEach.call(
-      previewButton.querySelectorAll(".form-page__plan-ripple.is-rippling"),
-      function (ripple) {
-        ripple.remove();
-      }
-    );
-    previewButton.classList.add("is-static");
-    var recommendedPlan = recommendedPlans[deviceValue && deviceValue.value] || "250";
-    var isRecommended = selectedValue === recommendedPlan;
-    previewButton.classList.toggle("is-recommended", isRecommended);
-    var previewBadges = previewButton.querySelector(".form-page__plan-badges");
-    var previewRecommendationBadge = previewButton.querySelector("[data-form-recommendation-badge]");
-    var previewSelectedLabel = previewButton.querySelector(".form-page__selected-label");
-    if (previewRecommendationBadge) {
-      previewRecommendationBadge.setAttribute("aria-hidden", String(!isRecommended));
-      if (!isRecommended) {
-        previewRecommendationBadge.remove();
-      }
-    }
-    if (previewSelectedLabel) {
-      previewSelectedLabel.remove();
-    }
-    if (previewBadges && !previewBadges.children.length) {
-      previewBadges.remove();
-    }
-    previewButton.disabled = true;
-    previewButton.tabIndex = -1;
-    previewButton.setAttribute("aria-disabled", "true");
-    previewButton.setAttribute("aria-pressed", "true");
-    previewButton.setAttribute("aria-label", "Plano escolhido: " + details.speed + " Mega");
-    chosenPlanCard.appendChild(previewButton);
   }
 
-  function createRecommendationPrice(text) {
-    var price = document.createElement("strong");
-    price.className = "form-page__recommendation-price";
-    price.textContent = text;
-    return price;
-  }
-
-  function clearRecommendedChoiceSpaceAnimation() {
-    if (recommendedChoiceSpaceAnimation) {
-      recommendedChoiceSpaceAnimation.cancel();
-      recommendedChoiceSpaceAnimation = null;
-    }
-  }
-
-  function updateRecommendationCard() {
-    if (usesPlanCatalog) {
-      if (recommendationCard) { recommendationCard.hidden = true; recommendationCard.setAttribute("aria-hidden", "true"); }
-      if (recommendedChoiceBadge) { recommendedChoiceBadge.hidden = true; recommendedChoiceBadge.setAttribute("aria-hidden", "true"); }
-      return;
-    }
-    if (!recommendationCard || !planValue || !planList) {
-      return;
-    }
-
-    var selectedPlan = planValue.value;
-    var recommendedPlan = recommendedPlans[deviceValue && deviceValue.value] || "250";
-    var recommendedDetails = getPlanDetails(recommendedPlan);
-    var selectedDetails = getPlanDetails(selectedPlan);
-    var isEntryPlanWithoutRecommendation = Boolean(
-      deviceValue
-      && deviceValue.value === "1-3"
-      && selectedPlan === "50"
-    );
-    var upgradeTargetValue = selectedDetails
-      && Number(selectedPlan) < Number(recommendedPlan)
-      && !recommendationUpgradeUsed
-      && !isEntryPlanWithoutRecommendation
-      ? getNextPlanValue(selectedPlan)
-      : "";
-    var upgradeTargetDetails = getPlanDetails(upgradeTargetValue);
-    var selectedPlanButton = planButtons.filter(function (button) {
-      return button.getAttribute("data-value") === selectedPlan;
-    })[0];
-    var recommendationThemeButton = upgradeTargetValue
-      ? planButtons.filter(function (button) {
-        return button.getAttribute("data-value") === upgradeTargetValue;
-      })[0]
-      : selectedPlanButton;
-    var recommendationThemeStyle = recommendationThemeButton ? window.getComputedStyle(recommendationThemeButton) : null;
-    var recommendationThemeAccent = recommendationThemeStyle
-      ? recommendationThemeStyle.getPropertyValue("--form-plan-accent").trim()
-      : "";
-    var selectedPlanStyle = selectedPlanButton ? window.getComputedStyle(selectedPlanButton) : null;
-    var selectedPlanAccent = selectedPlanStyle
-      ? selectedPlanStyle.getPropertyValue("--form-plan-accent").trim()
-      : "";
-    var isDueDateStep = page.classList.contains("is-due-date");
-    var shouldShow = Boolean(
-      isDueDateStep
-      && planList.classList.contains("has-selection")
-      && selectedDetails
-      && recommendedDetails
-      && upgradeTargetDetails
-      && !recommendationDismissed
-      && !recommendationUpgradeUsed
-      && !recommendationUpgradeInProgress
-    );
-    var wasRecommendedChoiceUnavailable = recommendedChoiceBadge && (
-      recommendedChoiceBadge.hidden
-      || recommendedChoiceBadge.getAttribute("aria-hidden") === "true"
-    );
-    var shouldShowRecommendedChoice = Boolean(
-      isDueDateStep
-      && planList.classList.contains("has-selection")
-      && selectedDetails
-      && recommendedDetails
-      && selectedPlan === recommendedPlan
-    );
-    var isDismissedInCurrentStep = Boolean(
-      isDueDateStep
-      && planList.classList.contains("has-selection")
-      && selectedDetails
-      && recommendedDetails
-      && Number(selectedPlan) < Number(recommendedPlan)
-      && !recommendationUpgradeUsed
-      && !isEntryPlanWithoutRecommendation
-      && recommendationDismissed
-      && recommendationCard.classList.contains("is-closing")
-    );
-
-    if (recommendationThemeAccent) {
-      recommendationCard.style.setProperty("--form-recommendation-accent", recommendationThemeAccent);
-      recommendationCard.style.setProperty(
-        "--form-recommendation-surface",
-        "color-mix(in srgb, " + recommendationThemeAccent + " 7%, #ffffff)"
-      );
-    }
-    if (selectedPlanAccent) {
-      recommendationCard.style.setProperty("--form-recommendation-selected-plan-accent", selectedPlanAccent);
-    } else {
-      recommendationCard.style.removeProperty("--form-recommendation-selected-plan-accent");
-    }
-    syncRecommendationHeadingBeams(upgradeTargetValue);
-    recommendationCard.style.setProperty("--form-recommendation-text", "#303640");
-    recommendationCard.style.setProperty("--form-recommendation-warning", "#303640");
-    recommendationCard.style.setProperty("--form-recommendation-benefit", "#438c12");
-    recommendationCard.style.setProperty("--form-recommendation-detail", "#303640");
-
-    if (!isDueDateStep) {
-      recommendationDismissed = false;
-      delayRecommendedChoiceReveal = false;
-      recommendedChoiceAfterStepTransition = false;
-      recommendedChoiceSpaceReserved = false;
-      recommendationUpgradeInProgress = false;
-      if (recommendedChoiceRevealTimer !== null) {
-        window.clearTimeout(recommendedChoiceRevealTimer);
-        recommendedChoiceRevealTimer = null;
-      }
-      if (recommendationCloseTimer !== null) {
-        window.clearTimeout(recommendationCloseTimer);
-        recommendationCloseTimer = null;
-      }
-      if (recommendationExitGhost) {
-        recommendationExitGhost.remove();
-        recommendationExitGhost = null;
-      }
-      recommendationCard.style.maxHeight = "";
-      recommendationCard.style.height = "";
-      recommendationCard.classList.remove("is-closing", "is-collapsed");
-    }
-
-    recommendationCard.classList.toggle("is-visible", shouldShow || isDismissedInCurrentStep);
-    recommendationCard.classList.toggle("is-upgrade", Boolean(upgradeTargetDetails));
-    recommendationCard.classList.remove("is-downgrade");
-    recommendationCard.setAttribute("aria-hidden", String(!shouldShow));
-    recommendationCard.inert = !shouldShow;
-    if (recommendedChoiceBadge) {
-      var chosenPlanOption = chosenPlanCard && chosenPlanCard.querySelector(".form-page__plan-option");
-      var chosenPlanAccent = chosenPlanOption
-        ? window.getComputedStyle(chosenPlanOption).getPropertyValue("--form-plan-accent").trim()
-        : "";
-      if (chosenPlanAccent) {
-        recommendedChoiceBadge.style.setProperty("--payment-note-wave-color", chosenPlanAccent);
-      }
-      if (recommendedChoiceCopy && selectedDetails && recommendedDetails) {
-        var choiceCopy = "Boa escolha! Esse é o plano recomendado.";
-        if (recommendedChoiceCopy.textContent !== choiceCopy) {
-          recommendedChoiceCopy.textContent = choiceCopy;
-        }
-      }
-
-      if (!shouldShowRecommendedChoice) {
-        delayRecommendedChoiceReveal = false;
-        recommendedChoiceAfterStepTransition = false;
-        if (recommendedChoiceRevealTimer !== null) {
-          window.clearTimeout(recommendedChoiceRevealTimer);
-          recommendedChoiceRevealTimer = null;
-        }
-        var keepChoiceSpace = isDueDateStep
-          && recommendationUpgradeInProgress
-          && recommendedChoiceSpaceReserved;
-        recommendedChoiceBadge.hidden = !keepChoiceSpace;
-        recommendedChoiceBadge.classList.toggle("is-feedback-reserved", keepChoiceSpace);
-        if (!keepChoiceSpace) {
-          recommendedChoiceSpaceReserved = false;
-          clearRecommendedChoiceSpaceAnimation();
-        }
-        recommendedChoiceBadge.setAttribute("aria-hidden", "true");
-      } else if (recommendedChoiceAfterStepTransition) {
-        recommendedChoiceSpaceReserved = true;
-        recommendedChoiceBadge.hidden = false;
-        recommendedChoiceBadge.classList.add("is-feedback-reserved");
-        recommendedChoiceBadge.setAttribute("aria-hidden", "true");
-      } else if (recommendedChoiceRevealTimer !== null) {
-        recommendedChoiceBadge.hidden = false;
-        recommendedChoiceBadge.classList.add("is-feedback-reserved");
-        recommendedChoiceBadge.setAttribute("aria-hidden", "true");
-      } else if (delayRecommendedChoiceReveal) {
-        delayRecommendedChoiceReveal = false;
-        recommendedChoiceSpaceReserved = true;
-        recommendedChoiceBadge.hidden = false;
-        recommendedChoiceBadge.classList.add("is-feedback-reserved");
-        recommendedChoiceBadge.setAttribute("aria-hidden", "true");
-        recommendedChoiceRevealTimer = window.setTimeout(function () {
-          recommendedChoiceRevealTimer = null;
-          var currentRecommendedPlan = recommendedPlans[deviceValue && deviceValue.value] || "250";
-          if (
-            !page.classList.contains("is-due-date")
-            || !planList.classList.contains("has-selection")
-            || !planValue
-            || planValue.value !== currentRecommendedPlan
-          ) {
-            recommendedChoiceSpaceReserved = false;
-            recommendedChoiceBadge.hidden = true;
-            recommendedChoiceBadge.classList.remove("is-feedback-reserved");
-            clearRecommendedChoiceSpaceAnimation();
-            recommendedChoiceBadge.setAttribute("aria-hidden", "true");
-            return;
-          }
-          recommendedChoiceSpaceReserved = false;
-          recommendedChoiceBadge.hidden = false;
-          recommendedChoiceBadge.classList.remove("is-feedback-reserved");
-          clearRecommendedChoiceSpaceAnimation();
-          recommendedChoiceBadge.setAttribute("aria-hidden", "false");
-          window.dispatchEvent(new CustomEvent("hb:form-recommended-choice"));
-        }, 500);
-      } else {
-        recommendedChoiceSpaceReserved = false;
-        recommendedChoiceBadge.hidden = false;
-        recommendedChoiceBadge.classList.remove("is-feedback-reserved");
-        clearRecommendedChoiceSpaceAnimation();
-        recommendedChoiceBadge.setAttribute("aria-hidden", "false");
-        if (wasRecommendedChoiceUnavailable) {
-          window.dispatchEvent(new CustomEvent("hb:form-recommended-choice"));
-        }
-      }
-    }
-
-    if (selectedDetails && upgradeTargetDetails && recommendationCopy) {
-      var priceDifference = upgradeTargetDetails.price - selectedDetails.price;
-      var speedDifference = Number(upgradeTargetDetails.speed) - Number(selectedDetails.speed);
-      var addsWifi6Router = !planIncludesWifi6Router(selectedPlan)
-        && planIncludesWifi6Router(upgradeTargetValue);
-      if (recommendationCards) {
-        recommendationCards.classList.toggle("has-router-bonus", addsWifi6Router);
-        recommendationCards.classList.toggle("has-speed-only", !addsWifi6Router);
-      }
-      if (recommendationThirdCard) {
-        recommendationThirdCard.hidden = !addsWifi6Router;
-      }
-      var deviceLabel = getDeviceLabel(deviceValue && deviceValue.value);
-      var selectedPlanEmphasis = document.createElement("strong");
-      selectedPlanEmphasis.className = "form-page__recommendation-copy-emphasis";
-      selectedPlanEmphasis.textContent = selectedDetails.speed + " Mega";
-      recommendationCopy.replaceChildren(
-        document.createTextNode("Com " + deviceLabel + " aparelhos usando a internet ao mesmo tempo, o plano de "),
-        selectedPlanEmphasis,
-        document.createTextNode(" pode não te atender tão bem.")
-      );
-      if (recommendationImpact) {
-        recommendationImpact.textContent = "Mais " + speedDifference + " Mega";
-      }
-      if (recommendationCards) recommendationCards.hidden = false;
-      if (recommendationSpotlight) recommendationSpotlight.hidden = true;
-      if (recommendationSpeedDetail) {
-        recommendationSpeedDetail.textContent = "Mais agilidade para abrir páginas e baixar arquivos.";
-      }
-      if (recommendationThirdTitle && recommendationThirdDetail) {
-        if (addsWifi6Router) {
-          var wifi6Emphasis = document.createElement("span");
-          wifi6Emphasis.className = "form-page__recommendation-wifi6-emphasis";
-          wifi6Emphasis.textContent = "WiFi 6";
-          recommendationThirdTitle.replaceChildren(
-            document.createTextNode("Roteador "),
-            wifi6Emphasis,
-            document.createTextNode(" incluso")
-          );
-        } else {
-          recommendationThirdTitle.textContent = "Mais espaço para sua rotina";
-        }
-        recommendationThirdDetail.textContent = addsWifi6Router
-          ? "Roteador mais potente para você na sua casa com Wi-Fi 6."
-          : "Mais margem para vídeos, trabalho e chamadas ao mesmo tempo.";
-      }
-      if (recommendationThirdIcon) {
-        recommendationThirdIcon.classList.toggle("is-router", addsWifi6Router);
-      }
-      if (recommendationSpotlightSpeed) {
-        recommendationSpotlightSpeed.textContent = "+ " + speedDifference + " Mega";
-      }
-      if (recommendationDetail) {
-        recommendationDetail.replaceChildren(
-          document.createTextNode("por apenas "),
-          createRecommendationPrice(formatPrice(priceDifference)),
-          document.createTextNode(" a mais por mês, você tem:")
-        );
-      }
-    }
-
-    if (selectRecommendedButton) {
-      selectRecommendedButton.setAttribute("data-recommended-value", upgradeTargetValue);
-      var buttonLabel = selectRecommendedButton.querySelector(".form-page__recommendation-button-label");
-      if (buttonLabel && upgradeTargetDetails) {
-        buttonLabel.textContent = "Melhorar para " + upgradeTargetDetails.speed + " Mega";
-      }
-      syncRecommendationButtonArt(upgradeTargetValue);
-    }
-  }
-
-  function animateWifiRuleVisibility(rule, completed) {
-    if (rule.completionAnimation) rule.completionAnimation.cancel();
-    rule.completionAnimation = null;
-    var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced) { rule.hidden = completed; return; }
-    if (!completed) {
-      var wasHidden = rule.hidden;
-      rule.hidden = false;
-      if (wasHidden) rule.animate([{ opacity: 0, transform: "scale(.88)" }, { opacity: 1, transform: "scale(1)" }], { duration: 220, easing: "cubic-bezier(.22,1,.36,1)" });
-      return;
-    }
-    if (rule.hidden) return;
-    var animation = rule.animate([
-      { offset: 0, opacity: 1, transform: "scale(1)" },
-      { offset: .35, opacity: 1, transform: "scale(1.045)" },
-      { offset: 1, opacity: 0, transform: "scale(.82)" }
-    ], { duration: 260, easing: "cubic-bezier(.22,1,.36,1)", fill: "forwards" });
-    rule.completionAnimation = animation;
-    animation.onfinish = function () {
-      var siblings = wifiPasswordRules.filter(function (item) { return !item.hidden && !item.classList.contains("is-met") && item !== rule; });
-      var tops = siblings.map(function (item) { return item.getBoundingClientRect().top; });
-      rule.hidden = rule.classList.contains("is-met");
-      animation.cancel();
-      rule.completionAnimation = null;
-      siblings.forEach(function (item, index) {
-        var delta = tops[index] - item.getBoundingClientRect().top;
-        if (delta) item.animate([{ transform: "translateY(" + delta + "px)" }, { transform: "translateY(0)" }], { duration: 230, easing: "cubic-bezier(.22,1,.36,1)" });
-      });
+  function getWifiPasswordRules(password) {
+    var rules = {
+      length: password.length >= 8 && password.length <= 32,
+      number: /\d/.test(password)
     };
+    if (WIFI_SENHA_MAIUSCULA_OBRIGATORIA) {
+      rules.uppercase = /[A-Z]/.test(password);
+      rules.lowercase = /[a-z]/.test(password);
+    } else {
+      rules.letter = /[A-Za-z]/.test(password);
+    }
+    return rules;
+  }
+
+  var WIFI_RULE_TEXT = {
+    length: "pelo menos 8 caracteres",
+    number: "1 número",
+    letter: "1 letra",
+    uppercase: "1 letra maiúscula",
+    lowercase: "1 letra minúscula"
+  };
+
+  function joinWithE(items) {
+    if (items.length < 2) return items.join("");
+    return items.slice(0, -1).join(", ") + " e " + items[items.length - 1];
+  }
+
+  function wifiSsidError() {
+    var ssid = wifiSsid ? wifiSsid.value.trim() : "";
+    if (!ssid) return "Escolha um nome para a sua rede Wi-Fi.";
+    if (ssid.length < 3) return "O nome da rede precisa ter pelo menos 3 caracteres.";
+    return "";
+  }
+
+  function wifiPasswordError() {
+    var password = wifiPassword ? wifiPassword.value : "";
+    if (!password) return "Crie uma senha para a sua rede Wi-Fi.";
+    var rules = getWifiPasswordRules(password);
+    var missing = Object.keys(rules).filter(function (key) { return !rules[key]; }).map(function (key) { return WIFI_RULE_TEXT[key]; });
+    if (password.length > 32) return "A senha pode ter no máximo 32 caracteres.";
+    return missing.length ? "Para continuar, a senha precisa de " + joinWithE(missing) + "." : "";
   }
 
   function updateWifiConfigurationFeedback() {
     var ssid = wifiSsid ? wifiSsid.value.trim() : "";
     var ssidLength = wifiSsid ? wifiSsid.value.length : 0;
-    var isSsidValid = ssid.length >= 3 && ssidLength <= 32;
-
     if (wifiSsidCount) {
       wifiSsidCount.textContent = ssidLength + " / 32";
     }
     if (wifiSsidRule) {
-      wifiSsidRule.classList.toggle("is-met", isSsidValid);
-    }
-    if (wifiSsid) {
-      if (ssid && !isSsidValid) {
-        wifiSsid.setAttribute("aria-invalid", "true");
-      } else {
-        wifiSsid.removeAttribute("aria-invalid");
-      }
+      wifiSsidRule.classList.toggle("is-met", ssid.length >= 3 && ssidLength <= 32);
     }
 
     var password = wifiPassword ? wifiPassword.value : "";
-    var passwordLength = password.length;
-    var rules = {
-      length: passwordLength >= 8 && passwordLength <= 32,
-      number: /\d/.test(password),
-      uppercase: /[A-Z]/.test(password),
-      lowercase: /[a-z]/.test(password)
-    };
+    var rules = getWifiPasswordRules(password);
+    var ruleCount = Object.keys(rules).length;
     var strength = 0;
-
     if (wifiPasswordCount) {
-      wifiPasswordCount.textContent = passwordLength + " / 32";
+      wifiPasswordCount.textContent = password.length + " / 32";
     }
+    // As regras ficam sempre visíveis e ganham um visto quando são cumpridas.
     wifiPasswordRules.forEach(function (rule) {
-      var isMet = Boolean(rules[rule.getAttribute("data-form-wifi-rule")]);
+      var key = rule.getAttribute("data-form-wifi-rule");
+      var applies = Object.prototype.hasOwnProperty.call(rules, key);
+      rule.hidden = !applies;
+      var isMet = applies && rules[key];
       rule.classList.toggle("is-met", isMet);
-      if (rule.dataset.completed === undefined) {
-        rule.hidden = isMet;
-      } else if (rule.dataset.completed !== String(isMet)) {
-        animateWifiRuleVisibility(rule, isMet);
-      }
-      rule.dataset.completed = String(isMet);
-      if (isMet) {
-        strength += 1;
-      }
+      if (isMet) strength += 1;
     });
     if (wifiPasswordStrength) {
-      wifiPasswordStrength.style.width = (strength * 25) + "%";
+      wifiPasswordStrength.style.width = Math.round(strength / ruleCount * 100) + "%";
     }
     if (wifiPasswordStrengthTrack) {
+      wifiPasswordStrengthTrack.setAttribute("aria-valuemax", String(ruleCount));
       wifiPasswordStrengthTrack.setAttribute("aria-valuenow", String(strength));
       wifiPasswordStrengthTrack.setAttribute(
         "aria-valuetext",
-        strength === 0 ? "Ainda não preenchida" : strength < 2 ? "Fraca" : strength < 4 ? "Regular" : "Forte"
+        strength === 0 ? "Ainda não preenchida" : strength < ruleCount / 2 ? "Fraca" : strength < ruleCount ? "Regular" : "Forte"
       );
-      wifiPasswordStrengthTrack.classList.toggle("is-weak", strength > 0 && strength < 2);
-      wifiPasswordStrengthTrack.classList.toggle("is-medium", strength >= 2 && strength < 4);
-      wifiPasswordStrengthTrack.classList.toggle("is-strong", strength === 4);
+      wifiPasswordStrengthTrack.classList.toggle("is-weak", strength > 0 && strength < ruleCount / 2);
+      wifiPasswordStrengthTrack.classList.toggle("is-medium", strength >= ruleCount / 2 && strength < ruleCount);
+      wifiPasswordStrengthTrack.classList.toggle("is-strong", strength === ruleCount);
     }
-    if (wifiPassword) {
-      if (password && strength < 4) {
-        wifiPassword.setAttribute("aria-invalid", "true");
-      } else {
-        wifiPassword.removeAttribute("aria-invalid");
-      }
-    }
-
-    updateWifiActions(isSsidValid && strength === 4);
-  }
-
-  function updateWifiActions(isValid) {
-    updateContinueActions();
+    refreshFieldError(wifiSsid);
+    refreshFieldError(wifiPassword);
   }
 
   function normalizeDigits(value) {
@@ -1121,14 +539,16 @@
     }
   }
 
+  function isCpfMode() {
+    return !personalFields || personalFields.getAttribute("data-form-document-mode") !== "cnpj";
+  }
+
   function setPersonalDocumentMode(mode) {
     if (!personalFields) {
       return;
     }
 
     var isCnpj = mode === "cnpj";
-    var contractDocument = page.querySelector("[data-form-contract-document]");
-    if (contractDocument) contractDocument.textContent = isCnpj ? "CNPJ" : "CPF";
     personalPartTwo = false;
     personalFields.setAttribute("data-form-document-mode", isCnpj ? "cnpj" : "cpf");
     setPersonalFieldMode(personalCpfField, personalCpf, !isCnpj, true);
@@ -1137,45 +557,57 @@
     setPersonalFieldMode(personalGenderField, personalGender, !isCnpj, true);
     setPersonalFieldMode(personalBirthField, personalBirthDate, !isCnpj, true);
     setPersonalFieldMode(personalIcmsField, personalIcms, isCnpj, true);
-    if (personalBirthError) {
-      personalBirthError.hidden = true;
+    [personalName, personalCpf, personalCnpj, personalIcms, personalBirthDate, genderTrigger].forEach(function (field) {
+      if (!field) return;
+      field.__forceError = false;
+      field.__touched = false;
+      setFieldError(field, "");
+    });
+    if (personalName) {
+      personalName.setAttribute("autocomplete", isCnpj ? "organization" : "name");
+      personalName.placeholder = isCnpj ? "Ex.: Padaria Silva Ltda" : "Ex.: Maria da Silva Santos";
     }
-    personalNameTouched = false;
-    personalCpfTouched = false;
-    personalCnpjTouched = false;
-    personalBirthTouched = false;
+    if (personalNameLabel) personalNameLabel.textContent = isCnpj ? "Razão social" : "Nome completo";
+    if (personalNameHint) personalNameHint.textContent = isCnpj ? "Escreva o nome da empresa igual ao cartão do CNPJ." : "Escreva sem abreviar, igual ao documento.";
     updatePersonalPartVisibility();
     updatePersonalDataFeedback();
+    updateProgress();
   }
 
   function updatePersonalPartVisibility() {
-    var isCnpj = personalFields.getAttribute("data-form-document-mode") === "cnpj";
-    [personalName && personalName.closest(".form-page__personal-field"), personalCpfField, personalRgField].forEach(function (field) {
-      if (field) field.hidden = personalPartTwo || (isCnpj && field !== personalName.closest(".form-page__personal-field"));
-    });
+    var isCnpj = !isCpfMode();
+    var nameField = personalName && personalName.closest(".form-page__personal-field");
+    if (nameField) nameField.hidden = personalPartTwo;
+    if (personalCpfField) personalCpfField.hidden = isCnpj || personalPartTwo;
+    if (personalRgField) personalRgField.hidden = isCnpj || personalPartTwo;
     if (personalCnpjField) personalCnpjField.hidden = !isCnpj;
     if (personalIcmsField) personalIcmsField.hidden = !isCnpj;
     if (personalGenderField) personalGenderField.hidden = isCnpj || !personalPartTwo;
     if (personalBirthField) personalBirthField.hidden = isCnpj || !personalPartTwo;
-    if (personalTitle) personalTitle.textContent = personalPartTwo ? "Nascimento e gênero" : "Dados pessoais";
+    if (personalTitle) personalTitle.textContent = personalPartTwo ? "Nascimento e gênero" : isCnpj ? "Dados da empresa" : "Dados pessoais";
   }
 
-  function showPersonalPart(second) {
+  // CPF tem duas partes no mesmo painel: nome e documentos, depois nascimento e gênero.
+  function showPersonalPart(second, onDone) {
     if (personalPartAnimating) return;
-    clearContinueStationaryNavigation();
     personalPartAnimating = true;
-    updatePersonalActions();
+    updateContinueActions();
     var direction = second ? 1 : -1;
     var duration = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 180;
     var exit = personalFields.animate([{ transform: "translateX(0)" }, { transform: "translateX(" + (-direction * 100) + "vw)" }], { duration: duration, easing: "cubic-bezier(.4, 0, .7, 1)" });
     exit.onfinish = function () {
       personalPartTwo = second;
       updatePersonalPartVisibility();
-      updateProgress(5, true);
       updatePersonalDataFeedback();
       resetFormScroll();
       var entry = personalFields.animate([{ transform: "translateX(" + (direction * 100) + "vw)" }, { transform: "translateX(0)" }], { duration: duration + (duration ? 100 : 0), easing: "cubic-bezier(.22, 1, .36, 1)" });
-      entry.onfinish = function () { personalPartAnimating = false; updatePersonalDataFeedback(); if (personalTitle) personalTitle.focus({ preventScroll: true }); };
+      entry.onfinish = function () {
+        personalPartAnimating = false;
+        updatePersonalDataFeedback();
+        updateContinueActions();
+        if (personalTitle) personalTitle.focus({ preventScroll: true });
+        if (onDone) onDone();
+      };
     };
   }
 
@@ -1206,7 +638,7 @@
     }
     var birthDate = parseBirthDate(value);
     if (!birthDate) {
-      return "Informe uma data válida.";
+      return "Essa data não existe. Confira o dia, o mês e o ano.";
     }
     var today = new Date();
     var age = today.getFullYear() - birthDate.getFullYear();
@@ -1215,7 +647,7 @@
     if (!birthdayHasPassed) {
       age -= 1;
     }
-    return age < 18 ? "Você precisa ter 18+ anos." : "";
+    return age < 18 ? "É preciso ter 18 anos ou mais para contratar." : "";
   }
 
   function isValidCpf(value) {
@@ -1230,82 +662,157 @@
     return true;
   }
 
+  // Mesma conta do Apps Script (documentoValidoHBnets), inclusive para CNPJ com letras.
+  function isValidCnpj(value) {
+    var clean = normalizeCnpj(value);
+    if (!/^[A-Z0-9]{12}\d{2}$/.test(clean) || /^(\d)\1+$/.test(clean)) return false;
+    for (var length = 12; length <= 13; length += 1) {
+      var weights = length === 12 ? [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2] : [6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2];
+      var sum = 0;
+      for (var index = 0; index < length; index += 1) sum += (clean.charCodeAt(index) - 48) * weights[index];
+      var remainder = sum % 11;
+      if (Number(clean[length]) !== (remainder < 2 ? 0 : 11 - remainder)) return false;
+    }
+    return true;
+  }
+
+  // Mesma regra de e-mail do Apps Script.
+  function isValidEmail(value) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+  }
+
+  function phoneError(input, isMain) {
+    var digits = normalizeDigits(input.value);
+    if (!digits) return isMain ? "Digite seu WhatsApp com DDD." : "Digite o outro telefone com DDD ou toque em Remover.";
+    if (digits.length !== 10 && digits.length !== 11) return "Confira o número: ele precisa ter o DDD e mais 8 ou 9 números.";
+    return "";
+  }
+
+  // Mensagem de erro de cada campo. Texto vazio quer dizer que o campo está certo.
+  function fieldErrorMessage(field) {
+    if (!field || field.disabled) return "";
+    if (field === personalName) {
+      var name = personalName.value.trim().replace(/\s+/g, " ");
+      if (!isCpfMode()) return name.length < 2 ? "Digite a razão social da empresa." : "";
+      if (!name) return "Digite seu nome completo.";
+      return name.split(" ").length < 2 ? "Digite seu nome completo, com sobrenome, igual ao documento." : "";
+    }
+    if (field === personalCpf) {
+      var cpf = normalizeDigits(personalCpf.value);
+      if (!cpf) return "Digite o seu CPF.";
+      if (cpf.length !== 11) return "O CPF tem 11 números. Confira o que falta.";
+      return isValidCpf(cpf) ? "" : "Esse CPF não é válido. Confira os números.";
+    }
+    if (field === personalCnpj) {
+      var cnpj = normalizeCnpj(personalCnpj.value);
+      if (!cnpj) return "Digite o CNPJ da empresa.";
+      if (!/^[A-Z0-9]{12}\d{2}$/.test(cnpj)) return "O CNPJ tem 14 caracteres. Confira o que falta.";
+      return isValidCnpj(cnpj) ? "" : "Esse CNPJ não é válido. Confira os números.";
+    }
+    if (field === personalIcms) return personalIcms.value ? "" : "Escolha se a empresa é contribuinte de ICMS.";
+    if (field === genderTrigger) return personalGender && personalGender.value ? "" : "Escolha uma opção de gênero.";
+    if (field === personalBirthDate) {
+      if (!personalBirthDate.value.trim()) return "Digite sua data de nascimento com dia, mês e ano.";
+      return getBirthDateError();
+    }
+    if (field === addressCep) {
+      var cep = normalizeDigits(addressCep.value);
+      if (!cep) return "Digite o CEP ou marque “Não sei o CEP”.";
+      return cep.length === 8 ? "" : "O CEP tem 8 números. Confira o que falta.";
+    }
+    if (field === addressDistrict) return addressDistrict.value.trim() ? "" : "Digite o bairro.";
+    if (field === addressCity) return addressCity.value.trim() ? "" : "Digite a cidade e o estado. Ex.: São Paulo/SP.";
+    if (field === addressStreet) return addressStreet.value.trim() ? "" : "Digite o nome da rua.";
+    if (field === addressNumber) return addressNumber.value.trim() ? "" : "Digite o número da casa. Se não tiver número, escreva S/N.";
+    if (field === addressReference) return addressReference.value.trim() ? "" : "Digite um ponto de referência para o técnico achar sua casa.";
+    if (field === roomsValue) return addressRooms && /^\d{1,3}$/.test(addressRooms.value) && Number(addressRooms.value) >= 1 ? "" : "Toque em um número ou use os botões de mais e menos.";
+    if (field === contactPhone) return phoneError(contactPhone, true);
+    if (field === contactPhoneExtra) return phoneError(contactPhoneExtra, false);
+    if (field === contactEmail) {
+      var email = contactEmail.value.trim();
+      return !email || isValidEmail(email) ? "" : "Confira o e-mail. Ex.: nome@email.com";
+    }
+    if (field === wifiSsid) return wifiSsidError();
+    if (field === wifiPassword) return wifiPasswordError();
+    if (field === sourceGroup) {
+      return page.querySelector('input[name="origem_contato"]:checked') ? "" : "Escolha como você conheceu a HBnets.";
+    }
+    if (field === sourceOtherText) return sourceOtherText.value.trim() ? "" : "Conte como você conheceu a HBnets.";
+    if (field === contractCheckbox) return contractCheckbox.checked ? "" : "Para continuar, marque que você concorda com o empréstimo dos aparelhos.";
+    return "";
+  }
+
+  // Lugar da mensagem: logo abaixo do campo, ligada a ele por aria-describedby.
+  function existingErrorNode(field) {
+    if (field.__errorNode) return field.__errorNode;
+    var dedicated = (field.getAttribute("aria-describedby") || "").split(/\s+/).map(function (id) {
+      return id && document.getElementById(id);
+    }).filter(function (node) { return node && /-error$/.test(node.id); })[0];
+    if (dedicated) field.__errorNode = dedicated;
+    return dedicated || null;
+  }
+
+  function errorNodeFor(field) {
+    var existing = existingErrorNode(field);
+    if (existing) return existing;
+    var node = document.createElement("p");
+    node.className = "form-page__validation-error";
+    node.id = (field.id || "form-field") + "-error";
+    node.hidden = true;
+    node.setAttribute("aria-live", "polite");
+    if (field === contractCheckbox && contractCard) contractCard.after(node);
+    else if (field === sourceGroup) sourceGroup.after(node);
+    else if (field === genderTrigger && personalGenderField) personalGenderField.appendChild(node);
+    else if (field === roomsValue) roomsValue.closest(".form-rooms__stepper").after(node);
+    else if (field === wifiPassword || field === wifiSsid) field.closest(".form-page__wifi-field").appendChild(node);
+    else field.after(node);
+    field.setAttribute("aria-describedby", ((field.getAttribute("aria-describedby") || "") + " " + node.id).trim());
+    field.__errorNode = node;
+    return node;
+  }
+
+  function setFieldError(field, message) {
+    if (!field) return;
+    var node = message ? errorNodeFor(field) : existingErrorNode(field);
+    if (node) {
+      if (node.textContent !== message) node.textContent = message;
+      node.hidden = !message;
+    }
+    // Botões não aceitam aria-invalid; neles a marca de erro fica em data-invalid.
+    var mark = field.tagName === "BUTTON" ? "data-invalid" : "aria-invalid";
+    if (message) field.setAttribute(mark, "true");
+    else field.removeAttribute(mark);
+  }
+
+  // Mostra o erro de um campo quando faz sentido: depois de tocar em Continuar
+  // (__forceError) ou depois de sair de um campo preenchido (__touched).
+  function refreshFieldError(field, showNow) {
+    if (!field) return;
+    var message = fieldErrorMessage(field);
+    if (!message) {
+      field.__forceError = false;
+      setFieldError(field, "");
+      return;
+    }
+    var hasValue = field.value !== undefined && field.value !== "" && field.type !== "checkbox";
+    if (field.__forceError || showNow || (field.__touched && hasValue)) setFieldError(field, message);
+    else if (field.getAttribute("aria-invalid") === "true" || field.getAttribute("data-invalid") === "true") setFieldError(field, message);
+  }
+
   function updatePersonalDataFeedback() {
     if (!personalFields) {
       return;
     }
-
-    var isCnpj = personalFields.getAttribute("data-form-document-mode") === "cnpj";
-    if (personalName) {
-      var normalizedName = personalName.value.trim().replace(/\s+/g, " ");
-      var nameError = personalName.value && !normalizedName
-        ? "Digite seu nome completo, com sobrenome, igual ao documento."
-        : normalizedName && normalizedName.split(" ").length < 2
-          ? "Digite seu nome completo, com sobrenome, igual ao documento."
-          : "";
-      personalName.setCustomValidity(nameError);
-      if (personalNameTouched && nameError) {
-        personalName.setAttribute("aria-invalid", "true");
-      } else {
-        personalName.removeAttribute("aria-invalid");
-      }
+    refreshFieldError(personalName);
+    if (isCpfMode()) {
+      // O CPF completo e errado já mostra o aviso, sem esperar sair do campo.
+      refreshFieldError(personalCpf, normalizeDigits(personalCpf.value).length === 11);
+      refreshFieldError(personalBirthDate);
+      refreshFieldError(genderTrigger);
+    } else {
+      refreshFieldError(personalCnpj, normalizeCnpj(personalCnpj.value).length === 14);
+      refreshFieldError(personalIcms);
     }
-    var cpfDigits = personalCpf ? normalizeDigits(personalCpf.value) : "";
-    var cnpjCharacters = personalCnpj ? normalizeCnpj(personalCnpj.value) : "";
-    if (personalCpf) {
-      var cpfError = !isCnpj && cpfDigits ? (cpfDigits.length !== 11 ? "Informe os 11 números do CPF." : !isValidCpf(cpfDigits) ? "CPF inválido. Confira os números digitados." : "") : "";
-      personalCpf.setCustomValidity(cpfError);
-      var showCpfError = Boolean(cpfError && (personalCpfTouched || cpfDigits.length === 11));
-      var cpfErrorMessage = page.querySelector("[data-form-personal-cpf-error]");
-      if (cpfErrorMessage) { cpfErrorMessage.textContent = cpfError; cpfErrorMessage.hidden = !showCpfError; }
-      if (showCpfError) {
-        personalCpf.setAttribute("aria-invalid", "true");
-      } else {
-        personalCpf.removeAttribute("aria-invalid");
-      }
-    }
-    if (personalCnpj) {
-      var cnpjError = isCnpj && cnpjCharacters && !/^[A-Z0-9]{12}\d{2}$/.test(cnpjCharacters)
-        ? "Informe 12 letras ou números e os 2 dígitos finais do CNPJ."
-        : "";
-      personalCnpj.setCustomValidity(cnpjError);
-      if (personalCnpjTouched && cnpjError) {
-        personalCnpj.setAttribute("aria-invalid", "true");
-      } else {
-        personalCnpj.removeAttribute("aria-invalid");
-      }
-    }
-
-    var birthError = isCnpj ? "" : getBirthDateError();
-    if (personalBirthDate) {
-      personalBirthDate.setCustomValidity(birthError);
-      if (personalBirthTouched && birthError) {
-        personalBirthDate.setAttribute("aria-invalid", "true");
-      } else {
-        personalBirthDate.removeAttribute("aria-invalid");
-      }
-    }
-    if (personalBirthError) {
-      personalBirthError.textContent = birthError;
-      personalBirthError.hidden = !personalBirthTouched || !birthError;
-    }
-
-    updatePersonalActions();
-  }
-
-  function areRequiredFieldsValid(panel) {
-    if (!panel) {
-      return false;
-    }
-    return Array.prototype.every.call(
-      panel.querySelectorAll("input[required], select[required], textarea[required]"),
-      function (field) {
-        return field.disabled || (field.checkValidity() && (field.tagName === "SELECT" || Boolean(field.value.trim())));
-      }
-    );
-  }
-
-  function updatePersonalActions() {
     updateContinueActions();
   }
 
@@ -1322,98 +829,123 @@
     }
   }
 
-  function updateAddressFeedback() {
-    if (!addressCep) {
-      return;
-    }
-
+  // Sem CEP, pedimos bairro e cidade para a equipe achar o endereço.
+  function syncNoCepFields() {
     var cepIsUnknown = Boolean(addressNoCep && addressNoCep.checked);
-    var cepDigits = normalizeDigits(addressCep.value);
-    addressCep.disabled = cepIsUnknown;
-    addressCep.required = !cepIsUnknown;
-    var cepError = !cepIsUnknown && cepDigits && cepDigits.length !== 8
-      ? "Informe os 8 números do CEP."
-      : "";
-    addressCep.setCustomValidity(cepError);
-    if (!cepIsUnknown && addressCepTouched && !addressCep.checkValidity()) {
-      addressCep.setAttribute("aria-invalid", "true");
-    } else {
-      addressCep.removeAttribute("aria-invalid");
+    if (addressCep) {
+      addressCep.disabled = cepIsUnknown;
+      addressCep.required = !cepIsUnknown;
+      if (cepIsUnknown) setFieldError(addressCep, "");
     }
-
-    if (addressComplement) {
-      var complementIsMissing = Boolean(addressNoComplement && addressNoComplement.checked);
-      addressComplement.disabled = complementIsMissing;
-      addressComplement.required = !complementIsMissing;
-      addressComplement.removeAttribute("aria-invalid");
-    }
-
-    if (addressRooms) {
-      var roomValue = normalizeDigits(addressRooms.value);
-      var roomCount = Number(roomValue);
-      var roomError = roomValue && (!Number.isInteger(roomCount) || roomCount < 1 || roomCount > 999)
-        ? "Informe uma quantidade válida de cômodos."
-        : "";
-      addressRooms.setCustomValidity(roomError);
-      if (addressRoomsTouched && !addressRooms.checkValidity()) {
-        addressRooms.setAttribute("aria-invalid", "true");
-      } else {
-        addressRooms.removeAttribute("aria-invalid");
+    [[addressDistrictField, addressDistrict], [addressCityField, addressCity]].forEach(function (pair) {
+      if (!pair[0] || !pair[1]) return;
+      pair[0].hidden = !cepIsUnknown;
+      pair[1].disabled = !cepIsUnknown;
+      pair[1].required = cepIsUnknown;
+      if (!cepIsUnknown) {
+        pair[1].__forceError = false;
+        setFieldError(pair[1], "");
       }
-    }
-
-    updateAddressActions();
+    });
   }
 
-  function updateAddressActions() {
+  function updateAddressFeedback() {
+    [addressCep, addressDistrict, addressCity, addressStreet, addressNumber, addressReference].forEach(function (field) {
+      refreshFieldError(field);
+    });
     updateContinueActions();
-  }
-
-  function updateContactPhoneField(input, errorElement, isTouched) {
-    if (!input) {
-      return;
-    }
-
-    var digits = normalizeDigits(input.value);
-    var phoneError = digits && digits.length !== 10 && digits.length !== 11
-      ? "Informe DDD e um telefone com 10 ou 11 números."
-      : "";
-    input.setCustomValidity(phoneError);
-    var showPhoneError = isTouched && document.activeElement !== input && Boolean(phoneError);
-    if (showPhoneError) {
-      input.setAttribute("aria-invalid", "true");
-    } else {
-      input.removeAttribute("aria-invalid");
-    }
-    if (errorElement) {
-      errorElement.textContent = phoneError;
-      errorElement.hidden = !showPhoneError;
-    }
   }
 
   function updateContactFeedback() {
-    updateContactPhoneField(contactPhone, contactPhoneError, contactPhoneTouched);
-    updateContactPhoneField(contactPhoneExtra, contactPhoneExtraError, contactPhoneExtraTouched);
-    if (contactEmail) {
-      var emailError = contactEmail.value && !contactEmail.checkValidity()
-        ? "Informe um email válido."
-        : "";
-      if (contactEmailError) {
-        contactEmailError.textContent = emailError;
-        contactEmailError.hidden = !contactEmailValidationReady || !emailError;
-      }
-      if (contactEmailValidationReady && emailError) {
-        contactEmail.setAttribute("aria-invalid", "true");
-      } else {
-        contactEmail.removeAttribute("aria-invalid");
-      }
-    }
-
-    updateContactActions();
+    refreshFieldError(contactPhone);
+    if (contactPhoneExtra && !contactPhoneExtra.disabled) refreshFieldError(contactPhoneExtra);
+    refreshFieldError(contactEmail);
+    updateContinueActions();
   }
 
-  function updateContactActions() {
-    updateContinueActions();
+  // Campos que cada etapa confere ao tocar em Continuar, na ordem da tela.
+  function stepFields(id) {
+    if (id === "personal") return isCpfMode() ? [personalName, personalCpf] : [personalName, personalCnpj, personalIcms];
+    if (id === "birth") return [genderTrigger, personalBirthDate];
+    if (id === "contact") return [contactPhone, contactPhoneExtra && !contactPhoneExtra.disabled ? contactPhoneExtra : null, contactEmail];
+    if (id === "address") {
+      var noCep = Boolean(addressNoCep && addressNoCep.checked);
+      return [noCep ? null : addressCep, noCep ? addressDistrict : null, noCep ? addressCity : null, addressStreet, addressNumber, addressReference];
+    }
+    if (id === "rooms") return [roomsValue];
+    if (id === "wifi") return [wifiSsid, wifiPassword];
+    if (id === "additional") return [sourceGroup, sourceOther && sourceOther.checked ? sourceOtherText : null, contractCheckbox];
+    return [];
+  }
+
+  var STEP_CHOICE_MESSAGES = {
+    plan: "Escolha um plano para continuar.",
+    app: "Escolha um aplicativo para continuar.",
+    due: "Escolha o dia de vencimento para continuar."
+  };
+
+  function stepChoiceIsMade(id) {
+    if (id === "plan") return Boolean(planValue && planValue.value);
+    if (id === "app") return appOptions.some(function (option) { return option.checked && !option.disabled; });
+    if (id === "due") return Boolean(dueDateValue && dueDateValue.value);
+    return true;
+  }
+
+  function stepErrors(id) {
+    if (STEP_CHOICE_MESSAGES[id]) {
+      return stepChoiceIsMade(id) ? [] : [{ step: id, message: STEP_CHOICE_MESSAGES[id] }];
+    }
+    return stepFields(id).filter(Boolean).map(function (field) {
+      return { field: field, message: fieldErrorMessage(field) };
+    }).filter(function (item) { return item.message; });
+  }
+
+  // Aviso de etapas de escolha (plano, aplicativo, vencimento), perto do topo da etapa.
+  var stepMessageNodes = {};
+  function stepMessageNode(id) {
+    if (stepMessageNodes[id]) return stepMessageNodes[id];
+    var node = document.createElement("p");
+    node.className = "form-page__validation-error form-page__step-error";
+    node.id = "form-step-error-" + id;
+    node.tabIndex = -1;
+    node.setAttribute("role", "alert");
+    node.hidden = true;
+    if (id === "plan") page.querySelector(".form-page__plan-hint").after(node);
+    else if (id === "app") appPanel.querySelector(".form-page__app-picker legend").after(node);
+    else duePanel.querySelector(".form-page__due-date-question legend").after(node);
+    stepMessageNodes[id] = node;
+    return node;
+  }
+
+  function refreshStepMessages() {
+    Object.keys(stepMessageNodes).forEach(function (id) {
+      if (stepChoiceIsMade(id)) stepMessageNodes[id].hidden = true;
+    });
+  }
+
+  function presentStepErrors(errors) {
+    var first = null;
+    errors.forEach(function (item) {
+      if (item.step) {
+        var node = stepMessageNode(item.step);
+        node.textContent = item.message;
+        node.hidden = false;
+        if (!first) first = node;
+        return;
+      }
+      item.field.__forceError = true;
+      setFieldError(item.field, item.message);
+      if (!first) {
+        first = item.field === sourceGroup
+          ? (sourceGroup.querySelector("input:checked") || sourceGroup.querySelector("input"))
+          : item.field;
+      }
+    });
+    if (!first) return;
+    var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var visibleTarget = first.type === "checkbox" && first === contractCheckbox ? contractCard : first.type === "radio" ? first.closest("label") : first;
+    visibleTarget.scrollIntoView({ block: "center", behavior: reduced ? "auto" : "smooth" });
+    first.focus({ preventScroll: true });
   }
 
   var contactExtraAnimation = null;
@@ -1438,7 +970,9 @@
       field.style.top = field.offsetTop + "px";
       field.style.position = "absolute";
       contactPhoneExtra.value = "";
-      contactPhoneExtraTouched = false;
+      contactPhoneExtra.__touched = false;
+      contactPhoneExtra.__forceError = false;
+      setFieldError(contactPhoneExtra, "");
       contactPhone.focus({ preventScroll: true });
     }
     updateContactFeedback();
@@ -1486,7 +1020,7 @@
       return;
     }
     if (typeof window.fetch !== "function") {
-      setAddressLookupStatus("A consulta automática não está disponível. Preencha o nome da rua manualmente.", "error");
+      setAddressLookupStatus("Não deu para buscar a rua pelo CEP. Escreva o nome da rua abaixo.", "error");
       return;
     }
 
@@ -1537,18 +1071,18 @@
           return;
         }
         if (!result || result.erro) {
-          setAddressLookupStatus("Não achamos seu CEP, preencha o endereço abaixo.", "error");
+          setAddressLookupStatus("Não achamos esse CEP. Confira os números ou escreva o endereço abaixo.", "error");
           return;
         }
 
         var streetName = typeof result.logradouro === "string" ? result.logradouro.trim() : "";
         if (!streetName) {
-          setAddressLookupStatus("CEP localizado. Preencha o nome da rua manualmente.", "notice");
+          setAddressLookupStatus("CEP encontrado. Escreva o nome da rua abaixo.", "notice");
           return;
         }
 
         if (addressStreet.value.trim()) {
-          setAddressLookupStatus("CEP localizado. Endereço preenchido preservado.", "success");
+          setAddressLookupStatus("CEP encontrado. Mantivemos a rua que você escreveu.", "success");
           return;
         }
         var characters = Array.from(streetName);
@@ -1560,7 +1094,7 @@
           if (requestId !== addressCepLookupRequest) return;
           if (!characterIndex && addressStreet.value.trim()) {
             addressStreetTypingTimer = null;
-            setAddressLookupStatus("CEP localizado. Endereço preenchido preservado.", "success");
+            setAddressLookupStatus("CEP encontrado. Mantivemos a rua que você escreveu.", "success");
             return;
           }
           addressStreet.readOnly = true;
@@ -1574,7 +1108,7 @@
             addressStreet.readOnly = false;
             addressStreet.removeAttribute("aria-busy");
             addressStreet.dispatchEvent(new Event("input", { bubbles: true }));
-            setAddressLookupStatus("Rua localizada e preenchida.", "success");
+            setAddressLookupStatus("Encontramos a rua pelo CEP. Confira se está certa.", "success");
           }
         }
         addressStreetTypingTimer = window.setTimeout(writeStreetCharacter, Math.max(0, 250 - (window.performance.now() - lookupStartedAt)));
@@ -1585,8 +1119,8 @@
         }
         setAddressLookupStatus(
           timedOut
-            ? "A consulta demorou. Preencha o nome da rua manualmente ou tente novamente."
-            : "Não foi possível consultar agora. Preencha o nome da rua manualmente ou tente novamente.",
+            ? "A busca pelo CEP demorou. Escreva o nome da rua abaixo."
+            : "Não deu para buscar a rua agora. Escreva o nome da rua abaixo.",
           "error"
         );
       })
@@ -1630,6 +1164,10 @@
     transitionTexts.forEach(function (transitionText) {
       var text = (transitionText.getAttribute("aria-label") || transitionText.textContent || "").trim();
       transitionText.textContent = "";
+      var spoken = document.createElement("span");
+      spoken.className = "form-page__sr-only";
+      spoken.textContent = text;
+      transitionText.appendChild(spoken);
       var characterIndex = 0;
 
       text.split(/\s+/).forEach(function (word) {
@@ -1674,239 +1212,31 @@
     clearPlanContinueAppearance();
 
     updateChosenPlan();
-    updateRecommendationCard();
+    syncAppAvailability();
+    updateProgress();
     updateContinueActions();
   }
 
-  function animatePlanContinueBeams(previousArt, continueArt, duration) {
-    var layers = [];
-    [previousArt, continueArt].forEach(function (art) {
-      if (!art) {
-        return;
-      }
-      Array.prototype.forEach.call(art.querySelectorAll(".hb-plan__beams"), function (layer) {
-        layers.push(layer);
-      });
-    });
-
-    if (!layers.length || !duration) {
-      return function () {};
-    }
-
-    var animationStates = [];
-    var animationStateByAnimation = new WeakMap();
-    var layerSpeedBoosts = new WeakMap();
-    var frame = null;
-    var startTime = null;
-
-    layers.forEach(function (layer) {
-      layer.style.setProperty("--beam-speed-boost", "1");
-      layerSpeedBoosts.set(layer, 1);
-    });
-
-    function updateAnimationRate(animation, rate) {
-      if (animation.updatePlaybackRate) {
-        animation.updatePlaybackRate(rate);
-      } else {
-        animation.playbackRate = rate;
-      }
-    }
-
-    function updateLayerAnimations(layer, rate) {
-      var initialLayerRate = layerSpeedBoosts.get(layer) || 1;
-      Array.prototype.forEach.call(layer.querySelectorAll(".hb-plan__beam"), function (beam) {
-        Array.prototype.forEach.call(beam.getAnimations(), function (animation) {
-          if (animation.animationName !== "hb-plan-beam-flow") {
-            return;
-          }
-          var state = animationStateByAnimation.get(animation);
-          if (!state) {
-            state = {
-              animation: animation,
-              initialLayerRate: initialLayerRate,
-              initialPlaybackRate: animation.playbackRate || 1
-            };
-            animationStateByAnimation.set(animation, state);
-            animationStates.push(state);
-          }
-          updateAnimationRate(
-            animation,
-            state.initialPlaybackRate * (rate / state.initialLayerRate)
-          );
-        });
-      });
-      layer.style.setProperty("--beam-speed-boost", rate.toFixed(3));
-      layerSpeedBoosts.set(layer, rate);
-    }
-
-    function smoothStep(progress) {
-      var boundedProgress = Math.max(0, Math.min(1, progress));
-      return boundedProgress * boundedProgress * (3 - 2 * boundedProgress);
-    }
-
-    function advance(time) {
-      if (startTime === null) {
-        startTime = time;
-      }
-      var progress = Math.min(1, (time - startTime) / duration);
-      var speedPulse = progress <= 0.5
-        ? smoothStep(progress * 2)
-        : 1 - smoothStep((progress - 0.5) * 2);
-      var rate = 1 + speedPulse * 0.48;
-      layers.forEach(function (layer) {
-        updateLayerAnimations(layer, rate);
-      });
-      if (progress < 1) {
-        frame = window.requestAnimationFrame(advance);
-      } else {
-        frame = null;
-      }
-    }
-
-    frame = window.requestAnimationFrame(advance);
-
-    return function () {
-      if (frame !== null) {
-        window.cancelAnimationFrame(frame);
-      }
-      layers.forEach(function (layer) {
-        updateLayerAnimations(layer, 1);
-        layer.style.removeProperty("--beam-speed-boost");
-      });
-      animationStates.forEach(function (state) {
-        updateAnimationRate(
-          state.animation,
-          state.initialPlaybackRate / state.initialLayerRate
-        );
-      });
-    };
-  }
-
   function updatePlanContinueAppearance(selectedButton) {
-    if (usesPlanCatalog && selectedButton && continueButton) {
-      var speed = selectedButton.dataset.planSpeed;
-      if (continueButton.dataset.planSpeed === speed && continueButton.querySelector(".form-page__continue-plan-art")) return;
-      Array.prototype.forEach.call(continueButton.querySelectorAll(".form-page__continue-plan-art"), function (art) { art.remove(); });
-      ["50", "150", "250", "350", "650"].forEach(function (value) { continueButton.classList.remove("hb-plan--" + value); });
-      var art = document.createElement("span");
-      art.className = "form-page__continue-plan-art";
-      art.style.background = selectedButton.__formPlanBackground;
-      art.appendChild(selectedButton.__formPlanBeams.cloneNode(true));
-      continueButton.prepend(art);
-      continueButton.dataset.planSpeed = speed;
-      continueButton.style.background = selectedButton.__formPlanBackground;
-      continueButton.style.color = "#fff";
-      continueButton.classList.add("is-plan-themed", "hb-plan--" + speed);
-      return;
-    }
-    if (!continueActions || !selectedButton) {
-      return;
-    }
-
-    var planContinueButton = continueActions.querySelector("[data-form-continue]");
-    var planValue = selectedButton.getAttribute("data-value");
-    var planArt = selectedButton.querySelector(".form-page__plan-art");
-    if (!planContinueButton || !planArt || !planValue) {
-      return;
-    }
-
-    if (planContinueTransitionCleanup) {
-      planContinueTransitionCleanup();
-      planContinueTransitionCleanup = null;
-    }
-    if (planContinueTransitionTimer !== null) {
-      window.clearTimeout(planContinueTransitionTimer);
-      planContinueTransitionTimer = null;
-    }
-
-    var previousPlanValue = ["50", "150", "250", "350", "650"].filter(function (value) {
-      return planContinueButton.classList.contains("hb-plan--" + value);
-    })[0];
-    var transitionDuration = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 680;
-    var previousPlanButton = previousPlanValue
-      ? planButtons.filter(function (button) {
-        return button.getAttribute("data-value") === previousPlanValue;
-      })[0]
-      : null;
-    var previousPlanArt = previousPlanButton
-      ? previousPlanButton.querySelector(".form-page__plan-art")
-      : null;
-    var previousArt = null;
-    Array.prototype.forEach.call(
-      planContinueButton.querySelectorAll(".form-page__continue-plan-art"),
-      function (art) {
-        art.remove();
-      }
-    );
-
-    if (previousPlanArt && transitionDuration) {
-      previousArt = previousPlanArt.cloneNode(true);
-      previousArt.classList.add(
-        "form-page__continue-plan-art",
-        "is-transitioning-from",
-        "hb-plan--" + previousPlanValue,
-        "form-page__plan-option--" + previousPlanValue
-      );
-      previousArt.setAttribute("aria-hidden", "true");
-      previousArt.style.background = window.getComputedStyle(previousPlanArt).background;
-      previousArt.style.boxShadow = window.getComputedStyle(previousPlanArt).boxShadow;
-      planContinueButton.insertBefore(previousArt, planContinueButton.firstChild);
-    }
-
-    var continueArt = planArt.cloneNode(true);
-    continueArt.classList.add("form-page__continue-plan-art");
-    continueArt.setAttribute("aria-hidden", "true");
-    continueArt.style.background = window.getComputedStyle(planArt).background;
-    continueArt.style.boxShadow = window.getComputedStyle(planArt).boxShadow;
-    if (previousArt) {
-      continueArt.classList.add("is-transitioning-in");
-    }
-    planContinueButton.insertBefore(continueArt, planContinueButton.firstChild);
-
-    ["50", "150", "250", "350", "650"].forEach(function (value) {
-      planContinueButton.classList.remove("hb-plan--" + value);
-      planContinueButton.classList.remove("form-page__plan-option--" + value);
-    });
-    planContinueButton.classList.add("is-plan-themed", "hb-plan--" + planValue);
-    planContinueButton.classList.add("form-page__plan-option--" + planValue);
-
-    if (previousArt && transitionDuration) {
-      void continueArt.offsetWidth;
-      window.requestAnimationFrame(function () {
-        continueArt.classList.add("is-transitioning-active");
-      });
-      planContinueTransitionCleanup = animatePlanContinueBeams(
-        previousArt,
-        continueArt,
-        transitionDuration
-      );
-      var activeTransitionCleanup = planContinueTransitionCleanup;
-      planContinueTransitionTimer = window.setTimeout(function () {
-        previousArt.remove();
-        continueArt.classList.remove("is-transitioning-in", "is-transitioning-active");
-        if (planContinueTransitionCleanup === activeTransitionCleanup) {
-          activeTransitionCleanup();
-          planContinueTransitionCleanup = null;
-          planContinueTransitionTimer = null;
-        }
-      }, transitionDuration + 48);
-    } else if (previousArt) {
-      previousArt.remove();
-    }
+    if (!selectedButton || !continueButton) return;
+    var speed = selectedButton.dataset.planSpeed;
+    if (continueButton.dataset.planSpeed === speed && continueButton.querySelector(".form-page__continue-plan-art")) return;
+    Array.prototype.forEach.call(continueButton.querySelectorAll(".form-page__continue-plan-art"), function (art) { art.remove(); });
+    ["50", "150", "250", "350", "650"].forEach(function (value) { continueButton.classList.remove("hb-plan--" + value); });
+    var art = document.createElement("span");
+    art.className = "form-page__continue-plan-art";
+    art.style.background = selectedButton.__formPlanBackground;
+    art.appendChild(selectedButton.__formPlanBeams.cloneNode(true));
+    continueButton.prepend(art);
+    continueButton.dataset.planSpeed = speed;
+    continueButton.style.background = selectedButton.__formPlanBackground;
+    continueButton.style.color = "#fff";
+    continueButton.classList.add("is-plan-themed", "hb-plan--" + speed);
   }
 
   function clearPlanContinueAppearance() {
     if (!continueButton) {
       return;
-    }
-
-    if (planContinueTransitionCleanup) {
-      planContinueTransitionCleanup();
-      planContinueTransitionCleanup = null;
-    }
-    if (planContinueTransitionTimer !== null) {
-      window.clearTimeout(planContinueTransitionTimer);
-      planContinueTransitionTimer = null;
     }
     Array.prototype.forEach.call(
       continueButton.querySelectorAll(".form-page__continue-plan-art"),
@@ -1924,73 +1254,33 @@
     delete continueButton.dataset.planSpeed;
   }
 
-  function clearPlanDeselectAnimation(button) {
-    if (!button) {
-      return;
-    }
-
-    var timer = planDeselectTimers.get(button);
-    if (timer !== undefined) {
-      window.clearTimeout(timer);
-      planDeselectTimers.delete(button);
-    }
-    button.classList.remove("is-deselecting");
+  // Combos sem streaming não pedem aplicativo: desmarca o que estava escolhido.
+  function syncAppAvailability() {
+    var includesApp = selectedPlanIncludesApp();
+    appOptions.forEach(function (option) {
+      option.disabled = !includesApp;
+      if (!includesApp) option.checked = false;
+    });
+    updateAppActions();
   }
 
-  function animatePlanDeselection(button) {
-    if (!button) {
-      return;
-    }
-
-    var previousTimer = planDeselectTimers.get(button);
-    if (previousTimer !== undefined) {
-      window.clearTimeout(previousTimer);
-    }
-    button.classList.add("is-deselecting");
-    var timer = window.setTimeout(function () {
-      if (planDeselectTimers.get(button) !== timer) {
-        return;
-      }
-      planDeselectTimers.delete(button);
-      button.classList.remove("is-deselecting");
-    }, 360);
-    planDeselectTimers.set(button, timer);
-  }
-
-  function selectOption(buttons, selectedButton, hiddenInput, options) {
-    var previousValue = hiddenInput && hiddenInput.value;
+  function selectOption(buttons, selectedButton, hiddenInput) {
     var isPlanSelection = hiddenInput === planValue;
-    var isDeselecting = Boolean(
-      isPlanSelection &&
-      selectedButton &&
-      selectedButton.classList.contains("is-selected")
-    );
-    var previousSelectedPlan = isPlanSelection && !isDeselecting && selectedButton
-      ? buttons.find(function (button) {
-        return button !== selectedButton && button.classList.contains("is-selected");
-      })
-      : null;
-
-    if (isPlanSelection && selectedButton) {
-      clearPlanDeselectAnimation(selectedButton);
-    }
-    if (previousSelectedPlan && !usesPlanCatalog) {
-      animatePlanDeselection(previousSelectedPlan);
-    }
+    var isDeselecting = Boolean(isPlanSelection && selectedButton && selectedButton.classList.contains("is-selected"));
 
     if (isPlanSelection && usesPlanCatalog) {
       if (selectedCatalogButton) {
         selectedCatalogButton.classList.remove("is-selected");
         selectedCatalogButton.setAttribute("aria-pressed", "false");
         selectedCatalogButton.__formPlanCard.classList.remove("is-form-selected");
-        selectedCatalogButton.__formPlanCard.setAttribute("aria-checked", "false");
+        selectedCatalogButton.__formPlanChoice.setAttribute("aria-checked", "false");
       }
       selectedCatalogButton = isDeselecting ? null : selectedButton;
       if (selectedCatalogButton) {
         selectedCatalogButton.classList.add("is-selected");
         selectedCatalogButton.setAttribute("aria-pressed", "true");
         selectedCatalogButton.__formPlanCard.classList.add("is-form-selected");
-        selectedCatalogButton.__formPlanCard.setAttribute("aria-checked", "true");
+        selectedCatalogButton.__formPlanChoice.setAttribute("aria-checked", "true");
       }
     } else {
       buttons.forEach(function (button) {
@@ -2001,74 +1291,81 @@
     }
 
     if (hiddenInput && selectedButton) {
-      hiddenInput.value = isDeselecting
-        ? ""
-        : selectedButton.getAttribute("data-value") || "";
-    }
-
-    if (isPlanSelection && previousValue !== hiddenInput.value && !page.classList.contains("is-due-date")) {
-      recommendationUpgradeUsed = false;
-    }
-
-    if (hiddenInput === deviceValue && selectedButton) {
-      var nextDeviceValue = selectedButton.getAttribute("data-value") || "";
-      if (previousValue !== nextDeviceValue) {
-        clearPlanSelection();
-      }
-      updateRecommendedPlan(nextDeviceValue);
+      hiddenInput.value = isDeselecting ? "" : selectedButton.getAttribute("data-value") || "";
     }
 
     if (isPlanSelection) {
-      if (!isDeselecting && selectedButton) {
-        updatePlanContinueAppearance(selectedButton);
-      }
+      if (isDeselecting) clearPlanContinueAppearance();
+      else if (selectedButton) updatePlanContinueAppearance(selectedButton);
       if (planList) {
         planList.classList.toggle("has-selection", !isDeselecting);
       }
-      if (continueActions) {
-        updatePlanActions();
-      }
-      if ((!usesPlanCatalog || page.classList.contains("is-due-date")) && (!options || !options.preserveChosenPlan)) {
-        updateChosenPlan();
-      }
-      updateRecommendationCard();
-    }
-
-    if (continueButton) {
-      continueButton.disabled = !(deviceValue && deviceValue.value && planValue && planValue.value);
+      syncAppAvailability();
+      updateChosenPlan();
+      updateProgress();
+      updateContinueActions();
     }
   }
 
-  function updateRecommendedPlan(deviceSelection) {
-    if (usesPlanCatalog) return;
-    var recommendedPlan = recommendedPlans[deviceSelection] || "250";
+  // Ordem das etapas. "birth" é a segunda parte do painel de dados pessoais (só com CPF).
+  // "interlude" é a tela intermediária mostrada ao avançar para a etapa.
+  var STEP_DEFS = [
+    { id: "plan", panel: planPanel, state: "question-ready", pageClass: "", title: questionTitle },
+    { id: "app", panel: appPanel, state: "app-selection", pageClass: "is-app-selection", title: appTitle, when: function () { return selectedPlanIncludesApp(); } },
+    { id: "personal", panel: personalPanel, state: "personal-details", pageClass: "is-personal-details", title: personalTitle, interlude: "personal" },
+    { id: "birth", panel: personalPanel, state: "personal-details", pageClass: "is-personal-details", title: personalTitle, when: function () { return isCpfMode(); } },
+    { id: "contact", panel: contactPanel, state: "contact-details", pageClass: "is-contact-details", title: contactTitle, interlude: "contact" },
+    { id: "address", panel: addressPanel, state: "address-details", pageClass: "is-address-details", title: addressTitle, interlude: "address" },
+    { id: "rooms", panel: roomsPanel, state: "rooms-details", pageClass: "is-rooms-details", title: roomsTitle },
+    { id: "wifi", panel: wifiPanel, state: "wifi-configuration", pageClass: "is-wifi-configuration", title: wifiTitle, interlude: "wifi" },
+    { id: "due", panel: duePanel, state: "due-date", pageClass: "is-due-date", title: dueTitle },
+    { id: "additional", panel: additionalPanel, state: "additional-details", pageClass: "is-additional-details", title: additionalTitle, interlude: "additional" }
+  ];
+  var INTERLUDES = {
+    personal: { panel: personalTransitionPanel, state: "personal-transition", pageClass: "is-personal-transitioning", runningClass: "is-personal-transition-progress-running", titleId: "form-personal-transition-title" },
+    contact: { panel: contactTransitionPanel, state: "contact-transition", pageClass: "is-contact-transitioning", runningClass: "is-contact-transition-progress-running", titleId: "form-contact-transition-title" },
+    address: { panel: addressTransitionPanel, state: "address-transition", pageClass: "is-address-transitioning", runningClass: "is-address-transition-progress-running", titleId: "form-address-transition-title" },
+    wifi: { panel: wifiTransitionPanel, state: "wifi-transition", pageClass: "is-wifi-transitioning", runningClass: "", titleId: "form-wifi-transition-title" },
+    additional: { panel: additionalTransitionPanel, state: "additional-transition", pageClass: "is-additional-transitioning", runningClass: "is-additional-transition-progress-running", titleId: "form-additional-transition-title" }
+  };
+  var STEP_PAGE_CLASSES = STEP_DEFS.map(function (step) { return step.pageClass; }).filter(Boolean);
+  var INTERLUDE_PAGE_CLASSES = Object.keys(INTERLUDES).reduce(function (list, key) {
+    return list.concat([INTERLUDES[key].pageClass, INTERLUDES[key].runningClass].filter(Boolean));
+  }, []);
 
-    planButtons.forEach(function (button) {
-      var isRecommended = button.getAttribute("data-value") === recommendedPlan;
-      var badge = button.querySelector("[data-form-recommendation-badge]");
-      button.classList.toggle("is-recommended", isRecommended);
-      if (badge) {
-        badge.setAttribute("aria-hidden", String(!isRecommended));
-      }
-    });
-
-    updateRecommendationCard();
+  function getStep(id) {
+    return STEP_DEFS.filter(function (step) { return step.id === id; })[0] || null;
   }
 
-  function updateProgress(step, shouldBounce, canAdvance, nextPersonalPart) {
-    var isCnpj = personalFields && personalFields.getAttribute("data-form-document-mode") === "cnpj";
-    var totalSteps = isCnpj ? 9 : 10;
-    var position = Number(step) || 1;
-    if (position === 6.5) position = 7;
-    else if (position >= 7) position += 1;
-    if (!isCnpj && (position > 5 || (position === 5 && (nextPersonalPart === undefined ? personalPartTwo : nextPersonalPart)))) position += 1;
-    if (!selectedPlanIncludesApp()) {
-      totalSteps -= 1;
-      if (position > 1) position -= 1;
+  function activeSteps() {
+    return STEP_DEFS.filter(function (step) { return !step.when || step.when(); });
+  }
+
+  function neighbourStepId(id, offset) {
+    var ids = activeSteps().map(function (step) { return step.id; });
+    var index = ids.indexOf(id);
+    if (index === -1) return null;
+    return ids[index + offset] || null;
+  }
+
+  function firstInvalidStepId() {
+    var steps = activeSteps();
+    for (var index = 0; index < steps.length; index += 1) {
+      if (stepErrors(steps[index].id).length) return steps[index].id;
     }
-    var safeStep = Math.max(1, Math.min(totalSteps, position));
-    var percentage = Math.round(100 * (1 - Math.pow(1 - safeStep / totalSteps, 1.7)));
-    if (displayedProgressPercentage !== null && percentage > displayedProgressPercentage && !canAdvance) return;
+    return null;
+  }
+
+  function navigationBusy() {
+    return Boolean(activeStepTransition || activeInterlude || personalPartAnimating);
+  }
+
+  function updateProgress(targetId) {
+    var ids = activeSteps().map(function (step) { return step.id; });
+    var totalSteps = ids.length + 1;
+    var position = Math.max(1, ids.indexOf(targetId || currentStepId) + 1);
+    var percentage = Math.round(100 * (1 - Math.pow(1 - position / totalSteps, 1.7)));
+    var previous = displayedProgressPercentage;
     displayedProgressPercentage = percentage;
 
     if (progressFill) {
@@ -2076,27 +1373,19 @@
     }
 
     if (progressTrack) {
-      var previousStep = Number(progressTrack.getAttribute("aria-valuenow")) || 1;
       progressTrack.setAttribute("aria-valuemax", String(totalSteps));
-      progressTrack.setAttribute("aria-valuenow", String(safeStep));
-      if (shouldBounce && safeStep !== previousStep) {
+      progressTrack.setAttribute("aria-valuenow", String(position));
+      progressTrack.setAttribute("aria-valuetext", "Etapa " + position + " de " + totalSteps);
+      if (previous !== null && percentage !== previous) {
         progressTrack.classList.remove("is-filling", "is-unfilling");
         void progressTrack.offsetWidth;
-        progressTrack.classList.add(safeStep > previousStep ? "is-filling" : "is-unfilling");
+        progressTrack.classList.add(percentage > previous ? "is-filling" : "is-unfilling");
       }
     }
 
     if (stepLabel) {
-      stepLabel.textContent = "Etapa " + safeStep + " de " + totalSteps;
+      stepLabel.textContent = "Etapa " + position + " de " + totalSteps;
     }
-  }
-
-  function updateDueActions() {
-    updateContinueActions();
-  }
-
-  function updatePlanActions() {
-    updateContinueActions();
   }
 
   function updateAppActions() {
@@ -2107,27 +1396,6 @@
       });
     }
     updateContinueActions();
-  }
-
-  function getContinueActionForState() {
-    var state = page.getAttribute("data-form-state");
-    var actionsByState = {
-      question: "plan",
-      "question-ready": "plan",
-      "app-selection": "app",
-      "due-date": "due",
-      "wifi-transition": "wifi",
-      "wifi-configuration": "wifi",
-      "personal-transition": "personal",
-      "personal-details": "personal",
-      "address-transition": "address",
-      "address-details": "address",
-      "rooms-details": "rooms",
-      "contact-transition": "contact",
-      "contact-details": "contact",
-      "additional-details": "additional"
-    };
-    return actionsByState[state] || null;
   }
 
   function applyContinueActionLayout(action) {
@@ -2177,366 +1445,50 @@
     }
   }
 
-  function isContinueActionValid(action) {
-    if (action === "plan") {
-      return Boolean(deviceValue && deviceValue.value && planValue && planValue.value);
-    }
-    if (action === "app") {
-      return appOptions.some(function (option) {
-        return option.checked;
-      });
-    }
-    if (action === "due") {
-      return Boolean(dueDateValue && dueDateValue.value);
-    }
-    if (action === "wifi") {
-      var ssid = wifiSsid ? wifiSsid.value.trim() : "";
-      var password = wifiPassword ? wifiPassword.value : "";
-      return Boolean(
-        ssid.length >= 3
-        && ssid.length <= 32
-        && password.length >= 8
-        && password.length <= 32
-        && /\d/.test(password)
-        && /^[\x21-\x7E]+$/.test(password)
-        && /[A-Z]/.test(password)
-        && /[a-z]/.test(password)
-      );
-    }
-    if (action === "personal") {
-      if (personalPartAnimating) return false;
-      var fields = personalPartTwo ? [personalGender, personalBirthDate] : personalFields.getAttribute("data-form-document-mode") === "cnpj" ? [personalName, personalCnpj, personalIcms] : [personalName, personalCpf];
-      return fields.every(function (field) { return !field || field.disabled || (field.checkValidity() && Boolean(field.value.trim())); });
-    }
-    if (action === "rooms") return Boolean(addressRooms && addressRooms.value && addressRooms.checkValidity());
-    if (action === "address") {
-      return areRequiredFieldsValid(addressPanel);
-    }
-    if (action === "additional") {
-      return areRequiredFieldsValid(additionalPanel);
-    }
-    if (action === "contact") {
-      var emailIsValid = !contactEmail || !contactEmail.value || contactEmail.checkValidity();
-      return areRequiredFieldsValid(contactPanel) && emailIsValid;
-    }
-    return false;
-  }
-
-  function showContinueErrors() {
-    var action = activeContinueAction;
-    var panel = page.querySelector('[data-form-step-panel="' + (action === "personal" ? "personal" : action) + '"]');
-    if (!panel) return;
-    panel.querySelectorAll('[data-continue-error]').forEach(function (node) { node.remove(); });
-    var fields = Array.from(panel.querySelectorAll('input,select,textarea')).filter(function (field) { return !field.disabled && !field.closest('[hidden]') && (field.required || field.value); });
-    if (action === "personal") fields = personalPartTwo ? [personalGender, personalBirthDate] : personalFields.getAttribute('data-form-document-mode') === 'cnpj' ? [personalName,personalCnpj,personalIcms] : [personalName,personalCpf];
-    var invalid = fields.filter(function (field) { return field && (!field.checkValidity() || (field.required && (!field.value.trim() || (field.type === 'checkbox' && !field.checked)))); });
-    if (action === 'wifi') {
-      if (wifiSsid.value.trim().length < 3) invalid.push(wifiSsid);
-      if (!/^(?=.*[0-9])(?=.*[A-Z])(?=.*[a-z])[\x21-\x7E]{8,32}$/.test(wifiPassword.value)) invalid.push(wifiPassword);
-    }
-    if (action === 'rooms' && !isContinueActionValid(action)) invalid = [roomsRange];
-    var messages = { nome_completo:'Digite seu nome completo, com sobrenome, igual ao documento.', cpf:'Digite um CPF válido com 11 números.', cnpj:'Digite um CNPJ válido.', genero:'Escolha uma opção de gênero.', data_nascimento:getBirthDateError() || 'Digite sua data de nascimento completa.', wifi_ssid:'Digite um nome para sua rede com pelo menos 3 caracteres.', wifi_password:'Crie uma senha com pelo menos 8 caracteres, uma letra maiúscula, uma minúscula e um número.', cep:'Digite os 8 números do CEP ou marque que não sabe o CEP.', numero:'Digite o número da casa.', bairro:'Digite o bairro.', cidade_uf:'Digite a cidade e o estado. Ex.: São Paulo/SP.', rua:'Digite o nome da rua.', complemento:'Preencha o complemento ou marque que não tem complemento.', ponto_referencia:'Digite uma referência para ajudar o técnico a achar sua casa.', telefone_contato:'Digite o telefone com DDD.', telefone_adicional:'Digite o telefone adicional com DDD.', email:'Confira seu email. Ex.: nome@email.com.', aceite_contrato_comodato:'Marque a opção para confirmar o contrato.', origem_contato:'Escolha onde você conheceu a HBnets.' };
-    var first;
-    Array.from(new Set(invalid)).forEach(function (field) {
-      var node = document.createElement('p');
-      node.className = 'form-page__validation-error'; node.dataset.continueError = ''; node.setAttribute('role','alert');
-      node.textContent = messages[field.name] || (action === 'rooms' ? 'Arraste a barra para informar quantos cômodos tem a casa.' : 'Preencha este campo para continuar.');
-      var container = field.closest('.form-page__personal-field,.form-page__wifi-field,fieldset,.form-rooms') || field.parentElement;
-      if (field === personalGender) {
-        node.id = 'form-personal-gender-validation-error';
-        if (genderTrigger) genderTrigger.setAttribute('aria-describedby', node.id);
-      }
-      container.appendChild(node); field.setAttribute('aria-invalid','true');
-      if (!first) first = field === personalGender && genderTrigger ? genderTrigger : field;
-    });
-    if (!first) {
-      var node = document.createElement('p'); node.dataset.continueError='';node.className='form-page__validation-error';node.setAttribute('role','alert');
-      node.textContent = action === 'plan' ? 'Escolha um plano para continuar.' : action === 'app' ? 'Escolha um aplicativo para continuar.' : action === 'due' ? 'Escolha o dia de vencimento para continuar.' : 'Preencha os campos desta etapa para continuar.';
-      panel.appendChild(node); first = node;
-    }
-    first.scrollIntoView({block:'center',behavior:'smooth'});
-    if (first.focus && first.type !== 'hidden') first.focus({preventScroll:true});
-  }
-  page.addEventListener('input', function (event) {
-    var container = event.target.closest('.form-page__personal-field,.form-page__wifi-field,fieldset,.form-rooms');
-    if (container) container.querySelectorAll('[data-continue-error]').forEach(function (node) { node.remove(); });
-  });
-
-  function getNextContinueAction(action) {
-    var nextActions = {
-      plan: "app",
-      app: "due",
-      due: "wifi",
-      wifi: "personal",
-      personal: "address",
-      address: "rooms",
-      rooms: "contact"
-    };
-    return nextActions[action] || null;
-  }
-
-  function getPreviousContinueAction() {
-    var previousActions = {
-      "app-selection": "plan",
-      "due-date": "app",
-      "wifi-transition": "due",
-      "wifi-configuration": "due",
-      "personal-transition": "wifi",
-      "personal-details": "wifi",
-      "address-transition": "personal",
-      "address-details": "personal",
-      "rooms-details": "address",
-      "contact-transition": "rooms",
-      "contact-details": "rooms",
-      "additional-transition": "contact",
-      "additional-details": "contact"
-    };
-    return previousActions[page.getAttribute("data-form-state")] || null;
-  }
-
-  function isContinueDestinationSettled(action, state) {
-    if (page.classList.contains("is-step-transitioning") || !isContinueActionValid(action)) {
-      return false;
-    }
-
-    var settledStates = {
-      plan: state === "question-ready" && !page.classList.contains("is-returning-to-plan"),
-      app: state === "app-selection" && page.classList.contains("is-app-selection"),
-      due: state === "due-date" && page.classList.contains("is-due-date") && !page.classList.contains("is-wifi-transitioning"),
-      wifi: state === "wifi-configuration" && page.classList.contains("is-wifi-configuration") && !page.classList.contains("is-wifi-transitioning"),
-      personal: state === "personal-details" && page.classList.contains("is-personal-details") && !page.classList.contains("is-personal-transitioning"),
-      rooms: state === "rooms-details" && page.classList.contains("is-rooms-details"),
-      additional: state === "additional-details" && page.classList.contains("is-additional-details"),
-      address: state === "address-details" && page.classList.contains("is-address-details") && !page.classList.contains("is-address-transitioning"),
-      contact: state === "contact-details" && page.classList.contains("is-contact-details")
-        && !page.classList.contains("is-contact-transitioning")
-        && !page.classList.contains("is-additional-transitioning")
-        && !page.classList.contains("is-additional-details")
-    };
-    return Boolean(settledStates[action]);
-  }
-
-  function startContinueStationaryNavigation(targetAction) {
-    if (
-      !targetAction
-      || !continueActions
-      || !continueButton
-      || !continueActions.classList.contains("is-visible")
-      || continueActions.getAttribute("aria-hidden") === "true"
-      || continueButton.disabled
-      || !isContinueActionValid(activeContinueAction)
-      || !isContinueActionValid(targetAction)
-    ) {
-      return false;
-    }
-
-    stationaryContinueTargetAction = targetAction;
-    page.classList.add("is-continue-stationary");
-    return true;
-  }
-
-  function clearContinueStationaryNavigation() {
-    stationaryContinueTargetAction = null;
-    page.classList.remove("is-continue-stationary");
-  }
-
+  // O botão Continuar fica sempre visível nas etapas. Se faltar algo, ele mostra o que falta.
   function updateContinueActions() {
     if (!continueActions || !continueButton) {
       return;
     }
 
-    var action = getContinueActionForState();
-    var previousAction = activeContinueAction;
+    var action = currentStepId === "birth" ? "personal" : currentStepId;
     var continueLabel = continueButton.querySelector(".form-page__continue-label");
-    if (continueLabel) continueLabel.textContent = isEditingReview ? "Voltar à revisão" : action === "additional" ? "Revisar dados" : "Continuar";
-    var isExiting = Boolean(
-      pendingContinueExit
-      && continueActions.classList.contains("is-descending-out")
-    );
-    activeContinueAction = action;
-    if (!isExiting) {
-      if (action) {
-        continueActions.setAttribute("data-form-action", action);
-      } else {
-        continueActions.removeAttribute("data-form-action");
-      }
-    }
-
-    if (action !== "plan" && !isExiting) {
-      var hasPlanContinueAppearance = continueButton.classList.contains("is-plan-themed")
-        || Boolean(continueButton.querySelector(".form-page__continue-plan-art"))
-        || planContinueTransitionTimer !== null
-        || Boolean(planContinueTransitionCleanup);
-      if (previousAction === "plan" || hasPlanContinueAppearance) {
-        clearPlanContinueAppearance();
-      }
-    }
-
-    if (!pendingContinueExit || !continueActions.classList.contains("is-descending-out")) {
+    var labelText = isEditingReview ? "Voltar à revisão" : currentStepId === "additional" ? "Revisar dados" : "Continuar";
+    if (continueLabel && continueLabel.textContent !== labelText) continueLabel.textContent = labelText;
+    if (continueActions.getAttribute("data-form-action") !== action) {
+      continueActions.setAttribute("data-form-action", action);
       applyContinueActionLayout(action);
     }
 
-    if (action === "plan" && planValue && planValue.value && !continueButton.classList.contains("is-plan-themed")) {
-      var selectedPlan = planButtons.find(function (button) {
-        return button.getAttribute("data-value") === planValue.value;
-      });
-      if (selectedPlan) {
-        updatePlanContinueAppearance(selectedPlan);
-      }
-    }
+    var selectedPlan = currentStepId === "plan" && planValue && planValue.value
+      ? planButtons.filter(function (button) { return button.getAttribute("data-value") === planValue.value; })[0]
+      : null;
+    if (selectedPlan) updatePlanContinueAppearance(selectedPlan);
+    else if (continueButton.classList.contains("is-plan-themed")) clearPlanContinueAppearance();
 
     var state = page.getAttribute("data-form-state");
-    var isStepTransitioning = page.classList.contains("is-step-transitioning");
-    var isVisible = Boolean(
-      action
-      && isContinueActionValid(action)
-      && (
-        (action === "plan" && ["question", "question-ready"].indexOf(state) !== -1
-          && (!isStepTransitioning || page.classList.contains("is-returning-to-plan")))
-        || (action === "app" && state === "app-selection"
-          && !isStepTransitioning)
-        || (action === "due" && state === "due-date"
-          && !isStepTransitioning
-          && !page.classList.contains("is-wifi-transitioning"))
-        || (action === "wifi" && state === "wifi-configuration"
-          && !isStepTransitioning
-          && !page.classList.contains("is-wifi-transitioning"))
-        || (action === "personal" && state === "personal-details"
-          && !isStepTransitioning
-          && !page.classList.contains("is-personal-transitioning"))
-        || (action === "address" && state === "address-details"
-          && !isStepTransitioning
-          && !page.classList.contains("is-address-transitioning"))
-        || (action === "rooms" && state === "rooms-details" && !isStepTransitioning)
-        || (action === "additional" && state === "additional-details" && !isStepTransitioning)
-        || (action === "contact" && state === "contact-details"
-          && !isStepTransitioning
-          && !page.classList.contains("is-contact-transitioning")
-          && !page.classList.contains("is-additional-transitioning")
-          && !page.classList.contains("is-additional-details"))
-      )
-    );
-    if (stationaryContinueTargetAction && isContinueDestinationSettled(stationaryContinueTargetAction, state)) {
-      clearContinueStationaryNavigation();
-    }
-    var keepContinueStationary = stationaryContinueTargetAction !== null;
-    var addressFooterVisible = action === "address" && isVisible;
-    var addressFooterWasVisible = page.classList.contains("is-address-continue-visible");
-    page.classList.toggle("is-address-continue-visible", addressFooterVisible);
-    continueActions.classList.toggle("is-visible", isVisible || isExiting || keepContinueStationary);
-    var hiddenState = String(!isVisible && !keepContinueStationary);
+    var isVisible = Boolean(hasStarted && !activeInterlude && state && state !== "intro" && !/-transition$/.test(state));
+    page.classList.toggle("is-address-continue-visible", isVisible && currentStepId === "address");
+    continueActions.classList.toggle("is-visible", isVisible);
+    var hiddenState = String(!isVisible);
     if (continueActions.getAttribute("aria-hidden") !== hiddenState) continueActions.setAttribute("aria-hidden", hiddenState);
-    var inertState = !isVisible || isExiting || keepContinueStationary;
-    if (continueActions.inert !== inertState) continueActions.inert = inertState;
-    continueButton.disabled = keepContinueStationary ? false : (!isVisible || isExiting);
+    if (continueActions.inert !== !isVisible) continueActions.inert = !isVisible;
+    continueButton.disabled = false;
+    refreshStepMessages();
   }
 
-  function clearPendingContinueExit() {
-    if (!pendingContinueExit) {
-      return;
-    }
-
-    window.clearTimeout(pendingContinueExit.cleanupTimer);
-    window.clearTimeout(pendingContinueExit.pollTimer);
-    if (pendingContinueExit.actionBar) {
-      pendingContinueExit.actionBar.classList.remove("is-descending-out");
-    }
-    pendingContinueExit = null;
-    if (continueActions) {
-      applyContinueActionLayout(activeContinueAction);
-    }
-    updateContinueActions();
-  }
-
-  function finishContinueExitWhenHidden(state) {
-    if (pendingContinueExit !== state) {
-      return;
-    }
-
-    var hasAdvancedToNextAction = state.action !== activeContinueAction;
-    var actionBarIsHidden = hasAdvancedToNextAction || !state.actionBar
-      || state.actionBar.getAttribute("aria-hidden") === "true"
-      || !state.actionBar.classList.contains("is-visible");
-
-    if (actionBarIsHidden) {
-      if (state.cleanupTimer === null) {
-        var elapsed = Date.now() - state.startedAt;
-        var remainingExitDuration = Math.max(0, state.exitDuration - elapsed);
-        state.cleanupTimer = window.setTimeout(function () {
-          if (pendingContinueExit === state) {
-            clearPendingContinueExit();
-          }
-        }, remainingExitDuration);
-      }
-      return;
-    }
-
-    state.pollTimer = window.setTimeout(function () {
-      finishContinueExitWhenHidden(state);
-    }, 60);
-  }
-
+  var navigatingFormDepth = 0;
   function runNavigation(handler, event) {
     navigatingForm = true;
-    try { handler(event); } finally { navigatingForm = false; }
+    navigatingFormDepth += 1;
+    try { handler(event); } finally {
+      navigatingFormDepth -= 1;
+      if (!navigatingFormDepth) navigatingForm = false;
+    }
   }
 
   function activateBoundButton(button, handler, event) {
-    if (button === backButton) {
-      clearPendingContinueExit();
-    }
-
-    if (!button.classList.contains("form-page__continue")) {
-      runNavigation(handler, event);
-      return;
-    }
-
-    var actionBar = button.closest(".form-page__action-bar");
-    if (!actionBar) {
-      runNavigation(handler, event);
-      return;
-    }
-
-    if (!isContinueActionValid(activeContinueAction)) { showContinueErrors(); return; }
-    var previousState = page.getAttribute("data-form-state");
-    if (!pendingContinueExit && !page.classList.contains("is-step-transitioning") && isContinueActionValid(activeContinueAction)) {
-      var identityNext = activeContinueAction === "personal" && !personalPartTwo && personalFields.getAttribute("data-form-document-mode") !== "cnpj";
-      var nextProgressStep = { plan: selectedPlanIncludesApp() ? 2 : 3, app: 3, due: 4, wifi: 5, personal: identityNext ? 5 : 6, address: 6.5, rooms: 7, contact: 8 }[activeContinueAction];
-      if (nextProgressStep) updateProgress(nextProgressStep, true, true, identityNext);
-    }
-    var prefersReducedMotion = window.matchMedia
-      && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReducedMotion) {
-      runNavigation(handler, event);
-      return;
-    }
-
-    if (pendingContinueExit) {
-      return;
-    }
-
-    var planExitDuration = usesPlanCatalog ? 280 : (window.matchMedia("(min-width: 640px)").matches ? 780 : 500);
-    var state = {
-      actionBar: actionBar,
-      cleanupTimer: null,
-      exitDuration: planExitDuration,
-      startedAt: Date.now(),
-      action: activeContinueAction,
-      pollTimer: null
-    };
-    pendingContinueExit = state;
-    actionBar.classList.add("is-descending-out");
-
     runNavigation(handler, event);
-    updateContinueActions();
-    var transitionStarted = page.classList.contains("is-step-transitioning")
-      || page.getAttribute("data-form-state") !== previousState;
-    if (!transitionStarted) {
-      clearPendingContinueExit();
-      return;
-    }
-
-    finishContinueExitWhenHidden(state);
   }
 
   function bindActivation(button, handler, options) {
@@ -2585,17 +1537,6 @@
     });
   }
 
-  function updateBackButton(isVisible) {
-    if (!backButton) {
-      return;
-    }
-
-    backButton.hidden = !isVisible;
-    backButton.setAttribute("aria-hidden", String(!isVisible));
-    backButton.tabIndex = isVisible ? 0 : -1;
-    backButton.disabled = false;
-  }
-
   function selectDueDateOption(button, event, shouldRipple) {
     if (!button) {
       return;
@@ -2629,10 +1570,7 @@
       if (dueDateValue) {
         dueDateValue.value = "";
       }
-      if (dueContinueButton) {
-        dueContinueButton.disabled = true;
-      }
-      updateDueActions();
+      updateContinueActions();
       return;
     }
 
@@ -2652,18 +1590,8 @@
     if (dueDateValue) {
       dueDateValue.value = button.getAttribute("data-value") || "";
     }
-    if (dueContinueButton) {
-      dueContinueButton.disabled = !(dueDateValue && dueDateValue.value);
-    }
-    updateDueActions();
+    updateContinueActions();
   }
-
-  deviceButtons.forEach(function (button) {
-    bindActivation(button, function () {
-      selectOption(deviceButtons, button, deviceValue);
-      window.requestAnimationFrame(resetOuterFormScroll);
-    });
-  });
 
   if (usesPlanCatalog && planList) {
     planList.setAttribute("role", "radiogroup");
@@ -2679,18 +1607,19 @@
   planButtons.forEach(function (button) {
     bindActivation(button, function (event) {
       selectOption(planButtons, button, planValue);
-      if (!usesPlanCatalog) setPlanRippleOrigin(button, event);
     });
 
     if (usesPlanCatalog) {
       var planCard = button.closest("[data-form-plan-card]");
       if (planCard) {
-        planCard.setAttribute("role", "radio");
-        planCard.setAttribute("aria-checked", "false");
-        planCard.setAttribute("aria-label", "Selecionar " + planCard.dataset.formPlanName);
-        planCard.tabIndex = 0;
-        planCard.addEventListener("keydown", function (event) {
-          if (event.target !== planCard || (event.key !== "Enter" && event.key !== " ")) return;
+        var planChoice = planCard.querySelector(".hb-plan__header") || planCard;
+        button.__formPlanChoice = planChoice;
+        planChoice.setAttribute("role", "radio");
+        planChoice.setAttribute("aria-checked", "false");
+        planChoice.setAttribute("aria-label", "Escolher " + planCard.dataset.formPlanName.replace(/\bStream\b/g, "Streaming"));
+        planChoice.tabIndex = 0;
+        planChoice.addEventListener("keydown", function (event) {
+          if (event.target !== planChoice || (event.key !== "Enter" && event.key !== " ")) return;
           event.preventDefault();
           button.click();
         });
@@ -2776,6 +1705,14 @@
     });
   });
 
+  [wifiSsid, wifiPassword].forEach(function (field) {
+    if (!field) return;
+    field.addEventListener("blur", function () {
+      field.__touched = true;
+      refreshFieldError(field);
+      updateContinueActions();
+    });
+  });
   if (wifiSsid) {
     wifiSsid.addEventListener("input", updateWifiConfigurationFeedback);
   }
@@ -2902,19 +1839,19 @@
     personalName.addEventListener("compositionend", normalizePersonalName);
     personalName.addEventListener("input", updatePersonalDataFeedback);
     personalName.addEventListener("blur", function () {
-      personalNameTouched = true;
+      personalName.__touched = true;
       updatePersonalDataFeedback();
     });
   }
   if (personalCpf) {
     personalCpf.addEventListener("blur", function () {
-      personalCpfTouched = true;
+      personalCpf.__touched = true;
       updatePersonalDataFeedback();
     });
   }
   if (personalCnpj) {
     personalCnpj.addEventListener("blur", function () {
-      personalCnpjTouched = true;
+      personalCnpj.__touched = true;
       updatePersonalDataFeedback();
     });
   }
@@ -2957,7 +1894,6 @@
     genderTrigger.setAttribute("aria-expanded", "false");
     genderTrigger.setAttribute("aria-controls", "form-gender-options");
     genderTrigger.setAttribute("aria-labelledby", "form-personal-gender-label form-gender-value");
-    genderTrigger.setAttribute("aria-required", "true");
     var genderChevron = document.createElementNS("http://www.w3.org/2000/svg", "svg");
     genderChevron.setAttribute("viewBox", "0 0 24 24");
     genderChevron.setAttribute("aria-hidden", "true");
@@ -2982,10 +1918,6 @@
       choice.textContent = option.textContent;
       bindPickerActivation(choice, function () {
         personalGender.value = choice.dataset.value;
-        personalGender.removeAttribute("aria-invalid");
-        genderTrigger.removeAttribute("aria-invalid");
-        genderTrigger.removeAttribute("aria-describedby");
-        personalGenderField.querySelectorAll("[data-continue-error]").forEach(function (node) { node.remove(); });
         personalGender.dispatchEvent(new Event("change", { bubbles: true }));
         closeGenderMenu();
         genderTrigger.focus({ preventScroll: true });
@@ -2996,13 +1928,11 @@
 
     function syncGenderPicker() {
       var selectedOption = personalGender.selectedOptions[0];
-      genderValue.textContent = personalGender.value && selectedOption ? selectedOption.textContent : "Selecione uma opção...";
+      genderValue.textContent = personalGender.value && selectedOption ? selectedOption.textContent : "Escolha uma opção";
       genderTrigger.classList.toggle("has-value", Boolean(personalGender.value));
       genderChoices.forEach(function (choice) {
         choice.setAttribute("aria-selected", String(choice.dataset.value === personalGender.value));
       });
-      if (personalGender.hasAttribute("aria-invalid")) genderTrigger.setAttribute("aria-invalid", "true");
-      else genderTrigger.removeAttribute("aria-invalid");
     }
 
     function closeGenderMenu() {
@@ -3060,12 +1990,8 @@
     personalIcms.addEventListener("change", updatePersonalDataFeedback);
   }
   if (personalBirthDate) {
-    personalBirthDate.addEventListener("focus", function () {
-      personalBirthTouched = false;
-      updatePersonalDataFeedback();
-    });
     personalBirthDate.addEventListener("blur", function () {
-      personalBirthTouched = true;
+      personalBirthDate.__touched = true;
       updatePersonalDataFeedback();
     });
   }
@@ -3075,7 +2001,7 @@
       handleAddressCepInput();
     });
     addressCep.addEventListener("blur", function () {
-      addressCepTouched = true;
+      addressCep.__touched = true;
       updateAddressFeedback();
     });
   }
@@ -3085,45 +2011,27 @@
         cancelAddressCepLookup();
         addressCepLookupKey = "";
         addressCep.value = "";
-        addressCepTouched = false;
+        addressCep.__touched = false;
         setAddressLookupStatus("", "");
       }
+      syncNoCepFields();
       updateAddressFeedback();
-      if (addressNoCep.checked && addressStreet) {
-        addressStreet.focus({ preventScroll: true });
+      if (addressNoCep.checked && addressDistrict) {
+        addressDistrict.focus({ preventScroll: true });
+      } else if (!addressNoCep.checked && addressCep) {
+        addressCep.focus({ preventScroll: true });
       }
     });
   }
-  if (addressNoComplement) {
-    addressNoComplement.addEventListener("change", updateAddressFeedback);
-  }
-  if (addressRooms) {
-    bindInputMask(addressRooms, normalizeDigits, function (value) {
-      return normalizeDigits(value).slice(0, 3);
-    }, /\d/, updateAddressFeedback);
-    addressRooms.addEventListener("blur", function () {
-      addressRoomsTouched = true;
-      updateAddressFeedback();
-    });
-  }
-  [addressStreet, addressNumber, addressComplement, addressReference].forEach(function (field) {
+  [addressDistrict, addressCity, addressStreet, addressNumber, addressComplement, addressReference].forEach(function (field) {
     if (!field) {
       return;
     }
     field.addEventListener("blur", function () {
-      if (!field.disabled && !field.checkValidity()) {
-        field.setAttribute("aria-invalid", "true");
-      } else {
-        field.removeAttribute("aria-invalid");
-      }
+      field.__touched = true;
       updateAddressFeedback();
     });
-    field.addEventListener("input", function () {
-      if (field.hasAttribute("aria-invalid") && field.checkValidity()) {
-        field.removeAttribute("aria-invalid");
-      }
-      updateAddressFeedback();
-    });
+    field.addEventListener("input", updateAddressFeedback);
   });
   [contactPhone, contactPhoneExtra].forEach(function (input, index) {
     bindInputMask(input, normalizeDigits, formatContactPhone, /\d/, updateContactFeedback);
@@ -3134,11 +2042,7 @@
       updateContactFeedback();
     });
     input.addEventListener("blur", function () {
-      if (index === 0) {
-        contactPhoneTouched = true;
-      } else {
-        contactPhoneExtraTouched = true;
-      }
+      input.__touched = true;
       updateContactFeedback();
     });
   });
@@ -3166,7 +2070,7 @@
         button.type = "button";
         button.className = "form-page__email-suggestion";
         button.textContent = "@" + domain;
-        button.setAttribute("aria-label", "Completar email com @" + domain);
+        button.setAttribute("aria-label", "Completar e-mail com @" + domain);
         button.addEventListener("pointerdown", function (event) { event.preventDefault(); });
         button.addEventListener("click", function () {
           var localPart = contactEmail.value.trim().split("@")[0];
@@ -3182,17 +2086,17 @@
     }
     contactEmail.addEventListener("input", function () {
       window.clearTimeout(contactEmailValidationTimer);
-      contactEmailValidationReady = false;
       updateEmailSuggestions();
       updateContactFeedback();
+      // Avisa sobre e-mail incompleto só depois de uma pausa na digitação.
       contactEmailValidationTimer = window.setTimeout(function () {
-        contactEmailValidationReady = true;
+        if (contactEmail.value.trim()) contactEmail.__touched = true;
         updateContactFeedback();
       }, 1000);
     });
     contactEmail.addEventListener("blur", function () {
       window.clearTimeout(contactEmailValidationTimer);
-      contactEmailValidationReady = true;
+      contactEmail.__touched = true;
       updateContactFeedback();
     });
   }
@@ -3453,860 +2357,72 @@
     return Boolean(card && card.querySelector(".hb-plan__combo-part--apps"));
   }
 
-  function showAppSelectionStep() {
-    var includesApp = selectedPlanIncludesApp();
-    appOptions.forEach(function (option) {
-      option.disabled = !includesApp;
-      if (!includesApp) option.checked = false;
+  // Cômodos: botões de menos e mais, número no meio e atalhos de 1 a 6+. Começa vazio.
+  var ROOMS_MIN = 1;
+  var ROOMS_MAX = 30;
+  function syncRoomsControl() {
+    if (!addressRooms || !roomsValue) return;
+    var count = /^\d{1,3}$/.test(addressRooms.value) ? Number(addressRooms.value) : 0;
+    var hasValue = count >= ROOMS_MIN;
+    if (roomsCount) roomsCount.textContent = hasValue ? String(count) : "";
+    if (roomsUnit) roomsUnit.textContent = hasValue ? (count === 1 ? "cômodo" : "cômodos") : "Escolha";
+    roomsValue.classList.toggle("is-empty", !hasValue);
+    if (hasValue) roomsValue.setAttribute("aria-valuenow", String(count));
+    else roomsValue.removeAttribute("aria-valuenow");
+    roomsValue.setAttribute("aria-valuetext", hasValue ? count + (count === 1 ? " cômodo" : " cômodos") : "Nenhum número escolhido");
+    roomsChips.forEach(function (chip) {
+      var chipValue = Number(chip.getAttribute("data-form-rooms-chip"));
+      var pressed = hasValue && (chipValue === 6 ? count >= 6 : count === chipValue);
+      chip.setAttribute("aria-pressed", String(pressed));
+      chip.classList.toggle("is-selected", pressed);
     });
-    if (!includesApp) { showDueDateStep(); return; }
-    if (!planValue || !planValue.value || !planPanel || !appPanel || stepTransitionTimer !== null) {
-      return;
-    }
-
-    planPanel.inert = true;
-    appPanel.inert = false;
-    page.classList.add("is-step-transitioning", "is-app-selection");
-    page.classList.remove("is-due-date", "is-wifi-configuration");
-    page.setAttribute("data-form-state", "app-selection");
-    if (question) {
-      question.setAttribute("aria-labelledby", "form-app-title");
-    }
-    updateBackButton(true);
-    updateAppActions();
-    updateProgress(2, true);
-    window.requestAnimationFrame(resetFormScroll);
-
-    animateStepChange(planPanel, appPanel, "forward", function () {
-      page.classList.remove("is-step-transitioning");
-      updateAppActions();
-      if (appTitle) {
-        appTitle.focus({ preventScroll: true });
-      }
-      resetFormScroll();
+    page.querySelectorAll("[data-form-rooms-adjust]").forEach(function (button) {
+      var step = Number(button.getAttribute("data-form-rooms-adjust"));
+      button.disabled = step < 0 ? count <= ROOMS_MIN : count >= ROOMS_MAX;
     });
-  }
-
-  function showDueDateStep() {
-    var selectedApp = appOptions.some(function (option) {
-      return option.checked;
-    });
-    if (!planValue || !planValue.value || (selectedPlanIncludesApp() && !selectedApp) || !appPanel || !duePanel || stepTransitionTimer !== null) {
-      return;
-    }
-
-    var nextStepAlreadyAnswered = Boolean(dueDateValue && dueDateValue.value);
-    if (nextStepAlreadyAnswered) {
-      page.classList.add("is-continue-stationary");
-    }
-
-    recommendationDismissed = false;
-    if (recommendationCloseTimer !== null) {
-      window.clearTimeout(recommendationCloseTimer);
-      recommendationCloseTimer = null;
-    }
-    if (recommendationExitGhost) {
-      recommendationExitGhost.remove();
-      recommendationExitGhost = null;
-    }
-    if (recommendationCard) {
-      recommendationCard.style.maxHeight = "";
-      recommendationCard.style.height = "";
-      recommendationCard.classList.remove("is-closing", "is-collapsed");
-    }
-    var fromPanel = page.classList.contains("is-app-selection") ? appPanel : planPanel;
-    if (duePanel) duePanel.inert = false;
-    fromPanel.inert = true;
-    page.classList.add("is-step-transitioning", "is-due-date");
-    page.classList.remove("is-app-selection", "is-wifi-configuration");
-    updateWifiActions(false);
-    page.setAttribute("data-form-state", "due-date");
-    if (question) {
-      question.setAttribute("aria-labelledby", "form-due-title");
-    }
-    updateBackButton(true);
-    var recommendedPlanForSelection = recommendedPlans[deviceValue && deviceValue.value] || "250";
-    recommendedChoiceAfterStepTransition = Boolean(
-      recommendedChoiceBadge
-      && planList
-      && planList.classList.contains("has-selection")
-      && planValue
-      && planValue.value === recommendedPlanForSelection
-    );
-    updateChosenPlan();
-    updateRecommendationCard();
-    if (!nextStepAlreadyAnswered) {
-      updatePlanActions();
-      updateDueActions();
-    }
-    updateProgress(3, true);
-    window.requestAnimationFrame(resetFormScroll);
-
-    animateStepChange(fromPanel, duePanel, "forward", function () {
-      page.classList.remove("is-step-transitioning");
-      if (recommendedChoiceAfterStepTransition) {
-        recommendedChoiceAfterStepTransition = false;
-        updateRecommendationCard();
-      }
-      if (nextStepAlreadyAnswered) {
-        updatePlanActions();
-        updateDueActions();
-        window.requestAnimationFrame(function () {
-          window.requestAnimationFrame(function () {
-            page.classList.remove("is-continue-stationary");
-          });
-        });
-      }
-      if (dueTitle) {
-        dueTitle.focus({ preventScroll: true });
-      }
-      resetFormScroll();
-    });
-  }
-
-  function showAppFromDueStep() {
-    if (!selectedPlanIncludesApp()) { showPlanStep(); return; }
-    if (stepTransitionTimer !== null || !duePanel || !appPanel) {
-      return;
-    }
-
-    duePanel.inert = true;
-    appPanel.inert = false;
-    page.classList.add("is-step-transitioning", "is-app-selection");
-    page.classList.remove("is-due-date", "is-wifi-configuration");
-    page.setAttribute("data-form-state", "app-selection");
-    if (question) {
-      question.setAttribute("aria-labelledby", "form-app-title");
-    }
-    updateBackButton(true);
-    updateProgress(2, true);
-    updateAppActions();
-    updatePlanActions();
-    updateDueActions();
-    window.requestAnimationFrame(resetFormScroll);
-
-    animateStepChange(duePanel, appPanel, "back", function () {
-      page.classList.remove("is-step-transitioning");
-      if (appTitle) {
-        appTitle.focus({ preventScroll: true });
-      }
-      updateAppActions();
-      resetFormScroll();
-    });
-  }
-
-  function showWifiConfigurationStep() {
-    if (!dueDateValue || !dueDateValue.value || wifiTransitionTimer !== null || stepTransitionTimer !== null) {
-      return;
-    }
-
-    resetFormScroll();
-
-    if (duePanel) {
-      duePanel.inert = true;
-    }
-    if (wifiTransitionPanel) {
-      wifiTransitionPanel.inert = false;
-      wifiTransitionPanel.setAttribute("aria-hidden", "false");
-    } else if (wifiTransition) {
-      wifiTransition.setAttribute("aria-hidden", "false");
-      wifiTransition.inert = false;
-    }
-    page.classList.add("is-step-transitioning", "is-wifi-transitioning");
-    page.setAttribute("data-form-state", "wifi-transition");
-    updateDueActions();
-
-    var transitionStarted = animateStepChange(duePanel, wifiTransitionPanel, "forward", function () {
-      page.setAttribute("data-form-state", "wifi-transition");
-      if (wifiTransitionPanel) {
-        wifiTransitionPanel.focus({ preventScroll: true });
-      }
-
-      wifiTransitionTimer = window.setTimeout(function () {
-        wifiTransitionTimer = null;
-        if (!page.classList.contains("is-wifi-transitioning")) {
-          return;
-        }
-
-        page.classList.add("is-step-transitioning", "is-wifi-configuration");
-        page.classList.remove("is-due-date");
-        page.setAttribute("data-form-state", "wifi-configuration");
-        if (question) {
-          question.setAttribute("aria-labelledby", "form-wifi-title");
-        }
-        if (wifiTransitionPanel) {
-          wifiTransitionPanel.inert = true;
-        }
-        if (wifiPanel) {
-          wifiPanel.inert = false;
-        }
-        updateBackButton(true);
-        if (backButton) {
-          backButton.disabled = false;
-        }
-        updateDueActions();
-        updatePlanActions();
-        updateWifiActions(false);
-        updateRecommendationCard();
-        updateProgress(4, true);
-
-        animateStepChange(wifiTransitionPanel, wifiPanel, "forward", function () {
-          page.classList.remove("is-step-transitioning", "is-wifi-transitioning");
-          if (wifiTransitionPanel) {
-            wifiTransitionPanel.setAttribute("aria-hidden", "true");
-            wifiTransitionPanel.inert = true;
-          }
-          if (wifiTitle) {
-            wifiTitle.focus({ preventScroll: true });
-          }
-          updateWifiConfigurationFeedback();
-          resetFormScroll();
-        });
-      }, INTERLUDE_HOLD_MS);
-    });
-
-    if (!transitionStarted) {
-      page.classList.remove("is-step-transitioning", "is-wifi-transitioning");
-      if (duePanel) {
-        duePanel.inert = false;
-      }
-      if (wifiTransitionPanel) {
-        wifiTransitionPanel.setAttribute("aria-hidden", "true");
-        wifiTransitionPanel.inert = true;
-      }
-      updateDueActions();
-    }
-  }
-
-  function showPersonalDetailsStep() {
-    if (
-      !page.classList.contains("is-wifi-configuration")
-      || !wifiContinueButton
-      || wifiContinueButton.disabled
-      || !wifiPanel
-      || !personalTransitionPanel
-      || !personalPanel
-      || personalTransitionTimer !== null
-      || stepTransitionTimer !== null
-    ) {
-      return;
-    }
-
-    resetFormScroll();
-    page.classList.add("is-step-transitioning", "is-personal-transitioning");
-    page.classList.remove("is-personal-transition-progress-running");
-    page.setAttribute("data-form-state", "personal-transition");
-    if (question) {
-      question.setAttribute("aria-labelledby", "form-personal-transition-title");
-    }
-    wifiPanel.inert = true;
-    personalTransitionPanel.inert = false;
-    personalTransitionPanel.setAttribute("aria-hidden", "false");
-    personalPanel.inert = true;
-    updateWifiActions(false);
-    updateDueActions();
-    updatePlanActions();
-
-    var transitionStarted = animateStepChange(wifiPanel, personalTransitionPanel, "forward", function () {
-      page.setAttribute("data-form-state", "personal-transition");
-      personalTransitionPanel.focus({ preventScroll: true });
-      page.classList.add("is-personal-transition-progress-running");
-
-      personalTransitionTimer = window.setTimeout(function () {
-        personalTransitionTimer = null;
-        page.classList.remove("is-personal-transition-progress-running");
-        if (!page.classList.contains("is-personal-transitioning")) {
-          return;
-        }
-
-        page.classList.add("is-step-transitioning", "is-personal-details");
-        page.classList.remove("is-wifi-configuration");
-        page.setAttribute("data-form-state", "personal-details");
-        if (question) {
-          question.setAttribute("aria-labelledby", "form-personal-title");
-        }
-        personalTransitionPanel.inert = true;
-        personalPanel.inert = false;
-        updateProgress(5, true);
-        updateWifiActions(false);
-        updateDueActions();
-        updatePlanActions();
-
-        var personalStepStarted = animateStepChange(personalTransitionPanel, personalPanel, "forward", function () {
-          page.classList.remove("is-step-transitioning", "is-personal-transitioning");
-          personalTransitionPanel.setAttribute("aria-hidden", "true");
-          personalTransitionPanel.inert = true;
-          updatePersonalDataFeedback();
-          if (personalTitle) {
-            personalTitle.focus({ preventScroll: true });
-          }
-          resetFormScroll();
-        });
-
-        if (!personalStepStarted) {
-          page.classList.remove("is-step-transitioning", "is-personal-details");
-          page.classList.add("is-personal-transitioning");
-          page.setAttribute("data-form-state", "personal-transition");
-          if (question) {
-            question.setAttribute("aria-labelledby", "form-personal-transition-title");
-          }
-          personalTransitionPanel.inert = false;
-          personalPanel.inert = true;
-        }
-      }, INTERLUDE_HOLD_MS);
-    });
-
-    if (!transitionStarted) {
-      page.classList.remove("is-step-transitioning", "is-personal-transitioning");
-      page.classList.remove("is-personal-transition-progress-running");
-      page.setAttribute("data-form-state", "wifi-configuration");
-      if (question) {
-        question.setAttribute("aria-labelledby", "form-wifi-title");
-      }
-      wifiPanel.inert = false;
-      personalTransitionPanel.setAttribute("aria-hidden", "true");
-      personalTransitionPanel.inert = true;
-      personalPanel.inert = true;
-      updateWifiActions(true);
-      updatePlanActions();
-      updateDueActions();
-    }
-  }
-
-  function showAddressStep() {
-    if (
-      !page.classList.contains("is-personal-details")
-      || !personalContinueButton
-      || personalContinueButton.disabled
-      || !personalPanel
-      || !addressTransitionPanel
-      || !addressPanel
-      || addressTransitionTimer !== null
-      || stepTransitionTimer !== null
-    ) {
-      return;
-    }
-
-    resetFormScroll();
-    page.classList.add("is-step-transitioning", "is-address-transitioning");
-    page.classList.remove("is-address-transition-progress-running");
-    page.setAttribute("data-form-state", "address-transition");
-    if (question) {
-      question.setAttribute("aria-labelledby", "form-address-transition-title");
-    }
-    personalPanel.inert = true;
-    addressTransitionPanel.inert = false;
-    addressTransitionPanel.setAttribute("aria-hidden", "false");
-    addressPanel.inert = true;
-    updatePersonalActions();
-    updatePlanActions();
-
-    var transitionStarted = animateStepChange(personalPanel, addressTransitionPanel, "forward", function () {
-      page.classList.remove("is-step-transitioning");
-      if (!page.classList.contains("is-address-transitioning")) {
-        return;
-      }
-      addressTransitionPanel.focus({ preventScroll: true });
-      page.classList.add("is-address-transition-progress-running");
-
-      addressTransitionTimer = window.setTimeout(function () {
-        addressTransitionTimer = null;
-        page.classList.remove("is-address-transition-progress-running");
-        if (!page.classList.contains("is-address-transitioning")) {
-          return;
-        }
-
-        page.classList.add("is-step-transitioning", "is-address-details");
-        page.classList.remove("is-personal-details", "is-address-transitioning");
-        page.setAttribute("data-form-state", "address-details");
-        if (question) {
-          question.setAttribute("aria-labelledby", "form-address-title");
-        }
-        addressTransitionPanel.inert = true;
-        addressPanel.inert = false;
-        updateProgress(6, true);
-        updatePersonalActions();
-        updatePlanActions();
-
-        var addressStepStarted = animateStepChange(addressTransitionPanel, addressPanel, "forward", function () {
-          page.classList.remove("is-step-transitioning");
-          addressTransitionPanel.setAttribute("aria-hidden", "true");
-          addressTransitionPanel.inert = true;
-          updateAddressFeedback();
-          if (addressTitle) {
-            addressTitle.focus({ preventScroll: true });
-          }
-          resetFormScroll();
-        });
-
-        if (!addressStepStarted) {
-          page.classList.remove("is-step-transitioning", "is-address-details");
-          page.classList.add("is-address-transitioning");
-          page.setAttribute("data-form-state", "address-transition");
-          if (question) {
-            question.setAttribute("aria-labelledby", "form-address-transition-title");
-          }
-          addressTransitionPanel.inert = false;
-          addressPanel.inert = true;
-        }
-      }, INTERLUDE_HOLD_MS);
-    });
-
-    if (!transitionStarted) {
-      page.classList.remove("is-step-transitioning", "is-address-transitioning", "is-address-transition-progress-running");
-      page.setAttribute("data-form-state", "personal-details");
-      if (question) {
-        question.setAttribute("aria-labelledby", "form-personal-title");
-      }
-      personalPanel.inert = false;
-      addressTransitionPanel.setAttribute("aria-hidden", "true");
-      addressTransitionPanel.inert = true;
-      updatePersonalActions();
-    }
-  }
-
-  function showPersonalFromAddressStep(isTransition) {
-    var fromPanel = isTransition ? addressTransitionPanel : addressPanel;
-    if (
-      !fromPanel
-      || !personalPanel
-      || (!page.classList.contains("is-address-transitioning") && !page.classList.contains("is-address-details"))
-      || stepTransitionTimer !== null
-    ) {
-      return;
-    }
-
-    if (addressTransitionTimer !== null) {
-      window.clearTimeout(addressTransitionTimer);
-      addressTransitionTimer = null;
-    }
-    page.classList.remove("is-address-transition-progress-running");
-    page.classList.add("is-step-transitioning", "is-personal-details");
-    page.classList.remove("is-address-transitioning", "is-address-details");
-    page.setAttribute("data-form-state", "personal-details");
-    if (question) {
-      question.setAttribute("aria-labelledby", "form-personal-title");
-    }
-    fromPanel.inert = false;
-    personalPanel.inert = false;
-    updateProgress(5, !isTransition);
-    updatePersonalActions();
-    updatePlanActions();
-
-    var transitionStarted = animateStepChange(fromPanel, personalPanel, "back", function () {
-      page.classList.remove("is-step-transitioning");
-      fromPanel.setAttribute("aria-hidden", "true");
-      fromPanel.inert = true;
-      updatePersonalDataFeedback();
-      if (personalTitle) {
-        personalTitle.focus({ preventScroll: true });
-      }
-      resetFormScroll();
-    });
-
-    if (!transitionStarted) {
-      page.classList.remove("is-step-transitioning", "is-personal-details");
-      page.classList.add(isTransition ? "is-address-transitioning" : "is-address-details");
-      page.setAttribute("data-form-state", isTransition ? "address-transition" : "address-details");
-      if (question) {
-        question.setAttribute("aria-labelledby", isTransition ? "form-address-transition-title" : "form-address-title");
-      }
-      fromPanel.inert = false;
-      personalPanel.inert = true;
-      updatePersonalActions();
-    }
-  }
-
-  function navigateRooms(from, to, forward) {
-    if (stepTransitionTimer !== null) return;
-    var isRooms = to === roomsPanel;
-    page.classList.toggle("is-rooms-details", isRooms);
-    page.classList.toggle("is-address-details", !isRooms);
-    page.classList.add("is-step-transitioning");
-    page.setAttribute("data-form-state", isRooms ? "rooms-details" : "address-details");
-    question.setAttribute("aria-labelledby", isRooms ? "form-rooms-title" : "form-address-title");
-    from.inert = true;
-    to.inert = false;
-    updateProgress(isRooms ? 6.5 : 6, true, forward);
-    animateStepChange(from, to, forward ? "forward" : "back", function () {
-      page.classList.remove("is-step-transitioning");
-      updateContinueActions();
-      resetFormScroll();
-      to.querySelector("h2").focus({ preventScroll: true });
-    });
+    refreshFieldError(roomsValue);
     updateContinueActions();
   }
-  function showRoomsStep() { navigateRooms(addressPanel, roomsPanel, true); }
-  function showAddressFromRooms() { navigateRooms(roomsPanel, addressPanel, false); }
-  function syncRoomsControl(freeFraction) {
-    var count = Number(addressRooms.value);
-    roomsCount.textContent = addressRooms.value ? count : "0";
-    if (addressRooms.value && typeof freeFraction !== "number") roomsRange.value = Math.min(30, Math.max(0, count));
-    roomsRange.setAttribute("aria-valuetext", addressRooms.value ? count + " cômodos" : "Escolha a quantidade de cômodos");
-    var roomsFraction = typeof freeFraction === "number" ? freeFraction : Number(roomsRange.value) / 30;
-    var slider = roomsRange.closest(".form-rooms__slider");
-    slider.style.setProperty("--rooms-position", (roomsFraction * 100) + "%");
-    slider.style.setProperty("--rooms-fraction", roomsFraction);
-    updateAddressFeedback();
-  }
-  if (roomsRange) {
-    var roomsSlider = roomsRange.closest(".form-rooms__slider");
-    var roomsDragging = false;
-    function commitRoomsRange() {
-      addressRooms.value = Math.round(Number(roomsRange.value));
-      syncRoomsControl(roomsDragging ? Number(roomsRange.value) / 30 : undefined);
-    }
-    function settleRoomsRange() {
-      roomsDragging = false;
-      roomsSlider.classList.remove("is-dragging");
-      commitRoomsRange();
-    }
-    roomsRange.addEventListener("input", commitRoomsRange);
-    roomsRange.addEventListener("change", function () { if (!roomsDragging) commitRoomsRange(); });
-    var roomsPointer = null;
-    function moveRoomsPointer(event) {
-      var bounds = roomsRange.getBoundingClientRect();
-      var fraction = Math.max(0, Math.min(1, (event.clientX - bounds.left - 16) / (bounds.width - 32)));
-      roomsRange.value = fraction * 30;
-      commitRoomsRange();
-    }
-    roomsRange.addEventListener("pointerdown", function (event) {
-      if (event.button !== 0) return;
-      event.preventDefault();
-      roomsRange.focus({ preventScroll: true });
-      roomsRange.setPointerCapture(event.pointerId);
-      roomsPointer = event.pointerId;
-      roomsDragging = true;
-      roomsSlider.classList.add("is-dragging");
-      moveRoomsPointer(event);
-    });
-    roomsRange.addEventListener("pointermove", function (event) {
-      if (roomsDragging && roomsPointer === event.pointerId) moveRoomsPointer(event);
-    });
-    roomsRange.addEventListener("pointerup", function (event) {
-      if (roomsPointer !== event.pointerId) return;
-      moveRoomsPointer(event);
-      roomsPointer = null;
-      settleRoomsRange();
-    });
-    roomsRange.addEventListener("pointercancel", function () {
-      roomsDragging = false;
-      roomsSlider.classList.remove("is-dragging");
-      syncRoomsControl();
-    });
-    roomsRange.addEventListener("keydown", function (event) {
-      var value = Math.round(Number(roomsRange.value));
-      if (event.key === "ArrowRight" || event.key === "ArrowUp") value += 1;
-      else if (event.key === "ArrowLeft" || event.key === "ArrowDown") value -= 1;
-      else if (event.key === "Home") value = 0;
-      else if (event.key === "End") value = 30;
-      else return;
-      event.preventDefault();
-      roomsRange.value = Math.min(30, Math.max(0, value));
-      commitRoomsRange();
-    });
-    addressRooms.addEventListener("input", syncRoomsControl);
-    page.querySelectorAll("[data-form-rooms-adjust]").forEach(function (button) {
-      button.addEventListener("click", function () {
-        addressRooms.value = Math.min(999, Math.max(1, (Number(addressRooms.value) || 4) + Number(button.dataset.formRoomsAdjust)));
-        syncRoomsControl();
-      });
-    });
+
+  function setRoomsCount(value) {
+    if (!addressRooms) return;
+    var count = Math.min(ROOMS_MAX, Math.max(ROOMS_MIN, Math.round(value)));
+    addressRooms.value = String(count);
     syncRoomsControl();
   }
 
-  function showContactStep() {
-    var roomsTitle = roomsPanel && roomsPanel.querySelector("h2");
-    if (
-      !page.classList.contains("is-rooms-details")
-      || !addressContinueButton
-      || addressContinueButton.disabled
-      || !roomsPanel
-      || !contactTransitionPanel
-      || !contactPanel
-      || contactTransitionTimer !== null
-      || stepTransitionTimer !== null
-    ) {
-      return;
-    }
-
-    resetFormScroll();
-    page.classList.add("is-step-transitioning", "is-contact-transitioning");
-    page.classList.remove("is-contact-transition-progress-running");
-    page.setAttribute("data-form-state", "contact-transition");
-    if (question) {
-      question.setAttribute("aria-labelledby", "form-contact-transition-title");
-    }
-    roomsPanel.inert = true;
-    contactTransitionPanel.inert = false;
-    contactTransitionPanel.setAttribute("aria-hidden", "false");
-    contactPanel.inert = true;
-    updateAddressActions();
-    updatePlanActions();
-
-    var transitionStarted = animateStepChange(roomsPanel, contactTransitionPanel, "forward", function () {
-      page.classList.remove("is-step-transitioning");
-      if (!page.classList.contains("is-contact-transitioning")) {
+  if (roomsValue && addressRooms) {
+    page.querySelectorAll("[data-form-rooms-adjust]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        var current = Number(addressRooms.value) || 0;
+        var step = Number(button.getAttribute("data-form-rooms-adjust"));
+        setRoomsCount(current ? current + step : ROOMS_MIN);
+      });
+    });
+    roomsChips.forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        setRoomsCount(Number(chip.getAttribute("data-form-rooms-chip")));
+      });
+    });
+    roomsValue.addEventListener("keydown", function (event) {
+      var current = Number(addressRooms.value) || 0;
+      var next = null;
+      if (event.key === "ArrowUp" || event.key === "ArrowRight" || event.key === "+") next = current ? current + 1 : ROOMS_MIN;
+      else if (event.key === "ArrowDown" || event.key === "ArrowLeft" || event.key === "-") next = current ? current - 1 : ROOMS_MIN;
+      else if (event.key === "Home") next = ROOMS_MIN;
+      else if (event.key === "End") next = ROOMS_MAX;
+      else if (/^[0-9]$/.test(event.key)) {
+        var typed = Number((current && Date.now() - (roomsValue.__typedAt || 0) < 900 ? String(current) : "") + event.key);
+        roomsValue.__typedAt = Date.now();
+        next = typed > ROOMS_MAX ? Number(event.key) : typed;
+        if (!next) return;
+      } else {
         return;
       }
-      contactTransitionPanel.focus({ preventScroll: true });
-      page.classList.add("is-contact-transition-progress-running");
-
-      contactTransitionTimer = window.setTimeout(function () {
-        contactTransitionTimer = null;
-        page.classList.remove("is-contact-transition-progress-running");
-        if (!page.classList.contains("is-contact-transitioning")) {
-          return;
-        }
-
-        page.classList.add("is-step-transitioning", "is-contact-details");
-        page.classList.remove("is-rooms-details", "is-contact-transitioning");
-        page.setAttribute("data-form-state", "contact-details");
-        if (question) {
-          question.setAttribute("aria-labelledby", "form-contact-title");
-        }
-        contactTransitionPanel.inert = true;
-        contactPanel.inert = false;
-        updateProgress(7, true);
-        updateAddressActions();
-        updatePlanActions();
-
-        var contactStepStarted = animateStepChange(contactTransitionPanel, contactPanel, "forward", function () {
-          page.classList.remove("is-step-transitioning");
-          contactTransitionPanel.setAttribute("aria-hidden", "true");
-          contactTransitionPanel.inert = true;
-          updateContactFeedback();
-          if (contactTitle) {
-            contactTitle.focus({ preventScroll: true });
-          }
-          resetFormScroll();
-        });
-
-        if (!contactStepStarted) {
-          page.classList.remove("is-step-transitioning", "is-contact-details");
-          page.classList.add("is-contact-transitioning");
-          page.setAttribute("data-form-state", "contact-transition");
-          if (question) {
-            question.setAttribute("aria-labelledby", "form-contact-transition-title");
-          }
-          contactTransitionPanel.inert = false;
-          contactPanel.inert = true;
-        }
-      }, INTERLUDE_HOLD_MS);
+      event.preventDefault();
+      setRoomsCount(next);
     });
-
-    if (!transitionStarted) {
-      page.classList.remove("is-step-transitioning", "is-contact-transitioning", "is-contact-transition-progress-running");
-      page.setAttribute("data-form-state", "rooms-details");
-      if (question) {
-        question.setAttribute("aria-labelledby", "form-rooms-title");
-      }
-      roomsPanel.inert = false;
-      contactTransitionPanel.setAttribute("aria-hidden", "true");
-      contactTransitionPanel.inert = true;
-      updateAddressActions();
-    }
-  }
-
-  function showAddressFromContactStep(isTransition) {
-    var roomsTitle = roomsPanel && roomsPanel.querySelector("h2");
-    var fromPanel = isTransition ? contactTransitionPanel : contactPanel;
-    if (
-      !fromPanel
-      || !roomsPanel
-      || (!page.classList.contains("is-contact-transitioning") && !page.classList.contains("is-contact-details"))
-      || stepTransitionTimer !== null
-    ) {
-      return;
-    }
-
-    if (contactTransitionTimer !== null) {
-      window.clearTimeout(contactTransitionTimer);
-      contactTransitionTimer = null;
-    }
-    page.classList.remove("is-contact-transition-progress-running");
-    page.classList.add("is-step-transitioning", "is-rooms-details");
-    page.classList.remove("is-contact-transitioning", "is-contact-details");
-    page.setAttribute("data-form-state", "rooms-details");
-    if (question) {
-      question.setAttribute("aria-labelledby", "form-rooms-title");
-    }
-    fromPanel.inert = false;
-    roomsPanel.inert = false;
-    roomsPanel.setAttribute("aria-hidden", "false");
-    updateProgress(6.5, !isTransition);
-    updateAddressFeedback();
-    updateAddressActions();
-    updatePlanActions();
-
-    var transitionStarted = animateStepChange(fromPanel, roomsPanel, "back", function () {
-      page.classList.remove("is-step-transitioning");
-      fromPanel.setAttribute("aria-hidden", "true");
-      fromPanel.inert = true;
-      updateAddressFeedback();
-      if (roomsTitle) {
-        roomsTitle.focus({ preventScroll: true });
-      }
-      resetFormScroll();
-    });
-
-    if (!transitionStarted) {
-      page.classList.remove("is-step-transitioning", "is-rooms-details");
-      page.classList.add(isTransition ? "is-contact-transitioning" : "is-contact-details");
-      page.setAttribute("data-form-state", isTransition ? "contact-transition" : "contact-details");
-      if (question) {
-        question.setAttribute("aria-labelledby", isTransition ? "form-contact-transition-title" : "form-contact-title");
-      }
-      fromPanel.inert = false;
-      roomsPanel.inert = true;
-      updateAddressActions();
-    }
-  }
-
-  function showAdditionalStep() {
-    if (
-      !page.classList.contains("is-contact-details")
-      || !contactContinueButton
-      || contactContinueButton.disabled
-      || !contactPanel
-      || !additionalTransitionPanel
-      || !additionalPanel
-      || additionalTransitionTimer !== null
-      || stepTransitionTimer !== null
-    ) {
-      return;
-    }
-
-    resetFormScroll();
-    page.classList.add("is-step-transitioning", "is-additional-transitioning");
-    page.classList.remove("is-additional-transition-progress-running");
-    page.setAttribute("data-form-state", "additional-transition");
-    if (question) {
-      question.setAttribute("aria-labelledby", "form-additional-transition-title");
-    }
-    contactPanel.inert = true;
-    additionalTransitionPanel.inert = false;
-    additionalTransitionPanel.setAttribute("aria-hidden", "false");
-    additionalPanel.inert = true;
-    updateContactActions();
-    updatePlanActions();
-
-    var transitionStarted = animateStepChange(contactPanel, additionalTransitionPanel, "forward", function () {
-      page.classList.remove("is-step-transitioning");
-      if (!page.classList.contains("is-additional-transitioning")) {
-        return;
-      }
-      additionalTransitionPanel.focus({ preventScroll: true });
-      page.classList.add("is-additional-transition-progress-running");
-
-      additionalTransitionTimer = window.setTimeout(function () {
-        additionalTransitionTimer = null;
-        page.classList.remove("is-additional-transition-progress-running");
-        if (!page.classList.contains("is-additional-transitioning")) {
-          return;
-        }
-
-        page.classList.add("is-step-transitioning", "is-additional-details");
-        page.classList.remove("is-contact-details", "is-additional-transitioning");
-        page.setAttribute("data-form-state", "additional-details");
-        if (question) {
-          question.setAttribute("aria-labelledby", "form-additional-title");
-        }
-        additionalTransitionPanel.inert = true;
-        additionalPanel.inert = false;
-        updateProgress(8, true);
-        updateContactActions();
-        updatePlanActions();
-
-        var additionalStepStarted = animateStepChange(additionalTransitionPanel, additionalPanel, "forward", function () {
-          page.classList.remove("is-step-transitioning");
-          additionalTransitionPanel.setAttribute("aria-hidden", "true");
-          additionalTransitionPanel.inert = true;
-          updateAdditionalSelectionFeedback();
-          if (additionalTitle) {
-            additionalTitle.focus({ preventScroll: true });
-          }
-          resetFormScroll();
-        });
-
-        if (!additionalStepStarted) {
-          page.classList.remove("is-step-transitioning", "is-additional-details");
-          page.classList.add("is-additional-transitioning");
-          page.setAttribute("data-form-state", "additional-transition");
-          if (question) {
-            question.setAttribute("aria-labelledby", "form-additional-transition-title");
-          }
-          additionalTransitionPanel.inert = false;
-          additionalPanel.inert = true;
-        }
-      }, INTERLUDE_HOLD_MS);
-    });
-
-    if (!transitionStarted) {
-      page.classList.remove("is-step-transitioning", "is-additional-transitioning", "is-additional-transition-progress-running");
-      page.setAttribute("data-form-state", "contact-details");
-      if (question) {
-        question.setAttribute("aria-labelledby", "form-contact-title");
-      }
-      contactPanel.inert = false;
-      additionalTransitionPanel.setAttribute("aria-hidden", "true");
-      additionalTransitionPanel.inert = true;
-      updateContactActions();
-    }
-  }
-
-  function showContactFromAdditionalStep(isTransition) {
-    var fromPanel = isTransition ? additionalTransitionPanel : additionalPanel;
-    if (
-      !fromPanel
-      || !contactPanel
-      || (!page.classList.contains("is-additional-transitioning") && !page.classList.contains("is-additional-details"))
-      || stepTransitionTimer !== null
-    ) {
-      return;
-    }
-
-    if (additionalTransitionTimer !== null) {
-      window.clearTimeout(additionalTransitionTimer);
-      additionalTransitionTimer = null;
-    }
-    page.classList.remove("is-additional-transition-progress-running");
-    page.classList.add("is-step-transitioning", "is-contact-details");
-    page.classList.remove("is-additional-transitioning", "is-additional-details");
-    page.setAttribute("data-form-state", "contact-details");
-    if (question) {
-      question.setAttribute("aria-labelledby", "form-contact-title");
-    }
-    fromPanel.inert = false;
-    contactPanel.inert = false;
-    contactPanel.setAttribute("aria-hidden", "false");
-    updateProgress(7, !isTransition);
-    updateContactFeedback();
-    updateContactActions();
-    updatePlanActions();
-
-    var transitionStarted = animateStepChange(fromPanel, contactPanel, "back", function () {
-      page.classList.remove("is-step-transitioning");
-      fromPanel.setAttribute("aria-hidden", "true");
-      fromPanel.inert = true;
-      updateContactFeedback();
-      if (contactTitle) {
-        contactTitle.focus({ preventScroll: true });
-      }
-      resetFormScroll();
-    });
-
-    if (!transitionStarted) {
-      page.classList.remove("is-step-transitioning", "is-contact-details");
-      page.classList.add(isTransition ? "is-additional-transitioning" : "is-additional-details");
-      page.setAttribute("data-form-state", isTransition ? "additional-transition" : "additional-details");
-      if (question) {
-        question.setAttribute("aria-labelledby", isTransition ? "form-additional-transition-title" : "form-additional-title");
-      }
-      fromPanel.inert = false;
-      contactPanel.inert = true;
-      updateContactActions();
-    }
+    syncRoomsControl();
   }
 
   function updateAdditionalSelectionFeedback() {
@@ -4336,6 +2452,9 @@
       contractCard.classList.toggle("is-checked", contractCheckbox.checked);
       setAdditionalRippleSelected(contractCard, contractCheckbox.checked);
     }
+    refreshFieldError(sourceGroup);
+    refreshFieldError(sourceOtherText);
+    refreshFieldError(contractCheckbox);
     updateContinueActions();
   }
 
@@ -4399,205 +2518,30 @@
     animation.finishRipple = finishRipple;
   }
 
-  function showWifiFromPersonalTransition() {
-    if (!page.classList.contains("is-personal-transitioning") || stepTransitionTimer !== null) {
+  function updateBackButton(isVisible) {
+    if (!backButton) {
       return;
     }
 
-    if (personalTransitionTimer !== null) {
-      window.clearTimeout(personalTransitionTimer);
-      personalTransitionTimer = null;
-    }
-    page.classList.remove("is-personal-transition-progress-running");
-
-    page.classList.add("is-step-transitioning", "is-wifi-configuration");
-    page.classList.remove("is-personal-transitioning");
-    page.setAttribute("data-form-state", "wifi-configuration");
-    if (question) {
-      question.setAttribute("aria-labelledby", "form-wifi-title");
-    }
-    personalTransitionPanel.inert = true;
-    wifiPanel.inert = false;
-    updateProgress(4, true);
-    updateWifiActions(false);
-    updatePersonalActions();
-    updatePlanActions();
-    updateDueActions();
-
-    var transitionStarted = animateStepChange(personalTransitionPanel, wifiPanel, "back", function () {
-      page.classList.remove("is-step-transitioning");
-      personalTransitionPanel.setAttribute("aria-hidden", "true");
-      personalTransitionPanel.inert = true;
-      updateWifiConfigurationFeedback();
-      if (wifiTitle) {
-        wifiTitle.focus({ preventScroll: true });
-      }
-      resetFormScroll();
-    });
-
-    if (!transitionStarted) {
-      page.classList.remove("is-step-transitioning", "is-wifi-configuration");
-      page.classList.add("is-personal-transitioning");
-      page.setAttribute("data-form-state", "personal-transition");
-      if (question) {
-        question.setAttribute("aria-labelledby", "form-personal-transition-title");
-      }
-      personalTransitionPanel.inert = false;
-      wifiPanel.inert = true;
-      updateWifiActions(false);
-    }
-  }
-
-  function showWifiFromPersonalStep() {
-    if (!page.classList.contains("is-personal-details") || stepTransitionTimer !== null) {
-      return;
-    }
-
-    page.classList.add("is-step-transitioning", "is-wifi-configuration");
-    page.classList.remove("is-personal-details");
-    page.setAttribute("data-form-state", "wifi-configuration");
-    if (question) {
-      question.setAttribute("aria-labelledby", "form-wifi-title");
-    }
-    if (personalPanel) {
-      personalPanel.inert = true;
-    }
-    if (wifiPanel) {
-      wifiPanel.inert = false;
-    }
-    updateProgress(4, true);
-    updateWifiActions(false);
-    updatePersonalActions();
-    updatePlanActions();
-    updateDueActions();
-
-    var transitionStarted = animateStepChange(personalPanel, wifiPanel, "back", function () {
-      page.classList.remove("is-step-transitioning");
-      updateWifiConfigurationFeedback();
-      if (wifiTitle) {
-        wifiTitle.focus({ preventScroll: true });
-      }
-      resetFormScroll();
-    });
-
-    if (!transitionStarted) {
-      page.classList.remove("is-step-transitioning", "is-wifi-configuration");
-      page.classList.add("is-personal-details");
-      page.setAttribute("data-form-state", "personal-details");
-      if (question) {
-        question.setAttribute("aria-labelledby", "form-personal-title");
-      }
-      if (personalPanel) {
-        personalPanel.inert = false;
-      }
-      if (wifiPanel) {
-        wifiPanel.inert = true;
-      }
-      updatePersonalActions();
-      updatePlanActions();
-      updateDueActions();
-    }
-  }
-
-  function showPlanStep() {
-    if (stepTransitionTimer !== null) {
-      return;
-    }
-
-    var previousPanel = page.classList.contains("is-app-selection") ? appPanel : duePanel;
-    cancelRecommendationUpgrade();
-
-    page.classList.add("is-step-transitioning", "is-returning-to-plan");
-    page.classList.remove("is-app-selection", "is-due-date", "is-wifi-configuration");
-    updateWifiActions(false);
-    page.setAttribute("data-form-state", "question-ready");
-    if (question) {
-      question.setAttribute("aria-labelledby", "form-question-title");
-    }
-    updateBackButton(true);
-    updatePlanActions();
-    updateDueActions();
-    updateProgress(1, true);
-    updateRecommendationCard();
-    window.requestAnimationFrame(resetFormScroll);
-
-    if (previousPanel) previousPanel.inert = true;
-    if (planPanel) planPanel.inert = false;
-    animateStepChange(previousPanel, planPanel, "back", function () {
-      page.classList.remove("is-step-transitioning", "is-returning-to-plan");
-      updatePlanActions();
-      if (questionTitle) {
-        questionTitle.focus({ preventScroll: true });
-      }
-      resetFormScroll();
-    });
-  }
-
-  function showDueDateFromWifiStep() {
-    if (stepTransitionTimer !== null) {
-      return;
-    }
-
-    if (wifiTransitionTimer !== null) {
-      window.clearTimeout(wifiTransitionTimer);
-      wifiTransitionTimer = null;
-    }
-
-    var previousWifiPanel = wifiPanel && wifiPanel.classList.contains("is-active")
-      ? wifiPanel
-      : wifiTransitionPanel;
-    if (!previousWifiPanel || !duePanel) {
-      return;
-    }
-
-    page.classList.add("is-step-transitioning", "is-due-date");
-    page.classList.remove("is-wifi-configuration");
-    updateWifiActions(false);
-    page.setAttribute("data-form-state", "due-date");
-    if (question) {
-      question.setAttribute("aria-labelledby", "form-due-title");
-    }
-    updateBackButton(true);
-    updateProgress(3, true);
-    if (wifiPanel) {
-      wifiPanel.inert = true;
-      wifiPanel.setAttribute("aria-hidden", "true");
-    }
-    if (wifiTransitionPanel) {
-      wifiTransitionPanel.inert = true;
-      wifiTransitionPanel.setAttribute("aria-hidden", "true");
-    }
-    if (duePanel) {
-      duePanel.inert = false;
-    }
-    updateDueActions();
-    updatePlanActions();
-    updateRecommendationCard();
-
-    previousWifiPanel.inert = false;
-    animateStepChange(previousWifiPanel, duePanel, "back", function () {
-      page.classList.remove("is-step-transitioning");
-      page.classList.remove("is-wifi-transitioning");
-      updateDueActions();
-      previousWifiPanel.inert = true;
-      if (question) {
-        question.inert = false;
-      }
-      if (dueTitle) {
-        dueTitle.focus({ preventScroll: true });
-      }
-      resetFormScroll();
-    });
+    backButton.hidden = !isVisible;
+    backButton.setAttribute("aria-hidden", String(!isVisible));
+    backButton.tabIndex = isVisible ? 0 : -1;
+    backButton.disabled = false;
+    backButton.setAttribute(
+      "aria-label",
+      isEditingReview ? "Voltar à revisão" : currentStepId === "plan" && !activeInterlude ? "Voltar para o início" : "Voltar para a etapa anterior"
+    );
   }
 
   function revealQuestion() {
     page.classList.add("is-question-visible");
     page.setAttribute("data-form-state", "question");
+    // inert em vez de aria-hidden: a tela escondida não pode ter nada focável.
     if (intro) {
-      intro.setAttribute("aria-hidden", "true");
+      intro.inert = true;
     }
     if (question) {
-      question.setAttribute("aria-hidden", "true");
+      question.inert = true;
     }
   }
 
@@ -4607,10 +2551,12 @@
     page.classList.remove("is-transitioning");
     page.classList.add("is-question-ready");
     page.setAttribute("data-form-state", "question-ready");
+    currentStepId = "plan";
+    updateProgress();
     updateContinueActions();
     updateBackButton(true);
     if (question) {
-      question.setAttribute("aria-hidden", "false");
+      question.inert = false;
     }
     if (transition) {
       transition.setAttribute("aria-hidden", "true");
@@ -4622,100 +2568,177 @@
     transitionTimer = null;
   }
 
-  function returnToIntro() {
-    if (personalPartAnimating) return;
-    if (transitionTimer !== null) {
-      window.clearTimeout(transitionTimer);
-      transitionTimer = null;
+  // Ajustes de cada etapa logo antes de ela aparecer.
+  function prepareStep(step) {
+    if (step.panel === personalPanel) {
+      personalPartTwo = step.id === "birth";
+      updatePersonalPartVisibility();
+      updatePersonalDataFeedback();
     }
+    if (step.id === "due") updateChosenPlan();
+    if (step.id === "wifi") updateWifiConfigurationFeedback();
+    if (step.id === "rooms") syncRoomsControl();
+  }
 
-    var interlude = page.getAttribute("data-form-state");
-    if (activeStepTransition && /-transition$/.test(activeStepTransition.fromPanel.dataset.formStepPanel)) interlude = activeStepTransition.fromPanel.dataset.formStepPanel;
+  function setSettledStepState(step) {
+    page.classList.remove.apply(page.classList, STEP_PAGE_CLASSES);
+    if (step.pageClass) page.classList.add(step.pageClass);
+    page.setAttribute("data-form-state", step.state);
+  }
+
+  function afterStepShown(step) {
+    page.classList.remove("is-step-transitioning");
+    if (step.id === "personal" || step.id === "birth") updatePersonalDataFeedback();
+    if (step.id === "contact") updateContactFeedback();
+    if (step.id === "additional") updateAdditionalSelectionFeedback();
+    updateContinueActions();
+    if (step.title) {
+      step.title.focus({ preventScroll: true });
+    }
+    resetFormScroll();
+    window.requestAnimationFrame(function () {
+      window.requestAnimationFrame(function () {
+        if (!activeStepTransition) page.classList.remove("is-continue-stationary");
+      });
+    });
+  }
+
+  // Desliza direto de um painel para a etapa, sem tela intermediária.
+  function slideToStep(fromPanel, step, direction) {
+    currentStepId = step.id;
+    prepareStep(step);
+    setSettledStepState(step);
+    page.classList.add("is-step-transitioning", "is-continue-stationary");
+    updateProgress();
+    updateBackButton(true);
+    updateContinueActions();
+    step.panel.inert = false;
+    window.requestAnimationFrame(resetFormScroll);
+    var started = animateStepChange(fromPanel, step.panel, direction, function () {
+      afterStepShown(step);
+    });
+    if (!started) {
+      showStepImmediately(step.id);
+      afterStepShown(step);
+    }
+  }
+
+  // Avança mostrando a tela intermediária da etapa por INTERLUDE_HOLD_MS.
+  function slideThroughInterlude(fromStep, step) {
+    var interlude = INTERLUDES[step.interlude];
+    var state = { from: fromStep.id, to: step.id, def: interlude };
+    activeInterlude = state;
+    page.classList.add("is-step-transitioning", interlude.pageClass);
+    if (interlude.runningClass) page.classList.remove(interlude.runningClass);
+    page.setAttribute("data-form-state", interlude.state);
+    interlude.panel.inert = false;
+    updateProgress(step.id);
+    updateBackButton(true);
+    updateContinueActions();
+    resetFormScroll();
+    var started = animateStepChange(fromStep.panel, interlude.panel, "forward", function () {
+      if (activeInterlude !== state) return;
+      page.setAttribute("data-form-state", interlude.state);
+      interlude.panel.focus({ preventScroll: true });
+      if (interlude.runningClass) page.classList.add(interlude.runningClass);
+      interludeTimer = window.setTimeout(function () {
+        interludeTimer = null;
+        if (activeInterlude !== state) return;
+        if (interlude.runningClass) page.classList.remove(interlude.runningClass);
+        currentStepId = step.id;
+        prepareStep(step);
+        setSettledStepState(step);
+        page.classList.add("is-step-transitioning");
+        step.panel.inert = false;
+        var secondStarted = animateStepChange(interlude.panel, step.panel, "forward", function () {
+          activeInterlude = null;
+          page.classList.remove(interlude.pageClass);
+          updateBackButton(true);
+          afterStepShown(step);
+        });
+        if (!secondStarted) {
+          activeInterlude = null;
+          showStepImmediately(step.id);
+          afterStepShown(step);
+        }
+      }, INTERLUDE_HOLD_MS);
+    });
+    if (!started) {
+      activeInterlude = null;
+      page.classList.remove(interlude.pageClass);
+      showStepImmediately(step.id);
+      afterStepShown(step);
+    }
+  }
+
+  function goToStep(targetId, direction, options) {
+    var from = getStep(currentStepId);
+    var step = getStep(targetId);
+    if (!step || !from || navigationBusy()) return;
+    clearTextSelection();
+    if (from.panel === step.panel) {
+      // Dados pessoais e nascimento dividem o mesmo painel.
+      currentStepId = step.id;
+      setSettledStepState(step);
+      updateProgress();
+      updateBackButton(true);
+      showPersonalPart(step.id === "birth");
+      return;
+    }
+    var useInterlude = direction === "forward" && step.interlude && !(options && options.direct);
+    if (useInterlude) slideThroughInterlude(from, step);
+    else slideToStep(from.panel, step, direction);
+  }
+
+  // Mostra uma etapa na hora, sem animação (usado ao voltar da revisão).
+  function showStepImmediately(id) {
+    var step = getStep(id);
+    if (!step) return;
+    if (interludeTimer !== null) {
+      window.clearTimeout(interludeTimer);
+      interludeTimer = null;
+    }
+    activeInterlude = null;
     finishActiveStepChange();
-    if (/-transition$/.test(interlude)) {
-      if (interlude === "wifi-transition") showDueDateFromWifiStep();
-      else if (interlude === "personal-transition") {
-        page.classList.remove("is-personal-details");
-        page.classList.add("is-personal-transitioning");
-        showWifiFromPersonalTransition();
-      } else if (interlude === "address-transition") {
-        page.classList.remove("is-address-details");
-        page.classList.add("is-address-transitioning");
-        showPersonalFromAddressStep(true);
-      } else if (interlude === "contact-transition") {
-        page.classList.remove("is-contact-details");
-        page.classList.add("is-contact-transitioning");
-        showAddressFromContactStep(true);
-      } else if (interlude === "additional-transition") {
-        page.classList.remove("is-additional-details");
-        page.classList.add("is-additional-transitioning");
-        showContactFromAdditionalStep(true);
-      }
-      return;
-    }
-    if (page.classList.contains("is-rooms-details")) { showAddressFromRooms(); return; }
+    page.classList.remove.apply(page.classList, INTERLUDE_PAGE_CLASSES.concat(["is-step-transitioning", "is-continue-stationary"]));
+    page.querySelectorAll("[data-form-step-panel]").forEach(function (panel) {
+      var active = panel === step.panel;
+      panel.classList.toggle("is-active", active);
+      panel.setAttribute("aria-hidden", String(!active));
+      panel.inert = !active;
+    });
+    transitionBars.forEach(function (bar) { bar.classList.remove("is-transition-bar-visible"); });
+    currentStepId = step.id;
+    prepareStep(step);
+    setSettledStepState(step);
+    updateProgress();
+    updateBackButton(true);
+    updateContinueActions();
+    resetFormScroll();
+  }
 
-    if (page.classList.contains("is-additional-details")) {
-      showContactFromAdditionalStep(false);
-      return;
+  // Voltar durante uma tela intermediária retorna à etapa de onde a pessoa saiu.
+  function leaveInterlude() {
+    var state = activeInterlude;
+    if (!state) return false;
+    if (interludeTimer !== null) {
+      window.clearTimeout(interludeTimer);
+      interludeTimer = null;
     }
-
-    if (page.classList.contains("is-additional-transitioning")) {
-      showContactFromAdditionalStep(true);
-      return;
+    finishActiveStepChange();
+    if (activeInterlude !== state) return false;
+    if (interludeTimer !== null) {
+      window.clearTimeout(interludeTimer);
+      interludeTimer = null;
     }
+    activeInterlude = null;
+    page.classList.remove(state.def.pageClass);
+    if (state.def.runningClass) page.classList.remove(state.def.runningClass);
+    slideToStep(state.def.panel, getStep(state.from), "back");
+    return true;
+  }
 
-    if (page.classList.contains("is-contact-details")) {
-      showAddressFromContactStep(false);
-      return;
-    }
-
-    if (page.classList.contains("is-contact-transitioning")) {
-      showAddressFromContactStep(true);
-      return;
-    }
-
-    if (page.classList.contains("is-personal-details")) {
-      if (personalPartTwo) { showPersonalPart(false); return; }
-      showWifiFromPersonalStep();
-      return;
-    }
-
-    if (page.classList.contains("is-address-details")) {
-      showPersonalFromAddressStep(false);
-      return;
-    }
-
-    if (page.classList.contains("is-address-transitioning")) {
-      showPersonalFromAddressStep(true);
-      return;
-    }
-
-    if (page.classList.contains("is-personal-transitioning")) {
-      showWifiFromPersonalTransition();
-      return;
-    }
-
-    if (page.classList.contains("is-wifi-transitioning")) {
-      showDueDateFromWifiStep();
-      return;
-    }
-
-    if (page.classList.contains("is-wifi-configuration")) {
-      showDueDateFromWifiStep();
-      return;
-    }
-
-    if (page.classList.contains("is-due-date")) {
-      showAppFromDueStep();
-      return;
-    }
-
-    if (page.classList.contains("is-app-selection")) {
-      showPlanStep();
-      return;
-    }
-
+  function returnToIntro() {
     hasStarted = false;
     page.classList.remove("is-question-visible", "is-question-ready", "is-transitioning");
     page.setAttribute("data-form-state", "intro");
@@ -4724,11 +2747,10 @@
     updateBackButton(false);
 
     if (intro) {
-      intro.setAttribute("aria-hidden", "false");
+      intro.inert = false;
     }
     if (question) {
-      question.setAttribute("aria-hidden", "true");
-      question.setAttribute("aria-labelledby", "form-question-title");
+      question.inert = true;
     }
     if (transition) {
       transition.setAttribute("aria-hidden", "true");
@@ -4739,23 +2761,26 @@
       startButton.removeAttribute("tabindex");
       startButton.focus({ preventScroll: true });
     }
-    if (planPanel) {
-      planPanel.classList.add("is-active");
-      planPanel.setAttribute("aria-hidden", "false");
+  }
+
+  function goBack() {
+    if (personalPartAnimating) return;
+    if (transitionTimer !== null) {
+      window.clearTimeout(transitionTimer);
+      transitionTimer = null;
     }
-    if (duePanel) {
-      duePanel.classList.remove("is-active");
-      duePanel.setAttribute("aria-hidden", "true");
+    if (leaveInterlude()) return;
+    finishActiveStepChange();
+    if (isEditingReview) {
+      returnToReview();
+      return;
     }
-    if (planList) {
-      planList.classList.remove("has-selection");
+    if (currentStepId === "plan") {
+      returnToIntro();
+      return;
     }
-    if (recommendationCard) {
-      recommendationCard.classList.remove("is-visible", "is-closing");
-      recommendationCard.setAttribute("aria-hidden", "true");
-      recommendationCard.inert = true;
-    }
-    recommendationDismissed = false;
+    var previous = neighbourStepId(currentStepId, -1);
+    if (previous) goToStep(previous, "back");
   }
 
   function setRippleOrigin(event) {
@@ -4775,105 +2800,6 @@
 
     startButton.style.setProperty("--form-ripple-x", clampedX + "px");
     startButton.style.setProperty("--form-ripple-y", clampedY + "px");
-  }
-
-  function setPlanRippleOrigin(button, event) {
-    if (!button) {
-      return;
-    }
-
-    var buttonRect = button.getBoundingClientRect();
-    var hasPointerPosition = event
-      && Number.isFinite(event.clientX)
-      && Number.isFinite(event.clientY)
-      && (event.type !== "click" || event.detail !== 0);
-    var x = hasPointerPosition ? event.clientX - buttonRect.left : buttonRect.width / 2;
-    var y = hasPointerPosition ? event.clientY - buttonRect.top : buttonRect.height / 2;
-    var clampedX = Math.max(0, Math.min(buttonRect.width, x));
-    var clampedY = Math.max(0, Math.min(buttonRect.height, y));
-
-    var rippleTemplate = button.querySelector(".form-page__plan-ripple");
-    var ripple = rippleTemplate
-      ? rippleTemplate.cloneNode(false)
-      : document.createElement("span");
-    ripple.className = "form-page__plan-ripple is-rippling";
-    ripple.setAttribute("aria-hidden", "true");
-    ripple.style.setProperty("--form-plan-ripple-x", clampedX + "px");
-    ripple.style.setProperty("--form-plan-ripple-y", clampedY + "px");
-    button.appendChild(ripple);
-    var rippleDuration = window.matchMedia && window.matchMedia("(max-width: 639px)").matches
-      ? 2400
-      : 1400;
-    window.setTimeout(function () {
-      ripple.remove();
-    }, rippleDuration);
-  }
-
-  function setRecommendationRippleOrigin(button, event) {
-    if (
-      !button
-      || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)
-    ) {
-      return;
-    }
-
-    var ripple = button.querySelector(".form-page__recommendation-ripple");
-    if (!ripple) {
-      return;
-    }
-
-    var buttonRect = button.getBoundingClientRect();
-    var hasPointerPosition = event
-      && Number.isFinite(event.clientX)
-      && Number.isFinite(event.clientY)
-      && (event.type !== "click" || event.detail !== 0);
-    var x = hasPointerPosition ? event.clientX - buttonRect.left : buttonRect.width / 2;
-    var y = hasPointerPosition ? event.clientY - buttonRect.top : buttonRect.height / 2;
-    var clampedX = Math.max(0, Math.min(buttonRect.width, x));
-    var clampedY = Math.max(0, Math.min(buttonRect.height, y));
-    var farthestX = Math.max(clampedX, buttonRect.width - clampedX);
-    var farthestY = Math.max(clampedY, buttonRect.height - clampedY);
-    var diameter = Math.ceil(Math.sqrt(farthestX * farthestX + farthestY * farthestY) * 2) + 2;
-
-    ripple.style.setProperty("--form-recommendation-ripple-x", clampedX + "px");
-    ripple.style.setProperty("--form-recommendation-ripple-y", clampedY + "px");
-    ripple.style.setProperty("--form-recommendation-ripple-diameter", diameter + "px");
-    button.classList.remove("is-rippling");
-    void ripple.offsetHeight;
-    button.classList.add("is-rippling");
-    window.setTimeout(function () {
-      button.classList.remove("is-rippling");
-    }, 700);
-  }
-
-  function playRecommendationClickBurst(button, event, bounds) {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      return;
-    }
-    var previous = document.querySelector(".form-page__upgrade-click-burst");
-    if (previous) {
-      previous.remove();
-    }
-    var hasPointerPosition = event && Number.isFinite(event.clientX)
-      && Number.isFinite(event.clientY) && (event.type !== "click" || event.detail !== 0);
-    var x = hasPointerPosition ? event.clientX : bounds.left + bounds.width / 2;
-    var y = hasPointerPosition ? event.clientY : bounds.top + bounds.height / 2;
-    var burst = document.createElement("span");
-    burst.className = "form-page__upgrade-click-burst";
-    burst.setAttribute("aria-hidden", "true");
-    burst.style.left = Math.max(bounds.left, Math.min(bounds.right, x)) + "px";
-    burst.style.top = Math.max(bounds.top, Math.min(bounds.bottom, y)) + "px";
-    burst.style.setProperty("--upgrade-click-color",
-      window.getComputedStyle(button).getPropertyValue("--form-plan-glow").trim() || "#C4F20A");
-    for (var index = 0; index < 8; index += 1) {
-      var spark = document.createElement("span");
-      spark.className = "form-page__upgrade-click-spark";
-      spark.style.setProperty("--spark-angle", (index * 45 + 22.5) + "deg");
-      spark.style.setProperty("--spark-distance", (index % 2 ? 42 : 58) + "px");
-      burst.appendChild(spark);
-    }
-    document.body.appendChild(burst);
-    window.setTimeout(function () { burst.remove(); }, 650);
   }
 
   function setDueDateRippleOrigin(button, event, isReverse) {
@@ -4935,9 +2861,10 @@
     }
 
     hasStarted = true;
+    // Marca o início do preenchimento; o envio usa isso para barrar robôs apressados.
+    if (!page.dataset.formStartedAt) page.dataset.formStartedAt = String(Date.now());
     page.classList.add("is-stage-moving");
     window.setTimeout(function () { page.classList.remove("is-stage-moving"); }, 550);
-    recommendationUpgradeUsed = false;
     clearTextSelection();
     setRippleOrigin(event);
     resetFormScroll();
@@ -4961,57 +2888,51 @@
     window.requestAnimationFrame(resetFormScroll);
   }
 
-  bindActivation(continueButton, function () {
-    if (isEditingReview && isContinueActionValid(activeContinueAction)) {
-      if (activeContinueAction === "plan") {
-        var includesStreaming = selectedPlanIncludesApp();
-        appOptions.forEach(function (option) {
-          option.disabled = !includesStreaming;
-          if (!includesStreaming) option.checked = false;
-        });
-        if (includesStreaming && !isContinueActionValid("app")) {
-          showAppSelectionStep();
-          return;
-        }
-      }
-      openReview();
+  // Volta para a revisão depois de editar. Se outra etapa ficou pendente
+  // (por exemplo, trocou para um combo com aplicativo), vai para ela antes.
+  function returnToReview() {
+    var errors = stepErrors(currentStepId);
+    if (errors.length) {
+      presentStepErrors(errors);
       return;
     }
-    switch (activeContinueAction) {
-      case "plan":
-        showAppSelectionStep();
-        break;
-      case "app":
-        showDueDateStep();
-        break;
-      case "due":
-        showWifiConfigurationStep();
-        break;
-      case "wifi":
-        showPersonalDetailsStep();
-        break;
-      case "personal":
-        if (!personalPartTwo && personalFields.getAttribute("data-form-document-mode") !== "cnpj") showPersonalPart(true);
-        else showAddressStep();
-        break;
-      case "address":
-        showRoomsStep();
-        break;
-      case "rooms":
-        showContactStep();
-        break;
-      case "contact":
-        showAdditionalStep();
-        break;
-      case "additional":
-        updateProgress(8, true, true);
-        openReview();
-        break;
+    var pending = firstInvalidStepId();
+    if (pending && pending !== currentStepId) {
+      var currentIndex = activeSteps().map(function (step) { return step.id; }).indexOf(currentStepId);
+      var pendingIndex = activeSteps().map(function (step) { return step.id; }).indexOf(pending);
+      goToStep(pending, pendingIndex > currentIndex ? "forward" : "back", { direct: true });
+      return;
     }
-  }, { deferPointerUp: true });
+    openReview();
+  }
+
+  function continueForward() {
+    if (navigationBusy()) return;
+    var errors = stepErrors(currentStepId);
+    if (errors.length) {
+      presentStepErrors(errors);
+      return;
+    }
+    if (isEditingReview) {
+      // Quem troca o plano na revisão também confirma o streaming do combo.
+      if (currentStepId === "plan" && selectedPlanIncludesApp()) {
+        goToStep("app", "forward", { direct: true });
+        return;
+      }
+      returnToReview();
+      return;
+    }
+    var next = neighbourStepId(currentStepId, 1);
+    if (next) {
+      goToStep(next, "forward");
+      return;
+    }
+    openReview();
+  }
+
+  bindActivation(continueButton, continueForward, { deferPointerUp: true });
 
   function openReview() {
-    var continueButton = page.querySelector("[data-form-continue]");
     var continueBounds = continueButton.getBoundingClientRect();
     var continueStyle = window.getComputedStyle(continueButton);
     var continueLabel = continueButton.querySelector(".form-page__continue-label");
@@ -5026,9 +2947,10 @@
       fontWeight: continueStyle.fontWeight,
       label: continueLabel ? continueLabel.textContent : "Revisar dados"
     };
-    page.dispatchEvent(new CustomEvent("hb:review-edit", { detail: "additional" }));
     isEditingReview = false;
+    updateProgress("additional");
     updateContinueActions();
+    updateBackButton(true);
     updateChosenPlan();
     var form = page.querySelector("[data-form-wizard]");
     page.dispatchEvent(new CustomEvent("hb:review-open", { bubbles: true, detail: {
@@ -5037,32 +2959,23 @@
       transitionButton: transitionButton
     } }));
   }
+
+  // "Editar" na revisão abre a etapa escolhida; Continuar e a seta voltam para a revisão.
   page.addEventListener("hb:review-edit", function (event) {
-    finishActiveStepChange();
-    clearPendingContinueExit();
-    clearContinueStationaryNavigation();
     var target = event.detail;
-    var states = { plan: "question-ready", app: "app-selection", due: "due-date", wifi: "wifi-configuration", personal: "personal-details", birth: "personal-details", address: "address-details", rooms: "rooms-details", contact: "contact-details", additional: "additional-details" };
-    var classes = { plan: "", app: "is-app-selection", due: "is-due-date", wifi: "is-wifi-configuration", personal: "is-personal-details", birth: "is-personal-details", address: "is-address-details", rooms: "is-rooms-details", contact: "is-contact-details", additional: "is-additional-details" };
-    if (!states[target]) return;
-    page.classList.remove("is-app-selection", "is-due-date", "is-wifi-configuration", "is-personal-details", "is-address-details", "is-contact-details", "is-additional-details", "is-rooms-details", "is-wifi-transitioning", "is-personal-transitioning", "is-address-transitioning", "is-contact-transitioning", "is-additional-transitioning", "is-step-transitioning", "is-address-continue-visible");
-    if (classes[target]) page.classList.add(classes[target]);
-    var panelName = target === "birth" ? "personal" : target;
-    page.querySelectorAll("[data-form-step-panel]").forEach(function (panel) {
-      var active = panel.dataset.formStepPanel === panelName;
-      panel.classList.toggle("is-active", active);
-      panel.setAttribute("aria-hidden", String(!active));
-      panel.inert = !active;
-    });
-    page.setAttribute("data-form-state", states[target]);
-    personalPartTwo = target === "birth";
-    updatePersonalPartVisibility();
+    if (!getStep(target)) return;
+    if (target === "app" && !selectedPlanIncludesApp()) target = "plan";
+    if (target === "birth" && !isCpfMode()) target = "personal";
     isEditingReview = true;
-    updateContinueActions();
-    resetFormScroll();
-    var panel = page.querySelector('[data-form-step-panel="' + panelName + '"]');
-    var heading = panel && panel.querySelector("h2");
-    if (heading) heading.focus({ preventScroll: true });
+    showStepImmediately(target);
+    var step = getStep(target);
+    if (step && step.title) step.title.focus({ preventScroll: true });
+  });
+
+  // A seta da revisão volta para a última etapa, no fluxo normal.
+  page.addEventListener("hb:review-back", function () {
+    isEditingReview = false;
+    showStepImmediately("additional");
   });
 
   function bindAdditionalRippleChoice(option, input) {
@@ -5081,613 +2994,45 @@
     bindAdditionalRippleChoice(option, option.querySelector('input[type="radio"]'));
   });
 
-  if (sourceOtherText) sourceOtherText.addEventListener("input", updateAdditionalSelectionFeedback);
+  if (sourceOtherText) {
+    sourceOtherText.addEventListener("input", updateAdditionalSelectionFeedback);
+    sourceOtherText.addEventListener("blur", function () {
+      sourceOtherText.__touched = true;
+      refreshFieldError(sourceOtherText);
+    });
+  }
   bindAdditionalRippleChoice(contractCard, contractCheckbox);
-
-  function closeRecommendationCard() {
-    if (
-      !recommendationCard
-      || !recommendationCard.classList.contains("is-visible")
-      || recommendationCard.classList.contains("is-closing")
-    ) {
-      return false;
-    }
-
-    var bounds = recommendationCard.getBoundingClientRect();
-    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      recommendationExitGhost = recommendationCard.cloneNode(true);
-      recommendationExitGhost.classList.add("form-page__recommendation-exit");
-      recommendationExitGhost.style.left = bounds.left + "px";
-      recommendationExitGhost.style.top = bounds.top + "px";
-      recommendationExitGhost.style.width = bounds.width + "px";
-      recommendationExitGhost.style.height = bounds.height + "px";
-      recommendationExitGhost.setAttribute("aria-hidden", "true");
-      recommendationExitGhost.inert = true;
-      document.body.appendChild(recommendationExitGhost);
-      window.requestAnimationFrame(function () {
-        window.requestAnimationFrame(function () {
-          if (recommendationExitGhost) {
-            recommendationExitGhost.classList.add("is-leaving");
-          }
-        });
-      });
-    }
-
-    recommendationDismissed = true;
-    recommendationCard.style.height = bounds.height + "px";
-    void recommendationCard.offsetHeight;
-    recommendationCard.classList.add("is-closing", "is-collapsed");
-    recommendationCard.setAttribute("aria-hidden", "true");
-    recommendationCard.inert = true;
-    if (recommendationCloseTimer !== null) {
-      window.clearTimeout(recommendationCloseTimer);
-    }
-    recommendationCloseTimer = window.setTimeout(function () {
-      recommendationCloseTimer = null;
-      recommendationCard.style.height = "";
-      if (recommendationExitGhost) {
-        recommendationExitGhost.remove();
-        recommendationExitGhost = null;
-      }
-    }, 760);
-    return true;
-  }
-
-  function finalizeRecommendationUpgrade(recommendedButton, recommendedValue, preserveChosenPlan) {
-    var isStillOnDueDate = page.classList.contains("is-due-date");
-    var recommendedPlan = recommendedPlans[deviceValue && deviceValue.value] || "250";
-    recommendationUpgradeUsed = true;
-    recommendationDismissed = false;
-    delayRecommendedChoiceReveal = Boolean(isStillOnDueDate && recommendedValue === recommendedPlan);
-    recommendationUpgradeInProgress = false;
-    if (recommendationCloseTimer !== null) {
-      window.clearTimeout(recommendationCloseTimer);
-      recommendationCloseTimer = null;
-    }
-    if (recommendationExitGhost) {
-      recommendationExitGhost.remove();
-      recommendationExitGhost = null;
-    }
-    if (recommendationCard) {
-      recommendationCard.classList.remove("is-visible");
-    }
-    selectOption(
-      planButtons,
-      recommendedButton,
-      planValue,
-      preserveChosenPlan ? { preserveChosenPlan: true } : undefined
-    );
-  }
-
-  function cancelRecommendationUpgrade() {
-    if (recommendationUpgradeTimer !== null) {
-      window.clearTimeout(recommendationUpgradeTimer);
-      recommendationUpgradeTimer = null;
-    }
-
-    var upgrade = activeRecommendationUpgrade;
-    activeRecommendationUpgrade = null;
-    recommendationUpgradeInProgress = false;
-    recommendedChoiceSpaceReserved = false;
-    clearRecommendedChoiceSpaceAnimation();
-    if (!upgrade) {
-      return false;
-    }
-
-    upgrade.stopBeamAcceleration(true);
-    upgrade.finishValueAnimation(false);
-    upgrade.chosenPlanCard.classList.remove("is-transforming", "is-transforming-active");
-    upgrade.oldCard.classList.remove("is-upgrade-theme");
-    upgrade.oldCard.style.removeProperty("--upgrade-target-accent");
-    upgrade.oldCard.style.removeProperty("--upgrade-target-inclusion-glow");
-    upgrade.targetArt.remove();
-    return true;
-  }
-
-  function acceleratePlanBeams(sourceCard, targetCard, duration) {
-    var sourceBeam = sourceCard.querySelector(".hb-plan__beam");
-    var targetBeam = targetCard.querySelector(".hb-plan__beam");
-    if (!sourceBeam || !targetBeam) {
-      return function () {};
-    }
-
-    var sourceDuration = parseFloat(window.getComputedStyle(sourceBeam).getPropertyValue("--beam-duration"));
-    var targetDuration = parseFloat(window.getComputedStyle(targetBeam).getPropertyValue("--beam-duration"));
-    if (!sourceDuration || !targetDuration) {
-      return function () {};
-    }
-
-    var finalRate = Math.max(1, sourceDuration / targetDuration);
-    var animations = [];
-    var sourceLayers = Array.prototype.slice.call(sourceCard.querySelectorAll(".hb-plan__beams"));
-    Array.prototype.forEach.call(sourceCard.querySelectorAll(".hb-plan__beam"), function (beam) {
-      Array.prototype.forEach.call(beam.getAnimations(), function (animation) {
-        if (animation.animationName === "hb-plan-beam-flow") {
-          animations.push(animation);
-        }
-      });
-    });
-    sourceLayers.forEach(function (layer) {
-      layer.style.setProperty("--beam-speed-boost", "1");
-    });
-
-    var frame = null;
-    var startTime = null;
-    var lastUpdate = 0;
-    function advance(time) {
-      if (startTime === null) {
-        startTime = time;
-      }
-      var progress = Math.min(1, (time - startTime) / duration);
-      if (time - lastUpdate >= 45 || progress === 1) {
-        var eased = progress * progress * (3 - 2 * progress);
-        var rate = 1 + (finalRate - 1) * eased;
-        sourceLayers.forEach(function (layer) {
-          layer.style.setProperty("--beam-speed-boost", rate.toFixed(3));
-        });
-        animations.forEach(function (animation) {
-          if (animation.updatePlaybackRate) {
-            animation.updatePlaybackRate(rate);
-          } else {
-            animation.playbackRate = rate;
-          }
-        });
-        lastUpdate = time;
-      }
-      if (progress < 1) {
-        frame = window.requestAnimationFrame(advance);
-      }
-    }
-    frame = window.requestAnimationFrame(advance);
-
-    return function (restore) {
-      if (frame !== null) {
-        window.cancelAnimationFrame(frame);
-      }
-      if (restore) {
-        animations.forEach(function (animation) {
-          if (animation.updatePlaybackRate) {
-            animation.updatePlaybackRate(1);
-          } else {
-            animation.playbackRate = 1;
-          }
-        });
-      }
-      sourceLayers.forEach(function (layer) {
-        layer.style.removeProperty("--beam-speed-boost");
-      });
-    };
-  }
-
-  function animateChosenPlanValues(card, fromPlan, toPlan, targetButton, duration, shakeTarget) {
-    var speed = card.querySelector(".form-page__plan-speed strong");
-    var price = card.querySelector(".form-page__plan-price-main strong");
-    var currentList = card.querySelector(".form-page__plan-inclusion-list");
-    var targetList = targetButton.querySelector(".form-page__plan-inclusion-list");
-    var currentLabel = card.querySelector(".form-page__plan-inclusions-label");
-    var targetLabel = targetButton.querySelector(".form-page__plan-inclusions-label");
-    var priceFormatter = new Intl.NumberFormat("pt-BR", {
-      minimumFractionDigits: 2,
-      maximumFractionDigits: 2
-    });
-    var fromPrice = Number(fromPlan.price);
-    var toPrice = Number(toPlan.price);
-    if (price) {
-      price.textContent = priceFormatter.format(toPrice);
-    }
-    var existingItems = currentList
-      ? Array.prototype.slice.call(currentList.querySelectorAll(".form-page__plan-inclusion-item"))
-      : [];
-    var originalInclusionMarkup = currentList ? currentList.innerHTML : "";
-    var targetItems = targetList
-      ? Array.prototype.slice.call(targetList.querySelectorAll(".form-page__plan-inclusion-item"))
-      : [];
-    var newItems = [];
-    var changedItems = [];
-    if (currentList) {
-      targetItems.forEach(function (targetItem, index) {
-        if (!existingItems[index]) {
-          var newItem = targetItem.cloneNode(true);
-          newItem.classList.add("is-upgrade-new-item");
-          newItem.setAttribute("aria-hidden", "true");
-          newItem.style.setProperty("--upgrade-reveal-delay", (index * 90) + "ms");
-          currentList.appendChild(newItem);
-          newItems.push(newItem);
-        } else if (existingItems[index].textContent !== targetItem.textContent) {
-          var existingItem = existingItems[index];
-          var addsWifi6Router = isWifi6RouterInclusion(targetItem.textContent)
-            && !isWifi6RouterInclusion(existingItem.textContent);
-          var inclusionCopy = document.createElement("span");
-          var currentCopy = document.createElement("span");
-          var nextCopy = document.createElement("span");
-          inclusionCopy.className = "form-page__plan-inclusion-copy";
-          currentCopy.className = "form-page__plan-inclusion-copy-current";
-          currentCopy.textContent = existingItem.textContent;
-          nextCopy.className = "form-page__plan-inclusion-copy-next";
-          nextCopy.textContent = targetItem.textContent;
-          nextCopy.setAttribute("aria-hidden", "true");
-          inclusionCopy.appendChild(currentCopy);
-          inclusionCopy.appendChild(nextCopy);
-          existingItem.replaceChildren(inclusionCopy);
-          existingItem.classList.add("is-upgrade-replacing-item");
-          if (addsWifi6Router) {
-            existingItem.classList.add("is-upgrade-wifi6");
-          }
-          changedItems.push({
-            item: existingItem,
-            currentCopy: currentCopy,
-            nextCopy: nextCopy,
-            text: targetItem.textContent
-          });
-        }
-      });
-    }
-    if (currentLabel && targetLabel) {
-      currentLabel.style.transition = "color " + duration + "ms ease-in-out";
-      void currentLabel.offsetWidth;
-      currentLabel.style.color = window.getComputedStyle(targetLabel).color;
-    }
-
-    var startedAt = null;
-    var frame = null;
-    var inclusionsRevealed = false;
-    var originalShakeTransform = shakeTarget ? shakeTarget.style.transform : "";
-    function revealInclusions() {
-      if (inclusionsRevealed) {
-        return;
-      }
-      inclusionsRevealed = true;
-      changedItems.forEach(function (entry) {
-        entry.currentCopy.setAttribute("aria-hidden", "true");
-        entry.nextCopy.removeAttribute("aria-hidden");
-        entry.item.classList.add("is-visible");
-      });
-      newItems.forEach(function (item) {
-        item.removeAttribute("aria-hidden");
-        item.classList.add("is-visible");
-      });
-    }
-    function advance(time) {
-      if (startedAt === null) {
-        startedAt = time;
-      }
-      var progress = Math.min(1, (time - startedAt) / duration);
-      var eased = 1 - Math.pow(1 - progress, 3);
-      if (shakeTarget) {
-        var elapsed = time - startedAt;
-        var intensity = 2.1 * Math.pow(1 - progress, 1.5);
-        var phase = elapsed * 0.058;
-        var shakeX = (Math.sin(phase) * 0.82 + Math.sin(phase * 1.7) * 0.18) * intensity;
-        var shakeY = (Math.cos(phase * 1.13) * 0.65 + Math.sin(phase * 0.71) * 0.15) * intensity;
-        shakeTarget.style.transform = "translate3d(" + shakeX.toFixed(3) + "px, " + shakeY.toFixed(3) + "px, 0)";
-      }
-      if (speed) {
-        speed.textContent = String(Math.round(Number(fromPlan.speed) + (Number(toPlan.speed) - Number(fromPlan.speed)) * eased));
-      }
-      if (progress >= 0.38) {
-        revealInclusions();
-      }
-      if (progress < 1) {
-        frame = window.requestAnimationFrame(advance);
-      }
-    }
-    frame = window.requestAnimationFrame(advance);
-
-    return function (complete) {
-      if (frame !== null) {
-        window.cancelAnimationFrame(frame);
-      }
-      if (complete) {
-        if (speed) {
-          speed.textContent = toPlan.speed;
-        }
-        if (price) {
-          price.textContent = priceFormatter.format(toPrice);
-        }
-        revealInclusions();
-        changedItems.forEach(function (entry) {
-          entry.item.textContent = entry.text;
-          entry.item.classList.remove("is-upgrade-replacing-item", "is-upgrade-wifi6", "is-visible");
-        });
-        newItems.forEach(function (item) {
-          item.classList.remove("is-upgrade-new-item", "is-visible");
-          item.style.removeProperty("--upgrade-reveal-delay");
-        });
-      } else {
-        if (speed) {
-          speed.textContent = fromPlan.speed;
-        }
-        if (price) {
-          price.textContent = priceFormatter.format(fromPrice);
-        }
-        if (currentList) {
-          currentList.innerHTML = originalInclusionMarkup;
-        }
-      }
-      if (shakeTarget) {
-        if (originalShakeTransform) {
-          shakeTarget.style.transform = originalShakeTransform;
-        } else {
-          shakeTarget.style.removeProperty("transform");
-        }
-      }
-      if (currentLabel) {
-        currentLabel.style.removeProperty("transition");
-        currentLabel.style.removeProperty("color");
-      }
-    };
-  }
-
-  function playPlanUpgradeReward(target, accent) {
-    if (!target || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      return;
-    }
-
-    var planCard = target.querySelector(".form-page__plan-option");
-    if (!planCard) {
-      return;
-    }
-
-    var previousEffect = planCard.querySelector(".form-page__upgrade-reward");
-    if (previousEffect) {
-      previousEffect.remove();
-    }
-
-    var effect = document.createElement("span");
-    effect.className = "form-page__upgrade-reward";
-    effect.setAttribute("aria-hidden", "true");
-    if (accent) {
-      effect.style.setProperty("--upgrade-reward-color", accent);
-    }
-
-    ["is-upper", "is-lower"].forEach(function (position) {
-      var streak = document.createElement("span");
-      streak.className = "form-page__upgrade-reward-streak " + position;
-      effect.appendChild(streak);
-    });
-
-    planCard.appendChild(effect);
-
-    function removeEffect() {
-      if (effect.parentNode) {
-        effect.remove();
-      }
-    }
-
-    window.setTimeout(removeEffect, 1450);
-  }
-
-  bindActivation(selectRecommendedButton, function (event) {
-    if (
-      recommendationUpgradeTimer !== null
-      || recommendationUpgradeUsed
-      || !page.classList.contains("is-due-date")
-    ) {
-      return;
-    }
-    var recommendedValue = selectRecommendedButton.getAttribute("data-recommended-value");
-    var recommendedButton = planButtons.filter(function (button) {
-      return button.getAttribute("data-value") === recommendedValue;
-    })[0];
-    if (!recommendedButton || !chosenPlanCard) {
-      return;
-    }
-    setRecommendationRippleOrigin(selectRecommendedButton, event);
-    var upgradeClickBounds = selectRecommendedButton.getBoundingClientRect();
-    if (!closeRecommendationCard()) {
-      return;
-    }
-    playRecommendationClickBurst(selectRecommendedButton, event, upgradeClickBounds);
-    var recommendedPlan = recommendedPlans[deviceValue && deviceValue.value] || "250";
-    var willShowRecommendedChoice = Number(recommendedValue) >= Number(recommendedPlan);
-    recommendationUpgradeInProgress = true;
-    recommendedChoiceSpaceReserved = willShowRecommendedChoice;
-    if (recommendedChoiceBadge && willShowRecommendedChoice) {
-      recommendedChoiceBadge.hidden = false;
-      recommendedChoiceBadge.classList.add("is-feedback-reserved");
-      recommendedChoiceBadge.setAttribute("aria-hidden", "true");
-    }
-    updateRecommendationCard();
-
-    if (recommendedChoiceBadge
-      && willShowRecommendedChoice
-      && !window.matchMedia("(prefers-reduced-motion: reduce)").matches
-      && recommendedChoiceBadge.animate) {
-      var feedbackStyle = window.getComputedStyle(recommendedChoiceBadge);
-      var feedbackHeight = recommendedChoiceBadge.getBoundingClientRect().height;
-      recommendedChoiceSpaceAnimation = recommendedChoiceBadge.animate([
-        {
-          height: "0px", minHeight: "0px", boxSizing: "border-box",
-          marginBottom: "0px", paddingTop: "0px", paddingBottom: "0px",
-          borderTopWidth: "0px", borderBottomWidth: "0px", overflow: "hidden"
-        },
-        {
-          height: feedbackHeight + "px", minHeight: "0px", boxSizing: "border-box",
-          marginBottom: feedbackStyle.marginBottom,
-          paddingTop: feedbackStyle.paddingTop, paddingBottom: feedbackStyle.paddingBottom,
-          borderTopWidth: feedbackStyle.borderTopWidth,
-          borderBottomWidth: feedbackStyle.borderBottomWidth, overflow: "hidden"
-        }
-      ], { duration: 700, easing: "cubic-bezier(0.42, 0, 0.58, 1)", fill: "both" });
-      var spaceAnimation = recommendedChoiceSpaceAnimation;
-      spaceAnimation.finished.then(function () {
-        if (recommendedChoiceSpaceAnimation === spaceAnimation) {
-          clearRecommendedChoiceSpaceAnimation();
-        }
-      }).catch(function () {});
-    }
-
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      finalizeRecommendationUpgrade(recommendedButton, recommendedValue, false);
-      return;
-    }
-
-    var oldCard = chosenPlanCard.querySelector(".form-page__plan-option");
-    var details = getPlanDetails(recommendedValue);
-    var originalValue = planValue && planValue.value;
-    var originalDetails = getPlanDetails(originalValue);
-    if (!oldCard || !details || !originalDetails) {
-      finalizeRecommendationUpgrade(recommendedButton, recommendedValue, false);
-      return;
-    }
-
-    var oldArt = oldCard.querySelector(".form-page__plan-art");
-    var recommendedArt = recommendedButton.querySelector(".form-page__plan-art");
-    if (!oldArt || !recommendedArt) {
-      finalizeRecommendationUpgrade(recommendedButton, recommendedValue, false);
-      return;
-    }
-    var targetArt = recommendedArt.cloneNode(true);
-    targetArt.classList.add("is-upgrade-art", "hb-plan--" + recommendedValue);
-    targetArt.style.background = window.getComputedStyle(recommendedArt).background;
-    var recommendedPlanStyle = window.getComputedStyle(recommendedButton);
-    var rewardAccent = recommendedPlanStyle.getPropertyValue("--form-plan-accent").trim();
-    var targetInclusionGlow = recommendedPlanStyle.getPropertyValue("--form-plan-glow").trim();
-    oldArt.after(targetArt);
-    oldCard.style.setProperty(
-      "--upgrade-target-accent",
-      recommendedPlanStyle.getPropertyValue("--form-plan-accent")
-    );
-    oldCard.style.setProperty("--upgrade-target-inclusion-glow", targetInclusionGlow);
-    oldCard.classList.add("is-upgrade-theme");
-    chosenPlanCard.classList.add("is-transforming");
-    var stopBeamAcceleration = acceleratePlanBeams(oldArt, targetArt, 4000);
-    var finishValueAnimation = animateChosenPlanValues(oldCard, originalDetails, details, recommendedButton, 4000, chosenPlanCard);
-    var activeUpgrade = {
-      chosenPlanCard: chosenPlanCard,
-      oldCard: oldCard,
-      targetArt: targetArt,
-      stopBeamAcceleration: stopBeamAcceleration,
-      finishValueAnimation: finishValueAnimation
-    };
-    activeRecommendationUpgrade = activeUpgrade;
-    window.requestAnimationFrame(function () {
-      window.requestAnimationFrame(function () {
-        if (activeRecommendationUpgrade === activeUpgrade) {
-          chosenPlanCard.classList.add("is-transforming-active");
-        }
-      });
-    });
-
-    recommendationUpgradeTimer = window.setTimeout(function () {
-      if (activeRecommendationUpgrade !== activeUpgrade) {
-        return;
-      }
-      activeRecommendationUpgrade = null;
-      recommendationUpgradeTimer = null;
-      var isStillOnDueDate = page.classList.contains("is-due-date");
-      stopBeamAcceleration(!isStillOnDueDate);
-      chosenPlanCard.classList.remove("is-transforming", "is-transforming-active");
-      if (planValue && planValue.value === originalValue) {
-        oldCard.classList.remove("form-page__plan-option--" + originalValue, "hb-plan--" + originalValue, "is-upgrade-theme");
-        oldCard.classList.add("form-page__plan-option--" + recommendedValue, "hb-plan--" + recommendedValue, "is-recommended");
-        oldCard.style.removeProperty("--upgrade-target-accent");
-        oldCard.style.removeProperty("--upgrade-target-inclusion-glow");
-        oldArt.remove();
-        targetArt.classList.remove("is-upgrade-art", "hb-plan--" + recommendedValue);
-        targetArt.style.removeProperty("background");
-        finishValueAnimation(true);
-        oldCard.setAttribute("aria-label", "Plano escolhido: " + details.speed + " Mega");
-        finalizeRecommendationUpgrade(recommendedButton, recommendedValue, true);
-        if (isStillOnDueDate) {
-          playPlanUpgradeReward(chosenPlanCard, rewardAccent);
-        }
-      } else {
-        recommendationUpgradeInProgress = false;
-        recommendedChoiceSpaceReserved = false;
-        finishValueAnimation(false);
-        updateChosenPlan();
-        updateRecommendationCard();
-      }
-    }, 4000);
-  });
-
-  if (recommendationCloseButton) {
-    recommendationCloseButton.addEventListener("click", closeRecommendationCard);
-  }
 
   prepareTransitionText();
   bindWifiKeyboardViewport();
   updateChosenPlan();
-  updateRecommendedPlan(deviceValue && deviceValue.value ? deviceValue.value : "4-6");
   setPersonalDocumentMode("cpf");
+  syncNoCepFields();
+  syncAppAvailability();
   updateWifiConfigurationFeedback();
-  updateProgress(1, false);
+  updateProgress();
   updateBackButton(false);
-  updateDueActions();
-  updateWifiActions(false);
-  updatePersonalActions();
-  updateAddressActions();
   updateContactFeedback();
   updateAdditionalSelectionFeedback();
   updateContinueActions();
   bindActivation(startButton, startForm);
-  bindActivation(backButton, returnToIntro);
+  bindActivation(backButton, goBack);
 
-  page.addEventListener("pagehide", function () {
-    clearPendingContinueExit();
-    cancelRecommendationUpgrade();
-    var hadStepTransition = activeStepTransition !== null
-      || stepTransitionTimer !== null
-      || stepTransitionFrame !== null
-      || personalTransitionTimer !== null
-      || addressTransitionTimer !== null
-      || contactTransitionTimer !== null
-      || additionalTransitionTimer !== null;
-    if (wifiTransitionTimer !== null) {
-      window.clearTimeout(wifiTransitionTimer);
-      wifiTransitionTimer = null;
+  window.addEventListener("pagehide", function () {
+    if (interludeTimer !== null) {
+      window.clearTimeout(interludeTimer);
+      interludeTimer = null;
     }
-    page.classList.remove("is-wifi-transitioning");
-    page.classList.remove("is-personal-transitioning");
-    page.classList.remove("is-personal-transition-progress-running");
-    page.classList.remove("is-address-transitioning", "is-address-transition-progress-running");
-    page.classList.remove("is-contact-transitioning", "is-contact-transition-progress-running");
-    page.classList.remove("is-additional-transitioning", "is-additional-transition-progress-running");
-    if (personalTransitionTimer !== null) {
-      window.clearTimeout(personalTransitionTimer);
-      personalTransitionTimer = null;
-    }
-    if (addressTransitionTimer !== null) {
-      window.clearTimeout(addressTransitionTimer);
-      addressTransitionTimer = null;
-    }
-    if (contactTransitionTimer !== null) {
-      window.clearTimeout(contactTransitionTimer);
-      contactTransitionTimer = null;
-    }
-    if (additionalTransitionTimer !== null) {
-      window.clearTimeout(additionalTransitionTimer);
-      additionalTransitionTimer = null;
-    }
+    activeInterlude = null;
+    page.classList.remove.apply(page.classList, INTERLUDE_PAGE_CLASSES);
     cancelAddressCepLookup();
-    if (wifiTransition) {
-      wifiTransition.setAttribute("aria-hidden", "true");
-      wifiTransition.inert = true;
-    }
-    if (personalTransition) {
-      personalTransition.setAttribute("aria-hidden", "true");
-      personalTransition.inert = true;
-    }
-    if (addressTransition) {
-      addressTransition.setAttribute("aria-hidden", "true");
-      addressTransition.inert = true;
-    }
-    if (contactTransition) {
-      contactTransition.setAttribute("aria-hidden", "true");
-      contactTransition.inert = true;
-    }
-    if (additionalTransitionPanel) {
-      additionalTransitionPanel.setAttribute("aria-hidden", "true");
-      additionalTransitionPanel.inert = true;
-    }
     if (transitionTimer !== null) {
       window.clearTimeout(transitionTimer);
     }
+    var hadStepTransition = activeStepTransition !== null || stepTransitionTimer !== null || stepTransitionFrame !== null;
     if (stepTransitionTimer !== null) {
       window.clearTimeout(stepTransitionTimer);
       stepTransitionTimer = null;
-      activeStepTransition = null;
     }
     if (stepTransitionFrame !== null) {
       window.cancelAnimationFrame(stepTransitionFrame);

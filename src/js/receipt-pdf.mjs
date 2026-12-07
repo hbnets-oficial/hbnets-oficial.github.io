@@ -13,7 +13,7 @@ async function loadLogo() {
 
 export async function downloadReceipt(sections, dateTime) {
   const doc = new jsPDF({ unit: "mm", format: "a4", compress: true });
-  doc.setProperties({ title: "Comprovante da solicitação HBnets", author: "HBnets", subject: "Resumo dos dados da solicitação" });
+  doc.setProperties({ title: "Resumo da solicitação HBnets", author: "HBnets", subject: "Resumo dos dados da solicitação" });
   const margin = 18;
   const contentWidth = 174;
   const columnWidth = 82;
@@ -25,7 +25,7 @@ export async function downloadReceipt(sections, dateTime) {
   const date = submittedAt.toLocaleDateString("pt-BR", { timeZone: "America/Sao_Paulo" });
   const time = submittedAt.toLocaleTimeString("pt-BR", { timeZone: "America/Sao_Paulo", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false });
 
-  function header(continued = false) {
+  function header() {
     doc.setFillColor("#6A00B8");
     doc.rect(0, 0, 210, 3, "F");
     if (logo) doc.addImage(logo.data, "PNG", margin, 13, 40, 40 * logo.ratio);
@@ -42,7 +42,7 @@ export async function downloadReceipt(sections, dateTime) {
     doc.setFont("helvetica", "bold");
     doc.setFontSize(21);
     doc.setTextColor("#17151D");
-    doc.text(continued ? "Resumo da solicitação" : "Comprovante da solicitação", margin, 42);
+    doc.text("Resumo da solicitação", margin, 42);
     doc.setFont("helvetica", "normal");
     doc.setFontSize(10);
     doc.setTextColor("#64748B");
@@ -52,7 +52,7 @@ export async function downloadReceipt(sections, dateTime) {
 
   function newPage() {
     doc.addPage();
-    header(true);
+    header();
   }
 
   function sectionTitle(title) {
@@ -128,5 +128,5 @@ export async function downloadReceipt(sections, dateTime) {
     doc.text("HBnets · Guarde este resumo para consultar seus dados.", margin, 286);
     doc.text(`${page} / ${pages}`, 192, 286, { align: "right" });
   }
-  doc.save("comprovante-hbnets.pdf");
+  doc.save("resumo-hbnets.pdf");
 }

@@ -2,7 +2,12 @@
   var page = document.querySelector('[data-form-page]');
   if (!page) return;
   var form = page.querySelector('[data-form-wizard]');
+  // Chave do site do Cloudflare Turnstile, criada no painel da Cloudflare da HBnets.
+  // Vazia: a confirmação "não sou um robô" não aparece e o envio segue normal.
+  var TURNSTILE_SITE_KEY = '';
+  var WHATSAPP_NUMBER = '5511969208983';
   var values = {}, snapshot, sending = false, submittedAt, reviewNavigating = false;
+  var captchaToken = '', captchaWidget = null, captchaLoading = null;
   var editIcon = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m15 5 4 4M4 20l4-1 12-12a2.8 2.8 0 0 0-4-4L4 15v5Z"/></svg>';
   var checkIcon = '<svg viewBox="0 0 100 100" fill="none" aria-hidden="true"><circle cx="50" cy="50" r="44"/><path d="m28 51 15 15 30-34"/></svg>';
   var socialIcons = {
@@ -18,7 +23,7 @@
   screen.setAttribute('role', 'dialog');
   screen.setAttribute('aria-modal', 'true');
   screen.setAttribute('aria-labelledby', 'hb-review-title');
-  screen.innerHTML = '<div class="hb-review__body"><div class="hb-review__progress"><button type="button" data-review-back aria-label="Voltar aos detalhes adicionais"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button><span aria-label="Preenchimento concluído"></span></div><header class="hb-review__heading"><h2 id="hb-review-title" tabindex="-1">Confira seus dados</h2><p>Revise as informações antes de enviar sua solicitação.</p></header><div class="hb-review__grid" data-review-groups></div></div><footer class="hb-review__footer"><div><p class="hb-review__error" role="alert" hidden></p><button class="hb-review__send" type="button" aria-label="Enviar solicitação"><span>Enviar solicitação</span><span class="hb-review__spinner" hidden aria-hidden="true"></span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m21 3-7 18-4-7-7-4 18-7Z M10 14 21 3"/></svg></button></div></footer>';
+  screen.innerHTML = '<div class="hb-review__body"><div class="hb-review__progress"><button type="button" data-review-back aria-label="Voltar para a etapa anterior"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button><span aria-hidden="true"></span></div><div class="hb-review__heading"><h2 id="hb-review-title" tabindex="-1">Confira seus dados</h2><p>Veja se está tudo certo antes de enviar.</p></div><div class="hb-review__grid" data-review-groups></div><div class="hb-review__captcha" data-review-captcha hidden><p id="hb-review-captcha-label">Confirme que você não é um robô</p><div class="hb-review__captcha-widget" data-review-captcha-widget></div><p class="hb-review__captcha-error" data-review-captcha-error role="alert" hidden></p></div><p class="hb-review__privacy">Usamos seus dados para analisar o pedido, preparar a instalação e fazer o contrato. <a href="/politica-de-privacidade/" target="_blank" rel="noopener">Política de privacidade<span class="form-page__sr-only"> (abre em uma nova aba)</span></a></p></div><footer class="hb-review__footer"><div><p class="hb-review__error" role="alert" hidden></p><button class="hb-review__send" type="button"><span>Enviar solicitação</span><span class="hb-review__spinner" hidden aria-hidden="true"></span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m21 3-7 18-4-7-7-4 18-7Z M10 14 21 3"/></svg></button></div></footer>';
   screen.prepend(screen.querySelector(".hb-review__progress"));
   document.body.appendChild(screen);
   var groups = screen.querySelector('[data-review-groups]');
@@ -27,6 +32,16 @@
   var retry = element('button', 'hb-review__retry', 'Tentar novamente');
   retry.type = 'button'; retry.hidden = true; error.after(retry);
   retry.addEventListener('click', function () { send.click(); });
+  // Se o envio falhar, a pessoa pode mandar os mesmos dados pelo WhatsApp.
+  var fallback = element('a', 'hb-review__fallback');
+  fallback.hidden = true; fallback.target = '_blank'; fallback.rel = 'noopener noreferrer';
+  fallback.innerHTML = socialIcons.whatsapp + '<span>Se preferir, envie pelo WhatsApp</span><span class="form-page__sr-only"> (abre em uma nova aba)</span>';
+  retry.after(fallback);
+  var captchaBox = screen.querySelector('[data-review-captcha]');
+  var captchaSlot = screen.querySelector('[data-review-captcha-widget]');
+  var captchaError = screen.querySelector('[data-review-captcha-error]');
+  var reviewBody = screen.querySelector('.hb-review__body');
+  var footer = screen.querySelector('.hb-review__footer');
   var back = screen.querySelector('[data-review-back]');
   var touchPress = null, lastTouchButton = null, ignoreTouchClickUntil = 0;
   screen.addEventListener('pointerdown', function (event) {
@@ -64,7 +79,7 @@
       var edit = element('button', 'hb-review__edit');
       edit.type = 'button';
       edit.innerHTML = editIcon + '<span>Editar</span>';
-      edit.setAttribute('aria-label', 'Editar ' + title.toLowerCase());
+      edit.setAttribute('aria-label', 'Editar ' + title.charAt(0).toLowerCase() + title.slice(1));
       edit.addEventListener('click', function () {
         closeReview(target);
       });
@@ -82,35 +97,59 @@
     groups.appendChild(section);
     return section;
   }
+  function appName(value) {
+    return value === 'Globoplay' ? 'Globoplay: Plano Premium' : value === 'Disney+' ? 'Disney+ Premium' : value;
+  }
+  function sourceText() {
+    var source = form.querySelector('input[name="origem_contato"]:checked');
+    if (!source) return '';
+    if (source.hasAttribute('data-form-source-other')) return values.origem_contato;
+    var label = source.closest('label').querySelector('.form-page__source-option-content span');
+    return label ? label.textContent.trim() : values.origem_contato;
+  }
+  function addressRows() {
+    var noCep = !values.cep;
+    return [
+      ['Rua e número', [values.rua, values.numero].filter(Boolean).join(', ')],
+      ['Complemento', values.complemento || 'Sem complemento'],
+      ['CEP', noCep ? 'Não informado' : values.cep],
+      ['Bairro', noCep ? values.bairro : ''],
+      ['Cidade e estado', noCep ? values.cidade_uf : ''],
+      ['Ponto de referência', values.ponto_referencia]
+    ];
+  }
+  function personalRows() {
+    return values.cnpj ? [
+      ['Razão social', values.nome_completo], ['CNPJ', values.cnpj],
+      ['Contribuinte de ICMS', {sim:'Sim',nao:'Não'}[values.contribuinte_icms] || values.contribuinte_icms]
+    ] : [
+      ['Nome completo', values.nome_completo], ['CPF', values.cpf], ['RG', values.rg]
+    ];
+  }
+  function contactRows() {
+    return [['WhatsApp', values.telefone_contato], ['Outro telefone', values.telefone_adicional], ['E-mail', values.email || 'Não informado']];
+  }
+  function contractText() {
+    return values.aceite_contrato_comodato === 'sim' ? 'Aceito' : 'Não aceito';
+  }
   function renderGroups() {
     groups.replaceChildren();
     var plan = createGroup('Seu plano', 'plan');
     plan.classList.add('hb-review__group--plan');
     if (snapshot) plan.appendChild(snapshot.cloneNode(true));
-    var due = element('button', 'hb-review__due', 'Vencimento todo dia ' + values.vencimento);
+    var due = element('button', 'hb-review__due');
     due.type = 'button';
-    due.innerHTML += editIcon;
-    due.setAttribute('aria-label', 'Editar o dia de vencimento');
+    due.append(element('span', '', 'Vencimento todo dia ' + values.vencimento), element('span', 'form-page__sr-only', '. Editar o dia de vencimento'));
+    due.insertAdjacentHTML('beforeend', editIcon);
     due.addEventListener('click', function () { closeReview('due'); });
     plan.appendChild(due);
-    createGroup(values.cnpj ? 'Dados da empresa' : 'Dados pessoais', 'personal', [
-      [values.cnpj ? 'Razão social' : 'Nome completo', values.nome_completo],
-      [values.cnpj ? 'CNPJ' : 'CPF', values.cnpj || values.cpf], ['RG', values.rg],
-      ['Contribuinte de ICMS', {sim:'Sim',nao:'Não'}[values.contribuinte_icms] || values.contribuinte_icms]
-    ]);
+    createGroup(values.cnpj ? 'Dados da empresa' : 'Dados pessoais', 'personal', personalRows());
     if (!values.cnpj) createGroup('Nascimento e gênero', 'birth', [
       ['Data de nascimento', values.data_nascimento], ['Gênero', selectedText('genero')]
     ]);
-    createGroup('Endereço da instalação', 'address', [
-      ['Rua e número', [values.rua, values.numero].filter(Boolean).join(', ')],
-      ['CEP', values.cep_nao_informado ? 'Não informado' : values.cep],
-      ['Complemento', values.sem_complemento ? 'Sem complemento' : values.complemento],
-      ['Ponto de referência', values.ponto_referencia]
-    ]);
+    createGroup('Contato', 'contact', contactRows());
+    createGroup('Endereço da instalação', 'address', addressRows());
     createGroup('Cômodos', 'rooms', [['Quantidade de cômodos', values.quantidade_comodos]]);
-    createGroup('Contato', 'contact', [
-      ['Telefone', values.telefone_contato], ['Telefone adicional', values.telefone_adicional], ['Email', values.email || 'Não informado']
-    ]);
     var network = createGroup('Sua rede Wi-Fi', 'wifi', [['Nome da rede', values.wifi_ssid], ['Senha da rede', '•'.repeat((values.wifi_password || '').length)]]);
     var passwordRow = Array.from(network.querySelectorAll('dl > div')).find(function (row) { return row.querySelector('dt').textContent === 'Senha da rede'; });
     if (passwordRow) {
@@ -131,10 +170,9 @@
       passwordValue.replaceChildren(passwordText, passwordToggle);
       renderPassword(false);
     }
-    var source = form.querySelector('input[name="origem_contato"]:checked');
-    createGroup('Detalhes adicionais', 'additional', [
-      ['Onde nos conheceu', source && source.hasAttribute('data-form-source-other') ? values.origem_contato : source ? source.closest('label').querySelector('.form-page__source-option-content span').textContent : ''],
-      ['Contrato de comodato', values.aceite_contrato_comodato === 'sim' ? 'Aceite confirmado' : 'Não confirmado']
+    createGroup('Últimos detalhes', 'additional', [
+      ['Como você conheceu a HBnets', sourceText()],
+      ['Empréstimo dos aparelhos', contractText()]
     ]);
   }
   function selectedText(name) {
@@ -191,6 +229,7 @@
     reviewNavigating = true;
     page.inert = false;
     if (typeof target === 'string') page.dispatchEvent(new CustomEvent('hb:review-edit', { detail: target }));
+    else page.dispatchEvent(new CustomEvent('hb:review-back'));
     var body = screen.querySelector('.hb-review__body');
     screen.style.background = 'transparent';
     var duration = reducedMotion() ? 0 : 360;
@@ -229,7 +268,88 @@
     window.setTimeout(finishClose, duration + 50);
   }
   back.addEventListener('click', function () { closeReview(); });
-  window.addEventListener('resize', function () { if (!screen.hidden) moveReviewProgress(); });
+  window.addEventListener('resize', function () { if (!screen.hidden) { moveReviewProgress(); syncFooterSpace(); } });
+  // O rodapé fixo cresce quando aparece um aviso; o conteúdo não pode ficar escondido atrás dele.
+  function syncFooterSpace() {
+    reviewBody.style.paddingBottom = (footer.offsetHeight + 28) + 'px';
+  }
+  function showFallback() {
+    fallback.href = whatsappLink(fallbackMessage());
+    fallback.hidden = false;
+    syncFooterSpace();
+  }
+  function showCaptchaError(message) {
+    captchaError.textContent = message;
+    captchaError.hidden = false;
+  }
+  // O Turnstile só é carregado quando a revisão abre, e só se houver chave.
+  function loadTurnstile() {
+    if (window.turnstile) return Promise.resolve(window.turnstile);
+    if (!captchaLoading) {
+      captchaLoading = new Promise(function (resolve, reject) {
+        window.hbTurnstileReady = function () { resolve(window.turnstile); };
+        var script = document.createElement('script');
+        script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=hbTurnstileReady';
+        script.async = true;
+        script.onerror = function () { captchaLoading = null; script.remove(); reject(new Error('turnstile')); };
+        document.head.appendChild(script);
+      });
+    }
+    return captchaLoading;
+  }
+  function setupCaptcha() {
+    if (!TURNSTILE_SITE_KEY) return;
+    captchaBox.hidden = false;
+    if (captchaWidget !== null) return;
+    loadTurnstile().then(function (turnstile) {
+      if (captchaWidget !== null) return;
+      captchaWidget = turnstile.render(captchaSlot, {
+        sitekey: TURNSTILE_SITE_KEY,
+        language: 'pt-br',
+        action: 'formulario',
+        callback: function (token) { captchaToken = token; captchaError.hidden = true; },
+        'expired-callback': function () { captchaToken = ''; },
+        'error-callback': function () {
+          captchaToken = '';
+          showCaptchaError('Não deu para confirmar agora. Espere um pouco ou recarregue a página.');
+          showFallback();
+        }
+      });
+    }).catch(function () {
+      showCaptchaError('Não deu para carregar a confirmação. Confira sua internet e recarregue a página.');
+      showFallback();
+    });
+  }
+  function resetCaptcha() {
+    captchaToken = '';
+    if (window.turnstile && captchaWidget !== null) window.turnstile.reset(captchaWidget);
+  }
+  function whatsappLink(message) {
+    return 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(message);
+  }
+  function planForMessage() {
+    try {
+      var data = window.HBFormSubmission.buildPayload(values);
+      return data.plano_base + (values.aplicativo && data.streaming ? ' com ' + appName(values.aplicativo) : '');
+    } catch (_) {
+      return '';
+    }
+  }
+  function confirmationMessage() {
+    var who = values.cnpj ? 'O pedido é da empresa ' + values.nome_completo + '.' : 'Meu nome é ' + values.nome_completo + '.';
+    var plan = planForMessage();
+    return 'Olá! Acabei de preencher o pedido no site da HBnets. ' + who + (plan ? ' Escolhi o plano ' + plan + '.' : '') + ' Quero agendar a instalação.';
+  }
+  function fallbackMessage() {
+    var lines = ['Olá! Tentei enviar meu pedido pelo site da HBnets, mas não consegui. Estes são os meus dados:'];
+    receiptSections().forEach(function (section) {
+      var rows = section[1].filter(function (row) { return row[1] != null && row[1] !== '' && row[0] !== 'Benefícios incluídos'; });
+      if (!rows.length) return;
+      lines.push('', '*' + section[0] + '*');
+      rows.forEach(function (row) { lines.push(row[0] + ': ' + row[1]); });
+    });
+    return lines.join('\n');
+  }
   page.addEventListener('hb:review-open', function (event) {
     var continueButton = page.querySelector('[data-form-continue]');
     var transitionButton = event.detail.transitionButton;
@@ -239,12 +359,16 @@
     renderGroups();
     error.hidden = true;
     retry.hidden = true;
+    fallback.hidden = true;
+    captchaError.hidden = true;
     screen.hidden = false;
+    setupCaptcha();
     window.dispatchEvent(new CustomEvent('hb:form-metrics', { detail: 'review' }));
     page.inert = true;
     document.body.classList.add('hb-review-open');
     screen.scrollTop = 0;
     moveReviewProgress();
+    syncFooterSpace();
     screen.querySelector('h2').focus({ preventScroll: true });
     var duration = reducedMotion() ? 0 : 360;
     var step = page.querySelector('[data-form-step-content]');
@@ -296,29 +420,14 @@
     if (!reducedMotion()) await wait(500);
     var result = element('section', 'hb-confirm');
     result.setAttribute('aria-labelledby', 'hb-confirm-title');
-    result.innerHTML = '<div class="hb-confirm__body"><div class="hb-confirm__check">' + checkIcon + '</div><div class="hb-confirm__content" hidden><h2 id="hb-confirm-title" tabindex="-1">Solicitação Recebida!</h2><p>Seus dados foram registrados com segurança.</p><a class="hb-confirm__whatsapp" href="https://wa.me/5511969208983?text=Ol%C3%A1%21%20Acabei%20de%20preencher%20minha%20solicita%C3%A7%C3%A3o%20de%20contrata%C3%A7%C3%A3o." target="_blank" rel="noopener noreferrer">' + socialIcons.whatsapp + '<span>AVISAR ATENDENTE</span></a><p class="hb-confirm__hint">Nos avise que preencheu para agendarmos sua instalação o quanto antes!</p><div class="hb-confirm__social"><p>NOS SIGA PARA PARTICIPAR DE SORTEIOS, PROMOÇÕES E AVISOS!</p><a class="hb-confirm__instagram" href="https://www.instagram.com/hbnetsoficial/" target="_blank" rel="noopener noreferrer">' + socialIcons.instagram + '<span>Instagram</span></a><a class="hb-confirm__facebook" href="https://www.facebook.com/hbnets/" target="_blank" rel="noopener noreferrer">' + socialIcons.facebook + '<span>Facebook</span></a></div><section class="hb-confirm__receipt"><header><h3>' + socialIcons.document + '<span>RESUMO COMPLETO</span></h3><button type="button" data-save-receipt>' + socialIcons.download + '<span>Salvar Comprovante</span></button></header><div data-receipt-groups></div></section><button class="hb-confirm__review-back" type="button" data-test-review-return disabled>Voltar à revisão para testar</button></div></div>';
-    result.querySelector('.hb-confirm__whatsapp').href = 'https://wa.me/5511969208983?text=' + encodeURIComponent('Olá! Preenchi minha solicitação de contratação.');
+    result.innerHTML = '<div class="hb-confirm__body"><div class="hb-confirm__check">' + checkIcon + '</div><div class="hb-confirm__content" hidden><h2 id="hb-confirm-title" tabindex="-1">Falta só um passo</h2><p>Recebemos seus dados. A instalação só é agendada depois que você avisar a atendente no WhatsApp.</p><a class="hb-confirm__whatsapp" target="_blank" rel="noopener noreferrer">' + socialIcons.whatsapp + '<span>Avisar a atendente no WhatsApp</span><span class="form-page__sr-only"> (abre em uma nova aba)</span></a><div class="hb-confirm__social"><p>Siga a HBnets nas redes para participar de sorteios, promoções e avisos.</p><a class="hb-confirm__instagram" href="https://www.instagram.com/hbnetsoficial/" target="_blank" rel="noopener noreferrer">' + socialIcons.instagram + '<span>Instagram</span><span class="form-page__sr-only"> (abre em uma nova aba)</span></a><a class="hb-confirm__facebook" href="https://www.facebook.com/hbnets/" target="_blank" rel="noopener noreferrer">' + socialIcons.facebook + '<span>Facebook</span><span class="form-page__sr-only"> (abre em uma nova aba)</span></a></div><section class="hb-confirm__receipt"><header><h3>' + socialIcons.document + '<span>Resumo completo</span></h3><button type="button" data-save-receipt>' + socialIcons.download + '<span>Salvar resumo em PDF</span></button></header><div data-receipt-groups></div></section></div></div>';
+    result.querySelector('.hb-confirm__whatsapp').href = whatsappLink(confirmationMessage());
     document.body.appendChild(result);
-    var reviewReturn = result.querySelector('[data-test-review-return]');
-    // Production submissions cannot be replayed through the temporary test control.
-    reviewReturn.hidden = true;
-    reviewReturn.addEventListener('click', function () {
-      if (sending) return;
-      result.remove();
-      screen.hidden = false;
-      screen.querySelectorAll('button').forEach(function (button) { button.disabled = false; });
-      send.removeAttribute('aria-busy');
-      send.querySelector('span').textContent = 'Enviar solicitação';
-      send.querySelector('.hb-review__spinner').hidden = true;
-      error.hidden = true;
-      screen.scrollTop = 0;
-      screen.querySelector('h2').focus({ preventScroll: true });
-    });
     screen.hidden = true;
     var check = result.querySelector('.hb-confirm__check');
     check.style.top = 'calc(50dvh - 45px)';
     check.setAttribute('role', 'img');
-    check.setAttribute('aria-label', 'Solicitação concluída');
+    check.setAttribute('aria-label', 'Dados recebidos');
     var circle = check.querySelector('circle');
     var path = check.querySelector('path');
     var halo = element('span', 'hb-confirm__check-halo');
@@ -360,12 +469,8 @@
     result.querySelector('h2').focus({ preventScroll: true });
     result.scrollTop = 0;
     sending = false;
-    reviewReturn.disabled = false;
   }
-  function renderReceipt(container) {
-    var source = form.querySelector('input[name="origem_contato"]:checked');
-    var sourceText = source && !source.hasAttribute('data-form-source-other')
-      ? source.closest('label').querySelector('.form-page__source-option-content span').textContent : values.origem_contato;
+  function receiptSections() {
     var speed = snapshot && snapshot.querySelector('.form-plan-summary__speed');
     var planHeading = snapshot && snapshot.querySelector('h3');
     var speedMatch = ((speed && speed.textContent) || values.plano || '').match(/(\d+)\s*Mega/i);
@@ -380,50 +485,43 @@
       return [row.querySelector('dt').textContent, [detail.textContent.trim()].concat(Array.from(detail.querySelectorAll('img')).map(function (image) { return image.alt; })).filter(Boolean).join(' · ')];
     }) : [];
     var features = snapshot && snapshot.querySelector('.form-plan-summary__features');
-    if (features) planDetails.push(['Benefícios incluídos', Array.from(features.querySelectorAll('li')).map(function (item) { return item.textContent.trim(); }).join(' · ')]);
-    var sections = [
-      [values.cnpj ? 'Dados da empresa' : 'Dados pessoais', [
-        [values.cnpj ? 'Razão social' : 'Nome completo', values.nome_completo],
-        [values.cnpj ? 'CNPJ' : 'CPF', values.cnpj || values.cpf],
-        ...(values.cnpj ? [['Contribuinte de ICMS', {sim:'Sim',nao:'Não'}[values.contribuinte_icms] || values.contribuinte_icms]] : [
-          ['RG', values.rg], ['Data de nascimento', values.data_nascimento],
-          ['Gênero', {feminino:'Feminino',masculino:'Masculino','nao-informar':'Prefiro não informar'}[values.genero] || values.genero]
-        ])
-      ]],
-      ['Contato', [
-        ['Telefone', values.telefone_contato], ['Telefone adicional', values.telefone_adicional], ['Email', values.email]
-      ]],
-      ['Endereço da instalação', [
-        ['CEP', values.cep_nao_informado ? 'Não informado' : values.cep], ['Nome da rua', values.rua],
-        ['Número', values.numero], ['Complemento', values.sem_complemento ? 'Sem complemento' : values.complemento],
-        ['Ponto de referência', values.ponto_referencia], ['Quantidade de cômodos', values.quantidade_comodos]
-      ]],
+    if (features) planDetails.push(['Benefícios incluídos', Array.from(features.querySelectorAll('li')).map(function (item) {
+      // A observação pequena fica entre parênteses, para não grudar no texto principal.
+      var main = item.cloneNode(true), note = main.querySelector('small');
+      if (note) note.remove();
+      var text = main.textContent.replace(/\s+/g, ' ').trim();
+      return note ? text + ' (' + note.textContent.trim() + ')' : text;
+    }).join(' · ')]);
+    return [
       ['Seu plano', [
         ['Plano escolhido', planName || values.plano],
-        ['Valor mensal', price && price.textContent.trim()],
-        ...planDetails,
-        ...(values.aplicativo ? [['Aplicativo escolhido', values.aplicativo === 'Globoplay' ? 'Globoplay: Plano Premium' : values.aplicativo === 'Universal+' ? 'UNIVERSAL+' : values.aplicativo === 'Disney+' ? 'Disney+ Premium' : values.aplicativo]] : []),
+        ['Valor mensal', price && price.textContent.trim()]
+      ].concat(planDetails, values.aplicativo ? [['Streaming escolhido', appName(values.aplicativo)]] : [], [
         ['Dia de vencimento', values.vencimento ? 'Dia ' + values.vencimento : '']
-      ]],
+      ])],
+      [values.cnpj ? 'Dados da empresa' : 'Dados pessoais', personalRows().concat(values.cnpj ? [] : [
+        ['Data de nascimento', values.data_nascimento], ['Gênero', selectedText('genero')]
+      ])],
+      ['Contato', contactRows()],
+      ['Endereço da instalação', addressRows().concat([['Quantidade de cômodos', values.quantidade_comodos]])],
       ['Sua rede Wi-Fi', [
         ['Nome da rede', values.wifi_ssid, true], ['Senha da rede', values.wifi_password, true]
       ]],
-      ['Detalhes adicionais', [
-        ['Onde nos conheceu', sourceText],
-        ['Contrato de comodato', values.aceite_contrato_comodato === 'sim' ? 'Aceite confirmado' : 'Não confirmado']
+      ['Últimos detalhes', [
+        ['Como você conheceu a HBnets', sourceText()],
+        ['Empréstimo dos aparelhos', contractText()]
       ]]
     ];
-    sections.forEach(function (entry) {
+  }
+  function renderReceipt(container) {
+    receiptSections().forEach(function (entry) {
       var section = element('section', 'hb-confirm__receipt-section');
       section.appendChild(element('h4', '', entry[0]));
       var list = element('dl');
       entry[1].forEach(function (row) {
         if (row[1] == null || row[1] === '') return;
         var item = element('div', row[2] ? 'hb-confirm__receipt-wide' : '');
-        item.append(element('dt', '', row[0]), element('dd', '', row[1] == null || row[1] === '' ? 'Não informado' : String(row[1])));
-        if (row[0] === 'Senha da rede') {
-          item.dataset.receiptPassword = '';
-        }
+        item.append(element('dt', '', row[0]), element('dd', '', String(row[1])));
         list.appendChild(item);
       });
       section.appendChild(list);
@@ -477,10 +575,10 @@
     var status = receipt.parentElement.querySelector('[data-receipt-status]');
     if (status) status.remove();
     try {
-      var pdf = await import('./receipt-pdf.js?v=20261003-01');
+      var pdf = await import('./receipt-pdf.js?v=20261207-01');
       await pdf.downloadReceipt(sections, (submittedAt || new Date()).toISOString());
     } catch (failure) {
-      status = element('p', 'hb-confirm__receipt-status', 'Não foi possível gerar o PDF. Tente novamente.');
+      status = element('p', 'hb-confirm__receipt-status', 'Não deu para criar o PDF. Tente de novo.');
       status.setAttribute('data-receipt-status', '');
       status.setAttribute('role', 'alert');
       receipt.before(status);
@@ -491,6 +589,11 @@
   }
   send.addEventListener('click', async function () {
     if (sending) return;
+    if (TURNSTILE_SITE_KEY && !captchaToken) {
+      showCaptchaError('Espere a confirmação de que você não é um robô terminar e toque em enviar de novo.');
+      captchaBox.scrollIntoView({ block: 'center', behavior: reducedMotion() ? 'auto' : 'smooth' });
+      return;
+    }
     sending = true;
     screen.querySelectorAll('button').forEach(function (button) { button.disabled = true; });
     retry.hidden = true;
@@ -498,10 +601,11 @@
     send.setAttribute('aria-busy', 'true');
     send.querySelector('.hb-review__spinner').hidden = false;
     error.hidden = true;
+    fallback.hidden = true;
     try {
       if (!window.HBFormSubmission) throw new Error('O serviço de envio não está disponível. Recarregue a página.');
       var requestTime = new Date();
-      await window.HBFormSubmission.submit(values);
+      await window.HBFormSubmission.submit(values, { turnstileToken: captchaToken });
       window.dispatchEvent(new CustomEvent('hb:form-metrics', { detail: 'complete' }));
       submittedAt = requestTime;
       await showConfirmation();
@@ -511,9 +615,12 @@
       send.removeAttribute('aria-busy');
       send.querySelector('span').textContent = 'Enviar solicitação';
       send.querySelector('.hb-review__spinner').hidden = true;
-      error.textContent = 'Não conseguimos enviar. Verifique sua internet e tente de novo.';
+      error.textContent = 'Não conseguimos enviar. Confira sua internet e tente de novo.';
       retry.hidden = false;
       error.hidden = false;
+      // O código do Turnstile vale para um envio só; pede um novo.
+      resetCaptcha();
+      showFallback();
     }
   });
 })();
