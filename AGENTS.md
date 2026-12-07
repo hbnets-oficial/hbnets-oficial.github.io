@@ -21,7 +21,7 @@
 3. O DNS fica na Hurricane Electric (he.net) e o domínio no Registro.br. A equipe da HBnets é responsável por qualquer alteração na zona DNS. Nunca altere ou remova registros de e-mail (MX, SPF, DKIM, DMARC) nem o `central.hbnets.com.br`.
 4. Os links canônicos, `og:url`, `robots.txt` e `sitemap.xml` devem sempre usar `https://hbnets.com.br`.
 5. Pendências conhecidas da migração:
-   - A coleta interna de métricas está desligada (`endpoint` vazio em `src/js/hb-metrics.js`). O painel antigo ficava no ChatGPT Sites. O aviso de preferências continua ativo porque controla o consentimento do Google Analytics. Um novo destino será criado no futuro.
+   - A coleta interna de métricas foi removida (o painel antigo ficava no ChatGPT Sites; o código antigo está no histórico do Git). `src/js/hb-metrics.js` agora é só o aviso de cookies. O Google Tag Manager é carregado apenas por `src/js/consent.js`, depois do aceite, e nunca no formulário; a constante `GTM_RESPECTS_CONSENT` só pode virar `true` depois que o contêiner do GTM respeitar o consentimento.
    - `worker/index.mjs` era o roteador do ChatGPT Sites. Ele não é usado pelo GitHub Pages; o build ainda o importa só para ler `assetDirectory`.
 6. O formulário grava na planilha por um Google Apps Script. A cópia de referência fica em `integracoes/google-sheets/`. Se o site mudar de endereço, a lista `ORIGENS_PERMITIDAS` do Apps Script precisa receber o novo endereço, senão os cadastros falham.
 
