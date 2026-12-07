@@ -45,9 +45,9 @@
         <div class="help-center-shell">
           <h1 id="help-center-title">Encontre respostas sem perder tempo</h1>
 
-          <form class="help-search" role="search" data-help-search-form>
+          <form class="help-search" role="search" aria-label="Buscar na central de ajuda" data-help-search-form>
             <label class="sr-only" for="help-search-input">Buscar na central de ajuda</label>
-            <input class="hb-field__control" id="help-search-input" type="search" placeholder="O que est&aacute; buscando?" autocomplete="off" data-help-search>
+            <input class="hb-field__control" id="help-search-input" type="search" placeholder="O que você está buscando?" autocomplete="off" data-help-search>
             <button class="help-search-clear" type="button" data-help-search-clear aria-label="Limpar busca">
               <svg aria-hidden="true" viewBox="0 0 24 24">
                 <path d="m6 6 12 12"></path>
@@ -64,7 +64,7 @@
           <div class="help-quick-searches" aria-label="Pesquisas rápidas">
             <span class="help-quick-searches__title">Pesquisa rápida</span>
             <div class="help-quick-searches__list">
-              <button class="help-quick-search-btn" type="button" data-help-quick-search="pix"><img class="help-quick-search-btn__icon" src="../imgs/pix-quick-search-icon.webp" width="128" height="128" alt="" aria-hidden="true"><span>PIX</span></button>
+              <button class="help-quick-search-btn" type="button" data-help-quick-search="pix"><img class="help-quick-search-btn__icon" src="../imgs/pix-quick-search-icon.webp" width="128" height="128" alt="" aria-hidden="true"><span>Pix</span></button>
               <button class="help-quick-search-btn" type="button" data-help-quick-search="segunda via boleto"><svg class="help-quick-search-btn__icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h12v17l-3-2-3 2-3-2-3 2z"></path><path d="M9 8h6M9 11.5h6M9 15h3"></path></svg><span>2&ordf; via</span></button>
               <button class="help-quick-search-btn" type="button" data-help-quick-search="atendimento"><svg class="help-quick-search-btn__icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13a8 8 0 0 1 16 0"></path><path d="M4 13v4a2 2 0 0 0 2 2h1v-6H4ZM20 13v4a2 2 0 0 1-2 2h-1v-6h3Z"></path><path d="M10 19h4"></path></svg><span>Atendimento</span></button>
               <button class="help-quick-search-btn" type="button" data-help-quick-search="sem internet"><svg class="help-quick-search-btn__icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5a14 14 0 0 1 18 0M6.5 12a8.5 8.5 0 0 1 11 0M10 15.5a4.5 4.5 0 0 1 4 0M12 19h.01"></path><path d="m4 4 16 16"></path></svg><span>Sem internet</span></button>
@@ -112,6 +112,15 @@
                 </svg>
                 <span>Planos e cobertura</span>
               </button>
+              <button class="help-topic-btn" type="button" data-help-topic="streaming">
+                <svg class="help-topic-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="2" y="4" width="20" height="13" rx="2"></rect>
+                  <path d="M8 21h8"></path>
+                  <path d="M12 17v4"></path>
+                  <path d="m10 8.5 4 2-4 2z"></path>
+                </svg>
+                <span>TV e streaming</span>
+              </button>
               <button class="help-topic-btn" type="button" data-help-topic="aplicativo">
                 <svg class="help-topic-icon" viewBox="0 0 24 24" aria-hidden="true">
                   <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
@@ -149,7 +158,7 @@
                   <path d="M12 12a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z"></path>
                   <path d="M12 7a5 5 0 0 1 3.5 1.5M8.5 8.5A5 5 0 0 1 12 7"></path>
                 </svg>
-                <span>Smart Home e aparelhos</span>
+                <span>Casa conectada e aparelhos</span>
               </button>
               <button class="help-topic-btn" type="button" data-help-topic="homeoffice">
                 <svg class="help-topic-icon" viewBox="0 0 24 24" aria-hidden="true">
@@ -170,7 +179,7 @@
                   <path d="M9 16h.01"></path>
                   <path d="M15 16h.01"></path>
                 </svg>
-                <span>Empresas e Link Dedicado</span>
+                <span>Empresas e link dedicado</span>
               </button>
               <button class="help-topic-btn" type="button" data-help-topic="hbnets">
                 <svg class="help-topic-icon" viewBox="0 0 24 24" aria-hidden="true">
@@ -199,48 +208,48 @@
               <details class="help-question" id="faq-segunda-via" data-help-topic="faturas" data-help-quick-tags="segunda-via pix" data-help-keywords="boleto fatura segunda via pagamento vencimento pix cpf cnpj codigo de barras fatura digital">
                 <summary>Como pegar a 2ª via do boleto?</summary>
                 <div class="help-answer">
-                  <p>A forma mais rápida de obter o seu boleto é utilizando o aplicativo oficial HBnets ou através de nossa central de autoatendimento no WhatsApp. Lembre-se de ter em mãos o CPF ou CNPJ do titular do contrato para realizar a consulta de forma segura.</p>
+                  <p>O jeito mais rápido é pelo aplicativo HBnets ou pelo WhatsApp. Tenha em mãos o CPF ou o CNPJ do titular do contrato.</p>
                   <ul>
-                    <li><strong>Pelo Aplicativo HBnets:</strong> Faça o login informando os dados do titular e vá até a seção "Faturas". Nela você poderá visualizar as faturas em aberto, copiar o código Pix, copiar a linha digitável do código de barras ou fazer o download do PDF completo para impressão.</li>
-                    <li><strong>Pelo WhatsApp (11 96920-8983):</strong> Envie uma mensagem e selecione a opção de atendimento financeiro. O sistema enviará o link do boleto ou o código para pagamento em poucos segundos.</li>
+                    <li><strong>Pelo aplicativo HBnets:</strong> entre com os dados do titular e toque em “Faturas”. Lá você vê as faturas em aberto, copia o código Pix, copia o código de barras ou baixa o boleto em PDF para imprimir.</li>
+                    <li><strong>Pelo WhatsApp (11) 96920-8983:</strong> envie uma mensagem e escolha a opção de atendimento financeiro. Você recebe o link do boleto ou o código para pagar em poucos segundos.</li>
                   </ul>
                   <div class="home-app-downloads">
                     <div class="home-app-stores">
-                      <a href="https://play.google.com/store/apps/details?id=br.com.hbnets.centralassinante" target="_blank" rel="noopener noreferrer" aria-label="Baixar aplicativo HBnets no Google Play">
+                      <a href="https://play.google.com/store/apps/details?id=br.com.hbnets.centralassinante" target="_blank" rel="noopener noreferrer" aria-label="Baixar o aplicativo HBnets no Google Play (abre em nova aba)">
                         <img src="../imgs/googleplay.webp" width="1350" height="399" alt="Disponível no Google Play" loading="lazy" decoding="async">
                       </a>
-                      <a href="https://apps.apple.com/us/app/id1530956773" target="_blank" rel="noopener noreferrer" aria-label="Baixar aplicativo HBnets na App Store">
-                        <img src="../imgs/appstore.webp" width="1350" height="399" alt="Baixar na App Store" loading="lazy" decoding="async">
+                      <a href="https://apps.apple.com/us/app/id1530956773" target="_blank" rel="noopener noreferrer" aria-label="Baixar o aplicativo HBnets na App Store (abre em nova aba)">
+                        <img src="../imgs/appstore.webp" width="1350" height="399" alt="Disponível na App Store" loading="lazy" decoding="async">
                       </a>
                     </div>
                   </div>
-                  <a class="help-whatsapp-btn" href="https://api.whatsapp.com/send/?phone=5511969208983&amp;text=Ol%C3%A1%21+Quero+tirar+a+segunda+via+do+meu+boleto.&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer"><svg class="whatsapp-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16.02 3.2c-7.07 0-12.82 5.72-12.82 12.76 0 2.25.59 4.45 1.72 6.39L3.1 29l6.83-1.79a12.82 12.82 0 0 0 6.08 1.53h.01c7.07 0 12.82-5.72 12.82-12.77S23.09 3.2 16.02 3.2Zm0 23.39h-.01c-1.91 0-3.78-.51-5.42-1.48l-.39-.23-4.05 1.06 1.08-3.94-.25-.4a10.55 10.55 0 0 1-1.63-5.64c0-5.84 4.78-10.59 10.67-10.59 2.85 0 5.53 1.1 7.54 3.1a10.5 10.5 0 0 1 3.12 7.5c0 5.84-4.79 10.62-10.66 10.62Zm5.85-7.95c-.32-.16-1.89-.93-2.18-1.04-.29-.1-.5-.16-.71.16-.21.32-.82 1.04-1.01 1.25-.18.21-.37.24-.69.08-.32-.16-1.35-.5-2.58-1.59-.95-.85-1.59-1.9-1.78-2.22-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.71-1.72-.98-2.36-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.09-1.11 2.65s1.14 3.08 1.3 3.29c.16.21 2.24 3.42 5.43 4.8.76.33 1.35.52 1.81.67.76.24 1.46.21 2.01.13.61-.09 1.89-.77 2.15-1.51.27-.74.27-1.38.19-1.51-.08-.14-.29-.22-.61-.38Z"></path></svg><span>Pedir 2ª via no WhatsApp</span></a>
+                  <a class="help-whatsapp-btn" href="https://api.whatsapp.com/send/?phone=5511969208983&amp;text=Ol%C3%A1%21+Quero+tirar+a+segunda+via+do+meu+boleto.&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer"><svg class="whatsapp-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16.02 3.2c-7.07 0-12.82 5.72-12.82 12.76 0 2.25.59 4.45 1.72 6.39L3.1 29l6.83-1.79a12.82 12.82 0 0 0 6.08 1.53h.01c7.07 0 12.82-5.72 12.82-12.77S23.09 3.2 16.02 3.2Zm0 23.39h-.01c-1.91 0-3.78-.51-5.42-1.48l-.39-.23-4.05 1.06 1.08-3.94-.25-.4a10.55 10.55 0 0 1-1.63-5.64c0-5.84 4.78-10.59 10.67-10.59 2.85 0 5.53 1.1 7.54 3.1a10.5 10.5 0 0 1 3.12 7.5c0 5.84-4.79 10.62-10.66 10.62Zm5.85-7.95c-.32-.16-1.89-.93-2.18-1.04-.29-.1-.5-.16-.71.16-.21.32-.82 1.04-1.01 1.25-.18.21-.37.24-.69.08-.32-.16-1.35-.5-2.58-1.59-.95-.85-1.59-1.9-1.78-2.22-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.71-1.72-.98-2.36-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.09-1.11 2.65s1.14 3.08 1.3 3.29c.16.21 2.24 3.42 5.43 4.8.76.33 1.35.52 1.81.67.76.24 1.46.21 2.01.13.61-.09 1.89-.77 2.15-1.51.27-.74.27-1.38.19-1.51-.08-.14-.29-.22-.61-.38Z"></path></svg><span>Pedir 2ª via no WhatsApp</span><span class="sr-only"> (abre em nova aba)</span></a>
                 </div>
               </details>
 
               <details class="help-question" data-help-topic="faturas" data-help-quick-tags="pix" data-help-keywords="pagamento compensar baixa boleto pago pix tempo demora compensacao bancaria banco">
                 <summary>Paguei a fatura. Quanto tempo demora para a compensação bancária?</summary>
                 <div class="help-answer">
-                  <p>O prazo para que o pagamento seja reconhecido e a baixa aconteça no sistema varia de acordo com o meio de pagamento utilizado:</p>
+                  <p>O tempo para o pagamento aparecer no sistema depende da forma de pagamento:</p>
                   <ul>
-                    <li><strong>Pix:</strong> A compensação é automática e quase instantânea. Em poucos minutos o pagamento é identificado e o sistema atualiza o status da sua fatura para "Pago".</li>
-                    <li><strong>Boleto Bancário:</strong> Pode levar de 24 a 48 horas úteis (1 a 2 dias úteis) para que o banco processe a transação e repasse a informação para nós. Pagamentos feitos aos sábados, domingos ou feriados começam a contar o prazo a partir do próximo dia útil.</li>
-                    <li><strong>Crédito, débito e dinheiro:</strong> Também são instantâneos, com baixa imediata da fatura quando o pagamento é feito presencialmente na loja física.</li>
+                    <li><strong>Pix:</strong> é quase na hora. Em poucos minutos o pagamento é identificado e a fatura aparece como “Pago”.</li>
+                    <li><strong>Boleto bancário:</strong> pode levar de 1 a 2 dias úteis para o banco confirmar o pagamento para a HBnets. Se você pagar no sábado, no domingo ou em feriado, o prazo começa a contar no dia útil seguinte.</li>
+                    <li><strong>Crédito, débito e dinheiro na central:</strong> o pagamento feito pessoalmente na nossa central é registrado na hora.</li>
                   </ul>
-                  <p><strong>Dica Útil:</strong> Se a sua conexão estiver bloqueada por atraso e você realizou o pagamento via boleto, não precisa esperar o prazo de compensação do banco! Envie o comprovante de pagamento no nosso WhatsApp para solicitar o desbloqueio temporário imediato.</p>
-                  <a class="help-whatsapp-btn" href="https://api.whatsapp.com/send/?phone=5511969208983&amp;text=Ol%C3%A1%21+J%C3%A1+paguei+minha+fatura+e+quero+enviar+o+comprovante.&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer"><svg class="whatsapp-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16.02 3.2c-7.07 0-12.82 5.72-12.82 12.76 0 2.25.59 4.45 1.72 6.39L3.1 29l6.83-1.79a12.82 12.82 0 0 0 6.08 1.53h.01c7.07 0 12.82-5.72 12.82-12.77S23.09 3.2 16.02 3.2Zm0 23.39h-.01c-1.91 0-3.78-.51-5.42-1.48l-.39-.23-4.05 1.06 1.08-3.94-.25-.4a10.55 10.55 0 0 1-1.63-5.64c0-5.84 4.78-10.59 10.67-10.59 2.85 0 5.53 1.1 7.54 3.1a10.5 10.5 0 0 1 3.12 7.5c0 5.84-4.79 10.62-10.66 10.62Zm5.85-7.95c-.32-.16-1.89-.93-2.18-1.04-.29-.1-.5-.16-.71.16-.21.32-.82 1.04-1.01 1.25-.18.21-.37.24-.69.08-.32-.16-1.35-.5-2.58-1.59-.95-.85-1.59-1.9-1.78-2.22-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.71-1.72-.98-2.36-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.09-1.11 2.65s1.14 3.08 1.3 3.29c.16.21 2.24 3.42 5.43 4.8.76.33 1.35.52 1.81.67.76.24 1.46.21 2.01.13.61-.09 1.89-.77 2.15-1.51.27-.74.27-1.38.19-1.51-.08-.14-.29-.22-.61-.38Z"></path></svg><span>Enviar comprovante</span></a>
+                  <p><strong>Dica:</strong> se a sua internet foi bloqueada por atraso e você pagou com boleto, não precisa esperar o banco. Envie o comprovante pelo WhatsApp e peça o desbloqueio na hora.</p>
+                  <a class="help-whatsapp-btn" href="https://api.whatsapp.com/send/?phone=5511969208983&amp;text=Ol%C3%A1%21+J%C3%A1+paguei+minha+fatura+e+quero+enviar+o+comprovante.&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer"><svg class="whatsapp-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16.02 3.2c-7.07 0-12.82 5.72-12.82 12.76 0 2.25.59 4.45 1.72 6.39L3.1 29l6.83-1.79a12.82 12.82 0 0 0 6.08 1.53h.01c7.07 0 12.82-5.72 12.82-12.77S23.09 3.2 16.02 3.2Zm0 23.39h-.01c-1.91 0-3.78-.51-5.42-1.48l-.39-.23-4.05 1.06 1.08-3.94-.25-.4a10.55 10.55 0 0 1-1.63-5.64c0-5.84 4.78-10.59 10.67-10.59 2.85 0 5.53 1.1 7.54 3.1a10.5 10.5 0 0 1 3.12 7.5c0 5.84-4.79 10.62-10.66 10.62Zm5.85-7.95c-.32-.16-1.89-.93-2.18-1.04-.29-.1-.5-.16-.71.16-.21.32-.82 1.04-1.01 1.25-.18.21-.37.24-.69.08-.32-.16-1.35-.5-2.58-1.59-.95-.85-1.59-1.9-1.78-2.22-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.71-1.72-.98-2.36-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.09-1.11 2.65s1.14 3.08 1.3 3.29c.16.21 2.24 3.42 5.43 4.8.76.33 1.35.52 1.81.67.76.24 1.46.21 2.01.13.61-.09 1.89-.77 2.15-1.51.27-.74.27-1.38.19-1.51-.08-.14-.29-.22-.61-.38Z"></path></svg><span>Enviar comprovante</span><span class="sr-only"> (abre em nova aba)</span></a>
                 </div>
               </details>
 
               <details class="help-question" data-help-topic="faturas" data-help-keywords="vencimento alterar data boleto vencido mudar dia pagamento data de vencimento ciclo de faturamento">
                 <summary>Consigo alterar a data de vencimento da minha fatura?</summary>
                 <div class="help-answer">
-                  <p>Sim. Você pode escolher um novo dia de vencimento que se ajuste melhor ao seu planejamento financeiro mensal. Para solicitar essa mudança, siga as seguintes orientações:</p>
+                  <p>Sim. Você pode escolher um novo dia de vencimento que combine melhor com o seu mês. Veja como pedir:</p>
                   <ul>
-                    <li>A alteração deve ser solicitada pelo titular do contrato, por questões de segurança dos dados cadastrais.</li>
-                    <li>É necessário estar com todas as mensalidades em dia para solicitar essa alteração.</li>
-                    <li>Entre em contato com nossa equipe de suporte pelo WhatsApp e informe a nova data de sua preferência (o sistema disponibiliza datas específicas, como dias 5, 10, 15, 20 ou 25).</li>
-                    <li><strong>Atenção:</strong> No primeiro mês após a alteração da data, a sua fatura poderá vir com um valor proporcional (referente aos dias a mais de uso gerados pela mudança de ciclo). Nas faturas seguintes, o valor volta ao normal.</li>
+                    <li>O pedido deve ser feito pelo titular do contrato, para proteger os seus dados.</li>
+                    <li>É preciso estar com todas as mensalidades em dia.</li>
+                    <li>Fale com a nossa equipe pelo WhatsApp e diga qual dia você prefere. As datas disponíveis são fixas, como os dias 5, 10, 15, 20 ou 25.</li>
+                    <li><strong>Atenção:</strong> na primeira fatura depois da mudança, o valor pode ser proporcional aos dias de uso entre as duas datas. Nas faturas seguintes, o valor volta ao normal.</li>
                   </ul>
                 </div>
               </details>
@@ -250,24 +259,24 @@
                 <div class="help-answer">
                   <p>Você pode pagar sua fatura pelos canais digitais ou presencialmente:</p>
                   <ul>
-                    <li><strong>Pix:</strong> Cada boleto enviado possui um QR Code Pix e uma chave para copiar e colar. O pagamento é identificado rapidamente.</li>
-                    <li><strong>Boleto bancário:</strong> Pode ser pago em agência bancária, internet banking, casa lotérica ou aplicativo de banco usando a linha digitável. A compensação pode levar de 24 a 48 horas úteis.</li>
-                    <li><strong>Cartão de crédito pelo aplicativo:</strong> Adicione seu cartão de crédito no aplicativo HBnets e ative o débito automático para que as próximas faturas sejam pagas automaticamente.</li>
-                    <li><strong>Atendimento presencial:</strong> Cartão de crédito e dinheiro também são aceitos em nossa loja física.</li>
+                    <li><strong>Pix:</strong> cada boleto tem um QR Code Pix e um código para copiar e colar. O pagamento é identificado rapidamente.</li>
+                    <li><strong>Boleto bancário:</strong> pode ser pago no banco, no aplicativo ou site do banco ou em casa lotérica, usando o código de barras. A confirmação pode levar de 1 a 2 dias úteis.</li>
+                    <li><strong>Cartão de crédito pelo aplicativo:</strong> cadastre seu cartão no aplicativo HBnets e ative o débito automático. Assim, as próximas faturas são pagas sozinhas.</li>
+                    <li><strong>Na nossa central:</strong> aceitamos cartão de crédito e dinheiro.</li>
                   </ul>
-                  <p><em>Para evitar esquecimentos, cadastre seu cartão de crédito no aplicativo e ative o débito automático.</em></p>
+                  <p><em>Para não esquecer o pagamento, cadastre seu cartão de crédito no aplicativo e ative o débito automático.</em></p>
                 </div>
               </details>
 
               <details class="help-question" data-help-topic="faturas" data-help-keywords="bloqueada suspenso atraso desbloqueio de confianca temporario liberar sinal liberar internet desbloquear aplicativo whatsapp">
                 <summary>Minha internet foi bloqueada por atraso no pagamento. Como fazer o desbloqueio de confiança?</summary>
                 <div class="help-answer">
-                  <p>Se você teve o sinal bloqueado e acabou de pagar a fatura pendente, não precisa esperar o prazo de compensação do banco para voltar a navegar. Você pode solicitar o <strong>Desbloqueio de Confiança</strong>:</p>
+                  <p>Se a sua internet foi bloqueada e você acabou de pagar a fatura, não precisa esperar o banco confirmar o pagamento para voltar a navegar. Peça o <strong>desbloqueio de confiança</strong>:</p>
                   <ul>
-                    <li><strong>Pelo WhatsApp (11 96920-8983):</strong> Chame nosso atendimento, digite o CPF/CNPJ do titular e escolha a opção de desbloqueio de confiança enviando a foto do comprovante de pagamento.</li>
+                    <li><strong>Pelo WhatsApp (11) 96920-8983:</strong> chame o nosso atendimento, digite o CPF ou CNPJ do titular, escolha a opção de desbloqueio de confiança e envie a foto do comprovante.</li>
                   </ul>
-                  <p><em>Observação: O desbloqueio de confiança pode ser solicitado uma única vez a cada ciclo de faturamento. Caso a compensação bancária não ocorra no período de 48 horas da liberação temporária, a internet será bloqueada novamente de forma automática.</em></p>
-                  <a class="help-whatsapp-btn" href="https://api.whatsapp.com/send/?phone=5511969208983&amp;text=Ol%C3%A1%21+Minha+internet+est%C3%A1+bloqueada+e+quero+solicitar+desbloqueio+de+confian%C3%A7a.&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer"><svg class="whatsapp-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16.02 3.2c-7.07 0-12.82 5.72-12.82 12.76 0 2.25.59 4.45 1.72 6.39L3.1 29l6.83-1.79a12.82 12.82 0 0 0 6.08 1.53h.01c7.07 0 12.82-5.72 12.82-12.77S23.09 3.2 16.02 3.2Zm0 23.39h-.01c-1.91 0-3.78-.51-5.42-1.48l-.39-.23-4.05 1.06 1.08-3.94-.25-.4a10.55 10.55 0 0 1-1.63-5.64c0-5.84 4.78-10.59 10.67-10.59 2.85 0 5.53 1.1 7.54 3.1a10.5 10.5 0 0 1 3.12 7.5c0 5.84-4.79 10.62-10.66 10.62Zm5.85-7.95c-.32-.16-1.89-.93-2.18-1.04-.29-.1-.5-.16-.71.16-.21.32-.82 1.04-1.01 1.25-.18.21-.37.24-.69.08-.32-.16-1.35-.5-2.58-1.59-.95-.85-1.59-1.9-1.78-2.22-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.71-1.72-.98-2.36-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.09-1.11 2.65s1.14 3.08 1.3 3.29c.16.21 2.24 3.42 5.43 4.8.76.33 1.35.52 1.81.67.76.24 1.46.21 2.01.13.61-.09 1.89-.77 2.15-1.51.27-.74.27-1.38.19-1.51-.08-.14-.29-.22-.61-.38Z"></path></svg><span>Pedir desbloqueio de confiança</span></a>
+                  <p><em>Observação: o desbloqueio de confiança pode ser pedido uma vez a cada fatura. Se o banco não confirmar o pagamento em até 48 horas depois da liberação, a internet é bloqueada de novo automaticamente.</em></p>
+                  <a class="help-whatsapp-btn" href="https://api.whatsapp.com/send/?phone=5511969208983&amp;text=Ol%C3%A1%21+Minha+internet+est%C3%A1+bloqueada+e+quero+solicitar+desbloqueio+de+confian%C3%A7a.&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer"><svg class="whatsapp-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16.02 3.2c-7.07 0-12.82 5.72-12.82 12.76 0 2.25.59 4.45 1.72 6.39L3.1 29l6.83-1.79a12.82 12.82 0 0 0 6.08 1.53h.01c7.07 0 12.82-5.72 12.82-12.77S23.09 3.2 16.02 3.2Zm0 23.39h-.01c-1.91 0-3.78-.51-5.42-1.48l-.39-.23-4.05 1.06 1.08-3.94-.25-.4a10.55 10.55 0 0 1-1.63-5.64c0-5.84 4.78-10.59 10.67-10.59 2.85 0 5.53 1.1 7.54 3.1a10.5 10.5 0 0 1 3.12 7.5c0 5.84-4.79 10.62-10.66 10.62Zm5.85-7.95c-.32-.16-1.89-.93-2.18-1.04-.29-.1-.5-.16-.71.16-.21.32-.82 1.04-1.01 1.25-.18.21-.37.24-.69.08-.32-.16-1.35-.5-2.58-1.59-.95-.85-1.59-1.9-1.78-2.22-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.71-1.72-.98-2.36-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.09-1.11 2.65s1.14 3.08 1.3 3.29c.16.21 2.24 3.42 5.43 4.8.76.33 1.35.52 1.81.67.76.24 1.46.21 2.01.13.61-.09 1.89-.77 2.15-1.51.27-.74.27-1.38.19-1.51-.08-.14-.29-.22-.61-.38Z"></path></svg><span>Pedir desbloqueio de confiança</span><span class="sr-only"> (abre em nova aba)</span></a>
                 </div>
               </details>
 
@@ -278,8 +287,9 @@
                   <ul>
                     <li><strong>Durante os 15 dias de tolerância:</strong> sua internet permanece ativa normalmente.</li>
                     <li><strong>Depois do pagamento:</strong> assim que a fatura for paga, sua internet volta na hora.</li>
+                    <li><strong>Sem multa por atraso:</strong> a HBnets não cobra multa por atraso no pagamento.</li>
                   </ul>
-                  <p><em>Se você já fez o pagamento e a conexão não voltou, entre em contato com nossa equipe pelo WhatsApp para conferirmos o atendimento.</em></p>
+                  <p><em>Se você já pagou e a internet não voltou, fale com a nossa equipe pelo WhatsApp para conferirmos.</em></p>
                 </div>
               </details>
 
@@ -287,36 +297,36 @@
               <details class="help-question" id="faq-sem-internet" data-help-topic="internet" data-help-quick-tags="sem-internet" data-help-keywords="sem internet conexao caiu modem roteador los luz vermelha cabo desligar tomada reiniciar sinal da fibra cabo quebrado cabo solto">
                 <summary>Estou totalmente sem internet. O que devo testar primeiro?</summary>
                 <div class="help-answer">
-                  <p>Na grande maioria das vezes, a conexão de fibra óptica pode ser restabelecida com procedimentos simples de reinicialização dos aparelhos. Antes de acionar a equipe de suporte, faça os seguintes testes rápidos:</p>
+                  <p>Muitas vezes, a internet volta depois de reiniciar os aparelhos. Antes de chamar o suporte, faça estes testes rápidos:</p>
                   <ul>
-                    <li><strong>Reinicie os Equipamentos:</strong> Desligue o roteador Wi-Fi e o modem óptico (a caixinha menor chamada ONU) da tomada. Aguarde cerca de 30 segundos e ligue-os novamente. Isso força o modem a buscar um novo sinal limpo dos nossos servidores e limpa a memória do roteador.</li>
-                    <li><strong>Verifique os Cabos:</strong> Confira se o cabo fino de fibra óptica (geralmente azul, verde ou amarelo) está bem encaixado na ONU. Veja também se o cabo de rede Ethernet (azul ou amarelo) que liga a ONU ao roteador está firme na porta correta (geralmente identificada como WAN ou Internet).</li>
-                    <li><strong>Monitore as Luzes:</strong> Olhe para os LEDs indicativos das caixinhas. Se houver uma luz vermelha acesa com a sigla <strong>LOS</strong> ou um ícone de exclamação, significa que a fibra óptica sofreu algum rompimento físico na rua ou na sua casa. Nesse caso, a reinicialização não funcionará e você deve acionar o suporte técnico.</li>
+                    <li><strong>Reinicie os aparelhos:</strong> tire da tomada o roteador Wi-Fi e o modem de fibra (a caixinha menor, chamada ONU). Espere cerca de 30 segundos e ligue os dois de novo. Assim eles se conectam outra vez à rede.</li>
+                    <li><strong>Confira os cabos:</strong> veja se o cabo fino de fibra (geralmente azul, verde ou amarelo) está bem encaixado na ONU. Veja também se o cabo de rede que liga a ONU ao roteador está firme na entrada certa, que costuma ter o nome WAN ou Internet.</li>
+                    <li><strong>Olhe as luzes:</strong> se houver uma luz vermelha acesa com a sigla <strong>LOS</strong> ou um ícone de exclamação, a fibra foi rompida na rua ou na sua casa. Nesse caso, reiniciar não resolve: chame o suporte técnico.</li>
                   </ul>
-                  <a class="help-whatsapp-btn" href="https://api.whatsapp.com/send/?phone=5511969208983&amp;text=Ol%C3%A1%21+Estou+sem+internet+e+preciso+de+suporte.&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer"><svg class="whatsapp-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16.02 3.2c-7.07 0-12.82 5.72-12.82 12.76 0 2.25.59 4.45 1.72 6.39L3.1 29l6.83-1.79a12.82 12.82 0 0 0 6.08 1.53h.01c7.07 0 12.82-5.72 12.82-12.77S23.09 3.2 16.02 3.2Zm0 23.39h-.01c-1.91 0-3.78-.51-5.42-1.48l-.39-.23-4.05 1.06 1.08-3.94-.25-.4a10.55 10.55 0 0 1-1.63-5.64c0-5.84 4.78-10.59 10.67-10.59 2.85 0 5.53 1.1 7.54 3.1a10.5 10.5 0 0 1 3.12 7.5c0 5.84-4.79 10.62-10.66 10.62Zm5.85-7.95c-.32-.16-1.89-.93-2.18-1.04-.29-.1-.5-.16-.71.16-.21.32-.82 1.04-1.01 1.25-.18.21-.37.24-.69.08-.32-.16-1.35-.5-2.58-1.59-.95-.85-1.59-1.9-1.78-2.22-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.71-1.72-.98-2.36-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.09-1.11 2.65s1.14 3.08 1.3 3.29c.16.21 2.24 3.42 5.43 4.8.76.33 1.35.52 1.81.67.76.24 1.46.21 2.01.13.61-.09 1.89-.77 2.15-1.51.27-.74.27-1.38.19-1.51-.08-.14-.29-.22-.61-.38Z"></path></svg><span>Chamar suporte técnico</span></a>
+                  <a class="help-whatsapp-btn" href="https://api.whatsapp.com/send/?phone=5511969208983&amp;text=Ol%C3%A1%21+Estou+sem+internet+e+preciso+de+suporte.&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer"><svg class="whatsapp-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16.02 3.2c-7.07 0-12.82 5.72-12.82 12.76 0 2.25.59 4.45 1.72 6.39L3.1 29l6.83-1.79a12.82 12.82 0 0 0 6.08 1.53h.01c7.07 0 12.82-5.72 12.82-12.77S23.09 3.2 16.02 3.2Zm0 23.39h-.01c-1.91 0-3.78-.51-5.42-1.48l-.39-.23-4.05 1.06 1.08-3.94-.25-.4a10.55 10.55 0 0 1-1.63-5.64c0-5.84 4.78-10.59 10.67-10.59 2.85 0 5.53 1.1 7.54 3.1a10.5 10.5 0 0 1 3.12 7.5c0 5.84-4.79 10.62-10.66 10.62Zm5.85-7.95c-.32-.16-1.89-.93-2.18-1.04-.29-.1-.5-.16-.71.16-.21.32-.82 1.04-1.01 1.25-.18.21-.37.24-.69.08-.32-.16-1.35-.5-2.58-1.59-.95-.85-1.59-1.9-1.78-2.22-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.71-1.72-.98-2.36-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.09-1.11 2.65s1.14 3.08 1.3 3.29c.16.21 2.24 3.42 5.43 4.8.76.33 1.35.52 1.81.67.76.24 1.46.21 2.01.13.61-.09 1.89-.77 2.15-1.51.27-.74.27-1.38.19-1.51-.08-.14-.29-.22-.61-.38Z"></path></svg><span>Chamar suporte técnico</span><span class="sr-only"> (abre em nova aba)</span></a>
                 </div>
               </details>
 
               <details class="help-question" data-help-topic="internet" data-help-quick-tags="sem-internet" data-help-keywords="wifi lento velocidade travando teste sinal barreira parede distancia interferencia microondas espelho obstaculos queda de conexao roteador fraco">
                 <summary>Minha internet está lenta ou caindo no Wi-Fi. O que pode ser?</summary>
                 <div class="help-answer">
-                  <p>A internet por Wi-Fi é transmitida via ondas de rádio invisíveis. O desempenho dela depende diretamente do ambiente da sua casa. Os principais fatores de lentidão no Wi-Fi são:</p>
+                  <p>O Wi-Fi chega aos aparelhos por ondas de rádio, e o ambiente da casa muda muito o resultado. As causas mais comuns de lentidão são:</p>
                   <ul>
-                    <li><strong>Obstáculos e Barreiras Físicas:</strong> Paredes de alvenaria grossa, lajes, portas de madeira maciça, vidros espessos, azulejos e espelhos enfraquecem muito o sinal de Wi-Fi quando as ondas tentam atravessá-los.</li>
-                    <li><strong>Interferência Eletromagnética:</strong> Equipamentos como telefones sem fio de modelo antigo, babás eletrônicas, caixas de som Bluetooth, aquários grandes e fornos micro-ondas (quando ligados) operam na mesma frequência do Wi-Fi e causam oscilações imediatas.</li>
-                    <li><strong>Distância do Roteador:</strong> Quanto mais longe você estiver do roteador, mais fraco e lento o Wi-Fi se tornará. Se sua casa é grande ou tem vários andares, o sinal sofrerá nos cômodos distantes.</li>
+                    <li><strong>Paredes e outros obstáculos:</strong> paredes grossas, lajes, portas de madeira maciça, vidros grossos, azulejos e espelhos enfraquecem muito o sinal do Wi-Fi.</li>
+                    <li><strong>Interferência de outros aparelhos:</strong> telefones sem fio antigos, babás eletrônicas, caixas de som Bluetooth, aquários grandes e micro-ondas ligados usam a mesma faixa do Wi-Fi e podem atrapalhar o sinal.</li>
+                    <li><strong>Distância do roteador:</strong> quanto mais longe do roteador, mais fraco e lento fica o Wi-Fi. Em casas grandes ou com vários andares, os cômodos distantes recebem menos sinal.</li>
                   </ul>
-                  <p><strong>Dica de Desempenho:</strong> Para tarefas que não podem sofrer qualquer atraso ou oscilação (como reuniões de trabalho em vídeo, lives ou jogos competitivos de computador), dê preferência por ligar o dispositivo diretamente no roteador através de um cabo de rede de categoria Cat5e ou Cat6.</p>
+                  <p><strong>Dica:</strong> para o que não pode travar, como reuniões de trabalho por vídeo, transmissões ao vivo ou jogos online, ligue o aparelho direto no roteador com um cabo de rede (Cat5e ou Cat6).</p>
                 </div>
               </details>
 
               <details class="help-question" data-help-topic="internet" data-help-keywords="diferenca frequencia 2.4 ghz 5 ghz wifi roteador dual band alcance velocidade canais sinal">
-                <summary>Qual a diferença entre a frequência de Wi-Fi 2.4 GHz e 5 GHz?</summary>
+                <summary>Qual a diferença entre o Wi-Fi 2,4 GHz e o 5 GHz?</summary>
                 <div class="help-answer">
-                  <p>Os roteadores Wi-Fi modernos fornecidos pela HBnets possuem tecnologia Dual Band, o que significa que transmitem duas frequências de sinal de rede ao mesmo tempo. Cada uma possui características e usos indicados:</p>
+                  <p>Os roteadores Wi-Fi da HBnets são “dual band”: eles criam duas redes ao mesmo tempo, uma de 2,4 GHz e outra de 5 GHz. Cada uma tem o seu melhor uso:</p>
                   <ul>
-                    <li><strong>Rede 2.4 GHz (Mais Alcance, Menor Velocidade):</strong> Consegue passar mais facilmente por obstáculos e paredes, cobrindo uma área maior da casa. Porém, ela atinge velocidades de navegação menores (geralmente até 50 a 80 Mega na prática) e é muito mais propensa a sofrer interferências de outros aparelhos domésticos. <br><em>Indicação: Ideal para conectar lâmpadas, tomadas inteligentes, robôs aspiradores, celulares de visitas que estão nos quartos distantes, ou quando você estiver longe do roteador.</em></li>
-                    <li><strong>Rede 5 GHz (Mais Velocidade, Menor Alcance):</strong> É extremamente rápida (consegue entregar 400 Mega, 600 Mega ou mais no Wi-Fi) e é livre de interferências domésticas. No entanto, o seu sinal é mais fraco para atravessar barreiras e perde alcance rapidamente ao passar por paredes. <br><em>Indicação: Ideal para conectar Smart TVs instaladas no mesmo cômodo do roteador, celulares e notebooks próximos para assistir a vídeos em 4K, realizar downloads grandes ou jogar online de forma fluida.</em></li>
+                    <li><strong>Rede 2,4 GHz (mais alcance, menos velocidade):</strong> passa melhor por paredes e cobre uma área maior da casa. Por outro lado, é mais lenta e sofre mais interferência de outros aparelhos. <br><em>Melhor para: lâmpadas e tomadas inteligentes, robôs aspiradores e aparelhos que ficam longe do roteador.</em></li>
+                    <li><strong>Rede 5 GHz (mais velocidade, menos alcance):</strong> é bem mais rápida e sofre menos interferência. Por outro lado, perde força ao atravessar paredes. <br><em>Melhor para: Smart TV, celular e notebook perto do roteador, para ver vídeos em 4K, baixar arquivos grandes ou jogar online.</em></li>
                   </ul>
                 </div>
               </details>
@@ -324,11 +334,11 @@
               <details class="help-question" data-help-topic="internet" data-help-keywords="posicao roteador sinal wifi local certo no alto centro casa comodos local ideal propagacao">
                 <summary>Como a posição do meu roteador afeta o sinal de Wi-Fi?</summary>
                 <div class="help-answer">
-                  <p>O roteador Wi-Fi propaga o sinal em todas as direções de maneira circular (como o som de uma caixa de som). O local onde ele é instalado muda completamente o alcance da internet na casa:</p>
+                  <p>O roteador espalha o sinal para todos os lados, como o som de uma caixa de som. Por isso, o lugar onde ele fica muda muito o alcance do Wi-Fi:</p>
                   <ul>
-                    <li><strong>Posicione em local Alto:</strong> O sinal Wi-Fi se propaga muito melhor de cima para baixo. Evite colocar o roteador no chão, debaixo de mesas ou racks baixos de TV. O ideal é instalá-lo a uma altura de 1,5 a 1,8 metros do chão.</li>
-                    <li><strong>Instale no Centro da Residência:</strong> Procure deixar o aparelho no cômodo central da casa (como a sala de estar ou corredor), de onde o sinal se espalhará igualmente para todos os quartos. Evite escondê-lo nos cantos extremos dos fundos da casa.</li>
-                    <li><strong>Evite Barreiras Próximas:</strong> Não coloque o roteador dentro de gavetas, nichos de armários de madeira fechados, atrás da TV ou ao lado de grandes superfícies metálicas (como geladeiras) e espelhos, pois eles bloqueiam o sinal logo na saída do roteador.</li>
+                    <li><strong>Deixe no alto:</strong> o sinal se espalha melhor de cima para baixo. Evite deixar o roteador no chão, embaixo de mesas ou em racks baixos de TV. O ideal é entre 1,5 e 1,8 metro do chão.</li>
+                    <li><strong>Deixe no centro da casa:</strong> prefira um cômodo central, como a sala ou o corredor, para o sinal chegar a todos os quartos. Evite os cantos do fundo da casa.</li>
+                    <li><strong>Deixe longe de barreiras:</strong> não coloque o roteador dentro de gavetas ou armários fechados, atrás da TV, nem ao lado de geladeiras, objetos de metal ou espelhos. Eles bloqueiam o sinal logo na saída.</li>
                   </ul>
                 </div>
               </details>
@@ -336,38 +346,38 @@
               <details class="help-question" data-help-topic="internet" data-help-quick-tags="senha-wifi" data-help-keywords="senha wifi trocar nome rede alterar senha roteador configurar suporte gratuito mudar senha">
                 <summary>Como trocar a senha ou o nome do meu Wi-Fi?</summary>
                 <div class="help-answer">
-                  <p>Manter o Wi-Fi protegido com uma senha forte é a principal recomendação de segurança para evitar que pessoas não autorizadas usem sua banda larga. Como cada modelo de roteador da HBnets possui um painel diferente, oferecemos formas práticas de alteração:</p>
+                  <p>Uma senha forte evita que outras pessoas usem a sua internet. Como cada modelo de roteador tem uma configuração diferente, a forma mais fácil é pedir para a nossa equipe:</p>
                   <ul>
-                    <li><strong>Pelo WhatsApp (11 96920-8983):</strong> A forma mais fácil! Basta chamar a nossa equipe de suporte pelo WhatsApp e informar o novo nome desejado para o Wi-Fi e a nova senha. Nós realizamos a alteração remotamente de forma segura e sem custos em poucos minutos.</li>
+                    <li><strong>Pelo WhatsApp (11) 96920-8983:</strong> chame o nosso suporte e informe o novo nome e a nova senha do Wi-Fi. Fazemos a troca a distância, sem custo, em poucos minutos.</li>
                   </ul>
-                  <p><strong>Dica de Segurança:</strong> Ao escolher uma nova senha, prefira termos com mais de 8 caracteres, mesclando letras maiúsculas, números e símbolos (como #, @, !). Lembre-se de que após a troca, todos os celulares, Smart TVs, Alexas e computadores precisarão ser reconectados digitando a nova senha.</p>
-                  <a class="help-whatsapp-btn" href="https://api.whatsapp.com/send/?phone=5511969208983&amp;text=Ol%C3%A1%21+Quero+trocar+a+senha+do+meu+Wi-Fi.&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer"><svg class="whatsapp-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16.02 3.2c-7.07 0-12.82 5.72-12.82 12.76 0 2.25.59 4.45 1.72 6.39L3.1 29l6.83-1.79a12.82 12.82 0 0 0 6.08 1.53h.01c7.07 0 12.82-5.72 12.82-12.77S23.09 3.2 16.02 3.2Zm0 23.39h-.01c-1.91 0-3.78-.51-5.42-1.48l-.39-.23-4.05 1.06 1.08-3.94-.25-.4a10.55 10.55 0 0 1-1.63-5.64c0-5.84 4.78-10.59 10.67-10.59 2.85 0 5.53 1.1 7.54 3.1a10.5 10.5 0 0 1 3.12 7.5c0 5.84-4.79 10.62-10.66 10.62Zm5.85-7.95c-.32-.16-1.89-.93-2.18-1.04-.29-.1-.5-.16-.71.16-.21.32-.82 1.04-1.01 1.25-.18.21-.37.24-.69.08-.32-.16-1.35-.5-2.58-1.59-.95-.85-1.59-1.9-1.78-2.22-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.71-1.72-.98-2.36-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.09-1.11 2.65s1.14 3.08 1.3 3.29c.16.21 2.24 3.42 5.43 4.8.76.33 1.35.52 1.81.67.76.24 1.46.21 2.01.13.61-.09 1.89-.77 2.15-1.51.27-.74.27-1.38.19-1.51-.08-.14-.29-.22-.61-.38Z"></path></svg><span>Trocar senha pelo WhatsApp</span></a>
+                  <p><strong>Dica de segurança:</strong> use mais de 8 caracteres, misturando letras maiúsculas, números e símbolos (como #, @, !). Depois da troca, conecte de novo todos os celulares, Smart TVs, assistentes de voz e computadores com a nova senha.</p>
+                  <a class="help-whatsapp-btn" href="https://api.whatsapp.com/send/?phone=5511969208983&amp;text=Ol%C3%A1%21+Quero+trocar+a+senha+do+meu+Wi-Fi.&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer"><svg class="whatsapp-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16.02 3.2c-7.07 0-12.82 5.72-12.82 12.76 0 2.25.59 4.45 1.72 6.39L3.1 29l6.83-1.79a12.82 12.82 0 0 0 6.08 1.53h.01c7.07 0 12.82-5.72 12.82-12.77S23.09 3.2 16.02 3.2Zm0 23.39h-.01c-1.91 0-3.78-.51-5.42-1.48l-.39-.23-4.05 1.06 1.08-3.94-.25-.4a10.55 10.55 0 0 1-1.63-5.64c0-5.84 4.78-10.59 10.67-10.59 2.85 0 5.53 1.1 7.54 3.1a10.5 10.5 0 0 1 3.12 7.5c0 5.84-4.79 10.62-10.66 10.62Zm5.85-7.95c-.32-.16-1.89-.93-2.18-1.04-.29-.1-.5-.16-.71.16-.21.32-.82 1.04-1.01 1.25-.18.21-.37.24-.69.08-.32-.16-1.35-.5-2.58-1.59-.95-.85-1.59-1.9-1.78-2.22-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.71-1.72-.98-2.36-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.09-1.11 2.65s1.14 3.08 1.3 3.29c.16.21 2.24 3.42 5.43 4.8.76.33 1.35.52 1.81.67.76.24 1.46.21 2.01.13.61-.09 1.89-.77 2.15-1.51.27-.74.27-1.38.19-1.51-.08-.14-.29-.22-.61-.38Z"></path></svg><span>Trocar senha pelo WhatsApp</span><span class="sr-only"> (abre em nova aba)</span></a>
                 </div>
               </details>
 
               <details class="help-question" data-help-topic="internet" data-help-keywords="aparelhos diferenca celular antigo placa de rede lenta computador tv antiga velocidade no wi-fi limite do celular">
-                <summary>Por que a internet funciona normal em um celular e trava/fica lenta em outro aparelho?</summary>
+                <summary>Por que a internet funciona bem em um celular e trava ou fica lenta em outro aparelho?</summary>
                 <div class="help-answer">
-                  <p>Muitas vezes, pensamos que o problema está na conexão de internet, mas o gargalo real de velocidade pode ser a capacidade física de processamento de cada dispositivo conectado. Entenda o porquê:</p>
+                  <p>Muitas vezes o problema não está na internet, mas no próprio aparelho. Cada um tem um limite de velocidade. Entenda:</p>
                   <ul>
-                    <li><strong>Placa de Rede sem Fio Antiga:</strong> Dispositivos lançados há alguns anos possuem tecnologia de Wi-Fi antiga (que funciona apenas em 2.4 GHz). Eles possuem limites físicos e muitas vezes não conseguem passar de 40 a 50 Mega de velocidade no teste, mesmo que o plano contratado seja de 400 Mega.</li>
-                    <li><strong>Dispositivos Modernos (Dual Band/Wi-Fi 6):</strong> Os celulares e computadores novos são compatíveis com a rede de 5 GHz ou Wi-Fi 6, conseguindo extrair e exibir a velocidade total contratada de forma limpa.</li>
-                    <li><strong>Memória e Processador Lotados:</strong> Celulares com pouca memória livre ou com muitos aplicativos rodando ao mesmo tempo em segundo plano podem travar ou apresentar delay na hora de carregar vídeos e sites, dando a falsa impressão de que a internet está oscilando.</li>
+                    <li><strong>Aparelhos com Wi-Fi antigo:</strong> aparelhos lançados há alguns anos só funcionam no Wi-Fi 2,4 GHz. Muitos não passam de 40 a 50 Mega no teste, mesmo em um plano de 350 Mega.</li>
+                    <li><strong>Aparelhos mais novos (5 GHz ou Wi-Fi 6):</strong> celulares e computadores novos funcionam na rede de 5 GHz ou no Wi-Fi 6 e aproveitam muito melhor a velocidade contratada.</li>
+                    <li><strong>Memória cheia:</strong> celulares com pouca memória livre ou com muitos aplicativos abertos ao mesmo tempo demoram para carregar vídeos e sites. Parece que a internet está ruim, mas é o aparelho.</li>
                   </ul>
-                  <p><em>Exemplo: Se você contratar um plano de 350 Mega, um celular topo de linha moderno poderá medir os 350 Mega completos no teste ao lado do roteador. No mesmo local, uma Smart TV antiga conectada via Wi-Fi 2.4 GHz poderá medir cerca de 45 Mega devido ao limite físico da placa de rede interna dela.</em></p>
+                  <p><em>Exemplo: com um plano de 350 Mega, um celular moderno pode medir os 350 Mega no teste, ao lado do roteador. No mesmo lugar, uma Smart TV antiga no Wi-Fi 2,4 GHz pode medir cerca de 45 Mega, por causa do limite da própria TV.</em></p>
                 </div>
               </details>
 
               <details class="help-question" data-help-topic="internet" data-help-keywords="mesh wifi rede unica sinal forte roteadores extensores repetir sinal duplicador casas grandes dois andares cobertura total">
                 <summary>O que é e como funciona o sistema de Wi-Fi Mesh?</summary>
                 <div class="help-answer">
-                  <p>O <strong>Wi-Fi Mesh</strong> é uma tecnologia moderna que substitui os antigos repetidores de sinal de internet comuns. Em vez de apenas amplificar um sinal fraco e criar uma rede com nome diferente, o Mesh funciona de maneira muito mais inteligente:</p>
+                  <p>O <strong>Wi-Fi Mesh</strong> usa mais de um aparelho de Wi-Fi espalhado pela casa para levar o sinal mais longe. Ele é diferente do repetidor comum:</p>
                   <ul>
-                    <li><strong>Rede Única Inteligente:</strong> São instalados dois ou mais roteadores Mesh na residência. Eles se comunicam entre si, criando uma única cobertura Wi-Fi com o mesmo nome e senha na casa inteira.</li>
-                    <li><strong>Transição Sem Quedas:</strong> Conforme você anda pela residência (indo da sala para o quarto ou subindo para o segundo andar), seu celular se conecta automaticamente ao ponto Mesh com o sinal mais forte próximo, de forma invisível e sem derrubar seus downloads ou chamadas de vídeo.</li>
-                    <li><strong>Melhor Distribuição:</strong> Ao contrário dos repetidores comuns que costumam cortar a velocidade da internet pela metade, as redes Mesh da HBnets conversam em canais de dados dedicados para garantir a entrega de alta velocidade em todos os cantos.</li>
+                    <li><strong>Uma rede só:</strong> os aparelhos Mesh conversam entre si e formam uma única rede Wi-Fi, com o mesmo nome e a mesma senha na casa toda.</li>
+                    <li><strong>Troca automática:</strong> quando você anda pela casa, da sala para o quarto ou para o andar de cima, o celular passa sozinho para o ponto com o sinal mais forte.</li>
+                    <li><strong>Onde a HBnets inclui:</strong> os planos só de internet de 250, 350 e 650 Mega incluem um ponto extra com Wi-Fi Mesh.</li>
                   </ul>
-                  <p><em>Exemplo: Ideal para residências com mais de um pavimento, sobrados, chácaras ou casas que possuem paredes muito grossas de tijolo que bloqueiam o sinal do roteador principal.</em></p>
+                  <p><em>Exemplo: ajuda em sobrados, casas com mais de um andar ou casas com paredes muito grossas, que bloqueiam o sinal do roteador principal.</em></p>
                 </div>
               </details>
 
@@ -375,96 +385,178 @@
               <details class="help-question" id="faq-trocar-plano" data-help-topic="planos" data-help-keywords="trocar plano upgrade velocidade cobertura aumentar internet melhorar plano subir megas">
                 <summary>Posso alterar a velocidade do meu plano atual?</summary>
                 <div class="help-answer">
-                  <p>Sim! Você pode solicitar o aumento da velocidade do seu plano (upgrade) ou readequar sua mensalidade a qualquer momento, de forma simples e rápida:</p>
+                  <p>Sim. Você pode aumentar ou diminuir a velocidade do seu plano quando quiser:</p>
                   <ul>
-                    <li><strong>Upgrade Rápido de Sinal:</strong> Basta falar com nosso setor comercial via WhatsApp. A alteração de velocidade é feita diretamente pelo sistema e o novo sinal é liberado na mesma hora, sem a necessidade de uma nova visita do técnico (na maioria dos casos).</li>
-                    <li><strong>Sem taxas extras:</strong> Não cobramos nenhuma taxa para realizar a alteração de plano residencial.</li>
-                    <li><strong>Valor Proporcional:</strong> Na sua próxima fatura após a alteração, o valor será calculado de forma proporcional (referente aos dias de uso da velocidade antiga somados aos dias da nova velocidade contratada). Nas faturas seguintes, a mensalidade se estabiliza no valor fixo do novo plano contratado.</li>
+                    <li><strong>Mudança rápida:</strong> fale com a nossa equipe comercial pelo WhatsApp. Na maioria dos casos, a nova velocidade é liberada na hora, sem visita do técnico.</li>
+                    <li><strong>Sem taxa:</strong> não cobramos taxa para trocar de plano.</li>
+                    <li><strong>Valor proporcional:</strong> a próxima fatura soma os dias de uso do plano antigo com os dias do plano novo. Nas faturas seguintes, você paga o valor fixo do novo plano.</li>
                   </ul>
-                  <a class="help-whatsapp-btn" href="https://api.whatsapp.com/send/?phone=5511969208983&amp;text=Ol%C3%A1%21+Quero+trocar+ou+melhorar+meu+plano+de+internet.&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer"><svg class="whatsapp-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16.02 3.2c-7.07 0-12.82 5.72-12.82 12.76 0 2.25.59 4.45 1.72 6.39L3.1 29l6.83-1.79a12.82 12.82 0 0 0 6.08 1.53h.01c7.07 0 12.82-5.72 12.82-12.77S23.09 3.2 16.02 3.2Zm0 23.39h-.01c-1.91 0-3.78-.51-5.42-1.48l-.39-.23-4.05 1.06 1.08-3.94-.25-.4a10.55 10.55 0 0 1-1.63-5.64c0-5.84 4.78-10.59 10.67-10.59 2.85 0 5.53 1.1 7.54 3.1a10.5 10.5 0 0 1 3.12 7.5c0 5.84-4.79 10.62-10.66 10.62Zm5.85-7.95c-.32-.16-1.89-.93-2.18-1.04-.29-.1-.5-.16-.71.16-.21.32-.82 1.04-1.01 1.25-.18.21-.37.24-.69.08-.32-.16-1.35-.5-2.58-1.59-.95-.85-1.59-1.9-1.78-2.22-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.71-1.72-.98-2.36-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.09-1.11 2.65s1.14 3.08 1.3 3.29c.16.21 2.24 3.42 5.43 4.8.76.33 1.35.52 1.81.67.76.24 1.46.21 2.01.13.61-.09 1.89-.77 2.15-1.51.27-.74.27-1.38.19-1.51-.08-.14-.29-.22-.61-.38Z"></path></svg><span>Ver upgrade no WhatsApp</span></a>
+                  <a class="help-whatsapp-btn" href="https://api.whatsapp.com/send/?phone=5511969208983&amp;text=Ol%C3%A1%21+Quero+trocar+ou+melhorar+meu+plano+de+internet.&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer"><svg class="whatsapp-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16.02 3.2c-7.07 0-12.82 5.72-12.82 12.76 0 2.25.59 4.45 1.72 6.39L3.1 29l6.83-1.79a12.82 12.82 0 0 0 6.08 1.53h.01c7.07 0 12.82-5.72 12.82-12.77S23.09 3.2 16.02 3.2Zm0 23.39h-.01c-1.91 0-3.78-.51-5.42-1.48l-.39-.23-4.05 1.06 1.08-3.94-.25-.4a10.55 10.55 0 0 1-1.63-5.64c0-5.84 4.78-10.59 10.67-10.59 2.85 0 5.53 1.1 7.54 3.1a10.5 10.5 0 0 1 3.12 7.5c0 5.84-4.79 10.62-10.66 10.62Zm5.85-7.95c-.32-.16-1.89-.93-2.18-1.04-.29-.1-.5-.16-.71.16-.21.32-.82 1.04-1.01 1.25-.18.21-.37.24-.69.08-.32-.16-1.35-.5-2.58-1.59-.95-.85-1.59-1.9-1.78-2.22-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.71-1.72-.98-2.36-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.09-1.11 2.65s1.14 3.08 1.3 3.29c.16.21 2.24 3.42 5.43 4.8.76.33 1.35.52 1.81.67.76.24 1.46.21 2.01.13.61-.09 1.89-.77 2.15-1.51.27-.74.27-1.38.19-1.51-.08-.14-.29-.22-.61-.38Z"></path></svg><span>Trocar de plano pelo WhatsApp</span><span class="sr-only"> (abre em nova aba)</span></a>
                 </div>
               </details>
 
               <details class="help-question" data-help-topic="planos" data-help-search-icon="location" data-help-keywords="cobertura endereco disponibilidade instalar viabilidade sacoma ruas atendidas sao paulo sp cto cabo poste proximo">
                 <summary>Como consultar a cobertura de fibra óptica no meu endereço?</summary>
                 <div class="help-answer">
-                  <p>A HBnets possui cobertura de fibra óptica no Sacomã e em bairros do entorno na zona sul de São Paulo. Para consultar a disponibilidade técnica para a sua residência:</p>
+                  <p>A HBnets tem fibra óptica no Sacomã e em bairros próximos, em São Paulo. Para saber se chegamos ao seu endereço:</p>
                   <ul>
-                    <li>Entre em contato com nossa equipe comercial informando os dados exatos do local: nome da rua/avenida, número, bairro e qualquer complemento importante (como Bloco, Apartamento ou Casa dos Fundos).</li>
-                    <li>Nossa equipe efetuará uma análise geográfica consultando o mapeamento das caixas de atendimento óptico (CTOs) instaladas nos postes da sua rua.</li>
-                    <li>Se a análise confirmar a proximidade de uma caixa com conexões livres, a instalação do serviço é dada como viável em poucos minutos, permitindo agendar a visita dos técnicos.</li>
+                    <li>Fale com a nossa equipe pelo WhatsApp e informe o endereço completo: rua, número, bairro e complemento (como bloco, apartamento ou casa dos fundos).</li>
+                    <li>A equipe confere se há uma caixa de fibra da HBnets nos postes da sua rua.</li>
+                    <li>Se houver uma caixa com vaga livre perto de você, a resposta sai em poucos minutos e já combinamos a instalação.</li>
                   </ul>
-                  <a class="help-whatsapp-btn" href="https://api.whatsapp.com/send/?phone=5511969208983&amp;text=Ol%C3%A1%21+Quero+verificar+cobertura+no+meu+endere%C3%A7o.&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer"><svg class="whatsapp-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16.02 3.2c-7.07 0-12.82 5.72-12.82 12.76 0 2.25.59 4.45 1.72 6.39L3.1 29l6.83-1.79a12.82 12.82 0 0 0 6.08 1.53h.01c7.07 0 12.82-5.72 12.82-12.77S23.09 3.2 16.02 3.2Zm0 23.39h-.01c-1.91 0-3.78-.51-5.42-1.48l-.39-.23-4.05 1.06 1.08-3.94-.25-.4a10.55 10.55 0 0 1-1.63-5.64c0-5.84 4.78-10.59 10.67-10.59 2.85 0 5.53 1.1 7.54 3.1a10.5 10.5 0 0 1 3.12 7.5c0 5.84-4.79 10.62-10.66 10.62Zm5.85-7.95c-.32-.16-1.89-.93-2.18-1.04-.29-.1-.5-.16-.71.16-.21.32-.82 1.04-1.01 1.25-.18.21-.37.24-.69.08-.32-.16-1.35-.5-2.58-1.59-.95-.85-1.59-1.9-1.78-2.22-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.71-1.72-.98-2.36-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.09-1.11 2.65s1.14 3.08 1.3 3.29c.16.21 2.24 3.42 5.43 4.8.76.33 1.35.52 1.81.67.76.24 1.46.21 2.01.13.61-.09 1.89-.77 2.15-1.51.27-.74.27-1.38.19-1.51-.08-.14-.29-.22-.61-.38Z"></path></svg><span>Consultar cobertura</span></a>
+                  <a class="help-whatsapp-btn" href="https://api.whatsapp.com/send/?phone=5511969208983&amp;text=Ol%C3%A1%21+Quero+verificar+cobertura+no+meu+endere%C3%A7o.&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer"><svg class="whatsapp-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16.02 3.2c-7.07 0-12.82 5.72-12.82 12.76 0 2.25.59 4.45 1.72 6.39L3.1 29l6.83-1.79a12.82 12.82 0 0 0 6.08 1.53h.01c7.07 0 12.82-5.72 12.82-12.77S23.09 3.2 16.02 3.2Zm0 23.39h-.01c-1.91 0-3.78-.51-5.42-1.48l-.39-.23-4.05 1.06 1.08-3.94-.25-.4a10.55 10.55 0 0 1-1.63-5.64c0-5.84 4.78-10.59 10.67-10.59 2.85 0 5.53 1.1 7.54 3.1a10.5 10.5 0 0 1 3.12 7.5c0 5.84-4.79 10.62-10.66 10.62Zm5.85-7.95c-.32-.16-1.89-.93-2.18-1.04-.29-.1-.5-.16-.71.16-.21.32-.82 1.04-1.01 1.25-.18.21-.37.24-.69.08-.32-.16-1.35-.5-2.58-1.59-.95-.85-1.59-1.9-1.78-2.22-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.71-1.72-.98-2.36-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.09-1.11 2.65s1.14 3.08 1.3 3.29c.16.21 2.24 3.42 5.43 4.8.76.33 1.35.52 1.81.67.76.24 1.46.21 2.01.13.61-.09 1.89-.77 2.15-1.51.27-.74.27-1.38.19-1.51-.08-.14-.29-.22-.61-.38Z"></path></svg><span>Consultar cobertura</span><span class="sr-only"> (abre em nova aba)</span></a>
                 </div>
               </details>
 
               <details class="help-question" data-help-topic="planos" data-help-keywords="limite franquia dados gigas baixar ilimitada cortar reducao velocidade uso mensal consumo livre trafego">
                 <summary>Os planos de internet possuem limite de franquia de dados mensal?</summary>
                 <div class="help-answer">
-                  <p>Não! A HBnets trabalha exclusivamente com <strong>internet 100% ilimitada</strong> em todos os planos residenciais e corporativos de fibra óptica.</p>
+                  <p>Não. Todos os planos da HBnets têm <strong>internet ilimitada</strong>.</p>
                   <ul>
-                    <li>Você pode realizar quantos downloads desejar, assistir a vídeos e filmes em alta definição (4K), trabalhar de casa e jogar à vontade todos os dias do mês.</li>
-                    <li>Não realizamos qualquer redução de velocidade após atingir um teto de gigabytes e não cobramos taxas extras por consumo.</li>
-                    <li>Nossa rede é dimensionada para suportar alta demanda contínua de tráfego com total estabilidade.</li>
-                  </ul>
+                    <li>Você pode baixar, assistir a filmes em 4K, trabalhar de casa e jogar à vontade, todos os dias do mês.</li>
+                    <li>A velocidade não diminui depois de um certo consumo e não cobramos nada a mais pelo uso.</li>
+                                      </ul>
                 </div>
               </details>
 
               <details class="help-question" data-help-topic="planos" data-help-keywords="escolher plano quantos megas casal familia jogos home office ideal uso da internet perfil indicacao">
                 <summary>Como saber qual plano e velocidade contratar para minha casa?</summary>
                 <div class="help-answer">
-                  <p>A velocidade de internet ideal varia de acordo com o número de pessoas morando no local e os tipos de aplicativos que elas costumam utilizar. Veja a nossa tabela prática de recomendação:</p>
+                  <p>A velocidade ideal depende de quantas pessoas usam a internet ao mesmo tempo e do que elas fazem. Veja uma sugestão:</p>
                   <ul>
-                    <li><strong>50 a 150 Mega (Plano Básico/Home):</strong> Excelente custo-benefício para quem mora sozinho ou para casais que utilizam a internet de forma leve, como navegação em sites, redes sociais, checagem de e-mails e streaming de filmes em resolução HD em 1 ou 2 aparelhos simultâneos.</li>
-                    <li><strong>250 Mega (Plano Fast - Mais Vendido):</strong> A velocidade preferida das famílias brasileiras! Perfeito para residências com 3 a 4 pessoas conectadas ao mesmo tempo. Suporta assistir a séries em 4K na TV, fazer downloads de arquivos escolares e trabalhar de casa de forma estável.</li>
-                    <li><strong>350 a 650 Mega (Plano Ultra/Hyper):</strong> O plano premium para famílias grandes ou heavy-users. Recomendado para casas cheias com mais de 5 dispositivos ativos ao mesmo tempo, gamers competitivos (que precisam baixar patches gigantes de jogos rapidamente e manter ping baixo) ou profissionais de design e audiovisual que trabalham em regime de Home Office constante enviando arquivos muito pesados.</li>
+                    <li><strong>50 ou 150 Mega:</strong> para quem mora sozinho ou em dupla e usa a internet para sites, redes sociais, e-mails e filmes em HD, em 1 ou 2 aparelhos ao mesmo tempo.</li>
+                    <li><strong>250 Mega:</strong> para famílias com 3 ou 4 pessoas conectadas ao mesmo tempo. Dá para ver séries em 4K na TV, estudar e trabalhar de casa sem travar.</li>
+                    <li><strong>350 ou 650 Mega:</strong> para famílias grandes e para quem usa muito a internet: casas com mais de 5 aparelhos ligados ao mesmo tempo, quem joga online e baixa jogos e atualizações grandes, ou quem trabalha de casa enviando arquivos muito pesados.</li>
                   </ul>
+                  <p>Todos os planos incluem roteador Wi-Fi 6 e têm a mesma velocidade para baixar e para enviar arquivos. O preço é fixo e não há fidelidade.</p>
+                  <a class="help-inline-link" href="/#combos">Ver planos e preços</a>
                 </div>
               </details>
 
               <details class="help-question" data-help-topic="planos" data-help-search-icon="location" data-help-keywords="mudanca de endereco mudar de casa transferir internet novo endereco viabilidade reinstalacao gratuita novo bairro">
                 <summary>Como solicitar a mudança de endereço da minha internet HBnets?</summary>
                 <div class="help-answer">
-                  <p>Se você está de mudança dentro da região atendida e quer continuar navegando com a fibra óptica da HBnets, basta solicitar a transferência de endereço da seguinte forma:</p>
+                  <p>Se você vai se mudar dentro da região atendida e quer continuar com a HBnets, peça a mudança de endereço assim:</p>
                   <ul>
-                    <li>Fale com nossa equipe comercial pelo WhatsApp informando o CPF do titular do contrato e os dados completos do seu novo endereço (rua, número e ponto de referência).</li>
-                    <li>Nossos consultores realizarão a pesquisa de viabilidade técnica para verificar se a rede de fibra óptica atende o novo endereço.</li>
-                    <li>Após a confirmação da viabilidade, agendamos a instalação no novo endereço. A HBnets não recolhe os aparelhos no endereço antigo; leve os equipamentos para o novo endereço antes da visita técnica, para que nossa equipe possa instalá-los.</li>
-                    <li><strong>Importante:</strong> A mudança de endereço é totalmente gratuita. Não há cobrança pela transferência e reinstalação no novo endereço.</li>
+                    <li>Fale com a nossa equipe pelo WhatsApp e informe o CPF do titular do contrato e o novo endereço completo (rua, número e ponto de referência).</li>
+                    <li>A equipe confere se a fibra da HBnets chega ao novo endereço.</li>
+                    <li>Se chegar, combinamos a instalação no novo endereço. A HBnets não retira os aparelhos no endereço antigo: leve os equipamentos para a casa nova antes da visita, para o técnico instalar.</li>
+                    <li><strong>Importante:</strong> a mudança de endereço é gratuita. Não cobramos pela transferência nem pela nova instalação.</li>
                   </ul>
                 </div>
               </details>
 
               <details class="help-question" data-help-topic="planos" data-help-keywords="fidelidade contrato tempo minimo multa rescisoria taxas escondidas cancelamento livre de fidelidade">
-                <summary>Os planos residenciais da HBnets têm contrato de fidelidade? O que acontece se eu quiser cancelar?</summary>
+                <summary>Os planos da HBnets têm fidelidade? O que acontece se eu quiser cancelar?</summary>
                 <div class="help-answer">
-                  <p><strong>A HBnets não trabalha com fidelidade.</strong> Os planos residenciais não têm multa de cancelamento. Em caso de encerramento, é necessário apenas devolver os equipamentos em comodato.</p>
+                  <p><strong>A HBnets não tem fidelidade.</strong> O preço do plano é fixo e não há multa de cancelamento. Se quiser cancelar, basta devolver os equipamentos em comodato, ou seja, os aparelhos que a HBnets empresta para você.</p>
+                  <a class="help-inline-link" href="/central-de-ajuda/#faq-cancelar-plano">Ver como cancelar</a>
                 </div>
               </details>
 
               <details id="faq-cancelar-plano" class="help-question" data-help-topic="planos" data-help-search-icon="location" data-help-quick-tags="atendimento" data-help-keywords="cancelar plano cancelamento encerramento devolver equipamentos comodato retirada tecnico central entrega presencial cobrança equipamento nao devolvido">
                 <summary>Como cancelo meu plano?</summary>
                 <div class="help-answer">
-                  <p>Para concluir o cancelamento, é necessário devolver os equipamentos de internet que estão em comodato.</p>
-                  <p>Você pode escolher a forma mais conveniente:</p>
+                  <p>Você pode pedir o cancelamento pelo WhatsApp ou pessoalmente na nossa central. A HBnets não tem fidelidade e não cobra multa de cancelamento.</p>
                   <ul>
-                    <li><strong>Retirada no endereço:</strong> Podemos enviar um técnico para retirar os equipamentos no endereço do cliente.</li>
-                    <li><strong>Entrega presencial:</strong> Você também pode entregar os equipamentos pessoalmente na central da HBnets.
+                    <li><strong>Pelo WhatsApp (11) 96920-8983:</strong> de segunda a sexta, das 8h30 às 20h30; aos sábados, das 10h às 18h; aos domingos e feriados, das 11h às 16h.</li>
+                    <li><strong>Na central:</strong> Rua do Pacificador, 267, Sacomã, São Paulo/SP. De segunda a sexta, das 10h às 20h, e aos sábados, das 10h às 18h. Aos domingos e feriados, a central fica fechada.</li>
+                  </ul>
+                  <p>Para concluir o cancelamento, é preciso devolver os equipamentos em comodato, ou seja, os aparelhos que a HBnets emprestou para você. Escolha a forma mais prática:</p>
+                  <ul>
+                    <li><strong>Retirada no endereço:</strong> podemos enviar um técnico para retirar os equipamentos na sua casa.</li>
+                    <li><strong>Entrega na central:</strong> você também pode entregar os equipamentos pessoalmente na nossa central.
                       <div class="help-address-card">
                         <span class="help-address-pin" aria-hidden="true">
                           <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z" fill="none" stroke="currentColor" stroke-width="2"></path><circle cx="12" cy="10" r="3" fill="none" stroke="currentColor" stroke-width="2"></circle></svg>
                         </span>
-                        <p>Rua do Pacificador, 267 - Sacomã - São Paulo/SP - CEP: 04235-025</p>
+                        <p>Rua do Pacificador, 267, Sacomã, São Paulo/SP, CEP 04235-025</p>
                       </div>
                       <div class="help-answer-actions">
-                        <a class="help-maps-btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=-23.6123951%2C-46.5886825&amp;travelmode=driving" target="_blank" rel="noopener noreferrer" aria-label="Ver rotas até a Central HBnets">
+                        <a class="help-maps-btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=-23.6123951%2C-46.5886825&amp;travelmode=driving" target="_blank" rel="noopener noreferrer" aria-label="Ver rotas até a central da HBnets (abre em nova aba)">
                           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z" fill="none" stroke="currentColor" stroke-width="2"></path></svg>
                           <span>Ver rotas</span>
                         </a>
                       </div>
                     </li>
-                    <li><strong>Equipamento não devolvido:</strong> Caso não seja possível devolver algum equipamento, pode haver uma cobrança correspondente ao equipamento não devolvido. A equipe de atendimento avalia cada situação e orienta você sobre os próximos passos.</li>
+                    <li><strong>Equipamento não devolvido:</strong> se não for possível devolver algum equipamento, pode haver cobrança pelo aparelho que ficou com você. A equipe avalia cada caso e explica os próximos passos.</li>
                   </ul>
+                  <a class="help-whatsapp-btn" href="https://api.whatsapp.com/send/?phone=5511969208983&amp;text=Ol%C3%A1!+Quero+cancelar+meu+plano.&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer"><svg class="whatsapp-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16.02 3.2c-7.07 0-12.82 5.72-12.82 12.76 0 2.25.59 4.45 1.72 6.39L3.1 29l6.83-1.79a12.82 12.82 0 0 0 6.08 1.53h.01c7.07 0 12.82-5.72 12.82-12.77S23.09 3.2 16.02 3.2Zm0 23.39h-.01c-1.91 0-3.78-.51-5.42-1.48l-.39-.23-4.05 1.06 1.08-3.94-.25-.4a10.55 10.55 0 0 1-1.63-5.64c0-5.84 4.78-10.59 10.67-10.59 2.85 0 5.53 1.1 7.54 3.1a10.5 10.5 0 0 1 3.12 7.5c0 5.84-4.79 10.62-10.66 10.62Zm5.85-7.95c-.32-.16-1.89-.93-2.18-1.04-.29-.1-.5-.16-.71.16-.21.32-.82 1.04-1.01 1.25-.18.21-.37.24-.69.08-.32-.16-1.35-.5-2.58-1.59-.95-.85-1.59-1.9-1.78-2.22-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.71-1.72-.98-2.36-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.09-1.11 2.65s1.14 3.08 1.3 3.29c.16.21 2.24 3.42 5.43 4.8.76.33 1.35.52 1.81.67.76.24 1.46.21 2.01.13.61-.09 1.89-.77 2.15-1.51.27-.74.27-1.38.19-1.51-.08-.14-.29-.22-.61-.38Z"></path></svg><span>Pedir cancelamento pelo WhatsApp</span><span class="sr-only"> (abre em nova aba)</span></a>
+                </div>
+              </details>
+
+              <!-- TV E STREAMING -->
+              <details class="help-question" id="faq-streaming-acessar" data-help-topic="streaming" data-help-keywords="streaming tv aplicativo app acessar entrar ativar liberar login tutorial passo a passo como acessar globoplay globo disney disney+ hbo hbo max max apple tv universal universal+ prime video amazon sky sky+ watch tv premiere">
+                <summary>Como entro no aplicativo de streaming do meu combo?</summary>
+                <div class="help-answer">
+                  <p>Primeiro, peça à HBnets pelo WhatsApp a liberação do aplicativo do seu combo. Depois, siga o passo a passo do seu aplicativo:</p>
+                  <ul>
+                    <li><a href="/tv-e-streaming/como-acessar/#hbo-max">HBO Max</a></li>
+                    <li><a href="/tv-e-streaming/como-acessar/#globoplay">Globoplay: Plano Premium</a></li>
+                    <li><a href="/tv-e-streaming/como-acessar/#disney-plus">Disney+ Premium</a></li>
+                    <li><a href="/tv-e-streaming/como-acessar/#apple-tv">Apple TV</a></li>
+                    <li><a href="/tv-e-streaming/como-acessar/#universal-plus">UNIVERSAL+</a></li>
+                    <li><a href="/tv-e-streaming/como-acessar/#prime-video">SKY+ com Amazon Prime</a></li>
+                    <li><a href="/tv-e-streaming/como-acessar/#watch-tv">Watch TV e Premiere</a></li>
+                  </ul>
+                  <p>Cada passo a passo mostra onde baixar o aplicativo e o que fazer em cada tela. Se travar em alguma etapa, fale com a HBnets e diga em qual etapa parou.</p>
+                  <a class="help-whatsapp-btn" href="https://api.whatsapp.com/send/?phone=5511969208983&amp;text=Ol%C3%A1!+Quero+ativar+o+aplicativo+de+streaming+do+meu+combo.&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer"><svg class="whatsapp-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16.02 3.2c-7.07 0-12.82 5.72-12.82 12.76 0 2.25.59 4.45 1.72 6.39L3.1 29l6.83-1.79a12.82 12.82 0 0 0 6.08 1.53h.01c7.07 0 12.82-5.72 12.82-12.77S23.09 3.2 16.02 3.2Zm0 23.39h-.01c-1.91 0-3.78-.51-5.42-1.48l-.39-.23-4.05 1.06 1.08-3.94-.25-.4a10.55 10.55 0 0 1-1.63-5.64c0-5.84 4.78-10.59 10.67-10.59 2.85 0 5.53 1.1 7.54 3.1a10.5 10.5 0 0 1 3.12 7.5c0 5.84-4.79 10.62-10.66 10.62Zm5.85-7.95c-.32-.16-1.89-.93-2.18-1.04-.29-.1-.5-.16-.71.16-.21.32-.82 1.04-1.01 1.25-.18.21-.37.24-.69.08-.32-.16-1.35-.5-2.58-1.59-.95-.85-1.59-1.9-1.78-2.22-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.71-1.72-.98-2.36-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.09-1.11 2.65s1.14 3.08 1.3 3.29c.16.21 2.24 3.42 5.43 4.8.76.33 1.35.52 1.81.67.76.24 1.46.21 2.01.13.61-.09 1.89-.77 2.15-1.51.27-.74.27-1.38.19-1.51-.08-.14-.29-.22-.61-.38Z"></path></svg><span>Pedir a liberação pelo WhatsApp</span></a>
+                </div>
+              </details>
+
+              <details class="help-question" id="faq-streaming-trocar" data-help-topic="streaming" data-help-keywords="trocar mudar troca streaming aplicativo app servico outro aplicativo uma vez por mes mensal combo globoplay globo disney disney+ hbo hbo max max apple tv universal universal+ prime video amazon sky">
+                <summary>Posso trocar o aplicativo de streaming do meu combo?</summary>
+                <div class="help-answer">
+                  <p>Sim. Você pode trocar o serviço de streaming uma vez por mês, sem custo adicional.</p>
+                  <ul>
+                    <li><strong>Como pedir:</strong> fale com a HBnets pelo WhatsApp e diga qual aplicativo você quer usar.</li>
+                    <li><strong>Opções do Combo Streaming:</strong> HBO Max, Globoplay: Plano Premium, Disney+ Premium, Apple TV, UNIVERSAL+ e SKY+ com Amazon Prime.</li>
+                    <li><strong>Depois da troca:</strong> siga o passo a passo do novo aplicativo para entrar.</li>
+                  </ul>
+                  <a class="help-inline-link" href="/tv-e-streaming/como-acessar/">Ver como acessar cada aplicativo</a>
+                  <a class="help-whatsapp-btn" href="https://api.whatsapp.com/send/?phone=5511969208983&amp;text=Ol%C3%A1!+Quero+trocar+o+aplicativo+de+streaming+do+meu+combo.&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer"><svg class="whatsapp-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16.02 3.2c-7.07 0-12.82 5.72-12.82 12.76 0 2.25.59 4.45 1.72 6.39L3.1 29l6.83-1.79a12.82 12.82 0 0 0 6.08 1.53h.01c7.07 0 12.82-5.72 12.82-12.77S23.09 3.2 16.02 3.2Zm0 23.39h-.01c-1.91 0-3.78-.51-5.42-1.48l-.39-.23-4.05 1.06 1.08-3.94-.25-.4a10.55 10.55 0 0 1-1.63-5.64c0-5.84 4.78-10.59 10.67-10.59 2.85 0 5.53 1.1 7.54 3.1a10.5 10.5 0 0 1 3.12 7.5c0 5.84-4.79 10.62-10.66 10.62Zm5.85-7.95c-.32-.16-1.89-.93-2.18-1.04-.29-.1-.5-.16-.71.16-.21.32-.82 1.04-1.01 1.25-.18.21-.37.24-.69.08-.32-.16-1.35-.5-2.58-1.59-.95-.85-1.59-1.9-1.78-2.22-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.71-1.72-.98-2.36-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.09-1.11 2.65s1.14 3.08 1.3 3.29c.16.21 2.24 3.42 5.43 4.8.76.33 1.35.52 1.81.67.76.24 1.46.21 2.01.13.61-.09 1.89-.77 2.15-1.51.27-.74.27-1.38.19-1.51-.08-.14-.29-.22-.61-.38Z"></path></svg><span>Pedir a troca pelo WhatsApp</span></a>
+                </div>
+              </details>
+
+              <details class="help-question" id="faq-watch-tv" data-help-topic="streaming" data-help-keywords="watch tv watchtv watch tv ao vivo canais canal pacote basic full 34 99 tv por assinatura aplicativo assistir televisao premiere futebol">
+                <summary>O que é a Watch TV?</summary>
+                <div class="help-answer">
+                  <p>A Watch TV é um aplicativo para assistir a canais de TV ao vivo, como na TV por assinatura. Os canais chegam pela sua internet, sem antena.</p>
+                  <ul>
+                    <li><strong>Pacote Basic:</strong> 34 canais ao vivo.</li>
+                    <li><strong>Pacote Full:</strong> 99 canais ao vivo.</li>
+                    <li><strong>Premiere incluso:</strong> todos os combos com Watch TV trazem o Premiere, com futebol ao vivo.</li>
+                    <li><strong>Como entrar:</strong> baixe o aplicativo Watch TV no celular Android ou no iPhone e entre com o usuário e a senha que a HBnets envia depois de liberar o seu acesso.</li>
+                  </ul>
+                  <a class="help-inline-link" href="/tv-e-streaming/watch-tv/">Conhecer a Watch TV</a>
+                  <a class="help-inline-link" href="/tv-e-streaming/como-acessar/#watch-tv">Ver como acessar a Watch TV</a>
+                </div>
+              </details>
+
+              <details class="help-question" id="faq-premiere" data-help-topic="streaming" data-help-keywords="premiere futebol jogo jogos ao vivo campeonato time canais esporte watch tv combo">
+                <summary>O que é o Premiere?</summary>
+                <div class="help-answer">
+                  <p>O Premiere é o pacote de canais com jogos de futebol ao vivo.</p>
+                  <ul>
+                    <li><strong>Onde vem:</strong> o Premiere está incluso em todos os combos com Watch TV.</li>
+                    <li><strong>Onde assistir:</strong> no próprio aplicativo Watch TV, com o mesmo usuário e a mesma senha.</li>
+                  </ul>
+                  <a class="help-inline-link" href="/tv-e-streaming/watch-tv/">Ver os combos com Watch TV e Premiere</a>
+                </div>
+              </details>
+
+              <details class="help-question" id="faq-streaming-codigo" data-help-topic="streaming" data-help-keywords="codigo ativacao ativar login senha usuario entrar sms whatsapp nao chegou erro conta cobranca assinar novamente streaming aplicativo globoplay globo disney disney+ hbo hbo max max apple tv universal universal+ prime video amazon sky watch tv premiere">
+                <summary>O aplicativo pediu um código de ativação ou login. O que eu faço?</summary>
+                <div class="help-answer">
+                  <p>Na maioria dos aplicativos, a ativação usa o celular cadastrado na HBnets: você recebe um código por SMS ou WhatsApp e digita esse código na página de ativação.</p>
+                  <ul>
+                    <li><strong>Código não chegou:</strong> confira se usou o número cadastrado na HBnets, com DDD. Espere o tempo indicado na tela e peça para reenviar. Se o código for por e-mail, olhe também a pasta de spam.</li>
+                    <li><strong>Watch TV:</strong> nela não há código. Você entra com o usuário e a senha que a HBnets envia.</li>
+                    <li><strong>Pediu para assinar ou pagar:</strong> pare e fale com a HBnets para conferir a ativação. O aplicativo do combo não deve ter cobrança à parte.</li>
+                    <li><strong>Continua sem acesso:</strong> fale com a HBnets pelo WhatsApp e diga em qual etapa parou.</li>
+                  </ul>
+                  <a class="help-inline-link" href="/tv-e-streaming/como-acessar/">Ver o passo a passo de cada aplicativo</a>
+                  <a class="help-whatsapp-btn" href="https://api.whatsapp.com/send/?phone=5511969208983&amp;text=Ol%C3%A1!+Preciso+de+ajuda+para+entrar+no+aplicativo+de+streaming+do+meu+combo.&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer"><svg class="whatsapp-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16.02 3.2c-7.07 0-12.82 5.72-12.82 12.76 0 2.25.59 4.45 1.72 6.39L3.1 29l6.83-1.79a12.82 12.82 0 0 0 6.08 1.53h.01c7.07 0 12.82-5.72 12.82-12.77S23.09 3.2 16.02 3.2Zm0 23.39h-.01c-1.91 0-3.78-.51-5.42-1.48l-.39-.23-4.05 1.06 1.08-3.94-.25-.4a10.55 10.55 0 0 1-1.63-5.64c0-5.84 4.78-10.59 10.67-10.59 2.85 0 5.53 1.1 7.54 3.1a10.5 10.5 0 0 1 3.12 7.5c0 5.84-4.79 10.62-10.66 10.62Zm5.85-7.95c-.32-.16-1.89-.93-2.18-1.04-.29-.1-.5-.16-.71.16-.21.32-.82 1.04-1.01 1.25-.18.21-.37.24-.69.08-.32-.16-1.35-.5-2.58-1.59-.95-.85-1.59-1.9-1.78-2.22-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.71-1.72-.98-2.36-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.09-1.11 2.65s1.14 3.08 1.3 3.29c.16.21 2.24 3.42 5.43 4.8.76.33 1.35.52 1.81.67.76.24 1.46.21 2.01.13.61-.09 1.89-.77 2.15-1.51.27-.74.27-1.38.19-1.51-.08-.14-.29-.22-.61-.38Z"></path></svg><span>Pedir ajuda pelo WhatsApp</span></a>
                 </div>
               </details>
 
@@ -472,11 +564,11 @@
               <details class="help-question" id="faq-aplicativo-hbnets" data-help-topic="aplicativo" data-help-quick-tags="segunda-via pix atendimento" data-help-keywords="app aplicativo baixar login senha central assinante boleto pix facilidades recursos autoatendimento suporte chamado atendimento tecnico">
                 <summary>Para que serve o aplicativo oficial da HBnets?</summary>
                 <div class="help-answer">
-                  <p>O aplicativo oficial da HBnets (disponível gratuitamente para dispositivos Android e iOS) é a ferramenta de autoatendimento criada para trazer praticidade no seu dia a dia. Com ele, você consegue realizar as seguintes ações:</p>
+                  <p>O aplicativo da HBnets é gratuito para Android e iPhone. Com ele, você resolve pelo celular:</p>
                   <ul>
-                    <li><strong>Financeiro:</strong> Visualize o seu histórico de mensalidades, acesse as faturas em aberto e faça o download de boletos em formato PDF.</li>
-                    <li><strong>Pix Rápido:</strong> Copie o código Pix Copia e Cola da fatura para realizar o pagamento instantâneo pelo aplicativo do seu banco.</li>
-                    <li><strong>Status do Plano:</strong> Acompanhe os detalhes da sua assinatura (velocidade contratada, dados cadastrais e consumo de internet).</li>
+                    <li><strong>Faturas:</strong> veja o histórico de mensalidades, as faturas em aberto e baixe boletos em PDF.</li>
+                    <li><strong>Pix:</strong> copie o código Pix Copia e Cola da fatura e pague na hora pelo aplicativo do seu banco.</li>
+                    <li><strong>Seu plano:</strong> confira a velocidade contratada, seus dados de cadastro e o consumo de internet.</li>
                   </ul>
                 </div>
               </details>
@@ -484,51 +576,51 @@
               <details class="help-question" data-help-topic="aplicativo" data-help-keywords="nao consigo entrar login app cpf senha padrão alterar senha erro dados titular cadastrados esqueci a senha">
                 <summary>Não consigo fazer login no aplicativo. Como posso resolver?</summary>
                 <div class="help-answer">
-                  <p>Se você está enfrentando dificuldades na tela de login do aplicativo, as causas e soluções recomendadas são as seguintes:</p>
+                  <p>Se não consegue entrar no aplicativo, confira estes pontos:</p>
                   <ul>
-                    <li><strong>Dados do Titular:</strong> Certifique-se de preencher o login utilizando o CPF ou CNPJ do <strong>titular do contrato</strong> (apenas os números, sem pontos, traços ou espaços). O aplicativo é de uso pessoal do titular dos dados.</li>
-                    <li><strong>Senha padrão:</strong> A senha padrão do aplicativo é <strong>1234</strong>. Você pode alterá-la quando quiser para uma senha pessoal.</li>
-                    <li><strong>Contrato cancelado:</strong> Se o contrato estiver cancelado, não será possível acessar o aplicativo HBnets.</li>
+                    <li><strong>Dados do titular:</strong> use o CPF ou o CNPJ do <strong>titular do contrato</strong>, só os números, sem pontos, traços ou espaços.</li>
+                    <li><strong>Senha padrão:</strong> a senha padrão do aplicativo é <strong>1234</strong>. Depois de entrar, você pode trocar por uma senha só sua.</li>
+                    <li><strong>Contrato cancelado:</strong> se o contrato foi cancelado, não é possível entrar no aplicativo.</li>
                   </ul>
-                  <a class="help-whatsapp-btn" href="https://api.whatsapp.com/send/?phone=5511969208983&amp;text=Ol%C3%A1%21+N%C3%A3o+consigo+entrar+no+aplicativo+HBnets.&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer"><svg class="whatsapp-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16.02 3.2c-7.07 0-12.82 5.72-12.82 12.76 0 2.25.59 4.45 1.72 6.39L3.1 29l6.83-1.79a12.82 12.82 0 0 0 6.08 1.53h.01c7.07 0 12.82-5.72 12.82-12.77S23.09 3.2 16.02 3.2Zm0 23.39h-.01c-1.91 0-3.78-.51-5.42-1.48l-.39-.23-4.05 1.06 1.08-3.94-.25-.4a10.55 10.55 0 0 1-1.63-5.64c0-5.84 4.78-10.59 10.67-10.59 2.85 0 5.53 1.1 7.54 3.1a10.5 10.5 0 0 1 3.12 7.5c0 5.84-4.79 10.62-10.66 10.62Zm5.85-7.95c-.32-.16-1.89-.93-2.18-1.04-.29-.1-.5-.16-.71.16-.21.32-.82 1.04-1.01 1.25-.18.21-.37.24-.69.08-.32-.16-1.35-.5-2.58-1.59-.95-.85-1.59-1.9-1.78-2.22-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.71-1.72-.98-2.36-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.09-1.11 2.65s1.14 3.08 1.3 3.29c.16.21 2.24 3.42 5.43 4.8.76.33 1.35.52 1.81.67.76.24 1.46.21 2.01.13.61-.09 1.89-.77 2.15-1.51.27-.74.27-1.38.19-1.51-.08-.14-.29-.22-.61-.38Z"></path></svg><span>Resolver acesso ao app</span></a>
+                  <a class="help-whatsapp-btn" href="https://api.whatsapp.com/send/?phone=5511969208983&amp;text=Ol%C3%A1%21+N%C3%A3o+consigo+entrar+no+aplicativo+HBnets.&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer"><svg class="whatsapp-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16.02 3.2c-7.07 0-12.82 5.72-12.82 12.76 0 2.25.59 4.45 1.72 6.39L3.1 29l6.83-1.79a12.82 12.82 0 0 0 6.08 1.53h.01c7.07 0 12.82-5.72 12.82-12.77S23.09 3.2 16.02 3.2Zm0 23.39h-.01c-1.91 0-3.78-.51-5.42-1.48l-.39-.23-4.05 1.06 1.08-3.94-.25-.4a10.55 10.55 0 0 1-1.63-5.64c0-5.84 4.78-10.59 10.67-10.59 2.85 0 5.53 1.1 7.54 3.1a10.5 10.5 0 0 1 3.12 7.5c0 5.84-4.79 10.62-10.66 10.62Zm5.85-7.95c-.32-.16-1.89-.93-2.18-1.04-.29-.1-.5-.16-.71.16-.21.32-.82 1.04-1.01 1.25-.18.21-.37.24-.69.08-.32-.16-1.35-.5-2.58-1.59-.95-.85-1.59-1.9-1.78-2.22-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.71-1.72-.98-2.36-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.09-1.11 2.65s1.14 3.08 1.3 3.29c.16.21 2.24 3.42 5.43 4.8.76.33 1.35.52 1.81.67.76.24 1.46.21 2.01.13.61-.09 1.89-.77 2.15-1.51.27-.74.27-1.38.19-1.51-.08-.14-.29-.22-.61-.38Z"></path></svg><span>Resolver acesso ao app</span><span class="sr-only"> (abre em nova aba)</span></a>
                 </div>
               </details>
 
               <details class="help-question" data-help-topic="aplicativo" data-help-quick-tags="pix" data-help-keywords="codigo pix copia e cola gerar pix aplicativo pagar fatura passo a passo aplicativo banco">
                 <summary>Como gerar o código Pix Copia e Cola para pagar meu plano pelo aplicativo?</summary>
                 <div class="help-answer">
-                  <p>O Pix é a forma mais prática de manter sua fatura em dia. Siga o passo a passo simples para gerar o código Pix no nosso aplicativo:</p>
+                  <p>O Pix é a forma mais prática de pagar sua fatura. Veja como gerar o código no aplicativo:</p>
                   <div class="home-app-downloads">
                     <div class="home-app-stores" aria-label="Baixar aplicativo HBnets">
-                      <a href="https://play.google.com/store/apps/details?id=br.com.hbnets.centralassinante" target="_blank" rel="noopener noreferrer" aria-label="Baixar aplicativo HBnets no Google Play">
+                      <a href="https://play.google.com/store/apps/details?id=br.com.hbnets.centralassinante" target="_blank" rel="noopener noreferrer" aria-label="Baixar o aplicativo HBnets no Google Play (abre em nova aba)">
                         <img src="../imgs/googleplay.webp" width="1350" height="399" alt="Disponível no Google Play" loading="lazy" decoding="async">
                       </a>
-                      <a href="https://apps.apple.com/us/app/id1530956773" target="_blank" rel="noopener noreferrer" aria-label="Baixar aplicativo HBnets na App Store">
-                        <img src="../imgs/appstore.webp" width="1350" height="399" alt="Baixar na App Store" loading="lazy" decoding="async">
+                      <a href="https://apps.apple.com/us/app/id1530956773" target="_blank" rel="noopener noreferrer" aria-label="Baixar o aplicativo HBnets na App Store (abre em nova aba)">
+                        <img src="../imgs/appstore.webp" width="1350" height="399" alt="Disponível na App Store" loading="lazy" decoding="async">
                       </a>
                     </div>
                   </div>
                   <ul>
-                    <li>1. Abra o aplicativo HBnets no seu celular e realize o login com o CPF/CNPJ do titular.</li>
-                    <li>2. Na tela inicial ou no menu lateral, toque na aba <strong>"Faturas"</strong>.</li>
-                    <li>3. Localize a fatura que está em aberto (geralmente destacada na cor vermelha) e toque nela.</li>
-                    <li>4. Toque no botão <strong>"Pagar com Pix"</strong> ou <strong>"Gerar Código Pix"</strong>.</li>
-                    <li>5. O aplicativo exibirá a chave Pix Copia e Cola. Toque no botão <strong>"Copiar Código"</strong> (o texto será gravado na área de transferência do seu celular).</li>
-                    <li>6. Abra o aplicativo do seu banco de preferência, selecione a opção <strong>"Pix"</strong> e depois <strong>"Pix Copia e Cola"</strong>. Cole o código copiado e confirme a transação.</li>
+                    <li>1. Abra o aplicativo HBnets e entre com o CPF ou CNPJ do titular.</li>
+                    <li>2. Na tela inicial ou no menu, toque em <strong>“Faturas”</strong>.</li>
+                    <li>3. Toque na fatura em aberto (ela costuma aparecer em vermelho).</li>
+                    <li>4. Toque em <strong>“Pagar com Pix”</strong> ou <strong>“Gerar Código Pix”</strong>.</li>
+                    <li>5. O aplicativo mostra o código Pix Copia e Cola. Toque em <strong>“Copiar Código”</strong>.</li>
+                    <li>6. Abra o aplicativo do seu banco, escolha <strong>“Pix”</strong> e depois <strong>“Pix Copia e Cola”</strong>. Cole o código e confirme o pagamento.</li>
                   </ul>
-                  <p><em>Pronto! O pagamento será reconhecido no nosso sistema automaticamente em menos de 5 minutos, sem necessidade de enviar qualquer tipo de comprovante.</em></p>
+                  <p><em>Pronto! O pagamento aparece no nosso sistema em menos de 5 minutos. Não precisa enviar comprovante.</em></p>
                 </div>
               </details>
 
               <details class="help-question" data-help-topic="aplicativo" data-help-keywords="visualizar consumo grafico de consumo quanto usei internet historico de gigas limite de dados">
                 <summary>Consigo visualizar o meu consumo de internet pelo aplicativo?</summary>
                 <div class="help-answer">
-                  <p>Sim! Embora nossos planos sejam 100% ilimitados e não possuam limites de dados, disponibilizamos uma ferramenta gráfica de consumo dentro do aplicativo para que você possa entender o perfil de uso da sua residência:</p>
+                  <p>Sim. Os planos são ilimitados, mas o aplicativo mostra um gráfico de consumo para você entender como a casa usa a internet:</p>
                   <ul>
-                    <li>Dentro do aplicativo HBnets, clique no menu lateral e selecione a opção <strong>"Consumo de Internet"</strong> ou <strong>"Meu Consumo"</strong>.</li>
-                    <li>O app carregará um gráfico intuitivo mostrando a quantidade total de Gigabytes (GB) trafegados (tanto em download quanto em upload) ao longo do mês vigência.</li>
-                    <li>Você poderá filtrar a visualização para ver o consumo de meses anteriores ou o consumo diário da sua conexão.</li>
-                    <li>Essa funcionalidade é ideal para você gerenciar o uso dos seus aparelhos e entender quais dias da semana sua casa demanda mais tráfego de internet.</li>
+                    <li>No aplicativo HBnets, abra o menu e toque em <strong>“Consumo de Internet”</strong> ou <strong>“Meu Consumo”</strong>.</li>
+                    <li>O aplicativo mostra um gráfico com o total de gigabytes (GB) usados no mês, para baixar e para enviar.</li>
+                    <li>Você também pode ver o consumo de meses anteriores ou de cada dia.</li>
+                    <li>Assim você descobre em quais dias a casa usa mais a internet.</li>
                   </ul>
                 </div>
               </details>
@@ -537,22 +629,22 @@
               <details class="help-question" data-help-topic="suporte" data-help-search-icon="location" data-help-quick-tags="atendimento" data-help-keywords="falar atendimento humano whatsapp telefone suporte loja fisica contato conversar atendente real maps mapa endereco">
                 <summary>Como falar diretamente com um atendente humano?</summary>
                 <div class="help-answer">
-                  <p>Na HBnets, valorizamos a proximidade com o nosso cliente. Por isso, você não fica preso a menus automáticos sem fim ou robôs que não entendem seu problema. Temos canais de suporte humanizado prontos para atender você:</p>
+                  <p>Na HBnets, você fala com pessoas de verdade, sem ficar preso em menus automáticos. Use um destes canais:</p>
                   <ul>
-                    <li><strong>Contato oficial (11 96920-8983):</strong> Este número funciona tanto para WhatsApp quanto para ligação telefônica. No WhatsApp, digite sua dúvida ou selecione a opção de falar com um atendente.</li>
-                    <li><strong>Contato oficial (11 5283-5988):</strong> Este número também funciona tanto para WhatsApp quanto para ligação telefônica.</li>
-                    <li><strong>Atendimento Presencial na Sede:</strong> Você também pode fazer uma visita física à nossa loja localizada no Sacomã para bater um papo, tirar dúvidas cadastrais ou pagar faturas diretamente no balcão.
+                    <li><strong>(11) 96920-8983:</strong> funciona para WhatsApp e para ligação. No WhatsApp, escreva sua dúvida ou escolha a opção de falar com um atendente.</li>
+                    <li><strong>(11) 5283-5988:</strong> também funciona para WhatsApp e para ligação.</li>
+                    <li><strong>Atendimento presencial:</strong> você também pode visitar a nossa central no Sacomã para tirar dúvidas, atualizar seu cadastro ou pagar faturas no balcão.
                       <div class="help-address-card">
                         <span class="help-address-pin" aria-hidden="true">
                           <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z" fill="none" stroke="currentColor" stroke-width="2"></path><circle cx="12" cy="10" r="3" fill="none" stroke="currentColor" stroke-width="2"></circle></svg>
                         </span>
-                        <p>Rua do Pacificador, 267 - Sacomã - São Paulo/SP - CEP: 04235-025</p>
+                        <p>Rua do Pacificador, 267, Sacomã, São Paulo/SP, CEP 04235-025</p>
                       </div>
                     </li>
                   </ul>
                   <div class="help-answer-actions">
-                    <a class="help-whatsapp-btn" href="https://api.whatsapp.com/send/?phone=5511969208983&amp;text=Ol%C3%A1%21+Quero+falar+com+um+atendente+humano.&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer"><svg class="whatsapp-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16.02 3.2c-7.07 0-12.82 5.72-12.82 12.76 0 2.25.59 4.45 1.72 6.39L3.1 29l6.83-1.79a12.82 12.82 0 0 0 6.08 1.53h.01c7.07 0 12.82-5.72 12.82-12.77S23.09 3.2 16.02 3.2Zm0 23.39h-.01c-1.91 0-3.78-.51-5.42-1.48l-.39-.23-4.05 1.06 1.08-3.94-.25-.4a10.55 10.55 0 0 1-1.63-5.64c0-5.84 4.78-10.59 10.67-10.59 2.85 0 5.53 1.1 7.54 3.1a10.5 10.5 0 0 1 3.12 7.5c0 5.84-4.79 10.62-10.66 10.62Zm5.85-7.95c-.32-.16-1.89-.93-2.18-1.04-.29-.1-.5-.16-.71.16-.21.32-.82 1.04-1.01 1.25-.18.21-.37.24-.69.08-.32-.16-1.35-.5-2.58-1.59-.95-.85-1.59-1.9-1.78-2.22-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.71-1.72-.98-2.36-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.09-1.11 2.65s1.14 3.08 1.3 3.29c.16.21 2.24 3.42 5.43 4.8.76.33 1.35.52 1.81.67.76.24 1.46.21 2.01.13.61-.09 1.89-.77 2.15-1.51.27-.74.27-1.38.19-1.51-.08-.14-.29-.22-.61-.38Z"></path></svg><span>Falar com atendente</span></a>
-                    <a class="help-maps-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Rua%20do%20Pacificador%2C%20267%2C%20Sacom%C3%A3%2C%20S%C3%A3o%20Paulo%2C%20SP" target="_blank" rel="noopener noreferrer">
+                    <a class="help-whatsapp-btn" href="https://api.whatsapp.com/send/?phone=5511969208983&amp;text=Ol%C3%A1%21+Quero+falar+com+um+atendente+humano.&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer"><svg class="whatsapp-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16.02 3.2c-7.07 0-12.82 5.72-12.82 12.76 0 2.25.59 4.45 1.72 6.39L3.1 29l6.83-1.79a12.82 12.82 0 0 0 6.08 1.53h.01c7.07 0 12.82-5.72 12.82-12.77S23.09 3.2 16.02 3.2Zm0 23.39h-.01c-1.91 0-3.78-.51-5.42-1.48l-.39-.23-4.05 1.06 1.08-3.94-.25-.4a10.55 10.55 0 0 1-1.63-5.64c0-5.84 4.78-10.59 10.67-10.59 2.85 0 5.53 1.1 7.54 3.1a10.5 10.5 0 0 1 3.12 7.5c0 5.84-4.79 10.62-10.66 10.62Zm5.85-7.95c-.32-.16-1.89-.93-2.18-1.04-.29-.1-.5-.16-.71.16-.21.32-.82 1.04-1.01 1.25-.18.21-.37.24-.69.08-.32-.16-1.35-.5-2.58-1.59-.95-.85-1.59-1.9-1.78-2.22-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.71-1.72-.98-2.36-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.09-1.11 2.65s1.14 3.08 1.3 3.29c.16.21 2.24 3.42 5.43 4.8.76.33 1.35.52 1.81.67.76.24 1.46.21 2.01.13.61-.09 1.89-.77 2.15-1.51.27-.74.27-1.38.19-1.51-.08-.14-.29-.22-.61-.38Z"></path></svg><span>Falar com atendente</span><span class="sr-only"> (abre em nova aba)</span></a>
+                    <a class="help-maps-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Rua%20do%20Pacificador%2C%20267%2C%20Sacom%C3%A3%2C%20S%C3%A3o%20Paulo%2C%20SP" target="_blank" rel="noopener noreferrer" aria-label="Ver no Google Maps (abre em nova aba)">
                       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z" fill="none" stroke="currentColor" stroke-width="2"></path></svg>
                       <span>Ver no Google Maps</span>
                     </a>
@@ -563,41 +655,41 @@
               <details class="help-question" data-help-topic="suporte" data-help-quick-tags="atendimento sem-internet" data-help-keywords="suporte tecnico visita diagnostico foto roteador luzes ping fibra potencia triagem whatsapp agendamento">
                 <summary>Como funciona o diagnóstico de suporte técnico?</summary>
                 <div class="help-answer">
-                  <p>Adotamos um processo de diagnóstico inteligente e remoto via WhatsApp que soluciona cerca de 80% das falhas de conexão de forma imediata. Caso o problema persista, acionamos a equipe de rua:</p>
+                  <p>O suporte começa pelo WhatsApp, e muitos problemas são resolvidos a distância. Se não resolver, mandamos um técnico:</p>
                   <ul>
-                    <li><strong>Triagem por Fotos:</strong> Ao iniciar o atendimento técnico, nosso sistema solicita fotos nítidas dos aparelhos ligados (roteador e ONU). Isso permite que nossa equipe interna confira a posição física dos cabos e os padrões de cores das luzes de diagnóstico.</li>
-                    <li><strong>Varredura Lógica Remota:</strong> Realizamos testes de ping, nível de potência de luz na fibra e checagem de IP diretamente nos nossos servidores locais para identificar instabilidades na sua rua ou no roteador.</li>
-                    <li><strong>Agendamento de Visita Técnica:</strong> Se for constatado que o problema necessita de reparo presencial (ex: cabo partido na rua, roteador queimado ou avariado), agendamos uma visita com técnicos em um dos períodos disponíveis (manhã ou tarde).</li>
+                    <li><strong>Fotos dos aparelhos:</strong> pedimos fotos nítidas do roteador e da ONU ligados. Assim a equipe confere os cabos e as cores das luzes.</li>
+                    <li><strong>Testes a distância:</strong> pelos nossos sistemas, a equipe confere a força do sinal da fibra e o tempo de resposta da sua conexão, para achar o problema na rua ou no roteador.</li>
+                    <li><strong>Visita técnica:</strong> se o problema precisar de reparo no local, como cabo partido na rua ou roteador queimado, combinamos uma visita de manhã ou à tarde.</li>
                   </ul>
-                  <a class="help-whatsapp-btn" href="https://api.whatsapp.com/send/?phone=5511969208983&amp;text=Ol%C3%A1%21+Preciso+de+suporte+t%C3%A9cnico+para+minha+internet.&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer"><svg class="whatsapp-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16.02 3.2c-7.07 0-12.82 5.72-12.82 12.76 0 2.25.59 4.45 1.72 6.39L3.1 29l6.83-1.79a12.82 12.82 0 0 0 6.08 1.53h.01c7.07 0 12.82-5.72 12.82-12.77S23.09 3.2 16.02 3.2Zm0 23.39h-.01c-1.91 0-3.78-.51-5.42-1.48l-.39-.23-4.05 1.06 1.08-3.94-.25-.4a10.55 10.55 0 0 1-1.63-5.64c0-5.84 4.78-10.59 10.67-10.59 2.85 0 5.53 1.1 7.54 3.1a10.5 10.5 0 0 1 3.12 7.5c0 5.84-4.79 10.62-10.66 10.62Zm5.85-7.95c-.32-.16-1.89-.93-2.18-1.04-.29-.1-.5-.16-.71.16-.21.32-.82 1.04-1.01 1.25-.18.21-.37.24-.69.08-.32-.16-1.35-.5-2.58-1.59-.95-.85-1.59-1.9-1.78-2.22-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.71-1.72-.98-2.36-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.09-1.11 2.65s1.14 3.08 1.3 3.29c.16.21 2.24 3.42 5.43 4.8.76.33 1.35.52 1.81.67.76.24 1.46.21 2.01.13.61-.09 1.89-.77 2.15-1.51.27-.74.27-1.38.19-1.51-.08-.14-.29-.22-.61-.38Z"></path></svg><span>Iniciar suporte técnico</span></a>
+                  <a class="help-whatsapp-btn" href="https://api.whatsapp.com/send/?phone=5511969208983&amp;text=Ol%C3%A1%21+Preciso+de+suporte+t%C3%A9cnico+para+minha+internet.&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer"><svg class="whatsapp-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16.02 3.2c-7.07 0-12.82 5.72-12.82 12.76 0 2.25.59 4.45 1.72 6.39L3.1 29l6.83-1.79a12.82 12.82 0 0 0 6.08 1.53h.01c7.07 0 12.82-5.72 12.82-12.77S23.09 3.2 16.02 3.2Zm0 23.39h-.01c-1.91 0-3.78-.51-5.42-1.48l-.39-.23-4.05 1.06 1.08-3.94-.25-.4a10.55 10.55 0 0 1-1.63-5.64c0-5.84 4.78-10.59 10.67-10.59 2.85 0 5.53 1.1 7.54 3.1a10.5 10.5 0 0 1 3.12 7.5c0 5.84-4.79 10.62-10.66 10.62Zm5.85-7.95c-.32-.16-1.89-.93-2.18-1.04-.29-.1-.5-.16-.71.16-.21.32-.82 1.04-1.01 1.25-.18.21-.37.24-.69.08-.32-.16-1.35-.5-2.58-1.59-.95-.85-1.59-1.9-1.78-2.22-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.71-1.72-.98-2.36-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.09-1.11 2.65s1.14 3.08 1.3 3.29c.16.21 2.24 3.42 5.43 4.8.76.33 1.35.52 1.81.67.76.24 1.46.21 2.01.13.61-.09 1.89-.77 2.15-1.51.27-.74.27-1.38.19-1.51-.08-.14-.29-.22-.61-.38Z"></path></svg><span>Iniciar suporte técnico</span><span class="sr-only"> (abre em nova aba)</span></a>
                 </div>
               </details>
 
               <details class="help-question" data-help-topic="suporte" data-help-search-icon="location" data-help-quick-tags="atendimento" data-help-keywords="horarios de atendimento loja fisica suporte online sabado domingo feriado funcionamento central whatsapp telefone">
-                <summary>Quais são os horários de atendimento da loja física e do suporte via WhatsApp?</summary>
+                <summary>Quais são os horários de atendimento da central e do WhatsApp?</summary>
                 <div class="help-answer">
-                  <p>Disponibilizamos horários amplos, inclusive aos finais de semana e feriados, para garantir que você nunca fique sem suporte técnico quando mais precisa:</p>
+                  <p>O WhatsApp atende todos os dias, inclusive nos fins de semana e feriados:</p>
                   <ul>
-                    <li><strong>Suporte Técnico e Vendas via WhatsApp (11 96920-8983):</strong>
-                      <br>- Segunda a Sexta-feira: 08:30 às 20:30h
-                      <br>- Sábados: 10h às 18h
-                      <br>- Domingos e Feriados: 11h às 16h
+                    <li><strong>WhatsApp (11) 96920-8983, suporte técnico e vendas:</strong>
+                      <br>Segunda a sexta: 8h30 às 20h30
+                      <br>Sábados: 10h às 18h
+                      <br>Domingos e feriados: 11h às 16h
                     </li>
-                    <li><strong>Loja Física (Atendimento Presencial e Financeiro):</strong>
-                      <br>- Segunda a Sexta-feira: 10h às 20h
-                      <br>- Sábados: 10h às 18h
-                      <br>- Domingos e Feriados: Fechado (Sede física)
+                    <li><strong>Central (atendimento presencial e financeiro):</strong>
+                      <br>Segunda a sexta: 10h às 20h
+                      <br>Sábados: 10h às 18h
+                      <br>Domingos e feriados: fechada
                     </li>
                   </ul>
                   <div class="help-address-card">
                     <span class="help-address-pin" aria-hidden="true">
                       <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z" fill="none" stroke="currentColor" stroke-width="2"></path><circle cx="12" cy="10" r="3" fill="none" stroke="currentColor" stroke-width="2"></circle></svg>
                     </span>
-                    <p>Rua do Pacificador, 267 - Sacomã - São Paulo/SP - CEP: 04235-025</p>
+                    <p>Rua do Pacificador, 267, Sacomã, São Paulo/SP, CEP 04235-025</p>
                   </div>
                   <div class="help-answer-actions">
-                    <a class="help-whatsapp-btn" href="https://api.whatsapp.com/send/?phone=5511969208983&amp;text=Ol%C3%A1%21+Quero+saber+os+hor%C3%A1rios+de+atendimento.&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer"><svg class="whatsapp-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16.02 3.2c-7.07 0-12.82 5.72-12.82 12.76 0 2.25.59 4.45 1.72 6.39L3.1 29l6.83-1.79a12.82 12.82 0 0 0 6.08 1.53h.01c7.07 0 12.82-5.72 12.82-12.77S23.09 3.2 16.02 3.2Zm0 23.39h-.01c-1.91 0-3.78-.51-5.42-1.48l-.39-.23-4.05 1.06 1.08-3.94-.25-.4a10.55 10.55 0 0 1-1.63-5.64c0-5.84 4.78-10.59 10.67-10.59 2.85 0 5.53 1.1 7.54 3.1a10.5 10.5 0 0 1 3.12 7.5c0 5.84-4.79 10.62-10.66 10.62Zm5.85-7.95c-.32-.16-1.89-.93-2.18-1.04-.29-.1-.5-.16-.71.16-.21.32-.82 1.04-1.01 1.25-.18.21-.37.24-.69.08-.32-.16-1.35-.5-2.58-1.59-.95-.85-1.59-1.9-1.78-2.22-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.71-1.72-.98-2.36-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.09-1.11 2.65s1.14 3.08 1.3 3.29c.16.21 2.24 3.42 5.43 4.8.76.33 1.35.52 1.81.67.76.24 1.46.21 2.01.13.61-.09 1.89-.77 2.15-1.51.27-.74.27-1.38.19-1.51-.08-.14-.29-.22-.61-.38Z"></path></svg><span>Falar pelo WhatsApp</span></a>
-                    <a class="help-maps-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Rua%20do%20Pacificador%2C%20267%2C%20Sacom%C3%A3%2C%20S%C3%A3o%20Paulo%2C%20SP" target="_blank" rel="noopener noreferrer">
+                    <a class="help-whatsapp-btn" href="https://api.whatsapp.com/send/?phone=5511969208983&amp;text=Ol%C3%A1%21+Quero+saber+os+hor%C3%A1rios+de+atendimento.&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer"><svg class="whatsapp-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16.02 3.2c-7.07 0-12.82 5.72-12.82 12.76 0 2.25.59 4.45 1.72 6.39L3.1 29l6.83-1.79a12.82 12.82 0 0 0 6.08 1.53h.01c7.07 0 12.82-5.72 12.82-12.77S23.09 3.2 16.02 3.2Zm0 23.39h-.01c-1.91 0-3.78-.51-5.42-1.48l-.39-.23-4.05 1.06 1.08-3.94-.25-.4a10.55 10.55 0 0 1-1.63-5.64c0-5.84 4.78-10.59 10.67-10.59 2.85 0 5.53 1.1 7.54 3.1a10.5 10.5 0 0 1 3.12 7.5c0 5.84-4.79 10.62-10.66 10.62Zm5.85-7.95c-.32-.16-1.89-.93-2.18-1.04-.29-.1-.5-.16-.71.16-.21.32-.82 1.04-1.01 1.25-.18.21-.37.24-.69.08-.32-.16-1.35-.5-2.58-1.59-.95-.85-1.59-1.9-1.78-2.22-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.71-1.72-.98-2.36-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.09-1.11 2.65s1.14 3.08 1.3 3.29c.16.21 2.24 3.42 5.43 4.8.76.33 1.35.52 1.81.67.76.24 1.46.21 2.01.13.61-.09 1.89-.77 2.15-1.51.27-.74.27-1.38.19-1.51-.08-.14-.29-.22-.61-.38Z"></path></svg><span>Falar pelo WhatsApp</span><span class="sr-only"> (abre em nova aba)</span></a>
+                    <a class="help-maps-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Rua%20do%20Pacificador%2C%20267%2C%20Sacom%C3%A3%2C%20S%C3%A3o%20Paulo%2C%20SP" target="_blank" rel="noopener noreferrer" aria-label="Ver no Google Maps (abre em nova aba)">
                       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z" fill="none" stroke="currentColor" stroke-width="2"></path></svg>
                       <span>Ver no Google Maps</span>
                     </a>
@@ -611,9 +703,9 @@
                 <div class="help-answer">
                   <p>Não. Na HBnets, as visitas técnicas de manutenção e reparo são totalmente gratuitas para nossos clientes.</p>
                   <ul>
-                    <li><strong>Sem taxa de visita:</strong> Não cobramos deslocamento, mão de obra ou taxa de manutenção para atendimento técnico residencial.</li>
-                    <li><strong>Quando solicitar:</strong> Chame nossa equipe se a internet estiver sem sinal, lenta, caindo, com problema no roteador/ONU ou se precisar de avaliação técnica no local.</li>
-                    <li><strong>Como funciona:</strong> O atendimento faz uma triagem rápida pelo WhatsApp ou telefone e, quando necessário, agenda a visita de um técnico.</li>
+                    <li><strong>Sem taxa de visita:</strong> não cobramos deslocamento, mão de obra ou taxa de manutenção.</li>
+                    <li><strong>Quando pedir:</strong> chame a nossa equipe se a internet estiver sem sinal, lenta, caindo, com problema no roteador ou na ONU, ou se precisar de um técnico no local.</li>
+                    <li><strong>Como funciona:</strong> o atendimento faz uma conversa rápida pelo WhatsApp ou telefone e, quando necessário, combina a visita de um técnico.</li>
                   </ul>
                   <p><em>Para agilizar, envie uma mensagem no WhatsApp informando o problema e, se possível, uma foto das luzes do roteador ou da ONU.</em></p>
                 </div>
@@ -623,12 +715,12 @@
               <details class="help-question" id="faq-instalacao" data-help-topic="instalacao" data-help-keywords="instalacao como funciona tempo demora fibra poste casa roteador onu local tempo medio cabo passagem estrutura">
                 <summary>Como funciona o processo de instalação da fibra óptica?</summary>
                 <div class="help-answer">
-                  <p>Nossa instalação é realizada por uma equipe técnica própria da HBnets, utilizando cabos de fibra óptica de alta resistência que garantem a estabilidade do sinal. O processo funciona assim:</p>
+                  <p>A instalação é feita pela equipe técnica da própria HBnets. Funciona assim:</p>
                   <ul>
-                    <li><strong>Passagem do Cabo:</strong> O técnico passa o cabo de fibra do poste mais próximo na rua até o ponto de entrada da sua residência.</li>
-                    <li><strong>Conexão Interna (ONU/Modem):</strong> O cabo de fibra óptica entra na casa e é conectado diretamente a um modem conversor óptico (chamado ONU ou ONT), que transforma os pulsos de luz em sinal de internet.</li>
-                    <li><strong>Configuração do Roteador:</strong> Conectamos a ONU ao roteador Wi-Fi Gigabit, realizamos as configurações e testes de velocidade para garantir a entrega completa do plano contratado.</li>
-                    <li><strong>Tempo Médio:</strong> A instalação dura em média de 1 a 2 horas, dependendo da estrutura e do trajeto do cabo.</li>
+                    <li><strong>Passagem do cabo:</strong> o técnico leva o cabo de fibra do poste mais próximo até a entrada da sua casa.</li>
+                    <li><strong>Modem de fibra (ONU):</strong> dentro de casa, o cabo é ligado a um modem de fibra, chamado ONU, que transforma o sinal de luz em internet.</li>
+                    <li><strong>Roteador Wi-Fi 6:</strong> ligamos a ONU ao roteador Wi-Fi 6, configuramos tudo e testamos a velocidade do seu plano.</li>
+                    <li><strong>Tempo médio:</strong> de 1 a 2 horas, dependendo da casa e do caminho do cabo.</li>
                   </ul>
                 </div>
               </details>
@@ -636,11 +728,11 @@
               <details class="help-question" data-help-topic="instalacao" data-help-keywords="preparar instalacao maior idade acompanhante conduíte tubulacao autorizacao condominio documento titular morador responsavel">
                 <summary>O que preciso preparar para o dia da instalação da internet?</summary>
                 <div class="help-answer">
-                  <p>Para garantir que a instalação seja feita com agilidade e total segurança, orientamos que verifique os seguintes pontos no dia agendado:</p>
+                  <p>Para a instalação ser rápida e segura, confira estes pontos no dia combinado:</p>
                   <ul>
-                    <li><strong>Presença de um Responsável:</strong> É obrigatório que um adulto responsável (maior de 18 anos) esteja presente na residência para acompanhar o serviço e assinar o termo de instalação.</li>
-                    <li><strong>Liberação e Acesso:</strong> Se você mora em condomínio ou prédio, garanta antecipadamente a autorização do síndico ou zelador e pegue as chaves das salas técnicas ou de passagens de cabos.</li>
-                    <li><strong>Tubulações e Conduítes:</strong> Os técnicos utilizam a tubulação interna existente. Se a sua casa possuir alguma passagem obstruída ou muito antiga, o cabo poderá ser passado de forma externa pela parede para não danificar sua estrutura.</li>
+                    <li><strong>Um adulto em casa:</strong> uma pessoa maior de 18 anos precisa acompanhar o serviço e assinar o termo de instalação.</li>
+                    <li><strong>Liberação no prédio:</strong> se você mora em condomínio ou prédio, peça antes a autorização do síndico ou do zelador e as chaves das áreas por onde passam os cabos.</li>
+                    <li><strong>Canos dos fios:</strong> os técnicos usam os canos que já existem na casa para passar o cabo. Se algum estiver entupido ou muito velho, o cabo pode ser passado por fora da parede, para não quebrar nada.</li>
                   </ul>
                 </div>
               </details>
@@ -648,23 +740,23 @@
               <details class="help-question" data-help-topic="instalacao" data-help-keywords="custo taxa instalacao prazo agendamento dias agenda consultor de vendas dias uteis gratis promocao">
                 <summary>Qual o prazo para instalação e quanto custa?</summary>
                 <div class="help-answer">
-                  <p>Trabalhamos com o compromisso de conectar você no menor tempo possível, com instalação totalmente gratuita na HBnets:</p>
+                  <p>A instalação da HBnets é gratuita e feita no menor tempo possível:</p>
                   <ul>
-                    <li><strong>Prazo:</strong> O prazo comum para instalação da internet é de 1 a 3 dias úteis após a confirmação da contratação do plano, sujeito à agenda técnica disponível.</li>
-                    <li><strong>Instalação gratuita:</strong> A instalação da internet HBnets é totalmente gratuita. Não há cobrança pela realização do serviço.</li>
+                    <li><strong>Prazo:</strong> normalmente de 1 a 3 dias úteis depois da contratação, conforme a agenda dos técnicos.</li>
+                    <li><strong>Instalação gratuita:</strong> não cobramos pela instalação.</li>
                   </ul>
                 </div>
               </details>
 
               <details class="help-question" data-help-topic="instalacao" data-help-keywords="seguranca identificacao tecnico uniforme crachá carro adesivado equipe propria hbnets confianca">
-                <summary>Os técnicos da HBnets vão devidamente uniformizados e identificados para minha segurança?</summary>
+                <summary>Como sei que o técnico é mesmo da HBnets?</summary>
                 <div class="help-answer">
-                  <p>Sim! A segurança dos nossos clientes e de suas casas é prioridade máxima para nós. Adotamos padrões rigorosos de identificação:</p>
+                  <p>Os técnicos da HBnets vão uniformizados e identificados. Confira:</p>
                   <ul>
-                    <li><strong>Uniforme Completo:</strong> Todos os instaladores e técnicos de manutenção trabalham vestindo uniformes oficiais com a marca da HBnets visível.</li>
-                    <li><strong>Crachá Funcional:</strong> Os colaboradores portam um crachá de identificação contendo o nome completo, foto recente, cargo e número de registro.</li>
-                    <li><strong>Veículos Oficiais:</strong> Nossas equipes se deslocam em carros oficiais, que são adesivados com a logomarca da HBnets e os telefones de contato da nossa empresa.</li>
-                    <li><strong>Confirmação por WhatsApp:</strong> No dia da visita, nosso atendimento pode confirmar o nome dos técnicos escalados para o seu endereço caso você queira validar antes de liberar a entrada em seu lar.</li>
+                    <li><strong>Uniforme:</strong> todos os técnicos usam uniforme com a marca da HBnets.</li>
+                    <li><strong>Crachá:</strong> o crachá mostra nome completo, foto, cargo e número de registro.</li>
+                    <li><strong>Carro da HBnets:</strong> as equipes usam carros com a marca e os telefones da HBnets.</li>
+                    <li><strong>Confirmação pelo WhatsApp:</strong> no dia da visita, você pode perguntar ao atendimento o nome do técnico antes de deixar ele entrar.</li>
                   </ul>
                 </div>
               </details>
@@ -672,82 +764,82 @@
               <details class="help-question" data-help-topic="instalacao" data-help-keywords="cômodo local roteador instalar onde colocar sala quarto centro da casa decisao do cliente passagem de cabo furos parede">
                 <summary>Posso escolher em qual cômodo da casa o roteador Wi-Fi será instalado?</summary>
                 <div class="help-answer">
-                  <p>Sim, você pode escolher o local da instalação, mas é muito importante alinhar essa decisão com a sugestão técnica do nosso profissional:</p>
+                  <p>Sim, você escolhe. Vale ouvir a sugestão do técnico antes:</p>
                   <ul>
-                    <li><strong>Análise de Sinal do Técnico:</strong> Nossos técnicos utilizam aplicativos de medição de sinal e sugerem o ponto mais central da casa (geralmente a sala ou corredor). Isso garante que o Wi-Fi cubra os quartos de forma equilibrada.</li>
-                    <li><strong>Limites Físicos de Passagem de Cabos:</strong> A fibra óptica necessita passar por conduítes livres ou rodapés. Se a tubulação de algum quarto estiver entupida, a instalação do roteador naquele cômodo específico pode ficar inviável sem a necessidade de realizar furos adicionais na parede.</li>
-                    <li><strong>Decisão Final do Cliente:</strong> A decisão final de posicionamento é sempre sua. Se preferir colocar o roteador no escritório para conectar o computador por cabo, faremos o possível para fixá-lo no ponto desejado de maneira limpa e organizada.</li>
+                    <li><strong>Sugestão do técnico:</strong> o técnico mede o sinal e sugere o ponto mais central da casa, geralmente a sala ou o corredor, para o Wi-Fi chegar bem aos quartos.</li>
+                    <li><strong>Caminho do cabo:</strong> a fibra precisa passar por canos livres ou pelo rodapé. Se o cano de algum cômodo estiver entupido, instalar o roteador ali pode exigir novos furos na parede.</li>
+                    <li><strong>A decisão é sua:</strong> se preferir o roteador no escritório, para ligar o computador por cabo, faremos o possível para instalar ali, de forma limpa e organizada.</li>
                   </ul>
                 </div>
               </details>
 
               <!-- ENTENDA SUA INTERNET -->
               <details class="help-question" id="faq-ping" data-help-topic="tecnologia" data-help-keywords="ping latencia jogos online chamada video delay lag ms o que e rotas fibra optica latência ms travamento atraso de som">
-                <summary>O que é Ping (latência) e como ele afeta meus jogos e reuniões?</summary>
+                <summary>O que é latência (ping) e como ela afeta jogos e reuniões?</summary>
                 <div class="help-answer">
-                  <p>O <strong>Ping</strong> (ou latência) mede o tempo (em milissegundos, ou <strong>ms</strong>) que um pacote de informação leva para sair do seu computador ou celular, viajar até os servidores do jogo ou aplicativo de vídeo e retornar para você:</p>
+                  <p>A <strong>latência</strong>, também chamada de ping, é o tempo de resposta da internet: quanto a informação demora para ir do seu aparelho até o jogo ou o aplicativo de vídeo e voltar. Ela é medida em milissegundos (<strong>ms</strong>):</p>
                   <ul>
-                    <li><strong>Ping Baixo (Ideal: 5 a 25 ms):</strong> A resposta é quase instantânea. Em jogos de ação ou tiro (como Free Fire, Valorant, Counter-Strike), seus disparos acontecem no momento em que clica, e em reuniões de vídeo o áudio não possui nenhum "delay" ou interrupções de fala.</li>
-                    <li><strong>Ping Alto (Acima de 80 ms):</strong> Ocorre o famoso <strong>lag</strong>. Suas ações no jogo demoram a acontecer, personagens aparecem "pulando" na tela de forma instável e, em reuniões do Teams/Zoom, as pessoas começam a falar uma por cima da outra devido ao atraso no áudio.</li>
-                    <li><strong>Vantagem da Fibra HBnets:</strong> A fibra óptica transporta dados por sinais de luz e oferece uma conexão adequada para jogos online. O resultado percebido também depende do servidor do jogo, da rota e da conexão usada pelo aparelho.</li>
+                    <li><strong>Latência baixa (de 5 a 25 ms):</strong> a resposta é quase imediata. Nos jogos, a ação acontece na hora do clique, e nas reuniões por vídeo a fala não atrasa.</li>
+                    <li><strong>Latência alta (acima de 80 ms):</strong> aparece o atraso, conhecido como <strong>lag</strong>. No jogo, as ações demoram e os personagens “pulam” na tela. Em reuniões no Teams ou no Zoom, as pessoas acabam falando uma por cima da outra.</li>
+                    <li><strong>Fibra óptica:</strong> a fibra leva os dados por sinais de luz e é boa para jogos online. O resultado também depende do servidor do jogo, do caminho até ele e de como o aparelho está conectado.</li>
                   </ul>
                 </div>
               </details>
 
               <details class="help-question" data-help-topic="tecnologia" data-help-keywords="diferenca download upload velocidade receber enviar arquivos assistir streaming fotos backup youtube instagram whatsapp velocidade de envio">
-                <summary>Qual a diferença entre a velocidade de Download e de Upload?</summary>
+                <summary>Qual a diferença entre download e upload?</summary>
                 <div class="help-answer">
-                  <p>A velocidade de sua internet se divide em dois fluxos de tráfego de dados independentes. Entenda o que cada um faz na sua navegação:</p>
+                  <p>A velocidade da internet tem dois sentidos: receber e enviar. Entenda cada um:</p>
                   <ul>
-                    <li><strong>Download (Baixar dados):</strong> É a velocidade de recepção, usada para trazer informações de fora para dentro do seu aparelho. <br><em>Exemplos práticos: Assistir a filmes no Netflix/YouTube, escutar músicas no Spotify, abrir páginas e sites da web ou baixar novos aplicativos no celular.</em></li>
-                    <li><strong>Upload (Enviar dados):</strong> É a velocidade de transmissão, usada para enviar informações do seu aparelho para fora, em direção à internet. <br><em>Exemplos práticos: Enviar vídeos e fotos em conversas de WhatsApp, carregar arquivos pesados de trabalho na nuvem (Google Drive/Dropbox), salvar backups automáticos de fotos do celular, fazer transmissões ao vivo (lives) ou enviar um e-mail com anexo.</em></li>
+                    <li><strong>Download (baixar):</strong> é a velocidade para receber dados da internet no seu aparelho. <br><em>Exemplos: assistir a filmes na Netflix ou no YouTube, ouvir música, abrir sites e baixar aplicativos.</em></li>
+                    <li><strong>Upload (enviar):</strong> é a velocidade para mandar dados do seu aparelho para a internet. <br><em>Exemplos: enviar fotos e vídeos no WhatsApp, guardar arquivos de trabalho no Google Drive ou no Dropbox, salvar cópias das fotos do celular, fazer transmissões ao vivo ou mandar um e-mail com anexo.</em></li>
                   </ul>
-                  <p><em>Diferente de muitas operadoras que limitam muito o upload, os planos de fibra óptica da HBnets oferecem altas taxas de upload para que suas chamadas de vídeo de trabalho e backups de fotos terminem rapidamente e sem travar a navegação das outras pessoas na casa.</em></p>
+                  <p><em>Nos planos da HBnets, o upload tem a mesma velocidade do download. Em um plano de 350 Mega, por exemplo, você baixa e envia a até 350 Mega.</em></p>
                 </div>
               </details>
 
               <details class="help-question" data-help-topic="tecnologia" data-help-keywords="teste velocidade speedtest correto cabo fechar aplicativos confiável nperf ookla medição gigabit porta lan roteador navegador">
-                <summary>Como realizar um teste de velocidade (Speedtest) correto e confiável?</summary>
+                <summary>Como fazer um teste de velocidade confiável?</summary>
                 <div class="help-answer">
-                  <p>Muitas vezes, testes de velocidade acusam taxas muito abaixo do contratado simplesmente porque o aparelho usado no teste é antigo ou está em um ponto fraco do Wi-Fi. Para medir a velocidade real entregue pela HBnets, siga estas orientações fundamentais:</p>
+                  <p>Muitas vezes, o teste mostra uma velocidade baixa só porque o aparelho é antigo ou está longe do roteador. Para medir a velocidade real da sua internet:</p>
                   <ul>
-                    <li><strong>Conecte no Cabo (Melhor Método):</strong> O teste 100% confiável deve ser feito utilizando um notebook ou computador conectado à porta LAN do roteador por meio de um cabo de rede (Cat5e ou Cat6) de padrão Gigabit.</li>
-                    <li><strong>Teste no Celular (Próximo ao Aparelho):</strong> Se for testar no celular, fique a uma distância máxima de 1 a 2 metros do roteador, sem barreiras ou paredes no caminho, e certifique-se de estar conectado na frequência de <strong>5 GHz</strong>.</li>
-                    <li><strong>Feche Aplicativos em Uso:</strong> Antes de clicar em "Iniciar", interrompa qualquer download ativo na casa, feche abas abertas de filmes (Netflix, YouTube), encerre jogos online e pause backups automáticos. Qualquer app consumindo dados na mesma hora distorcerá a medição.</li>
-                    <li><strong>Use Sites Confiáveis:</strong> Utilize velocímetros de referência, como o <strong>nPerf</strong> ou o <strong>Speedtest da Ookla</strong>. Evite testes integrados dentro de aplicativos de redes sociais.</li>
+                    <li><strong>Use um cabo de rede (o jeito mais confiável):</strong> faça o teste em um computador ou notebook ligado direto no roteador por um cabo de rede (Cat5e ou Cat6).</li>
+                    <li><strong>No celular, fique perto do roteador:</strong> fique a no máximo 1 ou 2 metros do roteador, sem paredes no caminho, e conectado na rede de <strong>5 GHz</strong>.</li>
+                    <li><strong>Pare o que estiver usando a internet:</strong> antes de tocar em “Iniciar”, pare downloads, filmes, jogos online e cópias automáticas de fotos em todos os aparelhos da casa. Tudo isso muda o resultado.</li>
+                    <li><strong>Use sites conhecidos:</strong> como o <strong>nPerf</strong> ou o <strong>Speedtest da Ookla</strong>. Evite testes de dentro de aplicativos de redes sociais.</li>
                   </ul>
                   <div class="help-answer-actions">
                     <a class="help-speedtest-btn" href="https://hbnets.speedtestcustom.com" target="_blank" rel="noopener noreferrer">
                       <svg class="speedtest-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.1 18.9a9.75 9.75 0 1 1 13.8 0" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="butt"></path><path d="m10.1 13.5 6.5-6.5 1.8 1.8-6.5 6.5z" fill="currentColor"></path></svg>
-                      <span>Abrir Speedtest</span>
+                      <span>Fazer o teste de velocidade</span><span class="sr-only"> (abre em nova aba)</span>
                     </a>
                   </div>
                 </div>
               </details>
 
               <details class="help-question" data-help-topic="tecnologia" data-help-keywords="fibra optica o que e como funciona fios de vidro velocidade da luz cabo de cobre internet antiga vantagens estabilidade blindagem raios chuva">
-                <summary>O que é a Fibra Óptica e por que ela é melhor do que as redes de cobre antigas?</summary>
+                <summary>O que é fibra óptica e por que ela é melhor que os cabos de cobre?</summary>
                 <div class="help-answer">
-                  <p>A <strong>fibra óptica</strong> é uma tecnologia moderna para transmissão de dados de internet. Ela representa uma evolução em relação às redes antigas de fios de cobre, usadas em telefonia e TV a cabo tradicional:</p>
+                  <p>A <strong>fibra óptica</strong> leva a internet por fios de vidro, usando luz. Ela é uma evolução dos antigos fios de cobre, usados na telefonia e na TV a cabo:</p>
                   <ul>
-                    <li><strong>Transmissão em Forma de Luz:</strong> Os cabos de fibra são compostos por filamentos internos de vidro puríssimo, finos como fios de cabelo. A internet viaja por eles na velocidade da luz como pulsos luminosos, alcançando distâncias gigantescas quase sem perdas de sinal.</li>
-                    <li><strong>Sem Interferências Elétricas:</strong> O vidro não conduz eletricidade. Isso significa que a fibra óptica é imune a curtos-circuitos, raios e interferências magnéticas de transformadores ou cabos de energia na rua.</li>
-                    <li><strong>Estabilidade em Dias de Chuva:</strong> As redes de cobre costumam oxidar e sofrer com infiltrações de água da chuva nos postes, gerando lentidão e quedas de sinal. Com a fibra da HBnets, isso não acontece. A conexão mantém o mesmo desempenho mesmo sob fortes tempestades.</li>
+                    <li><strong>Internet em forma de luz:</strong> dentro do cabo há fios de vidro finos como um fio de cabelo. A internet passa por eles como pulsos de luz e chega longe quase sem perder sinal.</li>
+                    <li><strong>Sem interferência elétrica:</strong> o vidro não conduz eletricidade. Por isso, a fibra não sofre com curto-circuito, raios ou interferência dos fios de energia da rua.</li>
+                    <li><strong>Firme em dias de chuva:</strong> os fios de cobre enferrujam e sofrem com a água da chuva nos postes, o que causa lentidão e quedas. A fibra não tem esse problema.</li>
                   </ul>
-                  <p><em>Exemplo: É a diferença de trafegar em uma estrada de terra cheia de buracos (cabo de cobre antigo) vs. voar em uma pista livre de aviação (fibra óptica da HBnets).</em></p>
+                  <p><em>Exemplo: é como trocar uma estrada de terra cheia de buracos (o cobre) por uma pista livre (a fibra).</em></p>
                 </div>
               </details>
 
               <details class="help-question" data-help-topic="tecnologia" data-help-keywords="wi-fi 6 wifi6 nova tecnologia roteadores modernos antenas conexao simultanea dezenas de aparelhos bateria do celular economia de energia">
-                <summary>O que é a tecnologia Wi-Fi 6 e quais são suas vantagens práticas?</summary>
+                <summary>O que é Wi-Fi 6 e quais são as vantagens?</summary>
                 <div class="help-answer">
-                  <p>O <strong>Wi-Fi 6</strong> (tecnologicamente chamado de 802.11ax) é uma geração mais recente de transmissão de internet sem fio. Ele foi desenvolvido para cenários com vários aparelhos conectados ao mesmo tempo:</p>
+                  <p>O <strong>Wi-Fi 6</strong> é uma geração mais nova de Wi-Fi, feita para casas com muitos aparelhos conectados ao mesmo tempo:</p>
                   <ul>
-                    <li><strong>Mais Conexões sem Travamentos:</strong> Nos roteadores antigos (Wi-Fi 5), quando vários celulares, TVs e videogames solicitavam dados ao mesmo tempo, a rede precisava enfileirar os pacotes, causando pequenos engasgos. O Wi-Fi 6 consegue conversar com múltiplos aparelhos simultaneamente, eliminando essa fila de espera.</li>
-                    <li><strong>Maior Velocidade Real:</strong> Ele entrega velocidades sem fio até 40% maiores em comparação aos roteadores anteriores, permitindo usufruir de planos de alta velocidade (como 400 Mega ou mais) diretamente no Wi-Fi.</li>
-                    <li><strong>Economia de Bateria dos Dispositivos:</strong> O Wi-Fi 6 possui um recurso inteligente que combina horários específicos com o celular para envio de dados, permitindo que a antena do seu telefone entre em modo de espera temporário, reduzindo o consumo de bateria ao longo do dia.</li>
+                    <li><strong>Mais aparelhos sem travar:</strong> nos roteadores antigos, quando vários celulares, TVs e videogames usavam a internet ao mesmo tempo, eles esperavam a vez e a conexão engasgava. O Wi-Fi 6 atende vários aparelhos ao mesmo tempo.</li>
+                    <li><strong>Wi-Fi mais rápido:</strong> conexão Wi-Fi até 4x mais rápida, para aproveitar melhor a velocidade do seu plano sem cabo.</li>
+                    <li><strong>Menos gasto de bateria:</strong> o Wi-Fi 6 combina com o celular a hora de enviar os dados. Nos intervalos, a antena do celular descansa e a bateria dura mais.</li>
                   </ul>
-                  <p><em>Observação: Os planos residenciais premium da HBnets já acompanham roteadores com Wi-Fi 6 incluso sem custos adicionais de aluguel!</em></p>
+                  <p><em>Todos os planos da HBnets, de 50 a 650 Mega, incluem roteador Wi-Fi 6, sem custo adicional.</em></p>
                 </div>
               </details>
 
@@ -755,62 +847,62 @@
               <details class="help-question" data-help-topic="seguranca" data-help-quick-tags="senha-wifi" data-help-keywords="senha forte segura proteger wifi invasores roubar internet caracteres maiusculas numeros simbolos seguranca da rede">
                 <summary>Como criar uma senha forte e segura para proteger meu Wi-Fi de acessos indesejados?</summary>
                 <div class="help-answer">
-                  <p>Proteger o Wi-Fi residencial com uma senha robusta é essencial para evitar que vizinhos ou pessoas mal-intencionadas se conectem à sua rede e deixem sua internet lenta ou acessem seus arquivos. Veja dicas fáceis para criar uma boa senha:</p>
+                  <p>Uma senha forte impede que vizinhos ou estranhos usem o seu Wi-Fi, deixem a internet lenta ou mexam nos seus arquivos. Veja como criar uma:</p>
                   <ul>
-                    <li><strong>Evite o Óbvio:</strong> Nunca use senhas fáceis como o seu primeiro nome, sobrenome, nome da rua, número da casa, "12345678" ou datas de nascimento simples.</li>
-                    <li><strong>Misture Caracteres:</strong> Crie uma combinação que contenha pelo menos 8 a 10 caracteres no total, mesclando letras maiúsculas e minúsculas, números e caracteres especiais/símbolos (como #, @, $, !, *).</li>
-                    <li><strong>Use Frases Simples de Lembrar:</strong> Você pode juntar palavras comuns que fazem sentido apenas para você. <br><em>Exemplo de senha forte e fácil de lembrar: <strong>Casa#HBnets2026!</strong> (contém maiúscula, minúscula, número e símbolos especiais).</em></li>
+                    <li><strong>Fuja do óbvio:</strong> não use seu nome, sobrenome, nome da rua, número da casa, “12345678” ou datas de nascimento.</li>
+                    <li><strong>Misture tipos de caracteres:</strong> use pelo menos 8 a 10 caracteres, com letras maiúsculas e minúsculas, números e símbolos (como #, @, $, !, *).</li>
+                    <li><strong>Use uma frase fácil de lembrar:</strong> junte palavras que façam sentido só para você. <br><em>Exemplo de senha forte e fácil de lembrar: <strong>Casa#HBnets2026!</strong> (tem maiúscula, minúscula, número e símbolos).</em></li>
                   </ul>
-                  <p><em>Caso queira atualizar a senha da sua rede agora, chame o nosso suporte técnico no WhatsApp informando a nova palavra escolhida e nós alteramos na hora para você.</em></p>
+                  <p><em>Quer trocar a senha agora? Chame o nosso suporte no WhatsApp, informe a nova senha e nós trocamos na hora.</em></p>
                 </div>
               </details>
 
               <details class="help-question" data-help-topic="seguranca" data-help-keywords="boleto falso golpe cobrança suspeita identificar boleto oficial hbnets whatsapp email verificado cnpj beneficiario fraude evitar golpe">
-                <summary>O que fazer se eu receber um boleto ou cobrança suspeita? Como identificar o boleto oficial da HBnets e evitar golpes?</summary>
+                <summary>Recebi um boleto ou cobrança suspeita. Como saber se é mesmo da HBnets?</summary>
                 <div class="help-answer">
-                  <p>Golpistas na internet costumam enviar e-mails ou mensagens de cobrança falsas fingindo ser operadoras de internet. Para proteger o seu dinheiro, siga estas regras simples ao pagar qualquer boleto da HBnets:</p>
+                  <p>Golpistas costumam mandar e-mails ou mensagens de cobrança falsos, fingindo ser empresas de internet. Antes de pagar qualquer boleto da HBnets, confira:</p>
                   <ul>
-                    <li><strong>Confirme o Beneficiário na Tela de Pagamento:</strong> Ao ler o código de barras ou efetuar o pagamento via Pix no aplicativo do seu banco, <strong>antes de confirmar</strong>, confira com atenção os dados na tela. O beneficiário oficial deve ser exatamente: <br><strong>HB NETS TELECOMUNICACOES LTDA</strong> (CNPJ: <strong>24.911.123/0001-42</strong>). Se aparecer outro nome de pessoa física ou empresa desconhecida, <strong>não conclua o pagamento</strong>.</li>
-                    <li><strong>Utilize Nossos Canais Oficiais:</strong> Para sua total segurança, dê preferência a baixar a segunda via do boleto diretamente dentro do nosso aplicativo oficial ou solicitando na nossa linha de WhatsApp que possui o selo verde de conta comercial verificada.</li>
-                    <li><strong>Atenção com E-mails:</strong> Nós enviamos faturas por e-mail apenas através do nosso endereço de domínio oficial da empresa. Desconfie de faturas vindas de contas gratuitas (como @gmail.com, @outlook.com ou @hotmail.com).</li>
+                    <li><strong>Confira quem vai receber:</strong> no aplicativo do banco, depois de ler o código de barras ou o Pix e <strong>antes de confirmar</strong>, veja o nome de quem recebe. Ele deve ser exatamente: <br><strong>HB NETS TELECOMUNICACOES LTDA</strong> (CNPJ <strong>24.911.123/0001-42</strong>). Se aparecer o nome de outra pessoa ou empresa, <strong>não pague</strong>.</li>
+                    <li><strong>Use os canais oficiais:</strong> pegue a 2ª via do boleto no aplicativo HBnets ou peça no nosso WhatsApp, que tem o selo verde de conta comercial verificada.</li>
+                    <li><strong>Cuidado com e-mails:</strong> só enviamos faturas pelo e-mail oficial da empresa. Desconfie de faturas enviadas por contas gratuitas, como @gmail.com, @outlook.com ou @hotmail.com.</li>
                   </ul>
-                  <p><em>Se receber qualquer arquivo de cobrança e ficar na dúvida se é verdadeiro, salve o PDF e envie no nosso WhatsApp oficial para que a nossa equipe de atendimento financeiro confirme a autenticidade para você antes do pagamento.</em></p>
+                  <p><em>Ficou na dúvida? Antes de pagar, envie o boleto no nosso WhatsApp oficial e a equipe confirma se ele é verdadeiro.</em></p>
                 </div>
               </details>
 
               <details class="help-question" data-help-topic="seguranca" data-help-keywords="proteger computadores celulares antivirus virus fraudes virtuais links suspeitos sms golpes navegar seguro seguranca de dados">
                 <summary>Como proteger meus computadores e celulares contra vírus e fraudes virtuais?</summary>
                 <div class="help-answer">
-                  <p>A internet da HBnets possui alta velocidade para você navegar, mas a proteção dos seus dados depende de boas práticas digitais. Siga estes cuidados essenciais:</p>
+                  <p>A proteção dos seus dados depende de alguns cuidados simples:</p>
                   <ul>
-                    <li><strong>Mantenha os Aparelhos Atualizados:</strong> Sempre instale as atualizações de sistema operacional do seu celular (Android/iOS) e do seu computador (Windows/Mac). Elas corrigem brechas críticas de segurança que vírus usam para invadir.</li>
-                    <li><strong>Desconfie de Links Promocionais Rápidos:</strong> Evite clicar em links recebidos por SMS, e-mails de remetentes desconhecidos ou mensagens de WhatsApp oferecendo prêmios milagrosos, vagas de emprego fáceis ou saques de dinheiro.</li>
-                    <li><strong>Instale um Antivírus:</strong> Mantenha uma ferramenta de proteção ativa no seu computador e celular. Existem excelentes opções gratuitas de mercado que realizam varreduras diárias automáticas.</li>
-                    <li><strong>Cuidado ao baixar Arquivos:</strong> Faça downloads apenas de lojas e sites oficiais (como Google Play Store, App Store ou sites conhecidos). Evite instalar programas "piratas" ou modificados, pois eles costumam ocultar vírus espiões que roubam senhas bancárias.</li>
+                    <li><strong>Atualize os aparelhos:</strong> instale sempre as atualizações do celular (Android ou iPhone) e do computador (Windows ou Mac). Elas fecham brechas que os vírus usam para invadir.</li>
+                    <li><strong>Desconfie de links:</strong> não abra links recebidos por SMS, e-mail ou WhatsApp de quem você não conhece, principalmente os que oferecem prêmios, empregos fáceis ou dinheiro.</li>
+                    <li><strong>Use um antivírus:</strong> mantenha um antivírus ligado no computador e no celular. Existem boas opções gratuitas.</li>
+                    <li><strong>Cuidado ao baixar arquivos:</strong> baixe só de lojas e sites oficiais, como Google Play, App Store ou sites conhecidos. Programas piratas ou modificados costumam esconder vírus que roubam senhas do banco.</li>
                   </ul>
                 </div>
               </details>
 
-              <!-- SMART HOME E APARELHOS -->
+              <!-- CASA CONECTADA E APARELHOS -->
               <details class="help-question" data-help-topic="dispositivos" data-help-keywords="conectar smart tv internet cabo wifi frequencia 5 ghz melhor conexao netflix youtube travando smarttv">
-                <summary>Como conectar minha Smart TV à internet e qual a melhor forma de conexão (cabo vs Wi-Fi)?</summary>
+                <summary>Qual a melhor forma de conectar a Smart TV: cabo ou Wi-Fi?</summary>
                 <div class="help-answer">
-                  <p>Para garantir que seus filmes e séries no Netflix, SKY+ com Amazon Prime ou YouTube rodem em altíssima resolução (4K ou Full HD) e sem ficar travando na tela de carregamento, siga estas dicas de conexão da Smart TV:</p>
+                  <p>Para os filmes e séries rodarem em 4K ou Full HD sem travar, siga estas dicas:</p>
                   <ul>
-                    <li><strong>Conexão via Cabo de Rede (Muito Recomendada):</strong> Se a sua TV estiver localizada no mesmo cômodo ou próxima ao roteador Wi-Fi, conecte-a utilizando um cabo de rede azul Ethernet (conectado na porta LAN do roteador e na porta RJ45 atrás da TV). O cabo elimina qualquer interferência do ambiente e garante 100% de estabilidade contínua.</li>
-                    <li><strong>Conexão via Wi-Fi 5 GHz:</strong> Se não for possível passar o cabo de rede até a TV, certifique-se de conectá-la na frequência de rede de <strong>5 GHz</strong> do seu Wi-Fi. Ela oferece velocidade de dados maior do que a rede de 2.4 GHz.</li>
-                    <li><strong>Evite o Wi-Fi 2.4 GHz em Smart TVs:</strong> A rede de 2.4 GHz possui limitações de velocidade e costuma sofrer com interferências de outros aparelhos da casa, o que pode causar travamentos na hora de carregar vídeos pesados em alta definição.</li>
+                    <li><strong>Cabo de rede (o melhor jeito):</strong> se a TV estiver perto do roteador, ligue os dois com um cabo de rede, da entrada do roteador até a entrada de rede atrás da TV. O cabo não sofre interferência e deixa a conexão bem estável.</li>
+                    <li><strong>Wi-Fi de 5 GHz:</strong> se não der para passar o cabo, conecte a TV na rede de <strong>5 GHz</strong> do seu Wi-Fi, que é mais rápida que a de 2,4 GHz.</li>
+                    <li><strong>Evite o Wi-Fi de 2,4 GHz na TV:</strong> essa rede é mais lenta e sofre interferência de outros aparelhos, o que pode travar vídeos em alta definição.</li>
                   </ul>
                 </div>
               </details>
 
               <details class="help-question" data-help-topic="dispositivos" data-help-keywords="lampada inteligente robo aspirador smart home tomada inteligente alexa nao reconhece rede wifi frequência 2.4 ghz bandsteering redes separadas">
-                <summary>Estou tentando conectar uma lâmpada ou robô aspirador inteligente, mas ele não reconhece a rede Wi-Fi. O que fazer?</summary>
+                <summary>Minha lâmpada ou robô aspirador inteligente não encontra o Wi-Fi. O que fazer?</summary>
                 <div class="help-answer">
-                  <p>Este é um problema comum de compatibilidade de Smart Home. Muitas lâmpadas, interruptores, tomadas, robôs aspiradores e câmeras Wi-Fi funcionam <strong>apenas na frequência de 2.4 GHz</strong>. Veja o que fazer:</p>
+                  <p>Isso é comum. Muitas lâmpadas, interruptores, tomadas, robôs aspiradores e câmeras Wi-Fi funcionam <strong>só na rede de 2,4 GHz</strong>. Veja o que fazer:</p>
                   <ul>
-                    <li><strong>Conecte seu Celular na Rede 2.4 GHz:</strong> No momento de abrir o aplicativo do fabricante do dispositivo inteligente para configurá-lo, o seu celular precisa estar conectado na frequência de <strong>2.4 GHz</strong> do seu Wi-Fi. Se o celular estiver na rede de 5 GHz, o aplicativo pode não conseguir parear o novo aparelho.</li>
-                    <li><strong>Roteadores com Rede Unificada (Nome Único):</strong> Alguns roteadores modernos da HBnets vêm de fábrica com o recurso "Band Steering" ativado, unificando as redes 2.4 GHz e 5 GHz sob um único nome para facilitar o uso. Se o seu dispositivo inteligente não conseguir parear nessa rede única, chame o nosso suporte técnico no WhatsApp. Nós podemos separar as frequências em nomes diferentes temporariamente (ex: "MinhaRede_2G" e "MinhaRede_5G") para que você realize a configuração de forma limpa.</li>
+                    <li><strong>Conecte o celular na rede de 2,4 GHz:</strong> na hora de configurar pelo aplicativo do fabricante, o seu celular precisa estar na rede de <strong>2,4 GHz</strong>. Se estiver na de 5 GHz, o aplicativo pode não encontrar o aparelho.</li>
+                    <li><strong>Roteador com um nome só de rede:</strong> alguns roteadores da HBnets juntam as redes de 2,4 GHz e de 5 GHz em um único nome. Se o aparelho não conectar assim, chame o nosso suporte no WhatsApp. Podemos separar as duas redes por um tempo, com nomes diferentes (por exemplo, “MinhaRede_2G” e “MinhaRede_5G”), para você configurar.</li>
                   </ul>
                 </div>
               </details>
@@ -818,40 +910,40 @@
               <details class="help-question" data-help-topic="dispositivos" data-help-keywords="configurar assistentes de voz alexa echo dot google home nest wifi conexao aplicativo celular rede 2.4 ghz parear">
                 <summary>Como configurar assistentes de voz (Alexa ou Google Home) no Wi-Fi da HBnets?</summary>
                 <div class="help-answer">
-                  <p>As caixas de som inteligentes (como Amazon Echo/Alexa ou Google Nest) dependem de uma conexão de Wi-Fi ativa e estável para processar comandos de voz. Siga o roteiro básico para configurá-las:</p>
+                  <p>As caixas de som inteligentes, como a Alexa (Amazon Echo) e o Google Nest, precisam do Wi-Fi para entender os comandos de voz. Veja como configurar:</p>
                   <ul>
-                    <li>1. Ligue o seu assistente de voz na tomada e aguarde ele iniciar (a Alexa acenderá um anel de luz laranja indicando que está em modo de configuração).</li>
+                    <li>1. Ligue o assistente de voz na tomada e espere ele iniciar. A Alexa acende um anel de luz laranja quando está pronta para configurar.</li>
                     <li>2. Abra o aplicativo oficial no seu celular (app <strong>Amazon Alexa</strong> ou app <strong>Google Home</strong>).</li>
-                    <li>3. Ative o Bluetooth do seu celular para facilitar que o aplicativo localize a caixinha inteligente próxima.</li>
-                    <li>4. No aplicativo, selecione <strong>"Adicionar Dispositivo"</strong> e siga as instruções na tela.</li>
-                    <li>5. Quando o app solicitar a rede Wi-Fi, selecione a rede da sua casa. <br><em>Dica: prefira conectar o assistente de voz na rede de <strong>2.4 GHz</strong>, pois ela possui maior alcance e pode funcionar melhor a uma distância maior do roteador principal.</em></li>
-                    <li>6. Digite a senha do seu Wi-Fi com atenção e conclua o pareamento.</li>
+                    <li>3. Ligue o Bluetooth do celular, para o aplicativo encontrar a caixinha.</li>
+                    <li>4. No aplicativo, toque em <strong>“Adicionar Dispositivo”</strong> e siga as instruções da tela.</li>
+                    <li>5. Quando o aplicativo pedir a rede Wi-Fi, escolha a rede da sua casa. <br><em>Dica: prefira a rede de <strong>2,4 GHz</strong>, que tem mais alcance e funciona melhor longe do roteador.</em></li>
+                    <li>6. Digite a senha do Wi-Fi com atenção e conclua a configuração.</li>
                   </ul>
                 </div>
               </details>
 
               <details class="help-question" data-help-topic="dispositivos" data-help-keywords="videogame nat estrito nat tipo 3 playstation xbox nintendo switch dmz upnp portas ip fixo portas bloqueadas lag em jogos online multiplayer">
-                <summary>Meu videogame apresenta erro de NAT (NAT Estrito ou Tipo 3) em jogos online. Como a HBnets pode me ajudar a liberar o NAT?</summary>
+                <summary>Meu videogame mostra erro de NAT (NAT estrito ou tipo 3). Como a HBnets pode ajudar?</summary>
                 <div class="help-answer">
-                  <p>O NAT (Tradução de Endereço de Rede) controla a forma como o seu console de videogame se comunica com os servidores de jogos online. Se o seu console (PlayStation, Xbox ou Nintendo Switch) acusar <strong>NAT Estrito (Tipo 3)</strong>, você poderá ter dificuldades para encontrar partidas multiplayer ou conversar em grupos de bate-papo. Veja como resolver:</p>
+                  <p>O NAT é a forma como o videogame conversa com os servidores dos jogos online. Se o PlayStation, o Xbox ou o Nintendo Switch mostrar <strong>NAT estrito (tipo 3)</strong>, pode ser difícil encontrar partidas online ou entrar em conversas de grupo. Veja como resolver:</p>
                   <ul>
-                    <li><strong>Ativação do UPnP no Roteador:</strong> O protocolo UPnP (Universal Plug and Play) permite que o videogame abra de forma automática as portas necessárias no roteador. Nossa equipe técnica pode conferir e ativar o UPnP remotamente para você.</li>
-                    <li><strong>Configuração de DMZ:</strong> Em alguns cenários, uma configuração específica pode ajudar. Por segurança, converse com o suporte antes de alterar regras do roteador ou expor portas do videogame.</li>
-                    <li><strong>Planos Corporativos ou IP Público:</strong> Em alguns casos específicos de jogos que exigem conexões diretas complexas, o uso de CGNAT (compartilhamento de IPs públicos) pelas operadoras pode restringir o NAT. Se precisar de uma conexão dedicada sem restrições, nossa equipe comercial oferece a contratação de pacotes com IP Público Fixo.</li>
+                    <li><strong>Ativar o UPnP no roteador:</strong> o UPnP é um recurso que deixa o videogame liberar sozinho o que precisa no roteador. Nossa equipe pode conferir e ativar o UPnP a distância.</li>
+                    <li><strong>Outras configurações:</strong> em alguns casos, outra configuração do roteador (chamada DMZ) pode ajudar. Por segurança, fale com o suporte antes de mudar qualquer regra do roteador.</li>
+                    <li><strong>IP público:</strong> alguns jogos precisam de uma conexão direta, e o compartilhamento de endereços de internet entre clientes (chamado CGNAT) pode limitar o NAT. Se for o seu caso, consulte a equipe comercial para saber se um IP público está disponível para você.</li>
                   </ul>
-                  <p><em>Chame nossa equipe de suporte técnico no WhatsApp informando o modelo do seu videogame e a mensagem de erro que aparece na tela, e nós realizaremos os ajustes necessários na configuração do seu roteador!</em></p>
+                  <p><em>Chame o nosso suporte no WhatsApp, diga o modelo do videogame e a mensagem de erro que aparece na tela, e faremos os ajustes possíveis no seu roteador.</em></p>
                 </div>
               </details>
 
               <!-- TRABALHO E ESTUDO (HOMEOFFICE) -->
               <details class="help-question" data-help-topic="homeoffice" data-help-keywords="chamadas de video zoom teams google meet travando home office caindo delay de audio conexao instavel focar sinal cabo de rede">
-                <summary>Minhas reuniões online (Zoom, Teams, Google Meet) estão travando ou caindo. Como resolver?</summary>
+                <summary>Minhas reuniões online (Zoom, Teams ou Google Meet) estão travando ou caindo. Como resolver?</summary>
                 <div class="help-answer">
-                  <p>Travamentos em reuniões de vídeo de trabalho costumam ocorrer devido a oscilações na rede Wi-Fi causadas por interferências ou saturação de dados na casa. Siga estas orientações práticas para estabilizar o sinal corporativo:</p>
+                  <p>Reuniões por vídeo costumam travar por causa de falhas no Wi-Fi ou de muita gente usando a internet ao mesmo tempo. Para deixar a conexão mais estável:</p>
                   <ul>
-                    <li><strong>Conecte o Notebook no Cabo de Rede:</strong> O Wi-Fi é suscetível a pequenas perdas de pacotes. Ligar o seu computador de trabalho diretamente na porta LAN do roteador por um cabo Ethernet elimina qualquer oscilação ambiental, garantindo uma chamada estável.</li>
-                    <li><strong>Utilize a frequência de 5 GHz:</strong> Se precisar usar o Wi-Fi, certifique-se de que o notebook está conectado na rede de <strong>5 GHz</strong> e posicione-se o mais próximo possível do roteador. Evite fazer reuniões no Wi-Fi atrás de várias paredes.</li>
-                    <li><strong>Evite Downloads Simultâneos na Casa:</strong> Peça para outras pessoas na residência evitarem fazer downloads de arquivos muito pesados ou atualizar jogos no videogame enquanto você estiver em reuniões importantes de trabalho.</li>
+                    <li><strong>Ligue o notebook no cabo de rede:</strong> o Wi-Fi pode ter pequenas falhas. Com o computador ligado direto no roteador por um cabo de rede, a chamada fica mais estável.</li>
+                    <li><strong>Use a rede de 5 GHz:</strong> no Wi-Fi, conecte o notebook na rede de <strong>5 GHz</strong> e fique o mais perto possível do roteador. Evite reuniões no Wi-Fi com várias paredes no caminho.</li>
+                    <li><strong>Evite downloads ao mesmo tempo:</strong> peça para as outras pessoas da casa não baixarem arquivos pesados nem atualizarem jogos durante as suas reuniões importantes.</li>
                   </ul>
                 </div>
               </details>
@@ -859,68 +951,68 @@
               <details class="help-question" data-help-topic="homeoffice" data-help-keywords="vpn corporativa trabalho rede privada seguranca empresa conexao lenta protocolos cisco wireguard openvpn compatibilidade">
                 <summary>A internet da HBnets é compatível com VPNs corporativas do meu trabalho?</summary>
                 <div class="help-answer">
-                  <p>VPNs corporativas podem funcionar sobre uma conexão HBnets, mas o desempenho também depende do software, do servidor e das regras da empresa. Se encontrar dificuldades, converse com o suporte:</p>
+                  <p>Sim. A VPN do trabalho funciona na internet da HBnets, mas o desempenho também depende do programa, do servidor e das regras da sua empresa:</p>
                   <ul>
-                    <li>Nossa infraestrutura de servidores de rede não aplica qualquer bloqueio de tráfego a conexões criptografadas de VPN.</li>
-                    <li><strong>Dica sobre Lentidão na VPN:</strong> É muito comum que a internet pareça lenta ao ativar a VPN do trabalho. Isso ocorre porque, ao ligar a VPN, todo o tráfego do seu notebook é obrigado a passar pelo servidor central da sua empresa antes de acessar a internet. Se o servidor da empresa estiver congestionado ou com limite baixo de velocidade para funcionários externos, a navegação ficará lenta, independentemente da velocidade do seu plano HBnets.</li>
-                    <li>Caso note que a conexão cai imediatamente ao tentar ligar a VPN, chame nosso suporte técnico. Podemos ajustar o tamanho dos pacotes de dados (configuração de MTU) no seu roteador para otimizar o tráfego da rede privada da sua empresa.</li>
+                    <li>A HBnets não bloqueia conexões de VPN.</li>
+                    <li><strong>Lentidão com a VPN:</strong> é comum a internet parecer lenta com a VPN ligada. Isso acontece porque tudo o que o notebook faz passa antes pelo servidor da sua empresa. Se esse servidor estiver cheio ou limitado, a navegação fica lenta, mesmo com um plano rápido.</li>
+                    <li>Se a conexão cair assim que você liga a VPN, chame o nosso suporte. Podemos ajustar uma configuração do roteador (chamada MTU) que costuma resolver.</li>
                   </ul>
                 </div>
               </details>
 
               <details class="help-question" data-help-topic="homeoffice" data-help-keywords="enviar arquivos upload velocidade recomendada design programador backup nuvem videos pesados mega de upload">
-                <summary>Preciso enviar e fazer upload de arquivos muito grandes para o trabalho. Qual velocidade é recomendável?</summary>
+                <summary>Preciso enviar arquivos muito grandes para o trabalho. Qual velocidade é a mais indicada?</summary>
                 <div class="help-answer">
-                  <p>Se a sua rotina de home office envolve o envio constante de dados pesados para servidores externos na nuvem, você deve dar atenção especial à <strong>velocidade de upload</strong> do seu plano:</p>
+                  <p>Se você trabalha de casa e envia arquivos pesados com frequência, preste atenção na <strong>velocidade de upload</strong>, que é a de envio. Nos planos da HBnets, ela é igual à velocidade de download:</p>
                   <ul>
-                    <li><strong>Plano de 250 Mega (Fast):</strong> Oferece uma excelente taxa de upload (até 125 Mega de velocidade de envio). É recomendado para a maioria dos profissionais corporativos comuns, permitindo enviar e-mails pesados, relatórios e fazer backup de documentos em poucos segundos.</li>
-                    <li><strong>Planos de 350 a 650 Mega (Ultra/Hyper):</strong> O ideal para criadores de conteúdo e profissionais de audiovisual. Com velocidades de upload que chegam a 325 Mega de taxa de envio, você consegue enviar gigabytes de arquivos brutos para o YouTube, Google Drive ou servidores de empresa em minutos, economizando horas de espera na sua rotina diária.</li>
+                    <li><strong>250 Mega:</strong> envia a até 250 Mega. Atende a maioria das pessoas que trabalha de casa: e-mails pesados, relatórios e cópias de documentos em poucos segundos.</li>
+                    <li><strong>350 ou 650 Mega:</strong> envia a até 350 ou 650 Mega. É o ideal para quem cria conteúdo ou trabalha com vídeo e envia arquivos muito grandes para o YouTube, o Google Drive ou os servidores da empresa.</li>
                   </ul>
                 </div>
               </details>
 
               <!-- EMPRESAS E LINK DEDICADO -->
               <details class="help-question" data-help-topic="empresas" data-help-keywords="link dedicado banda larga comum diferenca garantia de velocidade upload simetrico ip fixo SLA atendimento prioridade estabilidade comercial corporativo empresarial">
-                <summary>Qual a diferença prática entre uma internet Banda Larga comum e um Link Dedicado HBnets?</summary>
+                <summary>Qual a diferença entre banda larga comum e link dedicado?</summary>
                 <div class="help-answer">
-                  <p>O Link Dedicado é uma solução de conectividade voltada a operações empresariais. Como cada negócio possui necessidades diferentes, a HB Nets analisa o endereço, o cenário e a viabilidade antes de preparar uma proposta.</p>
-                  <p>Velocidade, condições técnicas, atendimento e demais características são definidos durante a análise comercial, sem uma configuração única para todos os casos.</p>
-                  <a class="help-inline-link" href="/central-de-ajuda/?busca=Link%20Dedicado">Conhecer as orientações sobre Link Dedicado</a>
+                  <p>O link dedicado é uma internet feita para empresas. Como cada negócio tem necessidades diferentes, a HBnets analisa o endereço e a situação de cada empresa antes de preparar uma proposta.</p>
+                  <p>A velocidade, as condições técnicas e o atendimento são definidos nessa análise. Não existe um pacote único para todos.</p>
+                  <a class="help-inline-link" href="/central-de-ajuda/?busca=link%20dedicado">Ver mais respostas sobre link dedicado</a>
                 </div>
               </details>
 
               <details class="help-question" data-help-topic="empresas" data-help-keywords="ip fixo estatico o que e cameras de seguranca dvr servidor interno ponto remoto contratar ip fixo ip publico empresa corporativo">
-                <summary>Minha empresa precisa de um IP Fixo. O que é isso e como posso solicitar?</summary>
+                <summary>Minha empresa precisa de um IP fixo. O que é isso e como pedir?</summary>
                 <div class="help-answer">
-                  <p>Um <strong>IP fixo</strong> é um endereço de internet que permanece estável e pode ser necessário em alguns cenários empresariais. A disponibilidade desse recurso não deve ser presumida.</p>
-                  <p>Conte a sua necessidade à equipe comercial para que ela verifique se o recurso faz parte da solução analisada para a sua empresa.</p>
+                  <p>Um <strong>IP fixo</strong> é um endereço de internet que não muda. Algumas empresas precisam dele, por exemplo, para acessar câmeras ou sistemas a distância.</p>
+                  <p>Conte a sua necessidade à equipe comercial. Ela verifica se o IP fixo pode fazer parte da solução para a sua empresa.</p>
                 </div>
               </details>
 
               <details class="help-question" data-help-topic="empresas" data-help-keywords="suporte corporativo sla atendimento rapido urgência empresa comercio nao posso ficar offline tempo de resposta prioridade tecnico">
-                <summary>Como funciona o suporte técnico corporativo (SLA) da HBnets para comércios e empresas?</summary>
+                <summary>Como funciona o suporte técnico para comércios e empresas?</summary>
                 <div class="help-answer">
-                  <p>As condições de atendimento de uma solução empresarial dependem da análise e da proposta apresentada para cada operação.</p>
-                  <p>Como não existe uma condição única publicada para todos os casos, converse com a equipe da HB Nets para conhecer os detalhes aplicáveis à sua necessidade.</p>
+                  <p>As condições de atendimento para empresas, como o prazo de resposta, dependem da análise e da proposta feita para cada negócio.</p>
+                  <p>Como não há uma regra única para todos, converse com a equipe da HBnets para conhecer as condições para o seu caso.</p>
                 </div>
               </details>
 
               <details class="help-question" data-help-topic="empresas" data-help-search-icon="building" data-help-keywords="condominios projetos especiais infraestrutura ftth predios cabeamento estruturado taxas diferenciadas sindico construtora parcerias corporativo">
                 <summary>A HBnets atende condomínios residenciais ou empresariais com projetos especiais de infraestrutura?</summary>
                 <div class="help-answer">
-                  <p>Sim. Síndicos, administradoras e responsáveis podem consultar a HB Nets sobre uma solução de conectividade para o condomínio.</p>
-                  <p>Cada local possui estrutura e necessidade diferentes. Por isso, a equipe entende o cenário e analisa a viabilidade antes de apresentar os próximos passos.</p>
+                  <p>Sim. Síndicos, administradoras e responsáveis podem consultar a HBnets sobre internet para o condomínio.</p>
+                  <p>Cada prédio tem estrutura e necessidades diferentes. Por isso, a equipe conhece o local e analisa o que é possível antes de apresentar os próximos passos.</p>
                 </div>
               </details>
               <!-- SOBRE A HBNETS -->
               <details class="help-question" id="faq-sobre-hbnets" data-help-topic="hbnets" data-help-keywords="quem somos hbnets sacoma comunidade foco local história fibra optica localidade atendimento humano operadora de bairro">
-                <summary>Quem é a HBnets? Conheça nossa história e compromisso local</summary>
+                <summary>Quem é a HBnets?</summary>
                 <div class="help-answer">
-                  <p>A <strong>HBnets</strong> é uma operadora de telecomunicações regional criada para ampliar o acesso à internet de qualidade:</p>
+                  <p>A <strong>HBnets</strong> é uma empresa de internet da região do Sacomã, em São Paulo, criada para levar internet de qualidade para perto de você:</p>
                   <ul>
-                    <li><strong>Raízes no Sacomã:</strong> Temos orgulho de ter nossa sede física instalada no coração do Sacomã. Acreditamos que a inclusão digital de alta performance traz novas oportunidades de estudo, trabalho e lazer para as famílias da nossa comunidade.</li>
-                    <li><strong>Investimento em Tecnologia de Ponta:</strong> Embora sejamos uma operadora local, nossa estrutura física é de "gente grande". Trabalhamos com servidores de alta capacidade e roteadores homologados das melhores marcas mundiais para garantir que a entrega da fibra óptica chegue com 100% de sinal no roteador da sua casa.</li>
-                    <li><strong>Geração de Empregos Locais:</strong> Nossa equipe de técnicos de rua, atendentes do WhatsApp e consultores comerciais é formada, em sua grande maioria, por moradores da nossa região, gerando emprego e renda que circulam dentro da nossa própria comunidade.</li>
+                    <li><strong>Raízes no Sacomã:</strong> nossa central fica no Sacomã. Acreditamos que uma boa internet traz novas oportunidades de estudo, trabalho e lazer para as famílias do bairro.</li>
+                    <li><strong>Estrutura de qualidade:</strong> somos uma empresa local, com estrutura de gente grande: servidores de alta capacidade e roteadores homologados de marcas reconhecidas.</li>
+                    <li><strong>Empregos na região:</strong> a maior parte da nossa equipe de técnicos, atendentes e vendedores mora na região, e o emprego e a renda ficam no próprio bairro.</li>
                   </ul>
                 </div>
               </details>
@@ -928,11 +1020,11 @@
               <details class="help-question" data-help-topic="hbnets" data-help-keywords="diferenca grandes operadoras hbnets vantagens suporte local atendimento humano loja física sem robo sem fila de espera burocracia operadoras nacionais">
                 <summary>Qual a diferença entre a HBnets e as grandes operadoras nacionais?</summary>
                 <div class="help-answer">
-                  <p>Temos orgulho de ser uma operadora regional e próxima do cliente. As principais diferenças que nos tornam a escolha favorita são:</p>
+                  <p>Somos uma empresa regional, perto de você. As principais diferenças são:</p>
                   <ul>
-                    <li><strong>Atendimento Humano Sem Burocracia:</strong> Nas grandes operadoras, para falar de uma fatura ou sinal caindo, você precisa ligar em centrais 0800 distantes, digitar dezenas de números em menus automáticos gravados e esperar horas na linha. Na HBnets, você chama no WhatsApp e fala diretamente com pessoas de verdade, que tratam você pelo nome e resolvem o problema de forma ágil.</li>
-                    <li><strong>Atendimento regional:</strong> Nossa equipe conhece a região atendida e orienta cada solicitação conforme a necessidade e a disponibilidade do suporte técnico.</li>
-                    <li><strong>Contratos Transparentes e Sem Pegadinhas:</strong> Não aplicamos reajustes inexplicáveis na fatura após alguns meses de uso e não embutimos taxas de fidelidade escondidas nas entrelinhas. O preço do plano contratado é exatamente o valor fixado no seu boleto.</li>
+                    <li><strong>Atendimento por pessoas:</strong> nas grandes operadoras, você liga para um 0800, passa por vários menus automáticos e espera na linha. Na HBnets, você chama no WhatsApp e fala com pessoas de verdade, que tratam você pelo nome.</li>
+                    <li><strong>Equipe da região:</strong> a nossa equipe conhece os bairros que atende e a nossa central fica perto de você.</li>
+                    <li><strong>Preço fixo e sem fidelidade:</strong> o preço do plano é fixo, sem reajuste surpresa. Não há fidelidade, multa de cancelamento nem multa por atraso.</li>
                   </ul>
                 </div>
               </details>
@@ -945,7 +1037,7 @@
                   <p>Horário de funcionamento da central:</p>
                   <p><strong>De segunda a sexta, das 10h às 20h, e aos sábados, das 10h às 18h. Aos domingos e feriados, a central permanece fechada.</strong></p>
                   <div class="help-answer-actions">
-                    <a class="help-maps-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Rua%20do%20Pacificador%2C%20267%2C%20Sacom%C3%A3%2C%20S%C3%A3o%20Paulo%2C%20SP" target="_blank" rel="noopener noreferrer">
+                    <a class="help-maps-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Rua%20do%20Pacificador%2C%20267%2C%20Sacom%C3%A3%2C%20S%C3%A3o%20Paulo%2C%20SP" target="_blank" rel="noopener noreferrer" aria-label="Ver no Google Maps (abre em nova aba)">
                       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z" fill="none" stroke="currentColor" stroke-width="2"></path></svg>
                       <span>Ver no Google Maps</span>
                     </a>
@@ -956,30 +1048,30 @@
               <details class="help-question" data-help-topic="hbnets" data-help-quick-tags="atendimento" data-help-keywords="canais oficiais whatsapp oficial telefone fixo redes sociais instagram verificado evitar golpes clonagem seguranca contato oficial site oficial">
                 <summary>Quais são os canais oficiais de comunicação da HBnets para eu entrar em contato com segurança?</summary>
                 <div class="help-answer">
-                  <p>Para sua segurança digital e para evitar tentativas de clonagem de contas ou boletos falsos, certifique-se de estar entrando em contato apenas através de nossos canais oficiais de comunicação:</p>
+                  <p>Para evitar golpes e boletos falsos, fale com a HBnets só pelos canais oficiais:</p>
                   <ul>
-                    <li><strong>Contato oficial:</strong> <a href="https://api.whatsapp.com/send/?phone=5511969208983&amp;text=Ol%C3%A1%21+Vim+da+Central+de+Ajuda+da+HB+Nets.&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer">(11) 96920-8983</a>. Este número funciona tanto para WhatsApp quanto para ligação telefônica.</li>
-                    <li><strong>Contato oficial:</strong> <a href="https://api.whatsapp.com/send/?phone=551152835988&amp;text=Ol%C3%A1%21+Vim+da+Central+de+Ajuda+da+HB+Nets.&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer">(11) 5283-5988</a>. Este número também funciona tanto para WhatsApp quanto para ligação telefônica.</li>
-                    <li><strong>Instagram oficial da HBnets:</strong> <a href="https://www.instagram.com/hbnetsoficial/" target="_blank" rel="noopener noreferrer">@hbnetsoficial</a>. Fique atento a perfis falsos criados com pequenas variações no nome.</li>
-                    <li><strong>Site Oficial e Seguro:</strong> Nosso endereço oficial na web é sempre este onde você está navegando. Confira se a barra de endereços do seu navegador exibe o ícone do cadeado de segurança ativa de dados (certificado SSL HTTPS).</li>
+                    <li><strong>Contato oficial:</strong> <a href="https://api.whatsapp.com/send/?phone=5511969208983&amp;text=Ol%C3%A1%21+Vim+da+Central+de+Ajuda+da+HBnets.&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer">(11) 96920-8983<span class="sr-only"> (abre em nova aba)</span></a>. Este número funciona para WhatsApp e para ligação.</li>
+                    <li><strong>Contato oficial:</strong> <a href="https://api.whatsapp.com/send/?phone=551152835988&amp;text=Ol%C3%A1%21+Vim+da+Central+de+Ajuda+da+HBnets.&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer">(11) 5283-5988<span class="sr-only"> (abre em nova aba)</span></a>. Este número também funciona para WhatsApp e para ligação.</li>
+                    <li><strong>Instagram oficial:</strong> <a href="https://www.instagram.com/hbnetsoficial/" target="_blank" rel="noopener noreferrer">@hbnetsoficial<span class="sr-only"> (abre em nova aba)</span></a>. Cuidado com perfis falsos com nomes parecidos.</li>
+                    <li><strong>Site oficial:</strong> o nosso site é hbnets.com.br, este que você está vendo. Confira se o endereço começa com https e se aparece um cadeado ao lado dele.</li>
                   </ul>
                 </div>
               </details>
 
               <details id="faq-enviar-curriculo" class="help-question" data-help-topic="hbnets" data-help-search-icon="location" data-help-keywords="curriculo currículo vaga vagas emprego trabalhar trabalhe conosco recrutamento selecao rh recursos humanos whatsapp instagram presencial central loja entregar enviar pdf impresso oportunidades carreira">
-                <summary>Como enviar meu curr&iacute;culo para a HBnets e onde posso deix&aacute;-lo?</summary>
+                <summary>Como enviar meu currículo para a HBnets?</summary>
                 <div class="help-answer">
-                  <p>Recebemos curr&iacute;culos durante todo o ano para formar nosso banco de talentos. A melhor forma de envio &eacute; diretamente pelo WhatsApp, mas voc&ecirc; tamb&eacute;m pode chamar nosso Instagram ou entregar uma c&oacute;pia impressa em nossa central de atendimento.</p>
+                  <p>Recebemos currículos o ano todo para o nosso banco de talentos. O jeito mais fácil é pelo WhatsApp, mas você também pode chamar o nosso Instagram ou entregar o currículo impresso na nossa central.</p>
                   <ul>
-                    <li><strong>WhatsApp:</strong> envie o curr&iacute;culo para <strong>(11) 96920-8983</strong>, de prefer&ecirc;ncia em PDF, informando na mensagem seu nome, bairro e a &aacute;rea em que deseja trabalhar.</li>
-                    <li><strong>Instagram:</strong> chame o perfil oficial <strong>@hbnetsoficial</strong> pelo Direct. Nossa equipe orientar&aacute; o envio do arquivo ou encaminhar&aacute; voc&ecirc; ao canal de recrutamento adequado.</li>
-                    <li><strong>Entrega presencial:</strong> leve uma c&oacute;pia impressa &agrave; central HBnets, na <strong>Rua do Pacificador, 267 &ndash; Sacom&atilde;o &ndash; S&atilde;o Paulo/SP</strong>. O atendimento presencial funciona de segunda a sexta, das 10h &agrave;s 20h, e aos s&aacute;bados, das 10h &agrave;s 18h.</li>
+                    <li><strong>WhatsApp:</strong> envie o currículo para <strong>(11) 96920-8983</strong>, de preferência em PDF, com seu nome, seu bairro e a área em que quer trabalhar.</li>
+                    <li><strong>Instagram:</strong> mande uma mensagem para o perfil oficial <strong>@hbnetsoficial</strong>. A equipe explica como enviar o arquivo.</li>
+                    <li><strong>Entrega na central:</strong> leve o currículo impresso à nossa central, na <strong>Rua do Pacificador, 267, Sacomã, São Paulo/SP</strong>. A central funciona de segunda a sexta, das 10h às 20h, e aos sábados, das 10h às 18h. Aos domingos e feriados, fica fechada.</li>
                   </ul>
-                  <p><strong>Para facilitar a an&aacute;lise:</strong> inclua seu telefone atualizado, bairro onde mora, experi&ecirc;ncias anteriores, cursos, disponibilidade de hor&aacute;rio e a fun&ccedil;&atilde;o de interesse. Se for enviar um arquivo, prefira PDF e use um nome como <em>Curriculo-Nome-Sobrenome.pdf</em>.</p>
-                  <p><em>O recebimento do curr&iacute;culo n&atilde;o garante convoca&ccedil;&atilde;o imediata. A equipe entrar&aacute; em contato quando surgir uma oportunidade compat&iacute;vel. A HBnets n&atilde;o cobra nenhuma taxa para participar de processos seletivos.</em></p>
+                  <p><strong>Para facilitar:</strong> coloque no currículo seu telefone, o bairro onde mora, suas experiências, cursos, os horários em que pode trabalhar e a função que procura. Se enviar um arquivo, prefira PDF.</p>
+                  <p><em>Enviar o currículo não garante uma vaga na hora. A equipe entra em contato quando surgir uma oportunidade compatível. A HBnets não cobra nenhuma taxa para participar de processos seletivos.</em></p>
                   <div class="help-answer-actions">
-                    <a class="help-whatsapp-btn" href="https://api.whatsapp.com/send/?phone=5511969208983&amp;text=Ol%C3%A1%21+Gostaria+de+enviar+meu+curr%C3%ADculo+para+o+banco+de+talentos+da+HBnets.&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer"><svg class="whatsapp-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16.02 3.2c-7.07 0-12.82 5.72-12.82 12.76 0 2.25.59 4.45 1.72 6.39L3.1 29l6.83-1.79a12.82 12.82 0 0 0 6.08 1.53h.01c7.07 0 12.82-5.72 12.82-12.77S23.09 3.2 16.02 3.2Zm0 23.39h-.01c-1.91 0-3.78-.51-5.42-1.48l-.39-.23-4.05 1.06 1.08-3.94-.25-.4a10.55 10.55 0 0 1-1.63-5.64c0-5.84 4.78-10.59 10.67-10.59 2.85 0 5.53 1.1 7.54 3.1a10.5 10.5 0 0 1 3.12 7.5c0 5.84-4.79 10.62-10.66 10.62Zm5.85-7.95c-.32-.16-1.89-.93-2.18-1.04-.29-.1-.5-.16-.71.16-.21.32-.82 1.04-1.01 1.25-.18.21-.37.24-.69.08-.32-.16-1.35-.5-2.58-1.59-.95-.85-1.59-1.9-1.78-2.22-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.71-1.72-.98-2.36-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.09-1.11 2.65s1.14 3.08 1.3 3.29c.16.21 2.24 3.42 5.43 4.8.76.33 1.35.52 1.81.67.76.24 1.46.21 2.01.13.61-.09 1.89-.77 2.15-1.51.27-.74.27-1.38.19-1.51-.08-.14-.29-.22-.61-.38Z"></path></svg><span>Enviar pelo WhatsApp</span></a>
-                    <a class="help-instagram-btn" href="https://www.instagram.com/hbnetsoficial/" target="_blank" rel="noopener noreferrer" aria-label="Abrir Instagram da HBnets">
+                    <a class="help-whatsapp-btn" href="https://api.whatsapp.com/send/?phone=5511969208983&amp;text=Ol%C3%A1%21+Gostaria+de+enviar+meu+curr%C3%ADculo+para+o+banco+de+talentos+da+HBnets.&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer"><svg class="whatsapp-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16.02 3.2c-7.07 0-12.82 5.72-12.82 12.76 0 2.25.59 4.45 1.72 6.39L3.1 29l6.83-1.79a12.82 12.82 0 0 0 6.08 1.53h.01c7.07 0 12.82-5.72 12.82-12.77S23.09 3.2 16.02 3.2Zm0 23.39h-.01c-1.91 0-3.78-.51-5.42-1.48l-.39-.23-4.05 1.06 1.08-3.94-.25-.4a10.55 10.55 0 0 1-1.63-5.64c0-5.84 4.78-10.59 10.67-10.59 2.85 0 5.53 1.1 7.54 3.1a10.5 10.5 0 0 1 3.12 7.5c0 5.84-4.79 10.62-10.66 10.62Zm5.85-7.95c-.32-.16-1.89-.93-2.18-1.04-.29-.1-.5-.16-.71.16-.21.32-.82 1.04-1.01 1.25-.18.21-.37.24-.69.08-.32-.16-1.35-.5-2.58-1.59-.95-.85-1.59-1.9-1.78-2.22-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.71-1.72-.98-2.36-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.09-1.11 2.65s1.14 3.08 1.3 3.29c.16.21 2.24 3.42 5.43 4.8.76.33 1.35.52 1.81.67.76.24 1.46.21 2.01.13.61-.09 1.89-.77 2.15-1.51.27-.74.27-1.38.19-1.51-.08-.14-.29-.22-.61-.38Z"></path></svg><span>Enviar pelo WhatsApp</span><span class="sr-only"> (abre em nova aba)</span></a>
+                    <a class="help-instagram-btn" href="https://www.instagram.com/hbnetsoficial/" target="_blank" rel="noopener noreferrer" aria-label="Abrir o Instagram da HBnets (abre em nova aba)">
                       <svg viewBox="0 0 24 24" aria-hidden="true">
                         <rect x="2.6" y="2.6" width="18.8" height="18.8" rx="5.4"></rect>
                         <circle cx="12" cy="12" r="4.35"></circle>
@@ -995,7 +1087,7 @@
                 <span class="help-support-result__icon" aria-hidden="true">
                   <svg class="whatsapp-mark" aria-hidden="true" viewBox="0 0 32 32"><path d="M16.02 3.2c-7.07 0-12.82 5.72-12.82 12.76 0 2.25.59 4.45 1.72 6.39L3.1 29l6.83-1.79a12.82 12.82 0 0 0 6.08 1.53h.01c7.07 0 12.82-5.72 12.82-12.77S23.09 3.2 16.02 3.2Zm0 23.39h-.01c-1.91 0-3.78-.51-5.42-1.48l-.39-.23-4.05 1.06 1.08-3.94-.25-.4a10.55 10.55 0 0 1-1.63-5.64c0-5.84 4.78-10.59 10.67-10.59 2.85 0 5.53 1.1 7.54 3.1a10.5 10.5 0 0 1 3.12 7.5c0 5.84-4.79 10.62-10.66 10.62Zm5.85-7.95c-.32-.16-1.89-.93-2.18-1.04-.29-.1-.5-.16-.71.16-.21.32-.82 1.04-1.01 1.25-.18.21-.37.24-.69.08-.32-.16-1.35-.5-2.58-1.59-.95-.85-1.59-1.9-1.78-2.22-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.71-1.72-.98-2.36-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.09-1.11 2.65s1.14 3.08 1.3 3.29c.16.21 2.24 3.42 5.43 4.8.76.33 1.35.52 1.81.67.76.24 1.46.21 2.01.13.61-.09 1.89-.77 2.15-1.51.27-.74.27-1.38.19-1.51-.08-.14-.29-.22-.61-.38Z"></path></svg>
                 </span>
-                <span><strong>Falar com o suporte no WhatsApp</strong><small>Atendimento direto da HBnets</small></span>
+                <span><strong>Falar com o suporte no WhatsApp</strong><small>Atendimento direto da HBnets</small><span class="sr-only"> (abre em nova aba)</span></span>
                 <span class="help-support-result__chevron" aria-hidden="true"></span>
               </a>
               </div>
@@ -1027,7 +1119,7 @@
             <article class="help-channel-card help-channel-card--whatsapp hb-card" aria-label="Atendimento pelo WhatsApp">
               <div class="help-channel-card__content">
                 <strong>Nosso WhatsApp</strong>
-                <div class="help-channel-phone-list" aria-label="Números de WhatsApp da HBnets">
+                <div class="help-channel-phone-list" role="group" aria-label="Números de WhatsApp da HBnets">
                   <div class="help-channel-phone">
                     <svg class="help-channel-phone__icon whatsapp-mark" viewBox="0 0 32 32" aria-hidden="true">
                       <path d="M16.02 3.2c-7.07 0-12.82 5.72-12.82 12.76 0 2.25.59 4.45 1.72 6.39L3.1 29l6.83-1.79a12.82 12.82 0 0 0 6.08 1.53h.01c7.07 0 12.82-5.72 12.82-12.77S23.09 3.2 16.02 3.2Zm0 23.39h-.01c-1.91 0-3.78-.51-5.42-1.48l-.39-.23-4.05 1.06 1.08-3.94-.25-.4a10.55 10.55 0 0 1-1.63-5.64c0-5.84 4.78-10.59 10.67-10.59 2.85 0 5.53 1.1 7.54 3.1a10.5 10.5 0 0 1 3.12 7.5c0 5.84-4.79 10.62-10.66 10.62Zm5.85-7.95c-.32-.16-1.89-.93-2.18-1.04-.29-.1-.5-.16-.71.16-.21.32-.82 1.04-1.01 1.25-.18.21-.37.24-.69.08-.32-.16-1.35-.5-2.58-1.59-.95-.85-1.59-1.9-1.78-2.22-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.71-1.72-.98-2.36-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.09-1.11 2.65s1.14 3.08 1.3 3.29c.16.21 2.24 3.42 5.43 4.8.76.33 1.35.52 1.81.67.76.24 1.46.21 2.01.13.61-.09 1.89-.77 2.15-1.51.27-.74.27-1.38.19-1.51-.08-.14-.29-.22-.61-.38Z"></path>
@@ -1047,13 +1139,14 @@
                     </span>
                   </div>
                 </div>
-                <p>Aponte a c&acirc;mera para o QR Code ou abra a conversa pelo bot&atilde;o abaixo.</p>
+                <p>Atendimento de segunda a sexta, das 8h30 às 20h30; aos sábados, das 10h às 18h; aos domingos e feriados, das 11h às 16h.</p>
+                <p>Aponte a câmera para o QR Code ou abra a conversa pelo botão abaixo.</p>
                 <a class="help-channel-link help-channel-link--whatsapp hb-button" href="https://api.whatsapp.com/send/?phone=5511969208983&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer">
                   <svg class="help-channel-link__icon whatsapp-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16.02 3.2c-7.07 0-12.82 5.72-12.82 12.76 0 2.25.59 4.45 1.72 6.39L3.1 29l6.83-1.79a12.82 12.82 0 0 0 6.08 1.53h.01c7.07 0 12.82-5.72 12.82-12.77S23.09 3.2 16.02 3.2Zm0 23.39h-.01c-1.91 0-3.78-.51-5.42-1.48l-.39-.23-4.05 1.06 1.08-3.94-.25-.4a10.55 10.55 0 0 1-1.63-5.64c0-5.84 4.78-10.59 10.67-10.59 2.85 0 5.53 1.1 7.54 3.1a10.5 10.5 0 0 1 3.12 7.5c0 5.84-4.79 10.62-10.66 10.62Zm5.85-7.95c-.32-.16-1.89-.93-2.18-1.04-.29-.1-.5-.16-.71.16-.21.32-.82 1.04-1.01 1.25-.18.21-.37.24-.69.08-.32-.16-1.35-.5-2.58-1.59-.95-.85-1.59-1.9-1.78-2.22-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.71-1.72-.98-2.36-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.09-1.11 2.65s1.14 3.08 1.3 3.29c.16.21 2.24 3.42 5.43 4.8.76.33 1.35.52 1.81.67.76.24 1.46.21 2.01.13.61-.09 1.89-.77 2.15-1.51.27-.74.27-1.38.19-1.51-.08-.14-.29-.22-.61-.38Z"></path></svg>
-                  <span class="help-channel-link__label">Iniciar conversa</span>
+                  <span class="help-channel-link__label">Iniciar conversa</span><span class="sr-only"> (abre em nova aba)</span>
                 </a>
               </div>
-              <a class="help-channel-qr" href="https://wa.me/5511969208983" target="_blank" rel="noopener noreferrer" aria-label="Abrir WhatsApp da HBnets">
+              <a class="help-channel-qr" href="https://wa.me/5511969208983" target="_blank" rel="noopener noreferrer" aria-label="Abrir o WhatsApp da HBnets (abre em nova aba)">
                 <img src="../imgs/help-whatsapp-qr.webp" width="586" height="586" loading="lazy" decoding="async" alt="QR Code para chamar a HBnets no WhatsApp">
               </a>
             </article>
@@ -1061,18 +1154,22 @@
             <article class="help-channel-card help-channel-card--in-person hb-card" aria-label="Atendimento presencial na loja">
               <div class="help-channel-card__content">
                 <strong>Nossa central</strong>
-                <p>Rua do Pacificador, 267<br>Sacom&atilde; &mdash; S&atilde;o Paulo/SP</p>
-                <div class="help-channel-schedule" aria-label="Horários do atendimento presencial">
+                <p>Rua do Pacificador, 267<br>Sacomã, São Paulo/SP</p>
+                <div class="help-channel-schedule" role="group" aria-label="Horários do atendimento presencial">
                   <div>
                     <span>Segunda a sexta</span>
-                    <strong>10h &mdash; 20h</strong>
+                    <strong>10h às 20h</strong>
                   </div>
                   <div>
-                    <span>S&aacute;bados</span>
-                    <strong>10h &mdash; 18h</strong>
+                    <span>Sábados</span>
+                    <strong>10h às 18h</strong>
+                  </div>
+                  <div>
+                    <span>Domingos e feriados</span>
+                    <strong>Fechada</strong>
                   </div>
                 </div>
-                <a class="help-channel-link help-channel-link--maps hb-button hb-button--secondary" href="https://www.google.com/maps/search/?api=1&amp;query=Rua%20do%20Pacificador%2C%20267%2C%20Sacom%C3%A3%2C%20S%C3%A3o%20Paulo%2C%20SP" target="_blank" rel="noopener noreferrer">
+                <a class="help-channel-link help-channel-link--maps hb-button hb-button--secondary" href="https://www.google.com/maps/search/?api=1&amp;query=Rua%20do%20Pacificador%2C%20267%2C%20Sacom%C3%A3%2C%20S%C3%A3o%20Paulo%2C%20SP" target="_blank" rel="noopener noreferrer" aria-label="Ver rotas (abre em nova aba)">
                   <svg class="help-channel-link__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z" fill="none" stroke="currentColor" stroke-width="2"></path></svg>
                   <span class="help-channel-link__label">Ver rotas</span>
                   <svg class="help-channel-link__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 18 18 6"></path><path d="M9 6h9v9"></path></svg>
