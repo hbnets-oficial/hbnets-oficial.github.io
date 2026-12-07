@@ -340,3 +340,25 @@
     transition-delay: 0s;
   }
 }
+
+/* Botões "Ver combo..." das páginas de streaming: quando o texto não cabe em uma linha no celular,
+   as duas linhas ficam equilibradas e o nome do serviço não se divide ("Disney+ / Premium"). */
+.platform-button,
+.streaming-combo__cta {
+  text-wrap: balance;
+}
+
+/* Título "Destaques no ..." acima dos pôsteres: o estilo antigo zerava a margem, o título
+   encostava nos pôsteres e ficava fora do centro. */
+.platform-page .streaming-film-carousel__title,
+.streaming-film-carousel__title {
+  margin: 0 auto clamp(26px, 3vw, 42px);
+}
+
+/* Quem somos, faixa final: os dois botões com o mesmo tamanho (o roxo usava o tamanho
+   menor do botão do cabeçalho). */
+.about-simple-cta .about-simple-button--header-plans {
+  height: auto;
+  min-height: 56px;
+  font-size: 16px;
+}
