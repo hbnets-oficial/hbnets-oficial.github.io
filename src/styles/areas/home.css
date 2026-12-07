@@ -672,8 +672,14 @@ html[data-theme="light"] .hb-coverage-form__help .hb-coverage-cep-help:hover {
   border-radius: 3px;
 }
 
+/* Fora da etapa do CEP o link some, mas guarda o espaço: a seção não muda de altura. */
+.hb-coverage-form.is-confirmation .hb-coverage-form__help,
 .hb-coverage-form.is-address-editing .hb-coverage-form__help {
-  display: none;
+  visibility: hidden;
+}
+
+.hb-coverage-form.is-address-editing .hb-coverage-form__help .hb-coverage-cep-help {
+  display: inline;
 }
 
 @media (max-width: 639px) {
