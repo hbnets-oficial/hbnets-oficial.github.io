@@ -1,6 +1,7 @@
 import "./components/touch-button-feedback.mjs";
 import "./components/carousel.mjs";
 import "./components/streaming-film-marquee.mjs";
+import "./components/hero-typewriter.mjs";
 import "./components/hero-banner.mjs";
 import "./components/coverage-globe.mjs";
 import "./components/coverage-focus-indicator.mjs";
