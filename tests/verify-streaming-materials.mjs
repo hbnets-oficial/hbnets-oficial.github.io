@@ -4,9 +4,8 @@ import { readFile, readdir, stat } from 'node:fs/promises';
 import { resolve, dirname } from 'node:path';
 import { createHash } from 'node:crypto';
 const root = resolve('.');
-import { assetDirectory } from '../worker/index.mjs';
 
-const dist = resolve('dist/client', assetDirectory);
+const dist = resolve('dist/client/_hbnets_content');
 const hash = value => createHash('sha256').update(value).digest('hex');
 const manifest = JSON.parse(await readFile('docs/streaming-assets-20261104.json', 'utf8'));
 const official = new Map(manifest.assets.map(asset => [asset.path, asset]));

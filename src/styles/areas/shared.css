@@ -53,3 +53,46 @@
     color: inherit;
   }
 }
+
+/* Botões verdes do WhatsApp: texto branco sobre o verde escuro do sistema de design (contraste 5,6:1).
+   O verde claro anterior (#0FCA69) ficava com 2,2:1 e era difícil de ler para quem enxerga pouco. */
+.search-action-btn--whatsapp,
+.hero-slide__btn--whatsapp,
+.home-cta-button--whatsapp,
+.modal-action-btn--whatsapp,
+.about-simple-button--whatsapp,
+.help-channel-link--whatsapp,
+.career-whatsapp-button,
+.help-whatsapp-btn,
+.nav-dropdown__whatsapp-link {
+  background: var(--hb-color-green-700);
+  border-color: var(--hb-color-green-700);
+  color: #fff;
+}
+
+.search-action-btn--whatsapp:hover,
+.search-action-btn--whatsapp:focus-visible,
+.hero-slide__btn--whatsapp:hover,
+.hero-slide__btn--whatsapp:focus-visible,
+.home-cta-button--whatsapp:hover,
+.home-cta-button--whatsapp:focus-visible,
+.modal-action-btn--whatsapp:hover,
+.modal-action-btn--whatsapp:focus-visible,
+.about-simple-button--whatsapp:hover,
+.about-simple-button--whatsapp:focus-visible,
+.help-channel-link--whatsapp:hover,
+.help-channel-link--whatsapp:focus-visible,
+.career-whatsapp-button:hover,
+.career-whatsapp-button:focus-visible,
+.help-whatsapp-btn:hover,
+.help-whatsapp-btn:focus-visible,
+.nav-dropdown__whatsapp-link:hover,
+.nav-dropdown__whatsapp-link:focus-visible {
+  background: #075c39;
+  border-color: #075c39;
+  color: #fff;
+}
+
+.social-channel--whatsapp {
+  background: linear-gradient(135deg, #0a7d4b 0%, var(--hb-color-green-700) 58%, #075c39 100%);
+}

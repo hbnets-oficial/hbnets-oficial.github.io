@@ -48,14 +48,14 @@
 
   var root = document.documentElement;
   var mobileFontBoot = window.matchMedia("(max-width: 767px), (hover: none) and (pointer: coarse)").matches;
+  // hbFontsReady avisa quando a fonte terminou de carregar e a tela do celular parou de mudar de
+  // tamanho, para quem precisa medir texto. A página aparece antes disso: nada fica escondido.
   if (mobileFontBoot && document.fonts) {
-    root.classList.add("site-fonts-pending");
     window.hbFontsReady = new Promise(function (resolve) {
       var finished = false;
       function finish() {
         if (finished) return;
         finished = true;
-        root.classList.remove("site-fonts-pending");
         resolve();
       }
       function loadFonts() {
