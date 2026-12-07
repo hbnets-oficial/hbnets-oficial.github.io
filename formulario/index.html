@@ -28,9 +28,9 @@
       }
     </style>
     <link rel="stylesheet" href="../styles.css?v=20261118-06">
-    <link rel="stylesheet" href="plan-catalog.css?v=20261118-05">
+    <link rel="stylesheet" href="plan-catalog.css?v=20261207-01">
     <script src="../script.js?v=20261104-01" defer></script>
-    <script src="formulario.js?v=20261104-01" defer></script>
+    <script src="formulario.js?v=20261207-01" defer></script>
     <script src="submission.js?v=20261016-01" defer></script>
     <script src="review.js?v=20261123-01" defer></script>
   <style>.form-page__source-option{touch-action:manipulation}.form-page__source-option > :not(input){pointer-events:none}</style>
@@ -1703,7 +1703,7 @@
                   </div>
                   <div class="form-page__wifi-password-wrap">
                     <input id="form-wifi-password" class="form-page__wifi-input" type="password" name="wifi_password" pattern="[\x21-\x7E]{8,32}" minlength="8" maxlength="32" autocomplete="new-password" placeholder="Crie uma senha segura" aria-describedby="form-wifi-password-strength form-wifi-password-rules" required data-form-wifi-password>
-                    <button class="form-page__wifi-password-toggle" type="button" aria-label="Mostrar senha" aria-pressed="false" data-form-wifi-password-toggle>
+                    <button class="form-page__wifi-password-toggle" type="button" aria-label="Mostrar senha" aria-pressed="false" data-form-wifi-password-toggle tabindex="-1">
                       <svg data-form-wifi-password-hidden-icon viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.9 5.2A11.6 11.6 0 0 1 12 5c5.1 0 8.8 4.2 10 7-.5 1.2-1.5 2.6-2.8 3.8M6.2 6.2A13.2 13.2 0 0 0 2 12c1.2 2.8 4.9 7 10 7 1.1 0 2.1-.2 3.1-.6"></path></svg>
                       <svg data-form-wifi-password-visible-icon viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg>
                     </button>
@@ -1759,7 +1759,7 @@
                 <div class="form-page__personal-field" data-form-personal-cpf-field>
                   <div class="form-page__personal-label-row">
                     <label class="form-page__personal-label" for="form-personal-cpf">CPF <span aria-hidden="true">*</span></label>
-                    <button class="form-page__personal-document-toggle" type="button" data-form-use-cnpj>Usar CNPJ</button>
+                    <button class="form-page__personal-document-toggle" type="button" data-form-use-cnpj tabindex="-1">Usar CNPJ</button>
                   </div>
                   <input class="form-page__personal-input" id="form-personal-cpf" type="text" name="cpf" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="000.000.000-00" aria-describedby="form-personal-cpf-error" required data-form-personal-cpf>
                   <p id="form-personal-cpf-error" class="form-page__cpf-error" data-form-personal-cpf-error role="status" hidden></p>
@@ -1768,7 +1768,7 @@
                 <div class="form-page__personal-field" data-form-personal-cnpj-field hidden>
                   <div class="form-page__personal-label-row">
                     <label class="form-page__personal-label" for="form-personal-cnpj">CNPJ <span aria-hidden="true">*</span></label>
-                    <button class="form-page__personal-document-toggle" type="button" data-form-use-cpf>Usar CPF</button>
+                    <button class="form-page__personal-document-toggle" type="button" data-form-use-cpf tabindex="-1">Usar CPF</button>
                   </div>
                   <input class="form-page__personal-input" id="form-personal-cnpj" type="text" name="cnpj" inputmode="text" autocomplete="off" maxlength="18" placeholder="00.000.000/0000-00" disabled data-form-personal-cnpj>
                 </div>
@@ -1830,7 +1830,7 @@
                   <label class="form-page__personal-label" for="form-address-cep">CEP <span aria-hidden="true">*</span></label>
                   <input class="form-page__personal-input form-page__address-input" id="form-address-cep" type="text" name="cep" inputmode="numeric" autocomplete="postal-code" maxlength="9" pattern="[0-9]{5}-?[0-9]{3}" placeholder="00000-000" aria-describedby="form-address-cep-status" required data-form-address-cep>
                   <p class="form-page__address-lookup-status" id="form-address-cep-status" data-form-address-cep-status role="status" aria-live="polite" hidden></p>
-                  <label class="form-page__address-check"><input type="checkbox" name="cep_nao_informado" value="sim" data-form-address-no-cep><span>Não sei/tenho o CEP</span></label>
+                  <label class="form-page__address-check"><input type="checkbox" name="cep_nao_informado" value="sim" data-form-address-no-cep tabindex="-1"><span>Não sei/tenho o CEP</span></label>
                 </div>
 
                 <div class="form-page__personal-field form-page__address-field form-page__address-field--street">
@@ -1846,7 +1846,7 @@
                 <div class="form-page__personal-field form-page__personal-field--wide form-page__address-field">
                   <label class="form-page__personal-label" for="form-address-complement">Complemento <span aria-hidden="true">*</span></label>
                   <input class="form-page__personal-input form-page__address-input" id="form-address-complement" type="text" name="complemento" autocomplete="off" placeholder="Ex: Bloco A, Ap 12, 4 andares" required data-form-address-complement>
-                  <label class="form-page__address-check"><input type="checkbox" name="sem_complemento" value="sim" data-form-address-no-complement><span>Não tenho complemento</span></label>
+                  <label class="form-page__address-check"><input type="checkbox" name="sem_complemento" value="sim" data-form-address-no-complement tabindex="-1"><span>Não tenho complemento</span></label>
                 </div>
 
                 <div class="form-page__personal-field form-page__personal-field--wide form-page__address-field">
@@ -1902,7 +1902,7 @@
                   <label class="form-page__personal-label" for="form-contact-phone">Telefone para contato <span aria-hidden="true">*</span></label>
                   <input class="form-page__personal-input form-page__contact-input" id="form-contact-phone" type="tel" name="telefone_contato" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="(00) 90000-0000" aria-describedby="form-contact-phone-error" required data-form-contact-phone>
                   <span class="form-page__personal-error" id="form-contact-phone-error" data-form-contact-phone-error role="alert" hidden></span>
-                  <button class="form-page__contact-add-number" type="button" data-form-contact-add-phone aria-controls="form-contact-phone-extra">
+                  <button class="form-page__contact-add-number" type="button" data-form-contact-add-phone aria-controls="form-contact-phone-extra" tabindex="-1">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
                     <span>Adicionar mais um número</span>
                   </button>
@@ -1911,7 +1911,7 @@
                 <div class="form-page__personal-field form-page__contact-field form-page__contact-field--extra" id="form-contact-phone-extra" data-form-contact-phone-extra hidden>
                   <div class="form-page__contact-label-row">
                     <label class="form-page__personal-label" for="form-contact-phone-additional">Telefone adicional <span aria-hidden="true">*</span></label>
-                    <button class="form-page__contact-remove-number" type="button" data-form-contact-remove-phone aria-label="Remover telefone adicional">
+                    <button class="form-page__contact-remove-number" type="button" data-form-contact-remove-phone aria-label="Remover telefone adicional" tabindex="-1">
                       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3m3 0-.8 13H6.8L6 7m4 4v5m4-5v5"></path></svg>
                       <span>Remover</span>
                     </button>

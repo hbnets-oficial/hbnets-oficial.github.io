@@ -1203,8 +1203,8 @@ html body.form-page-body .form-page .form-plan-catalog [data-form-plan-card]:has
  html body.form-page-body .form-page .form-plan-catalog .hb-plans--combos [data-form-plan-card] .hb-plan__speed { transform: none !important; gap: 4px !important; }
 }
 
-.form-page > .form-page__transition-progress:not(.form-page__transition-progress--intro) .form-page__transition-progress-fill { animation-duration: 780ms; }
-@media (max-width: 639px) { .form-page > .form-page__transition-progress:not(.form-page__transition-progress--intro) .form-page__transition-progress-fill { animation-duration: 740ms; } }
+/* A barrinha das telas intermediárias acompanha o tempo delas (INTERLUDE_HOLD_MS em formulario.js). */
+.form-page > .form-page__transition-progress:not(.form-page__transition-progress--intro) .form-page__transition-progress-fill { animation-duration: 3s; }
 .form-page.is-step-transitioning .form-plan-catalog .hb-plan__beam { animation-play-state: paused !important; }
 
 /* The catalog uses the same growing combo layout as the home page. */

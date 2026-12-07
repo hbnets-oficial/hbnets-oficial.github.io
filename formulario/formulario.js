@@ -167,6 +167,11 @@
   var planContinueTransitionTimer = null;
   var hasStarted = false;
   var transitionTimer = null;
+  // Tempo que cada tela intermediária ("Vamos configurar sua rede de internet!" etc.) fica visível.
+  // Casa com a barrinha de progresso dessas telas (3s no CSS) e dá tempo de as letras terminarem
+  // de aparecer e de uma pessoa sem pressa ler a frase. Vale também com movimento reduzido:
+  // menos animação não significa menos tempo para ler.
+  var INTERLUDE_HOLD_MS = 3000;
   var stepTransitionTimer = null;
   var stepTransitionFrame = null;
   var activeStepTransition = null;
@@ -3657,7 +3662,7 @@
           updateWifiConfigurationFeedback();
           resetFormScroll();
         });
-      }, 420);
+      }, INTERLUDE_HOLD_MS);
     });
 
     if (!transitionStarted) {
@@ -3748,7 +3753,7 @@
           personalTransitionPanel.inert = false;
           personalPanel.inert = true;
         }
-      }, 420);
+      }, INTERLUDE_HOLD_MS);
     });
 
     if (!transitionStarted) {
@@ -3844,7 +3849,7 @@
           addressTransitionPanel.inert = false;
           addressPanel.inert = true;
         }
-      }, 420);
+      }, INTERLUDE_HOLD_MS);
     });
 
     if (!transitionStarted) {
@@ -4087,7 +4092,7 @@
           contactTransitionPanel.inert = false;
           contactPanel.inert = true;
         }
-      }, 420);
+      }, INTERLUDE_HOLD_MS);
     });
 
     if (!transitionStarted) {
@@ -4234,7 +4239,7 @@
           additionalTransitionPanel.inert = false;
           additionalPanel.inert = true;
         }
-      }, 420);
+      }, INTERLUDE_HOLD_MS);
     });
 
     if (!transitionStarted) {
