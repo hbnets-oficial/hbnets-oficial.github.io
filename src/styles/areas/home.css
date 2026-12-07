@@ -703,3 +703,19 @@ html[data-theme="light"] .hb-contact-summary__phone:focus-visible {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
+/* =====================================================================
+   Depoimentos
+   Os textos são os depoimentos completos do Google. A caixa cresce até
+   caber o texto inteiro e todas ficam com a altura da maior, para a
+   fileira continuar alinhada (antes a altura era fixa e cortava o texto).
+   ===================================================================== */
+.hb-home-reviews .home-reviews__stage,
+.hb-home-reviews .home-reviews__track {
+  height: auto;
+  align-items: stretch;
+}
+
+.hb-home-reviews .home-review-item {
+  height: auto;
+}
