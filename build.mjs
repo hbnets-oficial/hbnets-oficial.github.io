@@ -255,56 +255,35 @@ async function prepareTouchFeedback(directory) {
 }
 await prepareTouchFeedback(outputDir);
 
-const layoutInputs = ["styles.css", "script.js", "formulario/formulario.js", "formulario/plan-catalog.css"];
-const layoutHash = createHash("sha256");
-for (const file of layoutInputs) layoutHash.update(await readFile(resolve(outputDir, file)));
-const layoutSeed = layoutHash.digest("hex");
-const metricsClient = await transform(await readFile(resolve(projectRoot, "src/js/hb-metrics.js"), "utf8"), {
-  loader: "js", minify: true, target: "es2019"
+const consentClient = await transform(await readFile(resolve(projectRoot, "src/js/consent.js"), "utf8"), {
+  loader: "js", minify: true, legalComments: "none", target: "es2019"
 });
-const metricsStyle = await readFile(resolve(projectRoot, "src/styles/components/hb-metrics.css"), "utf8");
+const metricsClient = await transform(await readFile(resolve(projectRoot, "src/js/hb-metrics.js"), "utf8"), {
+  loader: "js", minify: true, legalComments: "none", target: "es2019"
+});
+const metricsStyle = (await transform(await readFile(resolve(projectRoot, "src/styles/components/hb-metrics.css"), "utf8"), {
+  loader: "css", minify: true, legalComments: "none", target: ["chrome96", "firefox91", "safari15"]
+})).code;
 const metricsVersion = createHash("sha256").update(metricsClient.code).update(metricsStyle).digest("hex").slice(0, 12);
 await writeFile(resolve(outputDir, "assets", "hb-metrics.js"), metricsClient.code);
 await writeFile(resolve(outputDir, "assets", "hb-metrics.css"), metricsStyle);
-const googleTag = `<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TNVC6P55"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>`;
-const googleConsent = `<script>
-  (() => {
-    let analyticsGranted = false;
-    try {
-      analyticsGranted = window.top === window &&
-        navigator.globalPrivacyControl !== true &&
-        !location.pathname.split('/').includes('formulario') &&
-        localStorage.getItem('hb-metrics-choice-v1') === 'yes' &&
-        localStorage.getItem('hb-google-tag-choice-v1') === 'yes';
-    } catch {}
-    gtag('consent', 'default', {
-      analytics_storage: analyticsGranted ? 'granted' : 'denied',
-      ad_storage: 'denied',
-      ad_user_data: 'denied',
-      ad_personalization: 'denied'
-    });
-    dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
-  })();
-</script>`;
+// O módulo de consentimento (src/js/consent.js) entra logo depois do <meta charset> e é o único
+// que pode carregar o Google Tag Manager, e só depois do aceite. Não existe tag estática do GTM.
+// Páginas de redirecionamento não recebem nada. O formulário e as páginas noindex recebem o aviso
+// de cookies, mas o GTM fica desligado nelas (data-gtm="off").
+const consentScript = gtm => `<script${gtm ? "" : ' data-gtm="off"'}>${consentClient.code.trim()}</script>`;
+const consentAssets = `<link rel="stylesheet" href="/assets/hb-metrics.css?v=${metricsVersion}"><script src="/assets/hb-metrics.js?v=${metricsVersion}" defer></script>`;
 for (const file of await readdir(outputDir, { recursive: true })) {
   if (!file.endsWith(".html")) continue;
   const path = resolve(outputDir, file);
   const html = await readFile(path, "utf8");
+  if (/http-equiv=["']refresh["']/i.test(html)) continue;
+  const gtm = !file.split(sep).includes("formulario") && !/<meta\s+name=["']robots["'][^>]*noindex/i.test(html);
   const charset = html.match(/<meta\s+charset=["']utf-8["']\s*\/?>/i)?.[0];
   const source = charset ? html.replace(charset, "") : html;
-  let instrumented = source.replace(/<head\b[^>]*>/i, head =>
-    [head, googleTag, charset, googleConsent].filter(Boolean).join("\n"));
-  if (/(?:^|[\\/])index\.html$/.test(file) && !html.includes('http-equiv="refresh"')) {
-    const layout = createHash("sha256").update(layoutSeed).update(html).digest("hex").slice(0, 12);
-    const tag = `<script src="/assets/hb-metrics.js?v=${metricsVersion}" data-layout="${layout}" defer></script>`;
-    const style = `<link rel="stylesheet" href="/assets/hb-metrics.css?v=${metricsVersion}">`;
-    instrumented = instrumented.replace("</head>", `${style}${tag}</head>`);
-  }
+  const instrumented = source
+    .replace(/<head\b[^>]*>/i, head => [head, charset, consentScript(gtm)].filter(Boolean).join("\n"))
+    .replace("</head>", () => `${consentAssets}</head>`);
   await writeFile(path, instrumented);
 }
 // Versões automáticas: cada <script src> e folha de estilo local recebe "?v=" com um resumo do

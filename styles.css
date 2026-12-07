@@ -3479,6 +3479,8 @@ html[data-theme="light"] .header-search-more:focus-visible {
 .legal-section p + p,
 .legal-section .legal-list + p,
 .legal-section p + .legal-list,
+.legal-section p + .legal-data-grid,
+.legal-section .legal-data-grid + p,
 .legal-section p + .legal-source-link {
   margin-top: 15px;
 }
@@ -3680,7 +3682,7 @@ html[data-theme="light"] .legal-section__number {
 }
 
 .legal-illustrated-page .legal-section {
-  grid-template-columns: max-content minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: 12px;
 }
 
