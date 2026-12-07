@@ -575,14 +575,15 @@
   faturas: { category: "Faturas e pagamentos", icon: "billing" },
   internet: { category: "Internet e Wi-Fi", icon: "wifi" },
   planos: { category: "Planos e cobertura", icon: "plans" },
+  streaming: { category: "TV e streaming", icon: "app" },
   aplicativo: { category: "Aplicativo HBnets", icon: "app" },
   suporte: { category: "Suporte e atendimento", icon: "support" },
   instalacao: { category: "Instalação e visitas", icon: "default" },
   tecnologia: { category: "Entenda sua internet", icon: "speed" },
   seguranca: { category: "Segurança e proteção", icon: "lock" },
-  dispositivos: { category: "Smart Home e aparelhos", icon: "wifi" },
+  dispositivos: { category: "Casa conectada e aparelhos", icon: "wifi" },
   homeoffice: { category: "Trabalho e estudo", icon: "default" },
-  empresas: { category: "Empresas e Link Dedicado", icon: "plans" },
+  empresas: { category: "Empresas e link dedicado", icon: "plans" },
   hbnets: { category: "Sobre a HBnets", icon: "default" }
  };
 
@@ -2384,14 +2385,15 @@ function performCloseHeaderSearch() {
    faturas: "Faturas e pagamentos",
    internet: "Internet e Wi-Fi",
    planos: "Planos e cobertura",
+   streaming: "TV e streaming",
    aplicativo: "Aplicativo HBnets",
    suporte: "Suporte e atendimento",
    instalacao: "Instalação e visitas",
    tecnologia: "Entenda sua internet",
    seguranca: "Segurança e proteção",
-   dispositivos: "Smart Home e aparelhos",
+   dispositivos: "Casa conectada e aparelhos",
    homeoffice: "Trabalho e estudo",
-   empresas: "Empresas e Link Dedicado",
+   empresas: "Empresas e link dedicado",
    hbnets: "Sobre a HBnets"
   };
   var quickSearchKeywordGroups = {
@@ -2709,6 +2711,10 @@ function performCloseHeaderSearch() {
   function syncHelpSearchValue() {
    if (helpForm && helpInput) {
     helpForm.classList.toggle("has-value", Boolean(normalizeSearchText(helpInput.value || "")));
+    if (helpClear) {
+     // O botão só aparece com texto no campo; antes disso ele fica fora da ordem do teclado.
+     helpClear.tabIndex = helpForm.classList.contains("has-value") ? 0 : -1;
+    }
    }
   }
 
