@@ -238,7 +238,6 @@ function verificarAntiRoboHBnets(campos) {
   if (campos.campo_armadilha) throw new Error('Campo armadilha preenchido.');
   const segundos = Number(campos.tempo_preenchimento_s);
   if (!campos.tempo_preenchimento_s || !Number.isFinite(segundos) || segundos < TEMPO_MINIMO_PREENCHIMENTO_S) throw new Error('Preenchimento rápido demais.');
-  verificarTurnstileHBnets(campos.cf_turnstile_token + campos.cf_turnstile_token_2);
 }
 function verificarTurnstileHBnets(token) {
   const secret = PropertiesService.getScriptProperties().getProperty('TURNSTILE_SECRET');
@@ -287,6 +286,9 @@ function handleFormSubmission(data) {
     if (previous && !previous.legacy && previous.hash !== hash) throw new Error('Identificador já utilizado com outros dados.');
     if (previous && linhaCorrespondeHBnets(sheet,previous.row,valoresDaFichaHBnets(data,''))) return {status:'ok',linha:previous.row,duplicate:true};
     if (previous && previous.legacy) throw new Error('Envio anterior possui outros dados.');
+    // O Turnstile vem depois da conferência de repetição: o código vale para um envio só, então uma
+    // nova tentativa de um pedido já gravado é reconhecida acima sem precisar de um código novo.
+    verificarTurnstileHBnets(antiRobo.cf_turnstile_token + antiRobo.cf_turnstile_token_2);
     limitarEnviosHBnets();
     const rowIndex = sheet.getLastRow() + 1;
 
