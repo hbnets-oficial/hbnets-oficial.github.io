@@ -2,6 +2,7 @@ import { cp, mkdir, readFile, readdir, rm, stat, writeFile } from "node:fs/promi
 import { basename, posix, resolve, relative, sep } from "node:path";
 import { build, transform } from "esbuild";
 import { createHash } from "node:crypto";
+import { execFileSync } from "node:child_process";
 import { pausedStreamingApps } from "./src/streaming-availability.mjs";
 
 const projectRoot = process.cwd();
@@ -45,7 +46,8 @@ const retiredStreamingFiles = new Set([
 function publishCurrentMaterial(sourcePath) {
   const file = relative(projectRoot, sourcePath).split(sep).join("/");
   if (retiredStreamingFiles.has(file)) return false;
-  if (/\.(?:png|jpe?g)$/i.test(file)) return false;
+  // PNG e JPG ficam fora (o site usa WebP), menos os da marca: ícones e a imagem de prévia dos links.
+  if (/\.(?:png|jpe?g)$/i.test(file) && !file.startsWith("imgs/marca/")) return false;
   if (["imgs/streaming/catalog", "imgs/streaming/films"].some(folder => file === folder || file.startsWith(folder + "/"))) return false;
   if (file === "imgs/streaming/tv-streaming-hero-0928.mp4") return true;
   return !/^imgs\/streaming\/(?:.*(?:wall|background).*\.webp|tv-streaming-hero.*\.mp4)$/.test(file);
@@ -76,7 +78,6 @@ const publicFiles = [
   "quem-somos",
   "redes-sociais",
   "robots.txt",
-  "sitemap.xml",
   "termos-de-uso",
   "trabalhe-conosco"
 ];
@@ -155,10 +156,85 @@ if (pausedNames) {
     await writeFile(resolve(outputDir, name, "index.html"), redirect, "utf8");
     await writeFile(resolve(outputDir, "tv-e-streaming", name, "index.html"), redirect, "utf8");
   }
-  const sitemapPath = resolve(outputDir, "sitemap.xml");
-  const sitemap = await readFile(sitemapPath, "utf8");
-  await writeFile(sitemapPath, sitemap.replace(/<url>[\s\S]*?<\/url>/g, block => pausedRoute.test(block) ? "" : block), "utf8");
 }
+
+// Google e compartilhamento. Título, descrição e endereço canônico de cada página ficam no próprio HTML;
+// daqui saem, iguais em todo o site, as etiquetas de prévia de link (WhatsApp, Facebook), os ícones
+// e o sitemap.xml (com a data da última mudança de cada página no Git).
+const siteUrl = "https://hbnets.com.br";
+const shareImage = {
+  url: `${siteUrl}/imgs/marca/compartilhar.jpg`,
+  width: 1200,
+  height: 630,
+  alt: "HBnets: internet fibra sem fidelidade, planos de 50 a 650 Mega com Wi-Fi 6 incluso. Sacomã, São Paulo."
+};
+// O formulário é o link que a equipe manda pelo WhatsApp: não deve aparecer na busca do Google.
+const noindexPages = new Set(["404.html", "formulario/index.html"]);
+const today = new Date().toISOString().slice(0, 10);
+function lastChange(file) {
+  try {
+    return execFileSync("git", ["log", "-1", "--format=%cs", "--", file], { cwd: projectRoot, encoding: "utf8" }).trim() || today;
+  } catch {
+    return today;
+  }
+}
+const attribute = value => value.replace(/"/g, "&quot;");
+const sitemapEntries = [];
+for (const file of (await listFiles(outputDir)).filter(name => name.endsWith(".html"))) {
+  const path = resolve(outputDir, file);
+  let html = await readFile(path, "utf8");
+  if (/http-equiv=["']refresh["']/i.test(html)) continue;
+  const title = html.match(/<title>([^<]*)<\/title>/i)?.[1];
+  const description = html.match(/<meta\s+name="description"\s+content="([^"]*)"/i)?.[1];
+  const canonical = html.match(/<link\s+rel="canonical"\s+href="([^"]*)"/i)?.[1];
+  if (!title || !description) throw new Error(`${file} precisa de <title> e <meta name="description">`);
+  if (canonical && !canonical.startsWith(siteUrl + "/")) throw new Error(`${file}: o canonical deve começar com ${siteUrl}/`);
+
+  html = html
+    .replace(/[ \t]*<meta\s+(?:property="og:[^"]*"|name="twitter:[^"]*")[^>]*>\r?\n?/gi, "")
+    .replace(/[ \t]*<link\s+rel="(?:icon|shortcut icon|apple-touch-icon)"[^>]*>\r?\n?/gi, "");
+  if (noindexPages.has(file) && !/<meta\s+name="robots"/i.test(html)) {
+    html = html.replace(/<title>/i, '<meta name="robots" content="noindex">\n    <title>');
+  }
+  const noindex = /<meta\s+name="robots"\s+content="[^"]*noindex/i.test(html);
+
+  const tags = [
+    '<link rel="icon" href="/imgs/marca/favicon.svg" type="image/svg+xml">',
+    '<link rel="icon" href="/imgs/marca/favicon-48.png" sizes="48x48" type="image/png">',
+    '<link rel="apple-touch-icon" href="/imgs/marca/apple-touch-icon.png">'
+  ];
+  if (canonical) {
+    tags.push(
+      '<meta property="og:locale" content="pt_BR">',
+      '<meta property="og:type" content="website">',
+      '<meta property="og:site_name" content="HBnets">',
+      `<meta property="og:title" content="${attribute(title)}">`,
+      `<meta property="og:description" content="${description}">`,
+      `<meta property="og:url" content="${canonical}">`,
+      `<meta property="og:image" content="${shareImage.url}">`,
+      '<meta property="og:image:type" content="image/jpeg">',
+      `<meta property="og:image:width" content="${shareImage.width}">`,
+      `<meta property="og:image:height" content="${shareImage.height}">`,
+      `<meta property="og:image:alt" content="${attribute(shareImage.alt)}">`,
+      '<meta name="twitter:card" content="summary_large_image">',
+      `<meta name="twitter:title" content="${attribute(title)}">`,
+      `<meta name="twitter:description" content="${description}">`,
+      `<meta name="twitter:image" content="${shareImage.url}">`,
+      `<meta name="twitter:image:alt" content="${attribute(shareImage.alt)}">`
+    );
+    if (!noindex) sitemapEntries.push({ loc: canonical, lastmod: lastChange(file) });
+  }
+  html = html.replace(/<\/head>/i, () => tags.map(tag => `    ${tag}`).join("\n") + "\n  </head>");
+  await writeFile(path, html, "utf8");
+}
+sitemapEntries.sort((a, b) => (a.loc === siteUrl + "/" ? -1 : b.loc === siteUrl + "/" ? 1 : a.loc.localeCompare(b.loc)));
+await writeFile(resolve(outputDir, "sitemap.xml"), [
+  '<?xml version="1.0" encoding="UTF-8"?>',
+  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+  ...sitemapEntries.map(entry => `  <url>\n    <loc>${entry.loc}</loc>\n    <lastmod>${entry.lastmod}</lastmod>\n  </url>`),
+  "</urlset>",
+  ""
+].join("\n"), "utf8");
 
 const minifyTargets = [
   { file: "site-boot.js", loader: "js" },
