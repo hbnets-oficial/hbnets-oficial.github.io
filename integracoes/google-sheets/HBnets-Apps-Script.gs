@@ -22,6 +22,17 @@ const HBNETS_EXTRA_HEADERS = ['ID de envio', 'Hash de envio', 'Plano ID', 'Plano
 
 const HBNETS_ENVIO_PREFIX = 'HB_ENVIO_';
 
+// Proteção contra robôs. Estes campos chegam do site, mas não vão para a planilha.
+const CAMPOS_ANTIROBO_HBNETS = ['campo_armadilha', 'tempo_preenchimento_s', 'cf_turnstile_token', 'cf_turnstile_token_2'];
+// Ninguém preenche o formulário de verdade em menos tempo que isso (em segundos).
+const TEMPO_MINIMO_PREENCHIMENTO_S = 15;
+// Limite de pedidos novos aceitos por janela de tempo, somando todos os visitantes.
+const LIMITE_ENVIOS_POR_JANELA = 30;
+const JANELA_LIMITE_ENVIOS_S = 600;
+// A chave secreta do Cloudflare Turnstile fica em Propriedades do script, com o nome
+// TURNSTILE_SECRET. Sem ela, a verificação do Turnstile fica desligada.
+const TURNSTILE_VERIFY_URL = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
+
 // Endereços de onde o formulário pode ser enviado.
 // Ao mudar o site de endereço, adicione o novo aqui (e só remova o antigo depois da migração).
 const ORIGENS_PERMITIDAS = [
@@ -111,12 +122,12 @@ function validarHBnets(data) {
   Object.keys(data).forEach(key => { if (typeof data[key] === 'string') { data[key] = data[key].trim(); if (data[key].length > 1500) throw new Error('Campo muito longo: ' + key); } });
   if (!/^[a-zA-Z0-9_-]{16,80}$/.test(String(data.submission_id || ''))) throw new Error('Identificador de envio inválido.');
   data.cpf = String(data.cpf || '').replace(/\D/g, '');
-  if (data.schema_version !== 2) return; // Compatibility with the existing form.
+  if (data.schema_version !== 2) throw new Error('Versão do formulário não aceita.');
   ['nome','cpf','rua','numero','referencia','comodos','telefone_1','nome_wifi','senha_wifi','origem'].forEach(key => { if (!data[key]) throw new Error('Preencha o campo: ' + key); });
   if (!/^\d{1,3}$/.test(data.comodos)) throw new Error('Quantidade de cômodos inválida.');
   if (!/^([1-9]|1\d|2[0-5])$/.test(data.vencimento)) throw new Error('Vencimento inválido.');
   if (data.aceite_contrato !== 'sim') throw new Error('Confirme o aceite do contrato.');
-  if (data.nome_wifi.length < 3 || data.nome_wifi.length > 32 || data.senha_wifi.length < 8 || data.senha_wifi.length > 32 || !/[a-z]/.test(data.senha_wifi) || !/[A-Z]/.test(data.senha_wifi) || !/\d/.test(data.senha_wifi)) throw new Error('Confira os dados da rede.');
+  if (data.nome_wifi.length < 3 || data.nome_wifi.length > 32 || data.senha_wifi.length < 8 || data.senha_wifi.length > 32 || !/[A-Za-z]/.test(data.senha_wifi) || !/\d/.test(data.senha_wifi)) throw new Error('Confira os dados da rede.');
   if (!/^\d{10,11}$/.test(String(data.telefone_1).replace(/\D/g,''))) throw new Error('Telefone inválido.');
   if (data.telefone_2 && !/^\d{10,11}$/.test(data.telefone_2.replace(/\D/g,''))) throw new Error('Telefone adicional inválido.');
   if (data.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) throw new Error('Email inválido.');
@@ -213,11 +224,53 @@ function parseFormEncodedBody(raw) {
   return result;
 }
 
+function separarCamposAntiRoboHBnets(data) {
+  const campos = {};
+  CAMPOS_ANTIROBO_HBNETS.forEach(key => { campos[key] = ''; });
+  if (!data || typeof data !== 'object' || Array.isArray(data)) return campos;
+  CAMPOS_ANTIROBO_HBNETS.forEach(key => {
+    campos[key] = String(data[key] == null ? '' : data[key]).trim();
+    delete data[key];
+  });
+  return campos;
+}
+function verificarAntiRoboHBnets(campos) {
+  if (campos.campo_armadilha) throw new Error('Campo armadilha preenchido.');
+  const segundos = Number(campos.tempo_preenchimento_s);
+  if (!campos.tempo_preenchimento_s || !Number.isFinite(segundos) || segundos < TEMPO_MINIMO_PREENCHIMENTO_S) throw new Error('Preenchimento rápido demais.');
+  verificarTurnstileHBnets(campos.cf_turnstile_token + campos.cf_turnstile_token_2);
+}
+function verificarTurnstileHBnets(token) {
+  const secret = PropertiesService.getScriptProperties().getProperty('TURNSTILE_SECRET');
+  if (!secret) return;
+  if (!token || token.length > 2048) throw new Error('Confirmação contra robôs ausente.');
+  const response = UrlFetchApp.fetch(TURNSTILE_VERIFY_URL, {
+    method: 'post',
+    payload: {secret: secret, response: token},
+    muteHttpExceptions: true
+  });
+  let result = {};
+  try { result = JSON.parse(response.getContentText()); } catch (_) { result = {}; }
+  if (result.success !== true) throw new Error('Confirmação contra robôs recusada.');
+}
+function limitarEnviosHBnets() {
+  const cache = CacheService.getScriptCache();
+  const chave = 'hb_envios_' + Math.floor(Date.now() / (JANELA_LIMITE_ENVIOS_S * 1000));
+  const total = Number(cache.get(chave) || 0);
+  if (total >= LIMITE_ENVIOS_POR_JANELA) throw new Error('Muitos envios em pouco tempo.');
+  cache.put(chave, String(total + 1), JANELA_LIMITE_ENVIOS_S * 2);
+}
+
 function handleFormSubmission(data) {
   const lock = LockService.getScriptLock();
   let acquired = false;
 
   try {
+    // Os campos de proteção saem antes do hash, para uma nova tentativa do mesmo pedido continuar igual.
+    const antiRobo = separarCamposAntiRoboHBnets(data);
+    validarHBnets(data);
+    verificarAntiRoboHBnets(antiRobo);
+
     lock.waitLock(10000);
     acquired = true;
 
@@ -226,7 +279,6 @@ function handleFormSubmission(data) {
     const sheet = ss.getSheetByName(SHEET_FICHA);
     if (!sheet) throw new Error('Aba "' + SHEET_FICHA + '" não encontrada.');
 
-    validarHBnets(data);
     const properties = PropertiesService.getScriptProperties();
     const key = HBNETS_ENVIO_PREFIX+data.submission_id;
     const hash = Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, JSON.stringify(Object.keys(data).sort().map(key => [key,data[key]]))));
@@ -235,6 +287,7 @@ function handleFormSubmission(data) {
     if (previous && !previous.legacy && previous.hash !== hash) throw new Error('Identificador já utilizado com outros dados.');
     if (previous && linhaCorrespondeHBnets(sheet,previous.row,valoresDaFichaHBnets(data,''))) return {status:'ok',linha:previous.row,duplicate:true};
     if (previous && previous.legacy) throw new Error('Envio anterior possui outros dados.');
+    limitarEnviosHBnets();
     const rowIndex = sheet.getLastRow() + 1;
 
     const totalExistentes = rowIndex - 2;

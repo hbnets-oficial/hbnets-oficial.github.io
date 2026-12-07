@@ -28,11 +28,11 @@
       }
     </style>
     <link rel="stylesheet" href="../styles.css?v=20261118-06">
-    <link rel="stylesheet" href="plan-catalog.css?v=20261207-01">
+    <link rel="stylesheet" href="plan-catalog.css?v=20261207-02">
     <script src="../script.js?v=20261104-01" defer></script>
-    <script src="formulario.js?v=20261207-01" defer></script>
-    <script src="submission.js?v=20261016-01" defer></script>
-    <script src="review.js?v=20261123-01" defer></script>
+    <script src="formulario.js?v=20261207-02" defer></script>
+    <script src="submission.js?v=20261207-01" defer></script>
+    <script src="review.js?v=20261207-01" defer></script>
   <style>.form-page__source-option{touch-action:manipulation}.form-page__source-option > :not(input){pointer-events:none}</style>
   </head>
   <body class="form-page-body">
@@ -239,10 +239,10 @@
                 <path d="M12 7.5v5l3 2"></path>
                 <path d="M9 3.5h6"></path>
               </svg>
-              <span>Leva 3 minutinhos</span>
+              <span>Leva cerca de 5 minutos</span>
             </div>
 
-            <div class="hb-plans--combos form-plan-catalog__benefits-shell"><ul class="hb-plan-tier__benefits form-plan-catalog__benefits" aria-label="Benefícios dos combos de 250 Mega" style="--plan-tier-benefit-color: #6a00b8;">
+            <div class="hb-plans--combos form-plan-catalog__benefits-shell"><ul class="hb-plan-tier__benefits form-plan-catalog__benefits" aria-label="Benefícios" style="--plan-tier-benefit-color: #6a00b8;">
                 <li class="hb-plan-tier__benefit easy-journey__payment-note">
                   <span class="hb-plan-tier__benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3 19 6v5c0 4.5-2.8 7.8-7 10-4.2-2.2-7-5.5-7-10V6l7-3Z"></path><path d="m9 12 2 2 4-4"></path></svg></span>
                   <span class="hb-plan-tier__benefit-text easy-journey__payment-note-copy">Sem fidelidade</span>
@@ -253,7 +253,7 @@
                 </li>
                 <li class="hb-plan-tier__benefit easy-journey__payment-note">
                   <span class="hb-plan-tier__benefit-icon hb-plan-tier__benefit-icon--router" aria-hidden="true"></span>
-                  <span class="hb-plan-tier__benefit-text easy-journey__payment-note-copy">Roteador WiFi 6 incluso</span>
+                  <span class="hb-plan-tier__benefit-text easy-journey__payment-note-copy">Roteador Wi-Fi 6 incluso</span>
                 </li>
                 <li class="hb-plan-tier__benefit easy-journey__payment-note" data-benefit-confetti="">
                   <span class="hb-plan-tier__benefit-icon easy-journey__payment-note-icon" aria-hidden="true">
@@ -289,22 +289,24 @@
                 <img src="../imgs/formulario-icon.webp?v=20260916-1" width="100" height="100" alt="" aria-hidden="true">
                 <span>Preencher formulário</span>
               </button>
+              <p class="form-page__privacy-note">Usamos seus dados para analisar o pedido, preparar a instalação e fazer o contrato. <a href="/politica-de-privacidade/" target="_blank" rel="noopener">Política de privacidade<span class="form-page__sr-only"> (abre em uma nova aba)</span></a></p>
             </div>
           </div>
         </section>
 
         <section class="form-page__transition" data-form-transition aria-hidden="true">
           <div class="form-page__transition-card" role="status" aria-live="polite">
-            <span class="form-page__transition-emoji" aria-hidden="true">🤩</span>
-            <p data-form-transition-text aria-label="Vamos escolher seu plano!">Vamos escolher seu plano!</p>
+            <span class="form-page__transition-emoji" aria-hidden="true"><span class="form-page__interlude-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"></path></svg></span></span>
+            <p data-form-transition-text>Vamos escolher seu plano!</p>
           </div>
           <div class="form-page__transition-progress form-page__transition-progress--intro" aria-hidden="true">
             <span class="form-page__transition-progress-fill"></span>
           </div>
         </section>
 
-        <section class="form-page__screen form-page__question-screen" id="form-question-screen" data-form-question aria-labelledby="form-question-title" aria-hidden="true">
+        <section class="form-page__screen form-page__question-screen" id="form-question-screen" data-form-question aria-label="Perguntas do formulário" inert>
           <div class="form-page__question-shell">
+            <h1 class="form-page__sr-only">Formulário de contratação</h1>
             <div class="form-page__progress-row">
               <button class="form-page__back hb-button hb-button--ghost" type="button" data-form-back aria-label="Voltar para a etapa anterior" aria-hidden="true" hidden>
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>
@@ -327,7 +329,7 @@
               </span>
               <h2 id="form-question-title" tabindex="-1">Escolha seu plano</h2>
               </div>
-              <p class="form-page__plan-hint">Clique no plano para escolher.</p>
+              <p class="form-page__plan-hint">Toque no plano que você quer.</p>
 
 <div class="form-plan-catalog" data-form-plans=""><section class="hb-section hb-plans hb-plans--combos" id="form-combos" aria-label="Combos de internet HBnets">
         <div class="plans-shell">
@@ -341,13 +343,13 @@
           <div class="hb-plan-tier-stack" data-combo-speed-picker>
             <section class="hb-plan-tier hb-plan-tier--250" id="form-combo-panel-250" data-combo-speed-panel="250" aria-label="Combos de 250 Mega" hidden data-js-plan-carousel-root="" data-js-carousel="">
               <div class="hb-plan-carousel-container">
-                <div class="hb-plan-grid" id="form-plan-carousel-track-250" data-js-plan-carousel="" data-js-carousel-track="" role="region" aria-label="Combos de 250 Mega" tabindex="0">
+                <div class="hb-plan-grid" id="form-plan-carousel-track-250" data-js-plan-carousel="" data-js-carousel-track="" role="region" aria-label="Lista de combos de 250 Mega" tabindex="0">
       <article class="hb-plan hb-card hb-card--raised hb-plan--250 hb-plan--combo-premier" data-js-plan="" data-js-carousel-slide="" data-js-plan-speed="250" data-js-plan-combo="premier" aria-label="250 Mega com Premier, R$ 139,99 por mês, sem fidelidade" data-form-plan-card="" data-form-plan-name="Combo 250 Mega Premiere">
         <span class="hb-plan__combo-name" aria-hidden="true">Combo Premiere</span>
         <div class="hb-plan__viewport">
           <div class="hb-plan__track">
             <div class="hb-plan__face hb-plan__face--summary" data-js-plan-summary="">
-              <header class="hb-plan__header">
+              <div class="hb-plan__header">
                 <span class="hb-plan__beams" aria-hidden="true">
               <span class="hb-plan__beam hb-plan__beam--1"></span>
               <span class="hb-plan__beam hb-plan__beam--2"></span>
@@ -358,20 +360,20 @@
               <span class="hb-plan__beam hb-plan__beam--7"></span>
               <span class="hb-plan__beam hb-plan__beam--8"></span>
                 </span>
-                <h4 class="hb-plan__speed" id="form-combo-250-3-speed"><strong>250</strong><span>MEGA</span></h4>
-              </header>
+                <h3 class="hb-plan__speed" id="form-combo-250-3-speed"><strong>250</strong><span>MEGA</span></h3>
+              </div>
               <div class="hb-plan__body">
                 <span class="hb-plan__accent" aria-hidden="true"></span>
                 <span class="hb-plan__hbicon hbicon-background" aria-hidden="true"></span>
                 <div class="hb-plan__normal">
                   <div class="hb-plan__normal-inner">
             <div class="hb-plan__offer">
-                      <span class="hb-plan__price" aria-label="R$ 139,99 por mês"><span class="hb-plan__currency">R$</span><strong>139,99</strong><span class="hb-plan__period">/mês</span></span>
+                      <span class="hb-plan__price"><span class="form-page__sr-only">R$ 139,99 por mês</span><span class="hb-plan__currency" aria-hidden="true">R$</span><strong aria-hidden="true">139,99</strong><span class="hb-plan__period" aria-hidden="true">/mês</span></span>
                     </div>
-                    <div class="hb-plan__combo" aria-label="Premiere">
+                    <div class="hb-plan__combo" role="group" aria-label="Premiere">
 
 
-              <div class="hb-plan__combo-part hb-plan__combo-part--tv" aria-label="Pacote Basic, 34 canais ao vivo"><p class="hb-plan__combo-label"><strong class="hb-plan__package-name">Pacote Basic</strong>34 canais ao vivo com:</p><img class="hb-plan__brand-image hb-plan__brand-image--watch" src="/imgs/streaming-logos/watch-tv-official.webp" width="460" height="174" alt="Watch TV" loading="lazy" decoding="async"></div><span class="hb-plan__combo-divider hb-plan__combo-divider--between" aria-hidden="true">+</span><div class="hb-plan__combo-part hb-plan__combo-part--premier">
+              <div class="hb-plan__combo-part hb-plan__combo-part--tv" role="group" aria-label="Pacote Basic, 34 canais ao vivo"><p class="hb-plan__combo-label"><strong class="hb-plan__package-name">Pacote Basic</strong>34 canais ao vivo com:</p><img class="hb-plan__brand-image hb-plan__brand-image--watch" src="/imgs/streaming-logos/watch-tv-official.webp" width="460" height="174" alt="Watch TV" loading="lazy" decoding="async"></div><span class="hb-plan__combo-divider hb-plan__combo-divider--between" aria-hidden="true">+</span><div class="hb-plan__combo-part hb-plan__combo-part--premier">
                 <p class="hb-plan__combo-label">Incluindo os canais:</p>
                 <img class="hb-plan__brand-image hb-plan__brand-image--premier" src="/imgs/plan-combos/premiere-channel.webp" width="477" height="71" alt="Premiere" loading="lazy" decoding="async">
                 <img class="hb-plan__brand-image hb-plan__brand-image--streaming-watch" src="/imgs/streaming-logos/streaming-by-watch-tv-official.svg" width="1200" height="95" alt="Streaming by Watch TV" loading="lazy" decoding="async">
@@ -390,7 +392,7 @@
         <div class="hb-plan__viewport">
           <div class="hb-plan__track">
             <div class="hb-plan__face hb-plan__face--summary" data-js-plan-summary="">
-              <header class="hb-plan__header">
+              <div class="hb-plan__header">
                 <span class="hb-plan__beams" aria-hidden="true">
               <span class="hb-plan__beam hb-plan__beam--1"></span>
               <span class="hb-plan__beam hb-plan__beam--2"></span>
@@ -401,17 +403,17 @@
               <span class="hb-plan__beam hb-plan__beam--7"></span>
               <span class="hb-plan__beam hb-plan__beam--8"></span>
                 </span>
-                <h4 class="hb-plan__speed" id="form-combo-250-2-speed"><strong>250</strong><span>MEGA</span></h4>
-              </header>
+                <h3 class="hb-plan__speed" id="form-combo-250-2-speed"><strong>250</strong><span>MEGA</span></h3>
+              </div>
               <div class="hb-plan__body">
                 <span class="hb-plan__accent" aria-hidden="true"></span>
                 <span class="hb-plan__hbicon hbicon-background" aria-hidden="true"></span>
                 <div class="hb-plan__normal">
                   <div class="hb-plan__normal-inner">
             <div class="hb-plan__offer">
-                      <span class="hb-plan__price" aria-label="R$ 144,99 por mês"><span class="hb-plan__currency">R$</span><strong>144,99</strong><span class="hb-plan__period">/mês</span></span>
+                      <span class="hb-plan__price"><span class="form-page__sr-only">R$ 144,99 por mês</span><span class="hb-plan__currency" aria-hidden="true">R$</span><strong aria-hidden="true">144,99</strong><span class="hb-plan__period" aria-hidden="true">/mês</span></span>
                     </div>
-                    <div class="hb-plan__combo" aria-label="Escolha um aplicativo">
+                    <div class="hb-plan__combo" role="group" aria-label="Escolha um aplicativo">
 
 
               <div class="hb-plan__combo-part hb-plan__combo-part--apps">
@@ -440,7 +442,7 @@
         <div class="hb-plan__viewport">
           <div class="hb-plan__track">
             <div class="hb-plan__face hb-plan__face--summary" data-js-plan-summary="">
-              <header class="hb-plan__header">
+              <div class="hb-plan__header">
                 <span class="hb-plan__beams" aria-hidden="true">
               <span class="hb-plan__beam hb-plan__beam--1"></span>
               <span class="hb-plan__beam hb-plan__beam--2"></span>
@@ -451,17 +453,17 @@
               <span class="hb-plan__beam hb-plan__beam--7"></span>
               <span class="hb-plan__beam hb-plan__beam--8"></span>
                 </span>
-                <h4 class="hb-plan__speed" id="form-combo-250-1-speed"><strong>250</strong><span>MEGA</span></h4>
-              </header>
+                <h3 class="hb-plan__speed" id="form-combo-250-1-speed"><strong>250</strong><span>MEGA</span></h3>
+              </div>
               <div class="hb-plan__body">
                 <span class="hb-plan__accent" aria-hidden="true"></span>
                 <span class="hb-plan__hbicon hbicon-background" aria-hidden="true"></span>
                 <div class="hb-plan__normal">
                   <div class="hb-plan__normal-inner">
             <div class="hb-plan__offer">
-                      <span class="hb-plan__price" aria-label="R$ 154,99 por mês"><span class="hb-plan__currency">R$</span><strong>154,99</strong><span class="hb-plan__period">/mês</span></span>
+                      <span class="hb-plan__price"><span class="form-page__sr-only">R$ 154,99 por mês</span><span class="hb-plan__currency" aria-hidden="true">R$</span><strong aria-hidden="true">154,99</strong><span class="hb-plan__period" aria-hidden="true">/mês</span></span>
                     </div>
-                    <div class="hb-plan__combo" aria-label="Watch TV e Premiere">
+                    <div class="hb-plan__combo" role="group" aria-label="Watch TV e Premiere">
 
 
               <div class="hb-plan__combo-part hb-plan__combo-part--tv">
@@ -489,7 +491,7 @@
         <div class="hb-plan__viewport">
           <div class="hb-plan__track">
             <div class="hb-plan__face hb-plan__face--summary" data-js-plan-summary="">
-              <header class="hb-plan__header">
+              <div class="hb-plan__header">
                 <span class="hb-plan__beams" aria-hidden="true">
               <span class="hb-plan__beam hb-plan__beam--1"></span>
               <span class="hb-plan__beam hb-plan__beam--2"></span>
@@ -500,17 +502,17 @@
               <span class="hb-plan__beam hb-plan__beam--7"></span>
               <span class="hb-plan__beam hb-plan__beam--8"></span>
                 </span>
-                <h4 class="hb-plan__speed" id="form-combo-250-4-speed"><strong>250</strong><span>MEGA</span></h4>
-              </header>
+                <h3 class="hb-plan__speed" id="form-combo-250-4-speed"><strong>250</strong><span>MEGA</span></h3>
+              </div>
               <div class="hb-plan__body">
                 <span class="hb-plan__accent" aria-hidden="true"></span>
                 <span class="hb-plan__hbicon hbicon-background" aria-hidden="true"></span>
                 <div class="hb-plan__normal">
                   <div class="hb-plan__normal-inner">
             <div class="hb-plan__offer">
-                      <span class="hb-plan__price" aria-label="R$ 174,99 por mês"><span class="hb-plan__currency">R$</span><strong>174,99</strong><span class="hb-plan__period">/mês</span></span>
+                      <span class="hb-plan__price"><span class="form-page__sr-only">R$ 174,99 por mês</span><span class="hb-plan__currency" aria-hidden="true">R$</span><strong aria-hidden="true">174,99</strong><span class="hb-plan__period" aria-hidden="true">/mês</span></span>
                     </div>
-                    <div class="hb-plan__combo" aria-label="Aplicativos e Premiere">
+                    <div class="hb-plan__combo" role="group" aria-label="Aplicativos e Premiere">
 
 
               <div class="hb-plan__combo-part hb-plan__combo-part--apps">
@@ -527,7 +529,7 @@
               </div>
 
               <span class="hb-plan__combo-divider hb-plan__combo-divider--between" aria-hidden="true">+</span>
-              <div class="hb-plan__combo-part hb-plan__combo-part--tv" aria-label="Pacote Basic, 34 canais ao vivo"><p class="hb-plan__combo-label"><strong class="hb-plan__package-name">Pacote Basic</strong>34 canais ao vivo com:</p><img class="hb-plan__brand-image hb-plan__brand-image--watch" src="/imgs/streaming-logos/watch-tv-official.webp" width="460" height="174" alt="Watch TV" loading="lazy" decoding="async"></div><span class="hb-plan__combo-divider hb-plan__combo-divider--between" aria-hidden="true">+</span><div class="hb-plan__combo-part hb-plan__combo-part--premier">
+              <div class="hb-plan__combo-part hb-plan__combo-part--tv" role="group" aria-label="Pacote Basic, 34 canais ao vivo"><p class="hb-plan__combo-label"><strong class="hb-plan__package-name">Pacote Basic</strong>34 canais ao vivo com:</p><img class="hb-plan__brand-image hb-plan__brand-image--watch" src="/imgs/streaming-logos/watch-tv-official.webp" width="460" height="174" alt="Watch TV" loading="lazy" decoding="async"></div><span class="hb-plan__combo-divider hb-plan__combo-divider--between" aria-hidden="true">+</span><div class="hb-plan__combo-part hb-plan__combo-part--premier">
                 <p class="hb-plan__combo-label">Incluindo os canais:</p>
                 <img class="hb-plan__brand-image hb-plan__brand-image--premier" src="/imgs/plan-combos/premiere-channel.webp" width="477" height="71" alt="Premiere" loading="lazy" decoding="async">
                 <img class="hb-plan__brand-image hb-plan__brand-image--streaming-watch" src="/imgs/streaming-logos/streaming-by-watch-tv-official.svg" width="1200" height="95" alt="Streaming by Watch TV" loading="lazy" decoding="async">
@@ -546,7 +548,7 @@
         <div class="hb-plan__viewport">
           <div class="hb-plan__track">
             <div class="hb-plan__face hb-plan__face--summary" data-js-plan-summary="">
-              <header class="hb-plan__header">
+              <div class="hb-plan__header">
                 <span class="hb-plan__beams" aria-hidden="true">
               <span class="hb-plan__beam hb-plan__beam--1"></span>
               <span class="hb-plan__beam hb-plan__beam--2"></span>
@@ -557,17 +559,17 @@
               <span class="hb-plan__beam hb-plan__beam--7"></span>
               <span class="hb-plan__beam hb-plan__beam--8"></span>
                 </span>
-                <h4 class="hb-plan__speed" id="form-combo-250-5-speed"><strong>250</strong><span>MEGA</span></h4>
-              </header>
+                <h3 class="hb-plan__speed" id="form-combo-250-5-speed"><strong>250</strong><span>MEGA</span></h3>
+              </div>
               <div class="hb-plan__body">
                 <span class="hb-plan__accent" aria-hidden="true"></span>
                 <span class="hb-plan__hbicon hbicon-background" aria-hidden="true"></span>
                 <div class="hb-plan__normal">
                   <div class="hb-plan__normal-inner">
             <div class="hb-plan__offer">
-                      <span class="hb-plan__price" aria-label="R$ 194,99 por mês"><span class="hb-plan__currency">R$</span><strong>194,99</strong><span class="hb-plan__period">/mês</span></span>
+                      <span class="hb-plan__price"><span class="form-page__sr-only">R$ 194,99 por mês</span><span class="hb-plan__currency" aria-hidden="true">R$</span><strong aria-hidden="true">194,99</strong><span class="hb-plan__period" aria-hidden="true">/mês</span></span>
                     </div>
-                    <div class="hb-plan__combo" aria-label="Aplicativos, Watch TV e Premiere">
+                    <div class="hb-plan__combo" role="group" aria-label="Aplicativos, Watch TV e Premiere">
 
 
               <div class="hb-plan__combo-part hb-plan__combo-part--apps">
@@ -604,7 +606,7 @@
         </div>
       <span class="form-plan-catalog__selection-outline" aria-hidden="true"></span><span class="form-plan-catalog__selected" aria-hidden="true">Selecionado</span></article>
                 </div>
-                <div class="hb-plan-mobile-nav" aria-label="Navegação dos combos de 250 Mega" data-js-plan-nav-root="">
+                <div class="hb-plan-mobile-nav" role="group" aria-label="Navegação dos combos de 250 Mega" data-js-plan-nav-root="">
                   <button class="hb-plan-mobile-nav__arrow hb-plan-mobile-nav__arrow--prev hb-button hb-button--icon hb-button--ghost" type="button" aria-label="Ver combo anterior" aria-controls="form-plan-carousel-track-250" data-js-plan-nav="prev" data-js-carousel-prev=""><span aria-hidden="true"></span></button>
                   <button class="hb-plan-mobile-nav__arrow hb-plan-mobile-nav__arrow--next hb-button hb-button--icon hb-button--ghost" type="button" aria-label="Ver próximo combo" aria-controls="form-plan-carousel-track-250" data-js-plan-nav="next" data-js-carousel-next=""><span aria-hidden="true"></span></button>
                 </div>
@@ -613,13 +615,13 @@
             </section>
             <section class="hb-plan-tier hb-plan-tier--350" id="form-combo-panel-350" data-combo-speed-panel="350" aria-label="Combos de 350 Mega" data-js-plan-carousel-root="" data-js-carousel="">
               <div class="hb-plan-carousel-container">
-                <div class="hb-plan-grid" id="form-plan-carousel-track-350" data-js-plan-carousel="" data-js-carousel-track="" role="region" aria-label="Combos de 350 Mega" tabindex="0">
+                <div class="hb-plan-grid" id="form-plan-carousel-track-350" data-js-plan-carousel="" data-js-carousel-track="" role="region" aria-label="Lista de combos de 350 Mega" tabindex="0">
       <article class="hb-plan hb-card hb-card--raised hb-plan--350 hb-plan--combo-premier" data-js-plan="" data-js-carousel-slide="" data-js-plan-speed="350" data-js-plan-combo="premier" aria-label="350 Mega com Premier, R$ 159,99 por mês, sem fidelidade" data-form-plan-card="" data-form-plan-name="Combo 350 Mega Premiere">
         <span class="hb-plan__combo-name" aria-hidden="true">Combo Premiere</span>
         <div class="hb-plan__viewport">
           <div class="hb-plan__track">
             <div class="hb-plan__face hb-plan__face--summary" data-js-plan-summary="">
-              <header class="hb-plan__header">
+              <div class="hb-plan__header">
                 <span class="hb-plan__beams" aria-hidden="true">
               <span class="hb-plan__beam hb-plan__beam--1"></span>
               <span class="hb-plan__beam hb-plan__beam--2"></span>
@@ -630,20 +632,20 @@
               <span class="hb-plan__beam hb-plan__beam--7"></span>
               <span class="hb-plan__beam hb-plan__beam--8"></span>
                 </span>
-                <h4 class="hb-plan__speed" id="form-combo-350-3-speed"><strong>350</strong><span>MEGA</span></h4>
-              </header>
+                <h3 class="hb-plan__speed" id="form-combo-350-3-speed"><strong>350</strong><span>MEGA</span></h3>
+              </div>
               <div class="hb-plan__body">
                 <span class="hb-plan__accent" aria-hidden="true"></span>
                 <span class="hb-plan__hbicon hbicon-background" aria-hidden="true"></span>
                 <div class="hb-plan__normal">
                   <div class="hb-plan__normal-inner">
             <div class="hb-plan__offer">
-                      <span class="hb-plan__price" aria-label="R$ 159,99 por mês"><span class="hb-plan__currency">R$</span><strong>159,99</strong><span class="hb-plan__period">/mês</span></span>
+                      <span class="hb-plan__price"><span class="form-page__sr-only">R$ 159,99 por mês</span><span class="hb-plan__currency" aria-hidden="true">R$</span><strong aria-hidden="true">159,99</strong><span class="hb-plan__period" aria-hidden="true">/mês</span></span>
                     </div>
-                    <div class="hb-plan__combo" aria-label="Premiere">
+                    <div class="hb-plan__combo" role="group" aria-label="Premiere">
 
 
-              <div class="hb-plan__combo-part hb-plan__combo-part--tv" aria-label="Pacote Basic, 34 canais ao vivo"><p class="hb-plan__combo-label"><strong class="hb-plan__package-name">Pacote Basic</strong>34 canais ao vivo com:</p><img class="hb-plan__brand-image hb-plan__brand-image--watch" src="/imgs/streaming-logos/watch-tv-official.webp" width="460" height="174" alt="Watch TV" loading="lazy" decoding="async"></div><span class="hb-plan__combo-divider hb-plan__combo-divider--between" aria-hidden="true">+</span><div class="hb-plan__combo-part hb-plan__combo-part--premier">
+              <div class="hb-plan__combo-part hb-plan__combo-part--tv" role="group" aria-label="Pacote Basic, 34 canais ao vivo"><p class="hb-plan__combo-label"><strong class="hb-plan__package-name">Pacote Basic</strong>34 canais ao vivo com:</p><img class="hb-plan__brand-image hb-plan__brand-image--watch" src="/imgs/streaming-logos/watch-tv-official.webp" width="460" height="174" alt="Watch TV" loading="lazy" decoding="async"></div><span class="hb-plan__combo-divider hb-plan__combo-divider--between" aria-hidden="true">+</span><div class="hb-plan__combo-part hb-plan__combo-part--premier">
                 <p class="hb-plan__combo-label">Incluindo os canais:</p>
                 <img class="hb-plan__brand-image hb-plan__brand-image--premier" src="/imgs/plan-combos/premiere-channel.webp" width="477" height="71" alt="Premiere" loading="lazy" decoding="async">
                 <img class="hb-plan__brand-image hb-plan__brand-image--streaming-watch" src="/imgs/streaming-logos/streaming-by-watch-tv-official.svg" width="1200" height="95" alt="Streaming by Watch TV" loading="lazy" decoding="async">
@@ -662,7 +664,7 @@
         <div class="hb-plan__viewport">
           <div class="hb-plan__track">
             <div class="hb-plan__face hb-plan__face--summary" data-js-plan-summary="">
-              <header class="hb-plan__header">
+              <div class="hb-plan__header">
                 <span class="hb-plan__beams" aria-hidden="true">
               <span class="hb-plan__beam hb-plan__beam--1"></span>
               <span class="hb-plan__beam hb-plan__beam--2"></span>
@@ -673,17 +675,17 @@
               <span class="hb-plan__beam hb-plan__beam--7"></span>
               <span class="hb-plan__beam hb-plan__beam--8"></span>
                 </span>
-                <h4 class="hb-plan__speed" id="form-combo-350-2-speed"><strong>350</strong><span>MEGA</span></h4>
-              </header>
+                <h3 class="hb-plan__speed" id="form-combo-350-2-speed"><strong>350</strong><span>MEGA</span></h3>
+              </div>
               <div class="hb-plan__body">
                 <span class="hb-plan__accent" aria-hidden="true"></span>
                 <span class="hb-plan__hbicon hbicon-background" aria-hidden="true"></span>
                 <div class="hb-plan__normal">
                   <div class="hb-plan__normal-inner">
             <div class="hb-plan__offer">
-                      <span class="hb-plan__price" aria-label="R$ 164,99 por mês"><span class="hb-plan__currency">R$</span><strong>164,99</strong><span class="hb-plan__period">/mês</span></span>
+                      <span class="hb-plan__price"><span class="form-page__sr-only">R$ 164,99 por mês</span><span class="hb-plan__currency" aria-hidden="true">R$</span><strong aria-hidden="true">164,99</strong><span class="hb-plan__period" aria-hidden="true">/mês</span></span>
                     </div>
-                    <div class="hb-plan__combo" aria-label="Escolha um aplicativo">
+                    <div class="hb-plan__combo" role="group" aria-label="Escolha um aplicativo">
 
 
               <div class="hb-plan__combo-part hb-plan__combo-part--apps">
@@ -712,7 +714,7 @@
         <div class="hb-plan__viewport">
           <div class="hb-plan__track">
             <div class="hb-plan__face hb-plan__face--summary" data-js-plan-summary="">
-              <header class="hb-plan__header">
+              <div class="hb-plan__header">
                 <span class="hb-plan__beams" aria-hidden="true">
               <span class="hb-plan__beam hb-plan__beam--1"></span>
               <span class="hb-plan__beam hb-plan__beam--2"></span>
@@ -723,17 +725,17 @@
               <span class="hb-plan__beam hb-plan__beam--7"></span>
               <span class="hb-plan__beam hb-plan__beam--8"></span>
                 </span>
-                <h4 class="hb-plan__speed" id="form-combo-350-1-speed"><strong>350</strong><span>MEGA</span></h4>
-              </header>
+                <h3 class="hb-plan__speed" id="form-combo-350-1-speed"><strong>350</strong><span>MEGA</span></h3>
+              </div>
               <div class="hb-plan__body">
                 <span class="hb-plan__accent" aria-hidden="true"></span>
                 <span class="hb-plan__hbicon hbicon-background" aria-hidden="true"></span>
                 <div class="hb-plan__normal">
                   <div class="hb-plan__normal-inner">
             <div class="hb-plan__offer">
-                      <span class="hb-plan__price" aria-label="R$ 174,99 por mês"><span class="hb-plan__currency">R$</span><strong>174,99</strong><span class="hb-plan__period">/mês</span></span>
+                      <span class="hb-plan__price"><span class="form-page__sr-only">R$ 174,99 por mês</span><span class="hb-plan__currency" aria-hidden="true">R$</span><strong aria-hidden="true">174,99</strong><span class="hb-plan__period" aria-hidden="true">/mês</span></span>
                     </div>
-                    <div class="hb-plan__combo" aria-label="Watch TV e Premiere">
+                    <div class="hb-plan__combo" role="group" aria-label="Watch TV e Premiere">
 
 
               <div class="hb-plan__combo-part hb-plan__combo-part--tv">
@@ -761,7 +763,7 @@
         <div class="hb-plan__viewport">
           <div class="hb-plan__track">
             <div class="hb-plan__face hb-plan__face--summary" data-js-plan-summary="">
-              <header class="hb-plan__header">
+              <div class="hb-plan__header">
                 <span class="hb-plan__beams" aria-hidden="true">
               <span class="hb-plan__beam hb-plan__beam--1"></span>
               <span class="hb-plan__beam hb-plan__beam--2"></span>
@@ -772,17 +774,17 @@
               <span class="hb-plan__beam hb-plan__beam--7"></span>
               <span class="hb-plan__beam hb-plan__beam--8"></span>
                 </span>
-                <h4 class="hb-plan__speed" id="form-combo-350-4-speed"><strong>350</strong><span>MEGA</span></h4>
-              </header>
+                <h3 class="hb-plan__speed" id="form-combo-350-4-speed"><strong>350</strong><span>MEGA</span></h3>
+              </div>
               <div class="hb-plan__body">
                 <span class="hb-plan__accent" aria-hidden="true"></span>
                 <span class="hb-plan__hbicon hbicon-background" aria-hidden="true"></span>
                 <div class="hb-plan__normal">
                   <div class="hb-plan__normal-inner">
             <div class="hb-plan__offer">
-                      <span class="hb-plan__price" aria-label="R$ 194,99 por mês"><span class="hb-plan__currency">R$</span><strong>194,99</strong><span class="hb-plan__period">/mês</span></span>
+                      <span class="hb-plan__price"><span class="form-page__sr-only">R$ 194,99 por mês</span><span class="hb-plan__currency" aria-hidden="true">R$</span><strong aria-hidden="true">194,99</strong><span class="hb-plan__period" aria-hidden="true">/mês</span></span>
                     </div>
-                    <div class="hb-plan__combo" aria-label="Aplicativos e Premiere">
+                    <div class="hb-plan__combo" role="group" aria-label="Aplicativos e Premiere">
 
 
               <div class="hb-plan__combo-part hb-plan__combo-part--apps">
@@ -799,7 +801,7 @@
               </div>
 
               <span class="hb-plan__combo-divider hb-plan__combo-divider--between" aria-hidden="true">+</span>
-              <div class="hb-plan__combo-part hb-plan__combo-part--tv" aria-label="Pacote Basic, 34 canais ao vivo"><p class="hb-plan__combo-label"><strong class="hb-plan__package-name">Pacote Basic</strong>34 canais ao vivo com:</p><img class="hb-plan__brand-image hb-plan__brand-image--watch" src="/imgs/streaming-logos/watch-tv-official.webp" width="460" height="174" alt="Watch TV" loading="lazy" decoding="async"></div><span class="hb-plan__combo-divider hb-plan__combo-divider--between" aria-hidden="true">+</span><div class="hb-plan__combo-part hb-plan__combo-part--premier">
+              <div class="hb-plan__combo-part hb-plan__combo-part--tv" role="group" aria-label="Pacote Basic, 34 canais ao vivo"><p class="hb-plan__combo-label"><strong class="hb-plan__package-name">Pacote Basic</strong>34 canais ao vivo com:</p><img class="hb-plan__brand-image hb-plan__brand-image--watch" src="/imgs/streaming-logos/watch-tv-official.webp" width="460" height="174" alt="Watch TV" loading="lazy" decoding="async"></div><span class="hb-plan__combo-divider hb-plan__combo-divider--between" aria-hidden="true">+</span><div class="hb-plan__combo-part hb-plan__combo-part--premier">
                 <p class="hb-plan__combo-label">Incluindo os canais:</p>
                 <img class="hb-plan__brand-image hb-plan__brand-image--premier" src="/imgs/plan-combos/premiere-channel.webp" width="477" height="71" alt="Premiere" loading="lazy" decoding="async">
                 <img class="hb-plan__brand-image hb-plan__brand-image--streaming-watch" src="/imgs/streaming-logos/streaming-by-watch-tv-official.svg" width="1200" height="95" alt="Streaming by Watch TV" loading="lazy" decoding="async">
@@ -818,7 +820,7 @@
         <div class="hb-plan__viewport">
           <div class="hb-plan__track">
             <div class="hb-plan__face hb-plan__face--summary" data-js-plan-summary="">
-              <header class="hb-plan__header">
+              <div class="hb-plan__header">
                 <span class="hb-plan__beams" aria-hidden="true">
               <span class="hb-plan__beam hb-plan__beam--1"></span>
               <span class="hb-plan__beam hb-plan__beam--2"></span>
@@ -829,17 +831,17 @@
               <span class="hb-plan__beam hb-plan__beam--7"></span>
               <span class="hb-plan__beam hb-plan__beam--8"></span>
                 </span>
-                <h4 class="hb-plan__speed" id="form-combo-350-5-speed"><strong>350</strong><span>MEGA</span></h4>
-              </header>
+                <h3 class="hb-plan__speed" id="form-combo-350-5-speed"><strong>350</strong><span>MEGA</span></h3>
+              </div>
               <div class="hb-plan__body">
                 <span class="hb-plan__accent" aria-hidden="true"></span>
                 <span class="hb-plan__hbicon hbicon-background" aria-hidden="true"></span>
                 <div class="hb-plan__normal">
                   <div class="hb-plan__normal-inner">
             <div class="hb-plan__offer">
-                      <span class="hb-plan__price" aria-label="R$ 214,99 por mês"><span class="hb-plan__currency">R$</span><strong>214,99</strong><span class="hb-plan__period">/mês</span></span>
+                      <span class="hb-plan__price"><span class="form-page__sr-only">R$ 214,99 por mês</span><span class="hb-plan__currency" aria-hidden="true">R$</span><strong aria-hidden="true">214,99</strong><span class="hb-plan__period" aria-hidden="true">/mês</span></span>
                     </div>
-                    <div class="hb-plan__combo" aria-label="Aplicativos, Watch TV e Premiere">
+                    <div class="hb-plan__combo" role="group" aria-label="Aplicativos, Watch TV e Premiere">
 
 
               <div class="hb-plan__combo-part hb-plan__combo-part--apps">
@@ -876,7 +878,7 @@
         </div>
       <span class="form-plan-catalog__selection-outline" aria-hidden="true"></span><span class="form-plan-catalog__selected" aria-hidden="true">Selecionado</span></article>
                 </div>
-                <div class="hb-plan-mobile-nav" aria-label="Navegação dos combos de 350 Mega" data-js-plan-nav-root="">
+                <div class="hb-plan-mobile-nav" role="group" aria-label="Navegação dos combos de 350 Mega" data-js-plan-nav-root="">
                   <button class="hb-plan-mobile-nav__arrow hb-plan-mobile-nav__arrow--prev hb-button hb-button--icon hb-button--ghost" type="button" aria-label="Ver combo anterior" aria-controls="form-plan-carousel-track-350" data-js-plan-nav="prev" data-js-carousel-prev=""><span aria-hidden="true"></span></button>
                   <button class="hb-plan-mobile-nav__arrow hb-plan-mobile-nav__arrow--next hb-button hb-button--icon hb-button--ghost" type="button" aria-label="Ver próximo combo" aria-controls="form-plan-carousel-track-350" data-js-plan-nav="next" data-js-carousel-next=""><span aria-hidden="true"></span></button>
                 </div>
@@ -885,13 +887,13 @@
             </section>
             <section class="hb-plan-tier hb-plan-tier--650" id="form-combo-panel-650" data-combo-speed-panel="650" aria-label="Combos de 650 Mega" hidden data-js-plan-carousel-root="" data-js-carousel="">
               <div class="hb-plan-carousel-container">
-                <div class="hb-plan-grid" id="form-plan-carousel-track-650" data-js-plan-carousel="" data-js-carousel-track="" role="region" aria-label="Combos de 650 Mega" tabindex="0">
+                <div class="hb-plan-grid" id="form-plan-carousel-track-650" data-js-plan-carousel="" data-js-carousel-track="" role="region" aria-label="Lista de combos de 650 Mega" tabindex="0">
       <article class="hb-plan hb-card hb-card--raised hb-plan--650 hb-plan--combo-premier" data-js-plan="" data-js-carousel-slide="" data-js-plan-speed="650" data-js-plan-combo="premier" aria-label="650 Mega com Premier, R$ 169,99 por mês, sem fidelidade" data-form-plan-card="" data-form-plan-name="Combo 650 Mega Premiere">
         <span class="hb-plan__combo-name" aria-hidden="true">Combo Premiere</span>
         <div class="hb-plan__viewport">
           <div class="hb-plan__track">
             <div class="hb-plan__face hb-plan__face--summary" data-js-plan-summary="">
-              <header class="hb-plan__header">
+              <div class="hb-plan__header">
                 <span class="hb-plan__beams" aria-hidden="true">
               <span class="hb-plan__beam hb-plan__beam--1"></span>
               <span class="hb-plan__beam hb-plan__beam--2"></span>
@@ -902,20 +904,20 @@
               <span class="hb-plan__beam hb-plan__beam--7"></span>
               <span class="hb-plan__beam hb-plan__beam--8"></span>
                 </span>
-                <h4 class="hb-plan__speed" id="form-combo-650-3-speed"><strong>650</strong><span>MEGA</span></h4>
-              </header>
+                <h3 class="hb-plan__speed" id="form-combo-650-3-speed"><strong>650</strong><span>MEGA</span></h3>
+              </div>
               <div class="hb-plan__body">
                 <span class="hb-plan__accent" aria-hidden="true"></span>
                 <span class="hb-plan__hbicon hbicon-background" aria-hidden="true"></span>
                 <div class="hb-plan__normal">
                   <div class="hb-plan__normal-inner">
             <div class="hb-plan__offer">
-                      <span class="hb-plan__price" aria-label="R$ 169,99 por mês"><span class="hb-plan__currency">R$</span><strong>169,99</strong><span class="hb-plan__period">/mês</span></span>
+                      <span class="hb-plan__price"><span class="form-page__sr-only">R$ 169,99 por mês</span><span class="hb-plan__currency" aria-hidden="true">R$</span><strong aria-hidden="true">169,99</strong><span class="hb-plan__period" aria-hidden="true">/mês</span></span>
                     </div>
-                    <div class="hb-plan__combo" aria-label="Premiere">
+                    <div class="hb-plan__combo" role="group" aria-label="Premiere">
 
 
-              <div class="hb-plan__combo-part hb-plan__combo-part--tv" aria-label="Pacote Basic, 34 canais ao vivo"><p class="hb-plan__combo-label"><strong class="hb-plan__package-name">Pacote Basic</strong>34 canais ao vivo com:</p><img class="hb-plan__brand-image hb-plan__brand-image--watch" src="/imgs/streaming-logos/watch-tv-official.webp" width="460" height="174" alt="Watch TV" loading="lazy" decoding="async"></div><span class="hb-plan__combo-divider hb-plan__combo-divider--between" aria-hidden="true">+</span><div class="hb-plan__combo-part hb-plan__combo-part--premier">
+              <div class="hb-plan__combo-part hb-plan__combo-part--tv" role="group" aria-label="Pacote Basic, 34 canais ao vivo"><p class="hb-plan__combo-label"><strong class="hb-plan__package-name">Pacote Basic</strong>34 canais ao vivo com:</p><img class="hb-plan__brand-image hb-plan__brand-image--watch" src="/imgs/streaming-logos/watch-tv-official.webp" width="460" height="174" alt="Watch TV" loading="lazy" decoding="async"></div><span class="hb-plan__combo-divider hb-plan__combo-divider--between" aria-hidden="true">+</span><div class="hb-plan__combo-part hb-plan__combo-part--premier">
                 <p class="hb-plan__combo-label">Incluindo os canais:</p>
                 <img class="hb-plan__brand-image hb-plan__brand-image--premier" src="/imgs/plan-combos/premiere-channel.webp" width="477" height="71" alt="Premiere" loading="lazy" decoding="async">
                 <img class="hb-plan__brand-image hb-plan__brand-image--streaming-watch" src="/imgs/streaming-logos/streaming-by-watch-tv-official.svg" width="1200" height="95" alt="Streaming by Watch TV" loading="lazy" decoding="async">
@@ -934,7 +936,7 @@
         <div class="hb-plan__viewport">
           <div class="hb-plan__track">
             <div class="hb-plan__face hb-plan__face--summary" data-js-plan-summary="">
-              <header class="hb-plan__header">
+              <div class="hb-plan__header">
                 <span class="hb-plan__beams" aria-hidden="true">
               <span class="hb-plan__beam hb-plan__beam--1"></span>
               <span class="hb-plan__beam hb-plan__beam--2"></span>
@@ -945,17 +947,17 @@
               <span class="hb-plan__beam hb-plan__beam--7"></span>
               <span class="hb-plan__beam hb-plan__beam--8"></span>
                 </span>
-                <h4 class="hb-plan__speed" id="form-combo-650-2-speed"><strong>650</strong><span>MEGA</span></h4>
-              </header>
+                <h3 class="hb-plan__speed" id="form-combo-650-2-speed"><strong>650</strong><span>MEGA</span></h3>
+              </div>
               <div class="hb-plan__body">
                 <span class="hb-plan__accent" aria-hidden="true"></span>
                 <span class="hb-plan__hbicon hbicon-background" aria-hidden="true"></span>
                 <div class="hb-plan__normal">
                   <div class="hb-plan__normal-inner">
             <div class="hb-plan__offer">
-                      <span class="hb-plan__price" aria-label="R$ 174,99 por mês"><span class="hb-plan__currency">R$</span><strong>174,99</strong><span class="hb-plan__period">/mês</span></span>
+                      <span class="hb-plan__price"><span class="form-page__sr-only">R$ 174,99 por mês</span><span class="hb-plan__currency" aria-hidden="true">R$</span><strong aria-hidden="true">174,99</strong><span class="hb-plan__period" aria-hidden="true">/mês</span></span>
                     </div>
-                    <div class="hb-plan__combo" aria-label="Escolha um aplicativo">
+                    <div class="hb-plan__combo" role="group" aria-label="Escolha um aplicativo">
 
 
               <div class="hb-plan__combo-part hb-plan__combo-part--apps">
@@ -984,7 +986,7 @@
         <div class="hb-plan__viewport">
           <div class="hb-plan__track">
             <div class="hb-plan__face hb-plan__face--summary" data-js-plan-summary="">
-              <header class="hb-plan__header">
+              <div class="hb-plan__header">
                 <span class="hb-plan__beams" aria-hidden="true">
               <span class="hb-plan__beam hb-plan__beam--1"></span>
               <span class="hb-plan__beam hb-plan__beam--2"></span>
@@ -995,17 +997,17 @@
               <span class="hb-plan__beam hb-plan__beam--7"></span>
               <span class="hb-plan__beam hb-plan__beam--8"></span>
                 </span>
-                <h4 class="hb-plan__speed" id="form-combo-650-1-speed"><strong>650</strong><span>MEGA</span></h4>
-              </header>
+                <h3 class="hb-plan__speed" id="form-combo-650-1-speed"><strong>650</strong><span>MEGA</span></h3>
+              </div>
               <div class="hb-plan__body">
                 <span class="hb-plan__accent" aria-hidden="true"></span>
                 <span class="hb-plan__hbicon hbicon-background" aria-hidden="true"></span>
                 <div class="hb-plan__normal">
                   <div class="hb-plan__normal-inner">
             <div class="hb-plan__offer">
-                      <span class="hb-plan__price" aria-label="R$ 184,99 por mês"><span class="hb-plan__currency">R$</span><strong>184,99</strong><span class="hb-plan__period">/mês</span></span>
+                      <span class="hb-plan__price"><span class="form-page__sr-only">R$ 184,99 por mês</span><span class="hb-plan__currency" aria-hidden="true">R$</span><strong aria-hidden="true">184,99</strong><span class="hb-plan__period" aria-hidden="true">/mês</span></span>
                     </div>
-                    <div class="hb-plan__combo" aria-label="Watch TV e Premiere">
+                    <div class="hb-plan__combo" role="group" aria-label="Watch TV e Premiere">
 
 
               <div class="hb-plan__combo-part hb-plan__combo-part--tv">
@@ -1033,7 +1035,7 @@
         <div class="hb-plan__viewport">
           <div class="hb-plan__track">
             <div class="hb-plan__face hb-plan__face--summary" data-js-plan-summary="">
-              <header class="hb-plan__header">
+              <div class="hb-plan__header">
                 <span class="hb-plan__beams" aria-hidden="true">
               <span class="hb-plan__beam hb-plan__beam--1"></span>
               <span class="hb-plan__beam hb-plan__beam--2"></span>
@@ -1044,17 +1046,17 @@
               <span class="hb-plan__beam hb-plan__beam--7"></span>
               <span class="hb-plan__beam hb-plan__beam--8"></span>
                 </span>
-                <h4 class="hb-plan__speed" id="form-combo-650-4-speed"><strong>650</strong><span>MEGA</span></h4>
-              </header>
+                <h3 class="hb-plan__speed" id="form-combo-650-4-speed"><strong>650</strong><span>MEGA</span></h3>
+              </div>
               <div class="hb-plan__body">
                 <span class="hb-plan__accent" aria-hidden="true"></span>
                 <span class="hb-plan__hbicon hbicon-background" aria-hidden="true"></span>
                 <div class="hb-plan__normal">
                   <div class="hb-plan__normal-inner">
             <div class="hb-plan__offer">
-                      <span class="hb-plan__price" aria-label="R$ 204,99 por mês"><span class="hb-plan__currency">R$</span><strong>204,99</strong><span class="hb-plan__period">/mês</span></span>
+                      <span class="hb-plan__price"><span class="form-page__sr-only">R$ 204,99 por mês</span><span class="hb-plan__currency" aria-hidden="true">R$</span><strong aria-hidden="true">204,99</strong><span class="hb-plan__period" aria-hidden="true">/mês</span></span>
                     </div>
-                    <div class="hb-plan__combo" aria-label="Aplicativos e Premiere">
+                    <div class="hb-plan__combo" role="group" aria-label="Aplicativos e Premiere">
 
 
               <div class="hb-plan__combo-part hb-plan__combo-part--apps">
@@ -1071,7 +1073,7 @@
               </div>
 
               <span class="hb-plan__combo-divider hb-plan__combo-divider--between" aria-hidden="true">+</span>
-              <div class="hb-plan__combo-part hb-plan__combo-part--tv" aria-label="Pacote Basic, 34 canais ao vivo"><p class="hb-plan__combo-label"><strong class="hb-plan__package-name">Pacote Basic</strong>34 canais ao vivo com:</p><img class="hb-plan__brand-image hb-plan__brand-image--watch" src="/imgs/streaming-logos/watch-tv-official.webp" width="460" height="174" alt="Watch TV" loading="lazy" decoding="async"></div><span class="hb-plan__combo-divider hb-plan__combo-divider--between" aria-hidden="true">+</span><div class="hb-plan__combo-part hb-plan__combo-part--premier">
+              <div class="hb-plan__combo-part hb-plan__combo-part--tv" role="group" aria-label="Pacote Basic, 34 canais ao vivo"><p class="hb-plan__combo-label"><strong class="hb-plan__package-name">Pacote Basic</strong>34 canais ao vivo com:</p><img class="hb-plan__brand-image hb-plan__brand-image--watch" src="/imgs/streaming-logos/watch-tv-official.webp" width="460" height="174" alt="Watch TV" loading="lazy" decoding="async"></div><span class="hb-plan__combo-divider hb-plan__combo-divider--between" aria-hidden="true">+</span><div class="hb-plan__combo-part hb-plan__combo-part--premier">
                 <p class="hb-plan__combo-label">Incluindo os canais:</p>
                 <img class="hb-plan__brand-image hb-plan__brand-image--premier" src="/imgs/plan-combos/premiere-channel.webp" width="477" height="71" alt="Premiere" loading="lazy" decoding="async">
                 <img class="hb-plan__brand-image hb-plan__brand-image--streaming-watch" src="/imgs/streaming-logos/streaming-by-watch-tv-official.svg" width="1200" height="95" alt="Streaming by Watch TV" loading="lazy" decoding="async">
@@ -1090,7 +1092,7 @@
         <div class="hb-plan__viewport">
           <div class="hb-plan__track">
             <div class="hb-plan__face hb-plan__face--summary" data-js-plan-summary="">
-              <header class="hb-plan__header">
+              <div class="hb-plan__header">
                 <span class="hb-plan__beams" aria-hidden="true">
               <span class="hb-plan__beam hb-plan__beam--1"></span>
               <span class="hb-plan__beam hb-plan__beam--2"></span>
@@ -1101,17 +1103,17 @@
               <span class="hb-plan__beam hb-plan__beam--7"></span>
               <span class="hb-plan__beam hb-plan__beam--8"></span>
                 </span>
-                <h4 class="hb-plan__speed" id="form-combo-650-5-speed"><strong>650</strong><span>MEGA</span></h4>
-              </header>
+                <h3 class="hb-plan__speed" id="form-combo-650-5-speed"><strong>650</strong><span>MEGA</span></h3>
+              </div>
               <div class="hb-plan__body">
                 <span class="hb-plan__accent" aria-hidden="true"></span>
                 <span class="hb-plan__hbicon hbicon-background" aria-hidden="true"></span>
                 <div class="hb-plan__normal">
                   <div class="hb-plan__normal-inner">
             <div class="hb-plan__offer">
-                      <span class="hb-plan__price" aria-label="R$ 224,99 por mês"><span class="hb-plan__currency">R$</span><strong>224,99</strong><span class="hb-plan__period">/mês</span></span>
+                      <span class="hb-plan__price"><span class="form-page__sr-only">R$ 224,99 por mês</span><span class="hb-plan__currency" aria-hidden="true">R$</span><strong aria-hidden="true">224,99</strong><span class="hb-plan__period" aria-hidden="true">/mês</span></span>
                     </div>
-                    <div class="hb-plan__combo" aria-label="Aplicativos, Watch TV e Premiere">
+                    <div class="hb-plan__combo" role="group" aria-label="Aplicativos, Watch TV e Premiere">
 
 
               <div class="hb-plan__combo-part hb-plan__combo-part--apps">
@@ -1148,7 +1150,7 @@
         </div>
       <span class="form-plan-catalog__selection-outline" aria-hidden="true"></span><span class="form-plan-catalog__selected" aria-hidden="true">Selecionado</span></article>
                 </div>
-                <div class="hb-plan-mobile-nav" aria-label="Navegação dos combos de 650 Mega" data-js-plan-nav-root="">
+                <div class="hb-plan-mobile-nav" role="group" aria-label="Navegação dos combos de 650 Mega" data-js-plan-nav-root="">
                   <button class="hb-plan-mobile-nav__arrow hb-plan-mobile-nav__arrow--prev hb-button hb-button--icon hb-button--ghost" type="button" aria-label="Ver combo anterior" aria-controls="form-plan-carousel-track-650" data-js-plan-nav="prev" data-js-carousel-prev=""><span aria-hidden="true"></span></button>
                   <button class="hb-plan-mobile-nav__arrow hb-plan-mobile-nav__arrow--next hb-button hb-button--icon hb-button--ghost" type="button" aria-label="Ver próximo combo" aria-controls="form-plan-carousel-track-650" data-js-plan-nav="next" data-js-carousel-next=""><span aria-hidden="true"></span></button>
                 </div>
@@ -1179,7 +1181,6 @@
                     <span class="hb-plan__beam hb-plan__beam--2"></span>
                     <span class="hb-plan__beam hb-plan__beam--3"></span>
                   </span>
-                  <h3 class="hb-plan__name">Básico</h3>
                   <strong class="hb-plan__speed">50 <span>MEGA</span></strong>
                 </div>
                 <div class="hb-plan__body">
@@ -1187,11 +1188,11 @@
                   <div class="hb-plan__normal" data-js-plan-normal="">
                     <div class="hb-plan__normal-inner">
                       <div class="hb-plan__offer">
-                        <span class="hb-plan__price" aria-label="R$ 64,99 por mês, sem fidelidade"><span class="hb-plan__currency">R$</span><strong>64,99</strong><span class="hb-plan__period">/mês</span><small class="hb-plan__commitment">sem fidelidade</small></span>
+                        <span class="hb-plan__price"><span class="form-page__sr-only">R$ 64,99 por mês, sem fidelidade</span><span class="hb-plan__currency" aria-hidden="true">R$</span><strong aria-hidden="true">64,99</strong><span class="hb-plan__period" aria-hidden="true">/mês</span><small class="hb-plan__commitment" aria-hidden="true">sem fidelidade</small></span>
                       </div>
                       <input type="hidden" data-form-plan-option="" data-value="Internet 50 Mega" data-plan-speed="50" aria-pressed="false"><a class="hb-plan__subscribe-btn hb-button hb-button--primary" href="https://api.whatsapp.com/send/?phone=5511969208983&amp;text=Bom+dia%21+Vim+do+site+e+tenho+interesse+do+plano+de+50+Mega.&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer" data-js-plan-subscribe="" hidden=""><svg class="hb-plan__subscribe-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 10.1a2 2 0 0 0 2 1.6h7.5a2 2 0 0 0 1.9-1.4L20 8H7"></path><circle cx="10" cy="20" r="1"></circle><circle cx="17" cy="20" r="1"></circle></svg>Selecionar plano</a>
                       <ul class="hb-plan__features" aria-label="Benefícios inclusos no plano">
-                        <li class="feat-router"><span class="hb-plan__feature-copy"><span>Roteador Wi-Fi incluso</span></span></li>
+                        <li class="feat-router"><span class="hb-plan__feature-copy"><span>Roteador <strong>Wi-Fi 6</strong> incluso</span><small class="hb-plan__feature-note">mais estabilidade, melhor conexão</small></span></li>
                         <li class="feat-installation">Instalação grátis</li>
                       </ul>
                       <div class="hb-plan__match">
@@ -1212,12 +1213,11 @@
                   <div class="hb-plan__details-panel" id="form-plan-details-basic" role="region" aria-labelledby="form-plan-details-title-basic" tabindex="-1" hidden="" inert="" data-js-plan-details-panel="">
                     <div class="hb-plan__details-inner">
                       <ul class="hb-plan__details-list">
-                        <li class="detail-router"><strong>Conexão ideal para o dia a dia</strong><small>Navegue, estude e assista com tranquilidade.</small></li>
+                        <li class="detail-router"><strong>Sua conexão Wi-Fi até 4x mais rápida com <em>Wi-Fi 6</em></strong><small>Conexão ideal para o dia a dia: navegue, estude e assista com tranquilidade.</small></li>
                         <li class="detail-symmetric"><strong>Download e upload simétricos</strong><small>A velocidade de 50 Mega vale tanto para baixar quanto para enviar dados.</small></li>
                         <li class="detail-contract"><strong>Preço fixo, sem fidelidade.</strong><small>O valor não muda, trazendo mais paz e tranquilidade para sua rotina.</small></li>
                         <li class="detail-support"><strong>Suporte de primeira mão</strong><small>Conte com atendimento humano, próximo e ágil quando precisar.</small></li>
                         <li class="detail-installation"><strong>Instalação sem complicação</strong><small>Deixamos tudo pronto para você começar a navegar sem preocupação.</small></li>
-                        <li class="detail-mesh"><strong>Conexão estável em toda a casa com Wi-Fi Mesh</strong><small>Mais cobertura para navegar, trabalhar e assistir sem pontos fracos pela residência.</small></li>
                       </ul>
                       <button class="hb-plan__details-back hb-button hb-button--ghost" type="button" data-js-plan-details-back=""><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 10 4-4 4 4"></path></svg>Voltar ao plano</button>
                     </div>
@@ -1240,7 +1240,6 @@
                     <span class="hb-plan__beam hb-plan__beam--5"></span>
                     <span class="hb-plan__beam hb-plan__beam--6"></span>
                   </span>
-                  <h3 class="hb-plan__name">Básico+</h3>
                   <strong class="hb-plan__speed">150 <span>MEGA</span></strong>
                 </div>
                 <div class="hb-plan__body">
@@ -1248,11 +1247,11 @@
                   <div class="hb-plan__normal" data-js-plan-normal="">
                     <div class="hb-plan__normal-inner">
                       <div class="hb-plan__offer">
-                        <span class="hb-plan__price" aria-label="R$ 84,99 por mês, sem fidelidade"><span class="hb-plan__currency">R$</span><strong>84,99</strong><span class="hb-plan__period">/mês</span><small class="hb-plan__commitment">sem fidelidade</small></span>
+                        <span class="hb-plan__price"><span class="form-page__sr-only">R$ 84,99 por mês, sem fidelidade</span><span class="hb-plan__currency" aria-hidden="true">R$</span><strong aria-hidden="true">84,99</strong><span class="hb-plan__period" aria-hidden="true">/mês</span><small class="hb-plan__commitment" aria-hidden="true">sem fidelidade</small></span>
                       </div>
                       <input type="hidden" data-form-plan-option="" data-value="Internet 150 Mega" data-plan-speed="150" aria-pressed="false"><a class="hb-plan__subscribe-btn hb-button hb-button--primary" href="https://api.whatsapp.com/send/?phone=5511969208983&amp;text=Bom+dia%21+Vim+do+site+e+tenho+interesse+do+plano+de+150+Mega.&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer" data-js-plan-subscribe="" hidden=""><svg class="hb-plan__subscribe-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 10.1a2 2 0 0 0 2 1.6h7.5a2 2 0 0 0 1.9-1.4L20 8H7"></path><circle cx="10" cy="20" r="1"></circle><circle cx="17" cy="20" r="1"></circle></svg>Selecionar plano</a>
                       <ul class="hb-plan__features" aria-label="Benefícios inclusos no plano">
-                        <li class="feat-router"><span class="hb-plan__feature-copy"><span>Roteador Wi-Fi incluso</span></span></li>
+                        <li class="feat-router"><span class="hb-plan__feature-copy"><span>Roteador <strong>Wi-Fi 6</strong> incluso</span><small class="hb-plan__feature-note">mais estabilidade, melhor conexão</small></span></li>
                         <li class="feat-installation">Instalação grátis</li>
                       </ul>
                       <div class="hb-plan__match">
@@ -1273,12 +1272,11 @@
                   <div class="hb-plan__details-panel" id="form-plan-details-home" role="region" aria-labelledby="form-plan-details-title-home" tabindex="-1" hidden="" inert="" data-js-plan-details-panel="">
                     <div class="hb-plan__details-inner">
                       <ul class="hb-plan__details-list">
-                        <li class="detail-router"><strong>Mais velocidade para a sua rotina</strong><small>Trabalhe, assista e navegue com estabilidade.</small></li>
+                        <li class="detail-router"><strong>Sua conexão Wi-Fi até 4x mais rápida com <em>Wi-Fi 6</em></strong><small>Mais velocidade para a sua rotina: trabalhe, assista e navegue com estabilidade.</small></li>
                         <li class="detail-symmetric"><strong>Download e upload simétricos</strong><small>A velocidade de 150 Mega vale tanto para baixar quanto para enviar dados.</small></li>
                         <li class="detail-contract"><strong>Preço fixo, sem fidelidade.</strong><small>O valor não muda, trazendo mais paz e tranquilidade para sua rotina.</small></li>
                         <li class="detail-support"><strong>Suporte de primeira mão</strong><small>Conte com atendimento humano, próximo e ágil quando precisar.</small></li>
                         <li class="detail-installation"><strong>Instalação sem complicação</strong><small>Deixamos tudo pronto para você começar a navegar sem preocupação.</small></li>
-                        <li class="detail-mesh"><strong>Conexão estável em toda a casa com Wi-Fi Mesh</strong><small>Mais cobertura para navegar, trabalhar e assistir sem pontos fracos pela residência.</small></li>
                       </ul>
                       <button class="hb-plan__details-back hb-button hb-button--ghost" type="button" data-js-plan-details-back=""><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 10 4-4 4 4"></path></svg>Voltar ao plano</button>
                     </div>
@@ -1289,9 +1287,9 @@
               <span class="form-plan-catalog__selection-outline" aria-hidden="true"></span><span class="form-plan-catalog__selected" aria-hidden="true">Selecionado</span></article>
 
               <article class="hb-plan hb-card hb-card--raised hb-plan--250 hb-plan--featured" data-js-plan="" data-js-carousel-slide="" data-js-plan-speed="250" data-form-plan-card="" data-form-plan-name="Internet 250 Mega">
-                <span class="hb-plan__featured-badge hb-badge hb-plan__featured-badge--animated is-animating" aria-label="Mais assinado">
+                <span class="hb-plan__featured-badge hb-badge hb-plan__featured-badge--animated is-animating">
                   <svg class="hb-plan__featured-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"></path></svg>
-                  <span class="hb-plan__featured-text" aria-hidden="true">Mais assinado</span>
+                  <span class="hb-plan__featured-text">Mais assinado</span>
                 </span>
                 <div class="hb-plan__viewport">
                   <div class="hb-plan__track">
@@ -1307,7 +1305,6 @@
                     <span class="hb-plan__beam hb-plan__beam--7"></span>
                     <span class="hb-plan__beam hb-plan__beam--8"></span>
                   </span>
-                  <h3 class="hb-plan__name">Home</h3>
                   <strong class="hb-plan__speed">250 <span>MEGA</span></strong>
                 </div>
                 <div class="hb-plan__body">
@@ -1315,7 +1312,7 @@
                   <div class="hb-plan__normal" data-js-plan-normal="">
                     <div class="hb-plan__normal-inner">
                       <div class="hb-plan__offer">
-                        <span class="hb-plan__price" aria-label="R$ 104,99 por mês, sem fidelidade"><span class="hb-plan__currency">R$</span><strong>104,99</strong><span class="hb-plan__period">/mês</span><small class="hb-plan__commitment">sem fidelidade</small></span>
+                        <span class="hb-plan__price"><span class="form-page__sr-only">R$ 104,99 por mês, sem fidelidade</span><span class="hb-plan__currency" aria-hidden="true">R$</span><strong aria-hidden="true">104,99</strong><span class="hb-plan__period" aria-hidden="true">/mês</span><small class="hb-plan__commitment" aria-hidden="true">sem fidelidade</small></span>
                       </div>
                       <input type="hidden" data-form-plan-option="" data-value="Internet 250 Mega" data-plan-speed="250" aria-pressed="false"><a class="hb-plan__subscribe-btn hb-button hb-button--primary" href="https://api.whatsapp.com/send/?phone=5511969208983&amp;text=Bom+dia%21+Vim+do+site+e+tenho+interesse+do+plano+de+250+Mega.&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer" data-js-plan-subscribe="" hidden=""><svg class="hb-plan__subscribe-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 10.1a2 2 0 0 0 2 1.6h7.5a2 2 0 0 0 1.9-1.4L20 8H7"></path><circle cx="10" cy="20" r="1"></circle><circle cx="17" cy="20" r="1"></circle></svg>Selecionar plano</a>
                       <ul class="hb-plan__features" aria-label="Benefícios inclusos no plano">
@@ -1373,7 +1370,6 @@
                     <span class="hb-plan__beam hb-plan__beam--9"></span>
                     <span class="hb-plan__beam hb-plan__beam--10"></span>
                   </span>
-                  <h3 class="hb-plan__name">Ultra</h3>
                   <strong class="hb-plan__speed">350 <span>MEGA</span></strong>
                 </div>
                 <div class="hb-plan__body">
@@ -1381,7 +1377,7 @@
                   <div class="hb-plan__normal" data-js-plan-normal="">
                     <div class="hb-plan__normal-inner">
                       <div class="hb-plan__offer">
-                        <span class="hb-plan__price" aria-label="R$ 124,99 por mês, sem fidelidade"><span class="hb-plan__currency">R$</span><strong>124,99</strong><span class="hb-plan__period">/mês</span><small class="hb-plan__commitment">sem fidelidade</small></span>
+                        <span class="hb-plan__price"><span class="form-page__sr-only">R$ 124,99 por mês, sem fidelidade</span><span class="hb-plan__currency" aria-hidden="true">R$</span><strong aria-hidden="true">124,99</strong><span class="hb-plan__period" aria-hidden="true">/mês</span><small class="hb-plan__commitment" aria-hidden="true">sem fidelidade</small></span>
                       </div>
                       <input type="hidden" data-form-plan-option="" data-value="Internet 350 Mega" data-plan-speed="350" aria-pressed="false"><a class="hb-plan__subscribe-btn hb-button hb-button--primary" href="https://api.whatsapp.com/send/?phone=5511969208983&amp;text=Bom+dia%21+Vim+do+site+e+tenho+interesse+do+plano+de+350+Mega.&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer" data-js-plan-subscribe="" hidden=""><svg class="hb-plan__subscribe-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 10.1a2 2 0 0 0 2 1.6h7.5a2 2 0 0 0 1.9-1.4L20 8H7"></path><circle cx="10" cy="20" r="1"></circle><circle cx="17" cy="20" r="1"></circle></svg>Selecionar plano</a>
                       <ul class="hb-plan__features" aria-label="Benefícios inclusos no plano">
@@ -1423,9 +1419,9 @@
               <span class="form-plan-catalog__selection-outline" aria-hidden="true"></span><span class="form-plan-catalog__selected" aria-hidden="true">Selecionado</span></article>
 
               <article class="hb-plan hb-card hb-card--raised hb-plan--650 hb-plan--featured" data-js-plan="" data-js-carousel-slide="" data-js-plan-speed="650" data-form-plan-card="" data-form-plan-name="Internet 650 Mega">
-                <span class="hb-plan__featured-badge hb-badge hb-plan__featured-badge--purple" aria-label="Melhor valor">
+                <span class="hb-plan__featured-badge hb-badge hb-plan__featured-badge--purple">
                   <svg class="hb-plan__featured-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"></path></svg>
-                  <span class="hb-plan__featured-text" aria-hidden="true">Melhor valor</span>
+                  <span class="hb-plan__featured-text">Melhor valor</span>
                 </span>
                 <div class="hb-plan__viewport">
                   <div class="hb-plan__track">
@@ -1445,7 +1441,6 @@
                     <span class="hb-plan__beam hb-plan__beam--11"></span>
                     <span class="hb-plan__beam hb-plan__beam--12"></span>
                   </span>
-                  <h3 class="hb-plan__name">Máximo</h3>
                   <strong class="hb-plan__speed">650 <span>MEGA</span></strong>
                 </div>
                 <div class="hb-plan__body">
@@ -1453,7 +1448,7 @@
                   <div class="hb-plan__normal" data-js-plan-normal="">
                     <div class="hb-plan__normal-inner">
                       <div class="hb-plan__offer">
-                        <span class="hb-plan__price" aria-label="R$ 164,99 por mês, sem fidelidade"><span class="hb-plan__currency">R$</span><strong>164,99</strong><span class="hb-plan__period">/mês</span><small class="hb-plan__commitment">sem fidelidade</small></span>
+                        <span class="hb-plan__price"><span class="form-page__sr-only">R$ 164,99 por mês, sem fidelidade</span><span class="hb-plan__currency" aria-hidden="true">R$</span><strong aria-hidden="true">164,99</strong><span class="hb-plan__period" aria-hidden="true">/mês</span><small class="hb-plan__commitment" aria-hidden="true">sem fidelidade</small></span>
                       </div>
                       <input type="hidden" data-form-plan-option="" data-value="Internet 650 Mega" data-plan-speed="650" aria-pressed="false"><a class="hb-plan__subscribe-btn hb-button hb-button--primary" href="https://api.whatsapp.com/send/?phone=5511969208983&amp;text=Bom+dia%21+Vim+do+site+e+tenho+interesse+do+plano+de+650+Mega.&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer" data-js-plan-subscribe="" hidden=""><svg class="hb-plan__subscribe-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 10.1a2 2 0 0 0 2 1.6h7.5a2 2 0 0 0 1.9-1.4L20 8H7"></path><circle cx="10" cy="20" r="1"></circle><circle cx="17" cy="20" r="1"></circle></svg>Selecionar plano</a>
                       <ul class="hb-plan__features" aria-label="Benefícios inclusos no plano">
@@ -1497,7 +1492,7 @@
             </div>
 
 
-            <div class="hb-plan-mobile-nav" aria-label="Navegação entre planos" data-js-plan-nav-root="">
+            <div class="hb-plan-mobile-nav" role="group" aria-label="Navegação entre planos" data-js-plan-nav-root="">
               <button class="hb-plan-mobile-nav__arrow hb-plan-mobile-nav__arrow--prev hb-button hb-button--icon hb-button--ghost" type="button" aria-label="Ver plano anterior" aria-controls="form-plan-carousel-track" data-js-plan-nav="prev" data-js-carousel-prev="">
                 <span aria-hidden="true"></span>
               </button>
@@ -1539,8 +1534,8 @@
                     <span class="form-page__app-option-card"><span class="form-page__app-artwork" style="--app-artwork-bg:#002c42"><img src="/imgs/streaming-logos/disney-plus-official.webp" width="96" height="96" alt="" loading="lazy" decoding="async"></span><span>Disney+ Premium</span></span>
                   </label>
                   <label class="form-page__app-option">
-                    <input type="checkbox" name="aplicativo" value="UNIVERSAL+" data-form-app-option>
-                    <span class="form-page__app-option-card"><span class="form-page__app-artwork" style="--app-artwork-bg:#facb10"><img src="/imgs/streaming-logos/universal-plus-official.webp" width="96" height="96" alt="" loading="lazy" decoding="async"></span><span>UNIVERSAL+</span></span>
+                    <input type="checkbox" name="aplicativo" value="Universal+" data-form-app-option>
+                    <span class="form-page__app-option-card"><span class="form-page__app-artwork" style="--app-artwork-bg:#facb10"><img src="/imgs/streaming-logos/universal-plus-official.webp" width="96" height="96" alt="" loading="lazy" decoding="async"></span><span>Universal+</span></span>
                   </label>
                   <label class="form-page__app-option">
                     <input type="checkbox" name="aplicativo" value="Apple TV" data-form-app-option>
@@ -1564,48 +1559,8 @@
               </div>
 
               <p class="form-page__selected-plan-label">Plano selecionado:</p>
-              <div class="form-page__chosen-plan-card" data-form-chosen-plan-card aria-label="Plano escolhido"></div>
+              <div class="form-page__chosen-plan-card" data-form-chosen-plan-card></div>
 
-              <div class="form-page__recommended-choice hb-plans-payment-note easy-journey__payment-note" data-form-recommended-choice aria-hidden="true" hidden role="status">
-                <span class="easy-journey__payment-note-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="m12 2.5 2.9 5.9 6.6 1-4.75 4.63 1.12 6.54L12 17.48l-5.87 3.09 1.12-6.54L2.5 9.4l6.6-1L12 2.5Z" fill="currentColor" stroke="none"></path>
-                  </svg>
-                </span>
-                <span class="easy-journey__payment-note-copy" data-form-recommended-choice-copy>Boa escolha! Esse é o plano recomendado.</span>
-              </div>
-
-              <aside class="form-page__recommendation-card" data-form-recommendation aria-hidden="true" inert aria-live="polite">
-                <div class="form-page__recommendation-heading">
-                  <span class="form-page__recommendation-heading-beams" data-form-recommendation-beams aria-hidden="true"></span>
-                  <span class="form-page__recommendation-heading-title"><svg class="form-page__recommendation-sparkle" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2Zm7 13 .8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z"/></svg><strong>Sugestão para você</strong></span>
-                  <button class="form-page__recommendation-close" type="button" data-form-recommendation-close aria-label="Fechar recomendação">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg>
-                  </button>
-                </div>
-                <div class="form-page__recommendation-body">
-                  <p class="form-page__recommendation-copy" data-form-recommendation-copy></p>
-                  <div class="form-page__recommendation-summary">
-                    <span class="form-page__recommendation-detail" data-form-recommendation-detail></span>
-                    <div class="form-page__recommendation-benefit-cards" data-form-recommendation-cards>
-                      <div class="form-page__recommendation-benefit-card form-page__recommendation-benefit-card--speed">
-                        <span class="form-page__recommendation-benefit-icon" aria-hidden="true"><svg class="wifi-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.07 2.93 1 9Zm8 8 3 3 3-3c-1.66-1.66-4.34-1.66-6 0Zm-4-4 2 2c2.76-2.76 7.24-2.76 10 0l2-2c-3.86-3.86-10.14-3.86-14 0Z"></path></svg></span>
-                        <span><strong data-form-recommendation-impact></strong><small data-form-recommendation-speed-detail></small></span>
-                      </div>
-                      <div class="form-page__recommendation-benefit-card form-page__recommendation-benefit-card--use">
-                        <span class="form-page__recommendation-benefit-icon" data-form-recommendation-third-icon aria-hidden="true"><svg class="wifi-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.07 2.93 1 9Zm8 8 3 3 3-3c-1.66-1.66-4.34-1.66-6 0Zm-4-4 2 2c2.76-2.76 7.24-2.76 10 0l2-2c-3.86-3.86-10.14-3.86-14 0Z"></path></svg><span class="form-page__recommendation-benefit-router-glyph"></span></span>
-                        <span><strong data-form-recommendation-third-title></strong><small data-form-recommendation-third-detail></small></span>
-                      </div>
-                    </div>
-                    <div class="form-page__recommendation-spotlight" data-form-recommendation-spotlight hidden><strong data-form-recommendation-spotlight-speed></strong><span>Mais capacidade para acompanhar 10 ou mais aparelhos ao mesmo tempo.</span></div>
-                  </div>
-                  <button class="form-page__recommendation-button hb-button hb-button--primary" type="button" data-form-select-recommended>
-                    <span class="form-page__recommendation-ripple" aria-hidden="true"></span>
-                    <span class="form-page__recommendation-button-label">Melhorar para 250 Mega</span>
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
-                  </button>
-                </div>
-              </aside>
 
               <fieldset class="form-page__due-date-question">
                 <legend>Escolha um dia para o vencimento da fatura, de 1 a 25.</legend>
@@ -1663,11 +1618,9 @@
             <section class="form-page__step-panel form-page__wifi-transition" data-form-step-panel="wifi-transition" data-form-wifi-transition aria-hidden="true" inert tabindex="-1">
               <div class="form-page__transition-card form-page__wifi-transition-card" role="status" aria-live="polite">
                 <div class="form-page__wifi-transition-icons" aria-hidden="true">
-                  <span class="form-page__wifi-transition-icon form-page__wifi-transition-icon--lock">
-                    📶
-                  </span>
+                  <span class="form-page__wifi-transition-icon form-page__wifi-transition-icon--lock"><span class="form-page__interlude-icon"><svg class="wifi-icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.07 2.93 1 9Zm8 8 3 3 3-3c-1.66-1.66-4.34-1.66-6 0Zm-4-4 2 2c2.76-2.76 7.24-2.76 10 0l2-2c-3.86-3.86-10.14-3.86-14 0Z"></path></svg></span></span>
                 </div>
-                <p data-form-wifi-transition-text aria-label="Vamos configurar sua rede de internet!">Vamos configurar sua rede de internet!</p>
+                <p id="form-wifi-transition-title" data-form-wifi-transition-text>Agora, vamos criar sua rede Wi-Fi!</p>
               </div>
               <div class="form-page__transition-progress form-page__transition-progress--wifi" aria-hidden="true">
                 <span class="form-page__transition-progress-fill"></span>
@@ -1689,10 +1642,10 @@
                   <div class="form-page__wifi-label-row">
                     <label for="form-wifi-ssid">Nome da rede Wi-Fi</label>
                   </div>
-                  <input id="form-wifi-ssid" class="form-page__wifi-input" type="text" name="wifi_ssid" maxlength="32" autocomplete="off" placeholder="Como sua rede vai aparecer" aria-describedby="form-wifi-ssid-rule" required data-form-wifi-ssid>
+                  <input id="form-wifi-ssid" class="form-page__wifi-input" type="text" name="wifi_ssid" maxlength="32" autocomplete="off" placeholder="Ex.: Casa da Maria" aria-describedby="form-wifi-ssid-rule" required data-form-wifi-ssid>
                   <div class="form-page__wifi-rule" id="form-wifi-ssid-rule" data-form-wifi-ssid-rule>
                     <span aria-hidden="true"></span>
-                    <span class="form-page__wifi-rule-label">Mínimo 3 caracteres.</span>
+                    <span class="form-page__wifi-rule-label">Pelo menos 3 caracteres</span>
                     <span class="form-page__wifi-counter form-page__wifi-rule-count" data-form-wifi-ssid-count aria-hidden="true">0 / 32</span>
                   </div>
                 </div>
@@ -1715,25 +1668,26 @@
                     </div>
                   </div>
                   <ul class="form-page__wifi-rules" id="form-wifi-password-rules">
-                    <li data-form-wifi-rule="length"><span aria-hidden="true"></span><span class="form-page__wifi-rule-label">Mínimo 8 caracteres.</span><span class="form-page__wifi-counter form-page__wifi-rule-count" data-form-wifi-password-count aria-hidden="true">0 / 32</span></li>
+                    <li data-form-wifi-rule="length"><span aria-hidden="true"></span><span class="form-page__wifi-rule-label">Pelo menos 8 caracteres</span><span class="form-page__wifi-counter form-page__wifi-rule-count" data-form-wifi-password-count aria-hidden="true">0 / 32</span></li>
                     <li data-form-wifi-rule="number"><span aria-hidden="true"></span>Pelo menos 1 número</li>
+                    <li data-form-wifi-rule="letter" hidden><span aria-hidden="true"></span>Pelo menos 1 letra</li>
                     <li data-form-wifi-rule="uppercase"><span aria-hidden="true"></span>Pelo menos 1 letra maiúscula</li>
                     <li data-form-wifi-rule="lowercase"><span aria-hidden="true"></span>Pelo menos 1 letra minúscula</li>
                   </ul>
                 </div>
               </div>
-          <aside class="form-page__wifi-note" role="note" aria-label="Os dados da sua rede serão enviados pelo WhatsApp">
+          <aside class="form-page__wifi-note" role="note">
             <svg class="form-page__wifi-note-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M16.02 3.2c-7.07 0-12.82 5.72-12.82 12.76 0 2.25.59 4.45 1.72 6.39L3.1 29l6.83-1.79a12.82 12.82 0 0 0 6.08 1.53h.01c7.07 0 12.82-5.72 12.82-12.77S23.09 3.2 16.02 3.2Zm0 23.39h-.01c-1.91 0-3.78-.51-5.42-1.48l-.39-.23-4.05 1.06 1.08-3.94-.25-.4a10.55 10.55 0 0 1-1.63-5.64c0-5.84 4.78-10.59 10.67-10.59 2.85 0 5.53 1.1 7.54 3.1a10.5 10.5 0 0 1 3.12 7.5c0 5.84-4.79 10.62-10.66 10.62Zm5.85-7.95c-.32-.16-1.89-.93-2.18-1.04-.29-.1-.5-.16-.71.16-.21.32-.82 1.04-1.01 1.25-.18.21-.37.24-.69.08-.32-.16-1.35-.5-2.58-1.59-.95-.85-1.59-1.9-1.78-2.22-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.71-1.72-.98-2.36-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.09-1.11 2.65s1.14 3.08 1.3 3.29c.16.21 2.24 3.42 5.43 4.8.76.33 1.35.52 1.81.67.76.24 1.46.21 2.01.13.61-.09 1.89-.77 2.15-1.51.27-.74.27-1.38.19-1.51-.08-.14-.29-.22-.61-.38Z"></path></svg>
-            <p>Os dados da sua rede serão enviados para você no <strong>WhatsApp</strong> para ficar salvo de maneira fácil!</p>
+            <p>Vamos enviar o nome e a senha da rede no seu <strong>WhatsApp</strong>, para você guardar com facilidade.</p>
           </aside>
             </section>
 
             <section class="form-page__step-panel form-page__personal-transition" data-form-step-panel="personal-transition" data-form-personal-transition aria-hidden="true" inert tabindex="-1">
               <div class="form-page__transition-card form-page__personal-transition-card" role="status" aria-live="polite">
                 <div class="form-page__personal-transition-icons" aria-hidden="true">
-                  <span class="form-page__personal-transition-icon">👤</span>
+                  <span class="form-page__personal-transition-icon"><span class="form-page__interlude-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="3.5"></circle><path d="M4.5 20v-1.3a5.2 5.2 0 0 1 5.2-5.2h4.6a5.2 5.2 0 0 1 5.2 5.2V20"></path></svg></span></span>
                 </div>
-                <p id="form-personal-transition-title" data-form-personal-transition-text aria-label="Nos diga um pouco sobre você!">Nos diga um pouco sobre você!</p>
+                <p id="form-personal-transition-title" data-form-personal-transition-text>Conte um pouco sobre você!</p>
               </div>
               <div class="form-page__transition-progress form-page__transition-progress--personal" aria-hidden="true">
                 <span class="form-page__transition-progress-fill"></span>
@@ -1746,42 +1700,43 @@
                 <span class="form-page__question-icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3.5"></circle><path d="M4.5 20v-1.3a5.2 5.2 0 0 1 5.2-5.2h4.6a5.2 5.2 0 0 1 5.2 5.2V20"></path></svg>
                 </span>
-                <h2 id="form-personal-title" tabindex="-1">Dados Pessoais</h2>
+                <h2 id="form-personal-title" tabindex="-1">Dados pessoais</h2>
               </div>
 
               <div class="form-page__personal-fields" data-form-personal-fields data-form-document-mode="cpf">
                 <div class="form-page__personal-field form-page__personal-field--wide">
-                  <label class="form-page__personal-label" for="form-personal-name">Nome Completo <span aria-hidden="true">*</span></label>
-                  <p class="form-page__personal-hint">Preencha sem abreviações conforme documento.</p>
-                  <input class="form-page__personal-input" id="form-personal-name" type="text" name="nome_completo" autocomplete="name" placeholder="Coloque o nome completo" required data-form-personal-name>
+                  <label class="form-page__personal-label" for="form-personal-name" data-form-personal-name-label>Nome completo</label>
+                  <p class="form-page__personal-hint" id="form-personal-name-hint" data-form-personal-name-hint>Escreva sem abreviar, igual ao documento.</p>
+                  <input class="form-page__personal-input" id="form-personal-name" type="text" name="nome_completo" autocomplete="name" placeholder="Ex.: Maria da Silva Santos" aria-describedby="form-personal-name-hint" required data-form-personal-name>
                 </div>
 
                 <div class="form-page__personal-field" data-form-personal-cpf-field>
                   <div class="form-page__personal-label-row">
-                    <label class="form-page__personal-label" for="form-personal-cpf">CPF <span aria-hidden="true">*</span></label>
+                    <label class="form-page__personal-label" for="form-personal-cpf">CPF</label>
                     <button class="form-page__personal-document-toggle" type="button" data-form-use-cnpj tabindex="-1">Usar CNPJ</button>
                   </div>
                   <input class="form-page__personal-input" id="form-personal-cpf" type="text" name="cpf" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="000.000.000-00" aria-describedby="form-personal-cpf-error" required data-form-personal-cpf>
-                  <p id="form-personal-cpf-error" class="form-page__cpf-error" data-form-personal-cpf-error role="status" hidden></p>
+                  <p id="form-personal-cpf-error" class="form-page__cpf-error" data-form-personal-cpf-error aria-live="polite" hidden></p>
                 </div>
 
                 <div class="form-page__personal-field" data-form-personal-cnpj-field hidden>
                   <div class="form-page__personal-label-row">
-                    <label class="form-page__personal-label" for="form-personal-cnpj">CNPJ <span aria-hidden="true">*</span></label>
+                    <label class="form-page__personal-label" for="form-personal-cnpj">CNPJ</label>
                     <button class="form-page__personal-document-toggle" type="button" data-form-use-cpf tabindex="-1">Usar CPF</button>
                   </div>
-                  <input class="form-page__personal-input" id="form-personal-cnpj" type="text" name="cnpj" inputmode="text" autocomplete="off" maxlength="18" placeholder="00.000.000/0000-00" disabled data-form-personal-cnpj>
+                  <input class="form-page__personal-input" id="form-personal-cnpj" type="text" name="cnpj" inputmode="text" autocomplete="off" maxlength="18" placeholder="00.000.000/0000-00" aria-describedby="form-personal-cnpj-error" disabled data-form-personal-cnpj>
+                  <p id="form-personal-cnpj-error" class="form-page__cpf-error" data-form-personal-cnpj-error aria-live="polite" hidden></p>
                 </div>
 
                 <div class="form-page__personal-field" data-form-personal-rg-field>
-                  <label class="form-page__personal-label" for="form-personal-rg">RG</label>
+                  <label class="form-page__personal-label" for="form-personal-rg">RG <span class="form-page__optional">(opcional)</span></label>
                   <input class="form-page__personal-input" id="form-personal-rg" type="text" name="rg" autocomplete="off" maxlength="20" placeholder="Número do RG" data-form-personal-rg>
                 </div>
 
                 <div class="form-page__personal-field" data-form-personal-gender-field>
-                  <label class="form-page__personal-label" id="form-personal-gender-label" for="form-gender-trigger">Gênero <span aria-hidden="true">*</span></label>
+                  <label class="form-page__personal-label" id="form-personal-gender-label" for="form-gender-trigger">Gênero</label>
                   <select class="form-page__personal-select form-page__gender-native" id="form-personal-gender" name="genero" required aria-hidden="true" tabindex="-1" data-form-personal-gender>
-                    <option value="" selected disabled>Selecione uma opção...</option>
+                    <option value="" selected disabled>Escolha uma opção</option>
                     <option value="feminino">Feminino</option>
                     <option value="masculino">Masculino</option>
                     <option value="nao-informar">Prefiro não informar</option>
@@ -1789,15 +1744,15 @@
                 </div>
 
                 <div class="form-page__personal-field" data-form-personal-birth-field>
-                  <label class="form-page__personal-label" for="form-personal-birth-date">Data de Nascimento <span aria-hidden="true">*</span></label>
+                  <label class="form-page__personal-label" for="form-personal-birth-date">Data de nascimento</label>
                   <input class="form-page__personal-input" id="form-personal-birth-date" type="text" name="data_nascimento" inputmode="numeric" autocomplete="bday" maxlength="10" placeholder="dd/mm/aaaa" aria-describedby="form-personal-birth-error" required data-form-personal-birth-date>
-                  <span class="form-page__personal-error" id="form-personal-birth-error" data-form-personal-birth-error role="alert" hidden></span>
+                  <span class="form-page__personal-error" id="form-personal-birth-error" data-form-personal-birth-error aria-live="polite" hidden></span>
                 </div>
 
                 <div class="form-page__personal-field" data-form-personal-icms-field hidden>
-                  <label class="form-page__personal-label" for="form-personal-icms">Contribuinte ICMS? <span aria-hidden="true">*</span></label>
+                  <label class="form-page__personal-label" for="form-personal-icms">Contribuinte de ICMS?</label>
                   <select class="form-page__personal-select" id="form-personal-icms" name="contribuinte_icms" required disabled data-form-personal-icms>
-                    <option value="" selected disabled>Selecione uma opção...</option>
+                    <option value="" selected disabled>Escolha uma opção</option>
                     <option value="sim">Sim</option>
                     <option value="nao">Não</option>
                   </select>
@@ -1808,9 +1763,9 @@
             <section class="form-page__step-panel form-page__personal-transition form-page__address-transition" data-form-step-panel="address-transition" data-form-address-transition aria-hidden="true" inert tabindex="-1">
               <div class="form-page__transition-card form-page__personal-transition-card form-page__address-transition-card" role="status" aria-live="polite">
                 <div class="form-page__personal-transition-icons" aria-hidden="true">
-                  <span class="form-page__personal-transition-icon">📍</span>
+                  <span class="form-page__personal-transition-icon"><span class="form-page__interlude-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 10.2c0 5.2-8 11.3-8 11.3S4 15.4 4 10.2a8 8 0 1 1 16 0Z"></path><circle cx="12" cy="10" r="2.6"></circle></svg></span></span>
                 </div>
-                <p id="form-address-transition-title" data-form-address-transition-text aria-label="Onde você gostaria de instalar a internet?">Onde você gostaria de instalar a internet?</p>
+                <p id="form-address-transition-title" data-form-address-transition-text>Onde vamos instalar a internet?</p>
               </div>
               <div class="form-page__transition-progress form-page__transition-progress--address" aria-hidden="true">
                 <span class="form-page__transition-progress-fill"></span>
@@ -1822,36 +1777,45 @@
                 <span class="form-page__question-icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="none"><path d="M20 10.2c0 5.2-8 11.3-8 11.3S4 15.4 4 10.2a8 8 0 1 1 16 0Z"></path><circle cx="12" cy="10" r="2.6"></circle></svg>
                 </span>
-                <h2 id="form-address-title" tabindex="-1">Endereço</h2>
+                <h2 id="form-address-title" tabindex="-1">Endereço da instalação</h2>
               </div>
 
               <div class="form-page__address-fields" data-form-address-fields>
                 <div class="form-page__personal-field form-page__personal-field--wide form-page__address-field">
-                  <label class="form-page__personal-label" for="form-address-cep">CEP <span aria-hidden="true">*</span></label>
+                  <label class="form-page__personal-label" for="form-address-cep">CEP</label>
                   <input class="form-page__personal-input form-page__address-input" id="form-address-cep" type="text" name="cep" inputmode="numeric" autocomplete="postal-code" maxlength="9" pattern="[0-9]{5}-?[0-9]{3}" placeholder="00000-000" aria-describedby="form-address-cep-status" required data-form-address-cep>
                   <p class="form-page__address-lookup-status" id="form-address-cep-status" data-form-address-cep-status role="status" aria-live="polite" hidden></p>
-                  <label class="form-page__address-check"><input type="checkbox" name="cep_nao_informado" value="sim" data-form-address-no-cep tabindex="-1"><span>Não sei/tenho o CEP</span></label>
+                  <label class="form-page__address-check"><input type="checkbox" name="cep_nao_informado" value="sim" data-form-address-no-cep tabindex="-1"><span>Não sei o CEP</span></label>
+                </div>
+
+                <div class="form-page__personal-field form-page__personal-field--wide form-page__address-field" data-form-address-district-field hidden>
+                  <label class="form-page__personal-label" for="form-address-district">Bairro</label>
+                  <input class="form-page__personal-input form-page__address-input" id="form-address-district" type="text" name="bairro" autocomplete="address-level3" maxlength="80" placeholder="Ex.: Vila Mariana" disabled data-form-address-district>
+                </div>
+
+                <div class="form-page__personal-field form-page__personal-field--wide form-page__address-field" data-form-address-city-field hidden>
+                  <label class="form-page__personal-label" for="form-address-city">Cidade e estado</label>
+                  <input class="form-page__personal-input form-page__address-input" id="form-address-city" type="text" name="cidade_uf" autocomplete="address-level2" maxlength="80" placeholder="Ex.: São Paulo/SP" disabled data-form-address-city>
                 </div>
 
                 <div class="form-page__personal-field form-page__address-field form-page__address-field--street">
-                  <label class="form-page__personal-label" for="form-address-street">Nome da rua <span aria-hidden="true">*</span></label>
-                  <input class="form-page__personal-input form-page__address-input" id="form-address-street" type="text" name="rua" autocomplete="address-line1" placeholder="Ex: Rua do Pacificador" required data-form-address-street>
+                  <label class="form-page__personal-label" for="form-address-street">Nome da rua</label>
+                  <input class="form-page__personal-input form-page__address-input" id="form-address-street" type="text" name="rua" autocomplete="address-line1" maxlength="150" placeholder="Ex.: Rua do Pacificador" required data-form-address-street>
                 </div>
 
                 <div class="form-page__personal-field form-page__address-field form-page__address-field--number">
-                  <label class="form-page__personal-label" for="form-address-number">Número <span aria-hidden="true">*</span></label>
-                  <input class="form-page__personal-input form-page__address-input" id="form-address-number" type="text" name="numero" autocomplete="address-line2" placeholder="Ex: 267A" required data-form-address-number>
+                  <label class="form-page__personal-label" for="form-address-number">Número</label>
+                  <input class="form-page__personal-input form-page__address-input" id="form-address-number" type="text" name="numero" autocomplete="off" maxlength="20" placeholder="Ex.: 267A" required data-form-address-number>
                 </div>
 
                 <div class="form-page__personal-field form-page__personal-field--wide form-page__address-field">
-                  <label class="form-page__personal-label" for="form-address-complement">Complemento <span aria-hidden="true">*</span></label>
-                  <input class="form-page__personal-input form-page__address-input" id="form-address-complement" type="text" name="complemento" autocomplete="off" placeholder="Ex: Bloco A, Ap 12, 4 andares" required data-form-address-complement>
-                  <label class="form-page__address-check"><input type="checkbox" name="sem_complemento" value="sim" data-form-address-no-complement tabindex="-1"><span>Não tenho complemento</span></label>
+                  <label class="form-page__personal-label" for="form-address-complement">Complemento <span class="form-page__optional">(opcional)</span></label>
+                  <input class="form-page__personal-input form-page__address-input" id="form-address-complement" type="text" name="complemento" autocomplete="address-line2" maxlength="150" placeholder="Ex.: Bloco A, apto 12, 4º andar" data-form-address-complement>
                 </div>
 
                 <div class="form-page__personal-field form-page__personal-field--wide form-page__address-field">
-                  <label class="form-page__personal-label" for="form-address-reference">Ponto de Referência <span aria-hidden="true">*</span></label>
-                  <input class="form-page__personal-input form-page__address-input" id="form-address-reference" type="text" name="ponto_referencia" autocomplete="off" placeholder="Ex.: perto da padaria, portão azul" required data-form-address-reference>
+                  <label class="form-page__personal-label" for="form-address-reference">Ponto de referência</label>
+                  <input class="form-page__personal-input form-page__address-input" id="form-address-reference" type="text" name="ponto_referencia" autocomplete="off" maxlength="200" placeholder="Ex.: perto da padaria, portão azul" required data-form-address-reference>
                 </div>
 
 
@@ -1862,16 +1826,25 @@
               <div class="form-page__question-heading">
                 <span class="form-page__question-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="m3 10 9-7 9 7v11H3Z M9 21v-8h6v8"/></svg></span>
                 <h2 id="form-rooms-title" tabindex="-1">Quantos cômodos tem sua casa?</h2>
+                <p class="form-rooms__hint" id="form-rooms-hint">Conte quartos, sala e cozinha.</p>
               </div>
-              <div class="form-rooms">
-                <div class="form-rooms__quantity"><output data-form-rooms-count aria-live="polite">0</output><span>cômodos</span></div>
-                <p class="form-page__field-help" id="form-rooms-help">Essa informação ajuda nossa equipe a planejar a instalação e garantir que o Wi-Fi alcance os ambientes da casa.</p>
-                <div class="form-rooms__slider">
-                  <div class="form-rooms__track" aria-hidden="true"><span></span></div>
-                  <span class="form-rooms__thumb" aria-hidden="true"></span>
-                  <input id="form-rooms-range" type="range" min="0" max="30" step="any" value="0" aria-label="Quantidade de cômodos" aria-describedby="form-rooms-help" data-form-rooms-range>
+              <div class="form-rooms" data-form-rooms>
+                <div class="form-rooms__stepper">
+                  <button class="form-rooms__step" type="button" data-form-rooms-adjust="-1" aria-label="Tirar um cômodo" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path></svg></button>
+                  <div class="form-rooms__value" id="form-rooms-value" role="spinbutton" tabindex="0" aria-labelledby="form-rooms-title" aria-describedby="form-rooms-hint form-rooms-help" aria-valuemin="1" aria-valuemax="30" aria-valuetext="Nenhum número escolhido" aria-required="true" data-form-rooms-value>
+                    <strong data-form-rooms-count></strong><span data-form-rooms-unit>Escolha</span>
+                  </div>
+                  <button class="form-rooms__step" type="button" data-form-rooms-adjust="1" aria-label="Somar um cômodo" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
                 </div>
-                <div class="form-rooms__ticks" aria-hidden="true"><span>0</span><span>30</span></div>
+                <div class="form-rooms__chips" role="group" aria-label="Escolha rápida">
+                  <button class="form-rooms__chip" type="button" data-form-rooms-chip="1" aria-pressed="false" tabindex="-1">1</button>
+                  <button class="form-rooms__chip" type="button" data-form-rooms-chip="2" aria-pressed="false" tabindex="-1">2</button>
+                  <button class="form-rooms__chip" type="button" data-form-rooms-chip="3" aria-pressed="false" tabindex="-1">3</button>
+                  <button class="form-rooms__chip" type="button" data-form-rooms-chip="4" aria-pressed="false" tabindex="-1">4</button>
+                  <button class="form-rooms__chip" type="button" data-form-rooms-chip="5" aria-pressed="false" tabindex="-1">5</button>
+                  <button class="form-rooms__chip" type="button" data-form-rooms-chip="6" aria-pressed="false" aria-label="6 ou mais" tabindex="-1">6+</button>
+                </div>
+                <p class="form-page__field-help" id="form-rooms-help">Essa informação ajuda nossa equipe a planejar a instalação e garantir que o Wi-Fi alcance os ambientes da casa.</p>
                 <input id="form-address-rooms" type="text" name="quantidade_comodos" inputmode="numeric" pattern="[0-9]{1,3}" required hidden data-form-address-rooms>
               </div>
             </section>
@@ -1879,9 +1852,9 @@
             <section class="form-page__step-panel form-page__personal-transition form-page__contact-transition" data-form-step-panel="contact-transition" data-form-contact-transition aria-hidden="true" inert tabindex="-1">
               <div class="form-page__transition-card form-page__personal-transition-card form-page__contact-transition-card" role="status" aria-live="polite">
                 <div class="form-page__personal-transition-icons" aria-hidden="true">
-                  <span class="form-page__personal-transition-icon">📞</span>
+                  <span class="form-page__personal-transition-icon"><span class="form-page__interlude-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.2 3.8h3.1l1.5 4.1-2 1.7a14.8 14.8 0 0 0 4.6 4.6l1.7-2 4.1 1.5v3.1a2 2 0 0 1-2.2 2A16.4 16.4 0 0 1 5.2 6a2 2 0 0 1 2-2.2Z"></path></svg></span></span>
                 </div>
-                <p id="form-contact-transition-title" data-form-contact-transition-text aria-label="Como vamos falar com você?">Como vamos falar com você?</p>
+                <p id="form-contact-transition-title" data-form-contact-transition-text>Como vamos falar com você?</p>
               </div>
               <div class="form-page__transition-progress form-page__transition-progress--contact" aria-hidden="true">
                 <span class="form-page__transition-progress-fill"></span>
@@ -1893,46 +1866,46 @@
                 <span class="form-page__question-icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="none"><path d="M7.2 3.8h3.1l1.5 4.1-2 1.7a14.8 14.8 0 0 0 4.6 4.6l1.7-2 4.1 1.5v3.1a2 2 0 0 1-2.2 2A16.4 16.4 0 0 1 5.2 6a2 2 0 0 1 2-2.2Z"></path></svg>
                 </span>
-                <h2 id="form-contact-title" tabindex="-1">Dados de Contato</h2>
+                <h2 id="form-contact-title" tabindex="-1">Dados de contato</h2>
               </div>
 
               <div class="form-page__contact-fields" data-form-contact-fields>
                 <div class="form-page__contact-phones">
                 <div class="form-page__personal-field form-page__contact-field">
-                  <label class="form-page__personal-label" for="form-contact-phone">Telefone para contato <span aria-hidden="true">*</span></label>
-                  <input class="form-page__personal-input form-page__contact-input" id="form-contact-phone" type="tel" name="telefone_contato" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="(00) 90000-0000" aria-describedby="form-contact-phone-error" required data-form-contact-phone>
-                  <span class="form-page__personal-error" id="form-contact-phone-error" data-form-contact-phone-error role="alert" hidden></span>
+                  <label class="form-page__personal-label" for="form-contact-phone">WhatsApp com DDD</label>
+                  <input class="form-page__personal-input form-page__contact-input" id="form-contact-phone" type="tel" name="telefone_contato" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="(11) 90000-0000" aria-describedby="form-contact-phone-error" required data-form-contact-phone>
+                  <span class="form-page__personal-error" id="form-contact-phone-error" data-form-contact-phone-error aria-live="polite" hidden></span>
                   <button class="form-page__contact-add-number" type="button" data-form-contact-add-phone aria-controls="form-contact-phone-extra" tabindex="-1">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
-                    <span>Adicionar mais um número</span>
+                    <span>Adicionar outro telefone</span>
                   </button>
                 </div>
 
                 <div class="form-page__personal-field form-page__contact-field form-page__contact-field--extra" id="form-contact-phone-extra" data-form-contact-phone-extra hidden>
                   <div class="form-page__contact-label-row">
-                    <label class="form-page__personal-label" for="form-contact-phone-additional">Telefone adicional <span aria-hidden="true">*</span></label>
-                    <button class="form-page__contact-remove-number" type="button" data-form-contact-remove-phone aria-label="Remover telefone adicional" tabindex="-1">
+                    <label class="form-page__personal-label" for="form-contact-phone-additional">Outro telefone</label>
+                    <button class="form-page__contact-remove-number" type="button" data-form-contact-remove-phone aria-label="Remover o outro telefone" tabindex="-1">
                       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3m3 0-.8 13H6.8L6 7m4 4v5m4-5v5"></path></svg>
                       <span>Remover</span>
                     </button>
                   </div>
-                  <input class="form-page__personal-input form-page__contact-input" id="form-contact-phone-additional" type="tel" name="telefone_adicional" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="(00) 90000-0000" aria-describedby="form-contact-phone-additional-error" disabled data-form-contact-phone-additional>
-                  <span class="form-page__personal-error" id="form-contact-phone-additional-error" data-form-contact-phone-additional-error role="alert" hidden></span>
+                  <input class="form-page__personal-input form-page__contact-input" id="form-contact-phone-additional" type="tel" name="telefone_adicional" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="(11) 90000-0000" aria-describedby="form-contact-phone-additional-error" disabled data-form-contact-phone-additional>
+                  <span class="form-page__personal-error" id="form-contact-phone-additional-error" data-form-contact-phone-additional-error aria-live="polite" hidden></span>
                 </div>
 
                 </div>
 
                 <div class="form-page__personal-field form-page__contact-field">
-                  <label class="form-page__personal-label" for="form-contact-email">Email</label>
-                  <input class="form-page__personal-input form-page__contact-input" id="form-contact-email" type="email" name="email" inputmode="email" autocomplete="email" placeholder="seu@email.com (opcional)" aria-describedby="form-contact-email-hint form-contact-email-error" data-form-contact-email>
-                  <p class="form-page__contact-hint" id="form-contact-email-hint">Os boletos de pagamento e as promoções serão enviados para o seu email.</p>
-                  <div class="form-page__email-suggestions" data-form-email-suggestions role="group" aria-label="Sugestões para completar o email" hidden></div>
-                  <span class="form-page__personal-error" id="form-contact-email-error" data-form-contact-email-error role="alert" hidden></span>
+                  <label class="form-page__personal-label" for="form-contact-email">E-mail <span class="form-page__optional">(opcional)</span></label>
+                  <input class="form-page__personal-input form-page__contact-input" id="form-contact-email" type="email" name="email" inputmode="email" autocomplete="email" maxlength="150" placeholder="Ex.: nome@email.com" aria-describedby="form-contact-email-hint form-contact-email-error" data-form-contact-email>
+                  <p class="form-page__contact-hint" id="form-contact-email-hint">Os boletos chegam no seu e-mail. Sem e-mail? Tudo bem, enviamos pelo WhatsApp e pelo aplicativo.</p>
+                  <div class="form-page__email-suggestions" data-form-email-suggestions role="group" aria-label="Sugestões para completar o e-mail" hidden></div>
+                  <span class="form-page__personal-error" id="form-contact-email-error" data-form-contact-email-error aria-live="polite" hidden></span>
                 </div>
 
                 <div class="form-page__contact-badge" role="note">
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-6 4V6a2 2 0 0 1 2-2Z"></path></svg>
-                  <span>Fica tranquilo: não vamos te encher de mensagens ou ofertas.</span>
+                  <span>Pode ficar tranquilo: não vamos te encher de mensagens ou ofertas.</span>
                 </div>
               </div>
             </section>
@@ -1940,9 +1913,9 @@
             <section class="form-page__step-panel form-page__personal-transition form-page__additional-transition" data-form-step-panel="additional-transition" data-form-additional-transition aria-hidden="true" inert tabindex="-1">
               <div class="form-page__transition-card form-page__personal-transition-card form-page__additional-transition-card" role="status" aria-live="polite">
                 <div class="form-page__personal-transition-icons" aria-hidden="true">
-                  <span class="form-page__personal-transition-icon">🔎</span>
+                  <span class="form-page__personal-transition-icon"><span class="form-page__interlude-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="7.2"></circle><path d="m16 16 4.2 4.2"></path></svg></span></span>
                 </div>
-                <p id="form-additional-transition-title" data-form-additional-transition-text aria-label="Como nos conheceu?">Como nos conheceu?</p>
+                <p id="form-additional-transition-title" data-form-additional-transition-text>Falta pouco para terminar!</p>
               </div>
               <div class="form-page__transition-progress form-page__transition-progress--additional" aria-hidden="true">
                 <span class="form-page__transition-progress-fill"></span>
@@ -1954,12 +1927,12 @@
                 <span class="form-page__question-icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="none"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1V10Z"></path></svg>
                 </span>
-                <h2 id="form-additional-title" tabindex="-1">Detalhes adicionais</h2>
+                <h2 id="form-additional-title" tabindex="-1">Últimos detalhes</h2>
               </div>
 
               <fieldset class="form-page__additional-fieldset">
-                <legend class="form-page__additional-legend">Onde nos conheceu? <span aria-hidden="true">*</span></legend>
-                <div class="form-page__source-options" role="radiogroup" aria-label="Onde nos conheceu">
+                <legend class="form-page__additional-legend" id="form-source-legend">Como você conheceu a HBnets?</legend>
+                <div class="form-page__source-options" role="radiogroup" aria-labelledby="form-source-legend">
                   <label class="form-page__source-option">
                     <input type="radio" name="origem_contato" value="indicacao" required>
                     <span class="form-page__source-option-content">
@@ -2010,24 +1983,33 @@
                   </label>
                 </div>
                 <div class="form-page__personal-field form-page__source-other-field" data-form-source-other-field hidden>
-                  <label class="form-page__personal-label" for="form-source-other">Onde você nos conheceu?</label>
-                  <input class="form-page__personal-input" id="form-source-other" type="text" maxlength="200" placeholder="Conte onde você nos conheceu" disabled data-form-source-other-text>
+                  <label class="form-page__personal-label" for="form-source-other">Conte como você conheceu a HBnets</label>
+                  <input class="form-page__personal-input" id="form-source-other" type="text" maxlength="200" placeholder="Escreva aqui" disabled data-form-source-other-text>
                 </div>
               </fieldset>
 
               <label class="form-page__contract-card" data-form-contract-card>
-                <input type="checkbox" name="aceite_contrato_comodato" value="sim" required data-form-contract-checkbox>
-                <span class="form-page__contract-copy">No ato da instalação, concordo em assinar o contrato de comodato do(s) aparelho(s) e seus respectivos acessórios (fontes, cabos, etc) fornecidos em meu nome. Comprometo-me a devolvê-los em perfeito estado de conservação e funcionamento (salvo desgaste natural pelo uso) caso eu cancele o plano. A devolução é requisito para finalizar o cancelamento sem custos adicionais; caso contrário, autorizo a cobrança de uma taxa de ressarcimento vinculada ao <span data-form-contract-document>CPF</span> do titular.<span aria-hidden="true">*</span></span>
+                <input type="checkbox" name="aceite_contrato_comodato" value="sim" required aria-labelledby="form-contract-accept" aria-describedby="form-contract-summary form-contract-detail" data-form-contract-checkbox>
+                <span class="form-page__contract-copy">
+                  <strong class="form-page__contract-title">Empréstimo dos aparelhos</strong>
+                  <span class="form-page__contract-summary" id="form-contract-summary">Os aparelhos são emprestados pela HBnets. Se cancelar, é só devolver. Se não devolver, será cobrado o valor deles.</span>
+                  <span class="form-page__contract-detail" id="form-contract-detail">Na instalação, você assina o contrato de empréstimo (comodato) dos aparelhos e dos acessórios, como fonte e cabos. Para cancelar sem custo extra, devolva tudo funcionando e bem conservado. O desgaste normal do uso não conta.</span>
+                  <span class="form-page__contract-accept" id="form-contract-accept">Concordo com o empréstimo dos aparelhos</span>
+                </span>
                 <span class="form-page__source-ripple" aria-hidden="true"></span>
               </label>
             </section>
+              <div class="form-page__hp" aria-hidden="true">
+                <label for="form-hp-field">Deixe este campo vazio</label>
+                <input id="form-hp-field" type="text" name="campo_armadilha" tabindex="-1" autocomplete="off" data-form-honeypot>
+              </div>
             </form>
             </div>
 
           </div>
 
           <div class="form-page__action-bar" data-form-action-bar aria-hidden="true" inert>
-            <button class="form-page__continue hb-button hb-button--primary" type="button" data-form-continue disabled>
+            <button class="form-page__continue hb-button hb-button--primary" type="button" data-form-continue>
               <span class="form-page__continue-label">Continuar</span>
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
             </button>
