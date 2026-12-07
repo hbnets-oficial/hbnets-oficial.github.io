@@ -37,8 +37,15 @@ for (const file of await htmlPages(siteRoot)) {
     const body = card.split("</article>")[0];
     const speed = body.match(/data-js-plan-speed="(\d+)"/)?.[1] ?? body.match(/data-plan-speed="(\d+)"/)?.[1];
     const type = body.match(/data-js-plan-combo="([a-z-]+)"/)?.[1] ?? "internet";
-    const price = body.match(/class="hb-plan__price"[^>]*>[\s\S]*?<strong>([\d.,]+)<\/strong>/)?.[1];
-    if (speed && price) expect(page, `${speed}-${type}`, price);
+    const priceBlock = body.match(/class="hb-plan__price"[^>]*>([\s\S]*?)<\/strong>/)?.[1] ?? "";
+    const price = priceBlock.match(/<strong\b[^>]*>([\d.,]+)$/)?.[1];
+    if (speed && price) {
+      expect(page, `${speed}-${type}`, price);
+      // O que o leitor de tela fala tem que ser o mesmo preço que aparece na tela.
+      for (const spoken of [priceBlock.match(/class="form-page__sr-only">R\$ ([\d.,]+)/)?.[1], card.match(/^[^>]*aria-label="[^"]*R\$ ([\d.,]+)/)?.[1]]) {
+        if (spoken && spoken !== price) problems.push(`${page}: cartão de ${speed} Mega mostra R$ ${price}, mas o leitor de tela fala R$ ${spoken}`);
+      }
+    }
   }
 
   // Oferta das páginas de cada streaming: "650 Mega com Apple TV por R$ 174,99" = Combo Streaming;

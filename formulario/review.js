@@ -590,7 +590,7 @@
   send.addEventListener('click', async function () {
     if (sending) return;
     if (TURNSTILE_SITE_KEY && !captchaToken) {
-      showCaptchaError('Espere a confirmação de que você não é um robô terminar e toque em enviar de novo.');
+      showCaptchaError('Espere a confirmação de que você não é um robô terminar e envie de novo.');
       captchaBox.scrollIntoView({ block: 'center', behavior: reducedMotion() ? 'auto' : 'smooth' });
       return;
     }

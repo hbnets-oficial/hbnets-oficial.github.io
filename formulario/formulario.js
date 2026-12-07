@@ -683,7 +683,7 @@
 
   function phoneError(input, isMain) {
     var digits = normalizeDigits(input.value);
-    if (!digits) return isMain ? "Digite seu WhatsApp com DDD." : "Digite o outro telefone com DDD ou toque em Remover.";
+    if (!digits) return isMain ? "Digite seu WhatsApp com DDD." : "Digite o outro telefone com DDD ou escolha Remover.";
     if (digits.length !== 10 && digits.length !== 11) return "Confira o número: ele precisa ter o DDD e mais 8 ou 9 números.";
     return "";
   }
@@ -725,7 +725,7 @@
     if (field === addressStreet) return addressStreet.value.trim() ? "" : "Digite o nome da rua.";
     if (field === addressNumber) return addressNumber.value.trim() ? "" : "Digite o número da casa. Se não tiver número, escreva S/N.";
     if (field === addressReference) return addressReference.value.trim() ? "" : "Digite um ponto de referência para o técnico achar sua casa.";
-    if (field === roomsValue) return addressRooms && /^\d{1,3}$/.test(addressRooms.value) && Number(addressRooms.value) >= 1 ? "" : "Toque em um número ou use os botões de mais e menos.";
+    if (field === roomsValue) return addressRooms && /^\d{1,3}$/.test(addressRooms.value) && Number(addressRooms.value) >= 1 ? "" : "Escolha um número ou use os botões de mais e menos.";
     if (field === contactPhone) return phoneError(contactPhone, true);
     if (field === contactPhoneExtra) return phoneError(contactPhoneExtra, false);
     if (field === contactEmail) {
