@@ -1,0 +1,55 @@
+/* Peças compartilhadas por todas as páginas (cabeçalho e rodapé vindos de partials/). */
+
+/* Botão "Preferências de cookies" com a mesma aparência dos links legais do rodapé. */
+.footer-bottom__legal .footer-cookie-prefs {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 0 2px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.footer-bottom__legal .footer-cookie-prefs:hover,
+.footer-bottom__legal .footer-cookie-prefs:focus-visible {
+  color: #fff;
+}
+
+.footer-bottom__legal .footer-cookie-prefs:focus-visible {
+  outline: 1px solid rgba(255, 255, 255, 0.7);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+.footer-bottom__legal a + .footer-cookie-prefs::before {
+  content: "";
+  width: 1px;
+  height: 14px;
+  margin: 0 16px;
+  background: rgba(215, 203, 220, 0.42);
+}
+
+/* No celular os três itens quebram de linha: sem as barrinhas, nenhuma linha começa com um traço solto. */
+@media (max-width: 639px) {
+  .footer-bottom__legal {
+    column-gap: 20px;
+  }
+
+  .footer-bottom__legal a + a::before,
+  .footer-bottom__legal a + .footer-cookie-prefs::before {
+    content: none;
+  }
+}
+
+/* Igual aos links legais: no celular o toque não deixa o botão "aceso" depois de solto. */
+@media (max-width: 767px) {
+  .footer-bottom__legal .footer-cookie-prefs:hover,
+  .footer-bottom__legal .footer-cookie-prefs:active,
+  .footer-bottom__legal .footer-cookie-prefs:focus:not(:focus-visible) {
+    color: inherit;
+  }
+}

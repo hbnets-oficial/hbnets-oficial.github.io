@@ -83,6 +83,40 @@ for (const item of publicFiles) {
   });
 }
 
+// Every page shares one header and one footer (partials/). Pages mark where they go with
+// <!-- hb:header --> (optionally active="tv-e-streaming") and <!-- hb:footer -->.
+const partials = {
+  header: (await readFile(resolve(projectRoot, "partials/header.html"), "utf8")).trimEnd(),
+  footer: (await readFile(resolve(projectRoot, "partials/footer.html"), "utf8")).trimEnd()
+};
+async function injectPartials(directory) {
+  for (const entry of await readdir(directory, { withFileTypes: true })) {
+    const path = resolve(directory, entry.name);
+    if (entry.isDirectory()) {
+      if (directory === outputDir && ["imgs", "fonts", "assets"].includes(entry.name)) continue;
+      await injectPartials(path);
+      continue;
+    }
+    if (!entry.name.endsWith(".html")) continue;
+    const html = await readFile(path, "utf8");
+    if (!html.includes("<!-- hb:")) continue;
+    const isHome = path === resolve(outputDir, "index.html");
+    const filled = html.replace(/([ \t]*)<!-- hb:(header|footer)((?:\s+[a-z-]+="[^"]*")*)\s*-->/g, (all, indent, name, attrs) => {
+      let block = partials[name];
+      const active = attrs.match(/\bactive="([^"]+)"/)?.[1];
+      if (active) {
+        block = block.replace(new RegExp(`<a class="nav-link" href="/${active}/"`), `<a class="nav-link active" href="/${active}/" aria-current="page"`);
+      }
+      // On the home page, in-page anchors stay same-document links.
+      if (isHome) block = block.replace(/href="\/#/g, 'href="#');
+      return block.split(/\r?\n/).map(line => line ? indent + line : line).join("\n");
+    });
+    if (/<!-- hb:/.test(filled)) throw new Error(`Placeholder não reconhecido em ${relative(outputDir, path)}`);
+    await writeFile(path, filled, "utf8");
+  }
+}
+await injectPartials(outputDir);
+
 // Keep paused services in the source, but exclude their offers from the published site.
 const pausedNames = pausedStreamingApps.join("|");
 if (pausedNames) {

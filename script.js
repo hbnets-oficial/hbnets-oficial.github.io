@@ -565,7 +565,7 @@
    category: "Planos",
    description: "Veja opções de internet fibra para sua casa.",
    keywords: "planos residencial fibra internet contratar",
-   href: "index.html#combos",
+   href: "/#combos",
    icon: "plans"
   }
  ];
@@ -625,10 +625,10 @@ function getHeaderSearchArrowMarkup() {
   return '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M9 7h8v8"></path></svg>';
  }
 
+ // Endereços internos sempre a partir da raiz do site ("/central-de-ajuda/"), em qualquer página.
+ // Antes eram relativos e quebravam nas páginas de TV e streaming, que ficam duas pastas abaixo.
  function getSitePath(path) {
-  var pathname = window.location.pathname.replace(/\\/g, "/");
-  var isNested = /\/(central-de-ajuda|formulario|quem-somos|redes-sociais|trabalhe-conosco|politica-de-privacidade|termos-de-uso)\//.test(pathname);
-  return (isNested ? "../" : "") + path;
+  return ("/" + String(path || "").replace(/^\/+/, "")).replace(/(^|\/)index\.html(?=$|[?#])/, "$1");
  }
 
  function getCombosHref() {
@@ -1087,7 +1087,40 @@ function getHeaderSearchArrowMarkup() {
  }
 
  renderHeaderSearchPanel();
- loadHeaderHelpSearchItems();
+
+ // As perguntas da Central de Ajuda só são baixadas quando a pessoa chega perto da busca,
+ // para não pesar a abertura de todas as páginas. Na própria Central elas já estão na página.
+ var headerHelpIndexRequested = false;
+ function requestHeaderHelpSearchItems() {
+  if (headerHelpIndexRequested) {
+   return;
+  }
+  headerHelpIndexRequested = true;
+  loadHeaderHelpSearchItems();
+ }
+
+ if (document.querySelector("[data-help-question-list]")) {
+  requestHeaderHelpSearchItems();
+ } else {
+  [searchButton, searchInput].forEach(function (element) {
+   if (!element) {
+    return;
+   }
+   ["pointerenter", "pointerdown", "focus"].forEach(function (type) {
+    element.addEventListener(type, requestHeaderHelpSearchItems, { once: true, passive: true });
+   });
+  });
+ }
+
+ // Botão "Preferências de cookies" do rodapé: reabre a janela de escolha do aviso de cookies.
+ document.addEventListener("click", function (event) {
+  var trigger = event.target && event.target.closest ? event.target.closest("[data-cookie-preferences]") : null;
+  if (!trigger || typeof window.hbOpenCookiePreferences !== "function") {
+   return;
+  }
+  event.preventDefault();
+  window.hbOpenCookiePreferences();
+ });
 
  var mobileMenuScrollPosition = 0;
  var isMobileMenuScrollLocked = false;
@@ -1318,9 +1351,9 @@ function getHeaderSearchArrowMarkup() {
   if (currentPath === "/tv-e-streaming" || currentPath.indexOf("/tv-e-streaming/") === 0) {
    sectionHref = "/tv-e-streaming/";
   } else if (["/quem-somos", "/trabalhe-conosco", "/redes-sociais"].indexOf(currentPath) >= 0) {
-   sectionHref = "/quem-somos/index.html";
+   sectionHref = "/quem-somos/";
   } else if (["/central-de-ajuda", "/aplicativo-hbnets"].indexOf(currentPath) >= 0) {
-   sectionHref = "/central-de-ajuda/index.html";
+   sectionHref = "/central-de-ajuda/";
   } else if (["/formulario"].indexOf(currentPath) >= 0 || currentPath === "/") {
    sectionHref = "/#combos";
   }
@@ -1504,9 +1537,9 @@ function getHeaderSearchArrowMarkup() {
   function reorderHbNetsDropdownLinks() {
    Array.prototype.forEach.call(menu.querySelectorAll(".nav-dropdown"), function (dropdown) {
     var addressLink = dropdown.querySelector('a[href*="resposta=endereco-hbnets"]');
-    var aboutLink = dropdown.querySelector('a[href*="quem-somos/index.html"]');
-    var careerLink = dropdown.querySelector('a[href*="trabalhe-conosco/index.html"]');
-    var socialLink = dropdown.querySelector('a[href$="redes-sociais/index.html"]');
+    var aboutLink = dropdown.querySelector('a[href="/quem-somos/"]');
+    var careerLink = dropdown.querySelector('a[href="/trabalhe-conosco/"]');
+    var socialLink = dropdown.querySelector('a[href="/redes-sociais/"]');
 
     if (!addressLink || !aboutLink || !careerLink || !socialLink) {
      return;

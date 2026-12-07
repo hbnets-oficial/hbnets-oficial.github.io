@@ -29,3 +29,8 @@
 
 @import "./components/brand-compliance.css";
 @import "./components/plan-refinements.css";
+
+/* Camadas por área: ficam por último para valer sobre o legado. */
+@import "./areas/shared.css";
+@import "./areas/pages.css";
+@import "./areas/home.css";
