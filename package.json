@@ -12,7 +12,6 @@
     "test:plans": "npm run build && playwright test tests/plans.spec.js",
     "test:sections": "npm run build && playwright test tests/sections.spec.js",
     "test:carousel": "npm run build && playwright test tests/carousel.spec.js",
-    "test:quiz": "npm run build && playwright test tests/quiz.spec.js",
     "test:secondary": "npm run build && playwright test tests/secondary-pages.spec.js",
     "test:header": "npm run build && playwright test tests/header.spec.js",
     "test:design-system": "npm run build && playwright test tests/design-system.spec.js",
@@ -23,7 +22,8 @@
   "devDependencies": {
     "@axe-core/playwright": "^4.13.0",
     "@playwright/test": "^1.62.1",
-    "esbuild": "^0.28.1"
+    "esbuild": "^0.28.1",
+    "purgecss": "^6.0.0"
   },
   "dependencies": {
     "jspdf": "^4.2.1"

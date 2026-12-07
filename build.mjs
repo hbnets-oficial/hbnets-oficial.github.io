@@ -348,7 +348,9 @@ await writeFile(resolve(outputDir, "assets", "hb-metrics.css"), metricsStyle);
 // Páginas de redirecionamento não recebem nada. O formulário e as páginas noindex recebem o aviso
 // de cookies, mas o GTM fica desligado nelas (data-gtm="off").
 const consentScript = gtm => `<script${gtm ? "" : ' data-gtm="off"'}>${consentClient.code.trim()}</script>`;
-const consentAssets = `<link rel="stylesheet" href="/assets/hb-metrics.css?v=${metricsVersion}"><script src="/assets/hb-metrics.js?v=${metricsVersion}" defer></script>`;
+// O estilo do aviso (cerca de 1,4 KB compactado) vai direto na página: um arquivo separado seria mais um
+// pedido que segura a primeira exibição. O arquivo hb-metrics.css continua existindo para páginas antigas em cache.
+const consentAssets = `<style>${metricsStyle.trim()}</style><script src="/assets/hb-metrics.js?v=${metricsVersion}" defer></script>`;
 for (const file of await readdir(outputDir, { recursive: true })) {
   if (!file.endsWith(".html")) continue;
   const path = resolve(outputDir, file);
@@ -362,6 +364,68 @@ for (const file of await readdir(outputDir, { recursive: true })) {
     .replace("</head>", () => `${consentAssets}</head>`);
   await writeFile(path, instrumented);
 }
+// Estilo por página: o styles.css completo tem cerca de 800 KB e cada página usa só uma parte.
+// Cada página passa a carregar /assets/css/<resumo>.css com as regras que podem valer para ela.
+// A conta é conservadora: uma classe conta como usada se aparece no HTML da página OU em qualquer
+// script do site, e prefixos que o JavaScript completa na hora ("hb-plan--" + velocidade) são sempre
+// mantidos. A ordem das regras não muda, então a cascata continua igual.
+// HB_NO_PURGE=1 desliga este passo (usado para comparar a página com o estilo completo).
+if (process.env.HB_NO_PURGE !== "1") {
+  const { PurgeCSS } = await import("purgecss");
+  // Dois ajustes para o PurgeCSS nunca tirar regra em uso:
+  // 1. Seletores só com pseudoclasses (":focus", ":where([id], a)", ":not(.hb-touch-idle)" dentro do
+  //    ":where" que protege os hovers) não têm classe para conferir; o PurgeCSS descartaria. Ficam sempre.
+  // 2. Seletores de atributo ([href="/tv-e-streaming/"], img[src*="/streaming-logos/"]) são conferidos
+  //    contra os valores inteiros entre aspas do HTML e dos scripts, não só contra palavras soltas.
+  class SafePurgeCSS extends PurgeCSS {
+    shouldKeepSelector(selector, found) {
+      return super.shouldKeepSelector(selector, found) || !selector.nodes.some(node => ["class", "id", "tag", "attribute"].includes(node.type));
+    }
+  }
+  const extractor = content => ({
+    undetermined: content.match(/[A-Za-z0-9_-]+/g) || [],
+    attributes: { names: [], values: [...content.matchAll(/"([^"\n]*)"|'([^'\n]*)'|`([^`]*)`/g)].map(match => match[1] ?? match[2] ?? match[3]) }
+  });
+  const fullCss = await readFile(resolve(outputDir, "styles.css"), "utf8");
+  const scripts = [];
+  const dynamicPrefixes = new Set(["hb-touch-idle"]);
+  for (const file of (await listFiles(outputDir)).filter(name => name.endsWith(".js"))) {
+    const source = await readFile(resolve(outputDir, file), "utf8");
+    scripts.push({ raw: source, extension: "js" });
+    for (const match of source.matchAll(/["'`]([a-z][\w-]*?(?:--|__|-))["'`]\s*\+/g)) dynamicPrefixes.add(match[1]);
+    for (const match of source.matchAll(/([a-z][\w-]*?(?:--|__|-))\$\{/g)) dynamicPrefixes.add(match[1]);
+  }
+  const safelist = [...dynamicPrefixes].map(prefix => new RegExp("^" + prefix.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
+  await mkdir(resolve(outputDir, "assets/css"), { recursive: true });
+  const written = new Set();
+  for (const file of (await listFiles(outputDir)).filter(name => name.endsWith(".html"))) {
+    const path = resolve(outputDir, file);
+    const html = await readFile(path, "utf8");
+    const link = html.match(/<link\s+rel="stylesheet"\s+href="((?:\.\.\/|\/)*styles\.css)(?:\?[^"]*)?"[^>]*>/i);
+    if (!link) continue;
+    const [purged] = await new SafePurgeCSS().purge({
+      content: [{ raw: html, extension: "html" }, ...scripts],
+      extractors: [{ extensions: ["html", "js"], extractor }],
+      css: [{ raw: fullCss }],
+      safelist: { standard: safelist },
+      keyframes: false,
+      fontFace: false,
+      variables: false
+    });
+    // O estilo completo fica na raiz e usa endereços como url(fonts/...) e url(imgs/...); o enxuto fica em
+    // /assets/css/, então esses endereços passam a começar na raiz do site para continuar apontando ao mesmo arquivo.
+    const css = (await transform(purged.css, { loader: "css", minify: true, legalComments: "none", target: ["chrome96", "firefox91", "safari15"] })).code
+      .replace(/url\((["']?)(?![a-z][a-z0-9+.-]*:|\/|#)(?:\.\/)?([^"')]+)\1\)/gi, "url($1/$2$1)");
+    const name = createHash("sha256").update(css).digest("hex").slice(0, 12) + ".css";
+    if (!written.has(name)) {
+      await writeFile(resolve(outputDir, "assets/css", name), css, "utf8");
+      written.add(name);
+    }
+    await writeFile(path, html.replace(link[0], () => link[0].replace(/href="[^"]*"/, `href="/assets/css/${name}"`)), "utf8");
+  }
+  console.log(`Estilo por página: ${written.size} arquivos (o completo continua em /styles.css)`);
+}
+
 // Versões automáticas: cada <script src> e folha de estilo local recebe "?v=" com um resumo do
 // conteúdo do arquivo. Quando o arquivo muda, o endereço muda e o navegador baixa a versão nova;
 // ninguém precisa mais trocar números de versão à mão.

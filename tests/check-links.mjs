@@ -42,7 +42,7 @@ function decodeEntities(value) {
 }
 
 const attributePattern = /<(a|link|script|img|source|video|audio|iframe)\b[^>]*>/gi;
-const urlAttributes = /\s(href|src|poster|srcset|data-src)="([^"]*)"/gi;
+const urlAttributes = /\s(href|src|poster|srcset|data-src(?:-[a-z]+)*|data-poster)="([^"]*)"/gi;
 
 await walk(siteRoot);
 
@@ -87,6 +87,27 @@ for (const [file, html] of pages) {
         if (answer && !ids.has(answer)) report(`resposta "${answer}" não existe em ${target.pathname}`);
       }
     }
+  }
+}
+
+// Endereços dentro dos estilos (fontes e imagens de fundo): url(...) vale a partir da pasta do próprio .css.
+const stylesheets = [];
+async function walkCss(directory) {
+  for (const entry of await readdir(directory, { withFileTypes: true })) {
+    const path = join(directory, entry.name);
+    if (entry.isDirectory()) await walkCss(path);
+    else if (entry.name.endsWith(".css")) stylesheets.push(path);
+  }
+}
+await walkCss(siteRoot);
+for (const file of stylesheets) {
+  const cssPath = "/" + relative(siteRoot, file).split(sep).join("/");
+  const cssUrl = new URL(cssPath, "https://hbnets.com.br");
+  const css = await readFile(file, "utf8");
+  for (const [, , value] of css.matchAll(/url\(\s*(["']?)([^"')]+)\1\s*\)/gi)) {
+    if (/^(?:[a-z][a-z0-9+.-]*:|#)/i.test(value)) continue;
+    const target = new URL(value, cssUrl);
+    if (!(await exists(fileFor(target.pathname)))) problems.push(`${cssPath}: url(${value}) aponta para um arquivo que não existe`);
   }
 }
 
