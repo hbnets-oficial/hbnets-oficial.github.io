@@ -102,3 +102,11 @@ html[data-theme="light"] .header-search-content h2,
 html[data-theme="light"] .header-search-results__head span {
   color: #555f6d;
 }
+
+/* O laranja antigo (--orange) não faz parte da paleta HBnets. Ele ainda colore detalhes
+   do estilo antigo: setas, alfinete e marcador da Central de ajuda, barra dos índices de
+   Política, Termos e Como acessar e a barra de rolagem da busca. Aqui ele vira o rosa da
+   paleta (fim do Roxo 1). */
+:root {
+  --orange: #e400d0;
+}

@@ -1361,14 +1361,16 @@ function getHeaderSearchArrowMarkup() {
 
   if (sectionHref) {
    var sectionTarget = headerIndicatorTargets.find(function (target) {
-    return target.getAttribute("href") === sectionHref;
+    // Compara o endereço já resolvido: na página inicial o link vira "#combos" na montagem.
+    return target.pathname + target.hash === sectionHref;
    });
    if (sectionTarget) {
     return sectionTarget;
    }
   }
 
-  return headerIndicatorTargets[0] || null;
+  // Páginas fora do menu (Política, Termos, 404) não marcam nenhum item: antes o primeiro, "Planos", aparecia como página atual.
+  return null;
  }
 
  function setHeaderIndicator(target, scale) {
