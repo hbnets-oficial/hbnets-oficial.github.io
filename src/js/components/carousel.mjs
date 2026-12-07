@@ -21,9 +21,11 @@ export class HBCarouselController {
     this.options = {
       autoplay: false,
       autoplayDuration: 8000,
+      autoplayWithReducedMotion: false,
       initialIndex: 0,
       loop: false,
       manageSlideState: true,
+      maxDuration: 8000,
       pauseOnFocus: true,
       pauseOnHover: true,
       swipe: true,
@@ -87,12 +89,13 @@ export class HBCarouselController {
       ? Number(this.options.getDuration(this.slides[this.index], this.index, this))
       : Number(this.options.autoplayDuration);
 
-    return clamp(Number.isFinite(configuredDuration) ? configuredDuration : 8000, 1000, 8000);
+    const maximum = Math.max(1000, Number(this.options.maxDuration) || 8000);
+    return clamp(Number.isFinite(configuredDuration) ? configuredDuration : 8000, 1000, maximum);
   }
 
   getState() {
     return {
-      autoplayEnabled: Boolean(this.options.autoplay) && !this.reducedMotion.matches,
+      autoplayEnabled: Boolean(this.options.autoplay) && (this.options.autoplayWithReducedMotion || !this.reducedMotion.matches),
       index: this.index,
       maxIndex: this.getMaxIndex(),
       pauseReasons: Array.from(this.pauseReasons),
@@ -107,7 +110,7 @@ export class HBCarouselController {
   shouldAutoplay() {
     return Boolean(this.options.autoplay)
       && this.slides.length > 1
-      && !this.reducedMotion.matches
+      && (this.options.autoplayWithReducedMotion || !this.reducedMotion.matches)
       && this.pauseReasons.size === 0
       && !document.hidden;
   }

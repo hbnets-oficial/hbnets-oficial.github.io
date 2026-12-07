@@ -1,1 +1,699 @@
 /* Estilos da página inicial. */
+
+/* =====================================================================
+   Banner principal (destaques)
+   Uma mensagem por destaque, texto alinhado ao logo, véu escuro sob o
+   texto para manter o contraste sobre qualquer quadro do vídeo e altura
+   fixa para nada na página se mexer quando o destaque troca.
+   ===================================================================== */
+.hb-hero {
+  --hb-hero-shell: min(1146px, calc(100% - 2 * var(--site-gutter, 20px)));
+  --hb-hero-accent: #c4f20a;
+  --hb-hero-fade: 700ms;
+  position: relative;
+  z-index: 1;
+  height: clamp(480px, calc(100vh - var(--site-header-height, 68px) - 120px), 720px);
+  height: clamp(480px, calc(100svh - var(--site-header-height, 68px) - 120px), 720px);
+  overflow: hidden;
+  isolation: isolate;
+  background: #010101;
+  color: #fff;
+  font-family: var(--font-sans, "Outfit", system-ui, sans-serif);
+  touch-action: pan-y;
+}
+
+.hb-hero__slides {
+  position: absolute;
+  inset: 0;
+}
+
+.hb-hero__slide {
+  position: absolute;
+  inset: 0;
+  display: none;
+}
+
+.hb-hero__slide.is-active,
+.hb-hero__slide.is-leaving {
+  display: block;
+}
+
+.hb-hero__slide.is-leaving {
+  z-index: 1;
+}
+
+.hb-hero__slide.is-active {
+  z-index: 2;
+}
+
+.hb-hero.has-rotated .hb-hero__slide.is-active {
+  animation: hb-hero-fade-in var(--hb-hero-fade) ease both;
+}
+
+@keyframes hb-hero-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.hb-hero__media {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #0d0b12;
+}
+
+.hb-hero__poster,
+.hb-hero__video {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--hb-hero-focus, 50% 50%);
+}
+
+/* O vídeo só aparece quando já está tocando: até lá, fica o pôster. */
+.hb-hero__video {
+  opacity: 0;
+  transition: opacity 600ms ease;
+}
+
+.hb-hero__slide.is-video-playing .hb-hero__video {
+  opacity: 1;
+}
+
+/* Véu: forte à esquerda, onde fica o texto, e na base, onde ficam os controles. */
+.hb-hero__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(1, 1, 1, 0.88) 0%, rgba(1, 1, 1, 0.78) 30%, rgba(1, 1, 1, 0.42) 56%, rgba(1, 1, 1, 0.1) 78%, rgba(1, 1, 1, 0) 100%),
+    linear-gradient(0deg, rgba(1, 1, 1, 0.62) 0%, rgba(1, 1, 1, 0) 34%);
+}
+
+.hb-hero__slide--preco { --hb-hero-focus: 62% 42%; }
+.hb-hero__slide--tv { --hb-hero-focus: 50% 62%; }
+.hb-hero__slide--wifi { --hb-hero-focus: 55% 50%; }
+.hb-hero__slide--atendimento { --hb-hero-focus: 50% 30%; }
+
+/* A atendente aparece do lado direito, longe do texto. */
+.hb-hero__slide--atendimento .hb-hero__poster,
+.hb-hero__slide--atendimento .hb-hero__video {
+  transform: scaleX(-1);
+}
+
+.hb-hero__content {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  padding-bottom: 124px;
+}
+
+.hb-hero__copy {
+  width: var(--hb-hero-shell);
+  margin-inline: auto;
+}
+
+.hb-hero__title {
+  max-width: 15ch;
+  margin: 0;
+  color: #fff;
+  font-family: inherit;
+  font-size: clamp(2.5rem, 1.35rem + 2.9vw, 4rem);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.hb-hero__accent {
+  color: var(--hb-hero-accent);
+  white-space: nowrap;
+}
+
+.hb-hero__text {
+  max-width: 36ch;
+  margin: 18px 0 0;
+  color: rgba(255, 255, 255, 0.94);
+  font-size: clamp(1.125rem, 1rem + 0.35vw, 1.375rem);
+  font-weight: 500;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.hb-hero__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 56px;
+  margin-top: 28px;
+  padding: 0 26px 0 28px;
+  border-radius: 999px;
+  background: linear-gradient(100deg, #6a00b8 0%, #a400c3 100%);
+  box-shadow: 0 12px 32px rgba(106, 0, 184, 0.42);
+  color: #fff;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: none;
+}
+
+.hb-hero__cta:hover {
+  background: linear-gradient(100deg, #5a009c 0%, #8f00ab 100%);
+  color: #fff;
+}
+
+.hb-hero__cta:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+.hb-hero__cta-icon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hb-hero__cta--whatsapp {
+  padding: 0 28px 0 22px;
+  background: #fff;
+  box-shadow: 0 12px 32px rgba(1, 1, 1, 0.35);
+  color: #010101;
+}
+
+.hb-hero__cta--whatsapp:hover {
+  background: #eef3e8;
+  color: #010101;
+}
+
+.hb-hero__cta-icon--whatsapp {
+  width: 24px;
+  height: 24px;
+  fill: #438c12;
+  stroke: none;
+}
+
+/* Entrada suave do texto quando o destaque troca (não roda no carregamento). */
+.hb-hero.has-rotated .hb-hero__slide.is-active .hb-hero__copy > * {
+  animation: hb-hero-rise 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hb-hero.has-rotated .hb-hero__slide.is-active .hb-hero__text {
+  animation-delay: 90ms;
+}
+
+.hb-hero.has-rotated .hb-hero__slide.is-active .hb-hero__cta {
+  animation-delay: 180ms;
+}
+
+@keyframes hb-hero-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Controles: barrinhas que mostram o tempo de cada destaque e setas. */
+.hb-hero__controls {
+  position: absolute;
+  z-index: 3;
+  right: 0;
+  bottom: 36px;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: var(--hb-hero-shell);
+  margin-inline: auto;
+}
+
+.hb-hero__dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hb-hero__dot {
+  position: relative;
+  width: 48px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  cursor: pointer;
+}
+
+.hb-hero__dot::before,
+.hb-hero__dot-fill {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 0;
+  left: 0;
+  height: 4px;
+  margin-top: -2px;
+  border-radius: 4px;
+}
+
+.hb-hero__dot::before {
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.hb-hero__dot:hover::before {
+  background: rgba(255, 255, 255, 0.75);
+}
+
+.hb-hero__dot-fill {
+  background: var(--hb-hero-accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.hb-hero__dot.is-active .hb-hero__dot-fill {
+  transform: scaleX(var(--hb-hero-progress-start, 0));
+}
+
+.hb-hero__dot.is-active.is-running .hb-hero__dot-fill {
+  animation: hb-hero-progress var(--hb-hero-progress-duration, 8s) linear forwards;
+}
+
+/* Sem JavaScript, o primeiro destaque aparece como ativo. */
+.hb-hero:not(.is-ready) .hb-hero__dot.is-active .hb-hero__dot-fill {
+  transform: scaleX(1);
+}
+
+@keyframes hb-hero-progress {
+  from { transform: scaleX(var(--hb-hero-progress-start, 0)); }
+  to { transform: scaleX(1); }
+}
+
+.hb-hero__arrows {
+  display: flex;
+  gap: 10px;
+}
+
+.hb-hero__arrow {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin: 0;
+  padding: 0;
+  border: 1.5px solid rgba(255, 255, 255, 0.6);
+  border-radius: 50%;
+  background: rgba(1, 1, 1, 0.38);
+  color: #fff;
+  cursor: pointer;
+  transition: none;
+}
+
+.hb-hero__arrow:hover {
+  border-color: #fff;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.hb-hero__arrow svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hb-hero__dot:focus-visible,
+.hb-hero__arrow:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+
+/* Sem JavaScript não há como trocar de destaque: os controles somem. */
+html:not(.js-enabled) .hb-hero__controls {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .hb-hero {
+    height: clamp(520px, calc(100vh - var(--site-header-height, 62px) - 150px), 640px);
+    height: clamp(520px, calc(100svh - var(--site-header-height, 62px) - 150px), 640px);
+  }
+
+  .hb-hero__media::after {
+    background: linear-gradient(0deg, rgba(1, 1, 1, 0.94) 0%, rgba(1, 1, 1, 0.86) 36%, rgba(1, 1, 1, 0.5) 60%, rgba(1, 1, 1, 0.08) 82%, rgba(1, 1, 1, 0) 100%);
+  }
+
+  .hb-hero__slide--preco { --hb-hero-focus: 64% 30%; }
+  .hb-hero__slide--tv { --hb-hero-focus: 46% 40%; }
+  .hb-hero__slide--wifi { --hb-hero-focus: 62% 40%; }
+  .hb-hero__slide--atendimento { --hb-hero-focus: 30% 25%; }
+
+  .hb-hero__content {
+    padding-bottom: 84px;
+  }
+
+  .hb-hero__title {
+    max-width: 14ch;
+    font-size: clamp(2rem, 1.15rem + 4vw, 2.5rem);
+    line-height: 1.06;
+  }
+
+  .hb-hero__text {
+    margin-top: 12px;
+    font-size: 1.0625rem;
+    line-height: 1.42;
+  }
+
+  .hb-hero__cta {
+    min-height: 52px;
+    margin-top: 20px;
+    font-size: 1rem;
+  }
+
+  .hb-hero__controls {
+    bottom: 18px;
+  }
+
+  .hb-hero__dot {
+    width: 36px;
+  }
+
+  .hb-hero__arrows {
+    gap: 8px;
+  }
+
+  .hb-hero__arrow {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hb-hero {
+    --hb-hero-fade: 250ms;
+  }
+
+  .hb-hero.has-rotated .hb-hero__slide.is-active .hb-hero__copy > * {
+    animation: none;
+  }
+
+  .hb-hero__video {
+    transition: none;
+  }
+}
+
+/* =====================================================================
+   Combos: para quem é cada combo, atalho para os planos só de internet
+   e explicação curta do que é Watch TV, Premiere e os aplicativos.
+   ===================================================================== */
+.hb-plans--combos .hb-plan__combo-fit {
+  order: 0;
+  flex: none;
+  margin: 18px 18px 0;
+  padding: 0 4px 14px;
+  border-bottom: 1px solid rgba(32, 29, 37, 0.11);
+  color: #201d25;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.42;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.hb-plans--combos .hb-plans-header .hb-combos-internet-link {
+  margin-top: 10px;
+  color: #3d3842;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.hb-combos-internet-link a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #6a00b8;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  transition: none;
+}
+
+.hb-combos-internet-link a:hover {
+  color: #a400c3;
+}
+
+.hb-combos-internet-link a:focus-visible,
+.hb-combo-guide__link:focus-visible {
+  outline: 3px solid #6a00b8;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.hb-combos-internet-link svg,
+.hb-combo-guide__link svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hb-combo-guide {
+  margin-top: 40px;
+  padding: 28px;
+  border: 1px solid #e7e2ee;
+  border-radius: 20px;
+  background: #fff;
+}
+
+.hb-combo-guide__title {
+  margin: 0 0 20px;
+  color: #010101;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.hb-combo-guide__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hb-combo-guide__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  min-width: 0;
+  padding: 18px;
+  border-radius: 14px;
+  background: #f6f4f9;
+}
+
+.hb-combo-guide__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #fff;
+  color: #6a00b8;
+}
+
+.hb-combo-guide__icon svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hb-combo-guide__copy h4 {
+  margin: 0 0 6px;
+  color: #010101;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.hb-combo-guide__copy p {
+  margin: 0;
+  color: #3d3842;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.hb-combo-guide__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 18px;
+  color: #6a00b8;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  transition: none;
+}
+
+.hb-combo-guide__link:hover {
+  color: #a400c3;
+}
+
+@media (max-width: 991px) {
+  .hb-combo-guide__list {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+}
+
+@media (max-width: 767px) {
+  .hb-combo-guide {
+    margin: 28px 16px 0;
+    padding: 20px 16px;
+    border-radius: 16px;
+  }
+
+  .hb-combo-guide__title {
+    margin-bottom: 14px;
+    font-size: 20px;
+  }
+
+  .hb-combo-guide__item {
+    gap: 12px;
+    padding: 14px;
+  }
+
+  .hb-combo-guide__icon {
+    width: 38px;
+    height: 38px;
+  }
+
+  .hb-combo-guide__copy h4 {
+    font-size: 16px;
+  }
+}
+
+/* Janela de detalhes: o logo do Watch TV é branco e precisa do fundo escuro, como nos cartões. */
+.combo-details-channel .combo-details-channel__watch {
+  box-sizing: border-box;
+  padding: 6px 10px;
+  background: #010101;
+}
+
+/* =====================================================================
+   Dúvidas frequentes
+   ===================================================================== */
+.faq-home-answer__content > p a {
+  color: #6a00b8;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  transition: none;
+}
+
+.faq-home-answer__content > p a:hover {
+  color: #a400c3;
+}
+
+.faq-home-answer__content > p a:focus-visible {
+  outline: 3px solid #6a00b8;
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+/* Sem JavaScript, a resposta aberta aparece inteira. */
+html:not(.js-enabled) .faq-home-list details[open] > .faq-home-answer {
+  max-height: none;
+}
+
+/* Texto lido pelos leitores de tela nos avisos animados letra por letra. */
+.easy-journey__payment-note-spoken {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* =====================================================================
+   Cobertura e contato
+   ===================================================================== */
+/* "Não sei meu CEP" ficava escondido pelo recorte do campo: agora aparece abaixo dele. */
+.hb-coverage-form__help {
+  margin: 10px 0 0;
+  padding-left: 20px;
+}
+
+.hb-coverage-form__help .hb-coverage-cep-help {
+  position: static;
+  font-size: 14px;
+  transition: none;
+}
+
+html[data-theme="light"] .hb-coverage-form__help .hb-coverage-cep-help:hover {
+  color: #3c0a6d;
+}
+
+.hb-coverage-form__help .hb-coverage-cep-help:focus-visible {
+  outline: 3px solid #6a00b8;
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+.hb-coverage-form.is-address-editing .hb-coverage-form__help {
+  display: none;
+}
+
+@media (max-width: 639px) {
+  .hb-coverage-form__help {
+    padding-left: 14px;
+  }
+}
+
+/* Telefones do WhatsApp legíveis sobre o fundo claro. */
+.hb-contact-summary__phone,
+html[data-theme="light"] .hb-contact-summary__phone,
+.hb-contact-summary__phone:hover,
+.hb-contact-summary__phone:focus-visible,
+html[data-theme="light"] .hb-contact-summary__phone:hover,
+html[data-theme="light"] .hb-contact-summary__phone:focus-visible {
+  color: #2f6b0e;
+  background: transparent;
+}
+
+.hb-contact-summary__phone:hover > span {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
