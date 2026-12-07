@@ -1,13 +1,21 @@
-import { cp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
-import { resolve, relative, sep } from "node:path";
+import { cp, mkdir, readFile, readdir, rm, stat, writeFile } from "node:fs/promises";
+import { basename, posix, resolve, relative, sep } from "node:path";
 import { build, transform } from "esbuild";
 import { createHash } from "node:crypto";
 import { pausedStreamingApps } from "./src/streaming-availability.mjs";
-import { assetDirectory } from "./worker/index.mjs";
 
 const projectRoot = process.cwd();
 const distDir = resolve(projectRoot, "dist");
-const outputDir = resolve(distDir, "client", assetDirectory);
+// Pasta publicada no GitHub Pages (o nome vem da época do ChatGPT Sites e ficou para não mudar o workflow).
+const outputDir = resolve(distDir, "client", "_hbnets_content");
+
+// Lista todos os arquivos de uma pasta, com caminho relativo em formato de URL ("tv-e-streaming/index.html").
+async function listFiles(directory) {
+  const entries = await readdir(directory, { recursive: true, withFileTypes: true });
+  return entries
+    .filter(entry => entry.isFile())
+    .map(entry => relative(directory, resolve(entry.parentPath ?? entry.path, entry.name)).split(sep).join("/"));
+}
 
 // Keep historical materials in source, but do not serve retired partner artwork.
 const retiredStreamingFiles = new Set([
@@ -178,16 +186,10 @@ await build({
   external: ["*.gif", "*.jpeg", "*.jpg", "*.mp4", "*.png", "*.svg", "*.webp"],
   plugins: [
     {
+      // As fontes ficam como arquivos separados (/fonts/...): cada página já pede a principal com
+      // <link rel="preload">, e a variante latin-ext só é baixada se algum texto precisar dela.
       name: "preserve-static-asset-urls",
       setup(cssBuild) {
-        cssBuild.onResolve(
-          { filter: /outfit-latin(?:-ext)?\.woff2$/ },
-          (args) => ({ path: resolve(args.resolveDir, args.path), namespace: "inline-font" })
-        );
-        cssBuild.onLoad({ filter: /.*/, namespace: "inline-font" }, async (args) => ({
-          contents: await readFile(args.path),
-          loader: "dataurl"
-        }));
         cssBuild.onResolve(
           { filter: /\.(?:gif|jpe?g|mp4|png|svg|webp|woff2)(?:\?.*)?$/i },
           (args) => ({ path: args.path, external: true })
@@ -220,6 +222,21 @@ for (const target of minifyTargets) {
     minify: true,
     legalComments: "none",
     target: "es2019"
+  });
+  await writeFile(outputPath, result.code, "utf8");
+}
+
+// Os demais scripts e estilos copiados como estão (formulário, guia de streaming...) também saem compactados.
+const alreadyBuilt = new Set(["styles.css", "script.js", "formulario/receipt-pdf.js", ...minifyTargets.map(target => target.file)]);
+for (const file of await listFiles(outputDir)) {
+  const loader = file.endsWith(".js") ? "js" : file.endsWith(".css") ? "css" : null;
+  if (!loader || alreadyBuilt.has(file)) continue;
+  const outputPath = resolve(outputDir, file);
+  const result = await transform(await readFile(outputPath, "utf8"), {
+    loader,
+    minify: true,
+    legalComments: "none",
+    target: loader === "js" ? "es2019" : ["chrome96", "firefox91", "safari15"]
   });
   await writeFile(outputPath, result.code, "utf8");
 }
@@ -290,13 +307,55 @@ for (const file of await readdir(outputDir, { recursive: true })) {
   }
   await writeFile(path, instrumented);
 }
-const workerDir = resolve(distDir, "server");
-const hostingDir = resolve(distDir, ".openai");
-await mkdir(workerDir, { recursive: true });
-await mkdir(hostingDir, { recursive: true });
-await Promise.all([
-  cp(resolve(projectRoot, "worker/index.mjs"), resolve(workerDir, "index.js")),
-  cp(resolve(projectRoot, "worker/wrangler.json"), resolve(workerDir, "wrangler.json")),
-  cp(resolve(projectRoot, ".openai/hosting.json"), resolve(hostingDir, "hosting.json"))
-]);
+// Versões automáticas: cada <script src> e folha de estilo local recebe "?v=" com um resumo do
+// conteúdo do arquivo. Quando o arquivo muda, o endereço muda e o navegador baixa a versão nova;
+// ninguém precisa mais trocar números de versão à mão.
+const versionCache = new Map();
+async function versionFor(file) {
+  if (!versionCache.has(file)) {
+    versionCache.set(file, createHash("sha256").update(await readFile(resolve(outputDir, file))).digest("hex").slice(0, 10));
+  }
+  return versionCache.get(file);
+}
+const outputFiles = await listFiles(outputDir);
+const outputFileSet = new Set(outputFiles);
+for (const file of outputFiles.filter(name => name.endsWith(".html"))) {
+  const path = resolve(outputDir, file);
+  const html = await readFile(path, "utf8");
+  const pageDir = posix.dirname("/" + file);
+  const tags = /<(?:script\b[^>]*\ssrc|link\b[^>]*\shref)="([^"]+)"[^>]*>/gi;
+  let versioned = "";
+  let last = 0;
+  for (const match of html.matchAll(tags)) {
+    const [tag, url] = match;
+    const isCode = /^<script/i.test(tag) || /\srel="(?:stylesheet|preload|modulepreload)"/i.test(tag);
+    const [pathPart] = url.split(/[?#]/);
+    if (!isCode || /^(?:[a-z]+:)?\/\//i.test(url) || !/\.(?:css|js)$/i.test(pathPart)) continue;
+    const target = posix.normalize(pathPart.startsWith("/") ? pathPart : posix.join(pageDir, pathPart)).replace(/^\//, "");
+    if (!outputFileSet.has(target)) throw new Error(`${file} aponta para ${url}, que não existe no site montado`);
+    const next = `${pathPart}?v=${await versionFor(target)}`;
+    versioned += html.slice(last, match.index) + tag.replace(`"${url}"`, `"${next}"`);
+    last = match.index + tag.length;
+  }
+  versioned += html.slice(last);
+  if (versioned !== html) await writeFile(path, versioned, "utf8");
+}
+
+// Publica só as imagens, vídeos e fontes que alguma página, estilo ou script realmente cita.
+// (O projeto guarda materiais antigos que não devem ir para o ar.)
+const mediaPattern = /\.(?:webp|png|jpe?g|gif|svg|ico|mp4|webm|woff2?|pdf)$/i;
+let corpus = "";
+for (const file of outputFiles.filter(name => /\.(?:html|css|js|json|xml|webmanifest|txt)$/i.test(name))) {
+  corpus += await readFile(resolve(outputDir, file), "utf8") + "\n";
+}
+let prunedCount = 0;
+let prunedBytes = 0;
+for (const file of outputFiles.filter(name => mediaPattern.test(name))) {
+  if (corpus.includes(basename(file))) continue;
+  const path = resolve(outputDir, file);
+  prunedBytes += (await stat(path)).size;
+  prunedCount++;
+  await rm(path);
+}
+console.log(`Materiais sem uso deixados de fora: ${prunedCount} arquivos (${(prunedBytes / 1048576).toFixed(1)} MB)`);
 console.log(`Site pronto em ${outputDir}`);

@@ -2,10 +2,9 @@ import { createReadStream } from "node:fs";
 import { stat } from "node:fs/promises";
 import { createServer } from "node:http";
 import { extname, resolve, sep } from "node:path";
-import { assetDirectory } from "../../worker/index.mjs";
 
 const port = Number(process.env.HB_TEST_PORT || 4173);
-const root = resolve(process.cwd(), "dist/client", assetDirectory);
+const root = resolve(process.cwd(), "dist/client/_hbnets_content");
 const mimeTypes = {
   ".css": "text/css; charset=utf-8",
   ".gif": "image/gif",
