@@ -108,7 +108,10 @@
   dialog.addEventListener("click", handle);
 
   function mount() {
-    document.body.prepend(banner);
+    // Logo depois do "Pular para o conteúdo principal": no teclado, o atalho continua sendo o primeiro.
+    const skipLink = document.querySelector("body > .skip-link");
+    if (skipLink) skipLink.after(banner);
+    else document.body.prepend(banner);
     document.body.append(dialog, status);
     // Botões da Política de Privacidade. O rodapé usa [data-cookie-preferences] e o script.js dele já
     // chama window.hbOpenCookiePreferences, por isso este arquivo não escuta esse atributo.
