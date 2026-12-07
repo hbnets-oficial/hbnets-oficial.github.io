@@ -36,6 +36,9 @@ jobs:
       # Se algum link, imagem ou script apontar para um arquivo que não existe, nada é publicado.
       - name: Conferir endereços
         run: npm run check:links
+      # Se um preço do site for diferente do catálogo da planilha, o formulário recusaria o pedido.
+      - name: Conferir preços
+        run: npm run check:prices
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist/client/_hbnets_content
