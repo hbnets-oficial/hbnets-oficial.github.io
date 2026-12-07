@@ -233,6 +233,92 @@
   }
 }
 
+/* ===== Quem somos ===== */
+
+/* As fotos reais da HBnets já têm moldura roxa: o formato quadrado mostra a foto inteira. */
+.about-page--editorial .about-simple-history__figure,
+.about-page--editorial .about-simple-presence__figure,
+.about-page--editorial .about-simple-principles__figure {
+  aspect-ratio: 1 / 1;
+}
+
+.about-page--editorial .about-simple-cta {
+  --hb-focus-ring: #ffffff;
+}
+
+/* ===== Trabalhe conosco ===== */
+
+.career-action .career-action__option {
+  margin-top: 18px;
+}
+
+.career-action .career-action__option strong {
+  color: #19131f;
+  font-weight: 700;
+}
+
+.career-action .career-action__option + .career-whatsapp-button,
+.career-action .career-action__option + .career-in-person {
+  margin-top: 16px;
+}
+
+.career-action .career-whatsapp-button + .career-action__option {
+  margin-top: 30px;
+}
+
+/* ===== Página não encontrada ===== */
+
+@media (min-width: 1024px) {
+  .hb-error-page .hb-error-shell {
+    width: min(800px, 100%);
+  }
+
+  .hb-error-page .hb-error-copy {
+    max-width: 800px;
+  }
+
+  .hb-error-page .hb-error-copy h1 {
+    font-size: clamp(48px, 5vw, 68px);
+  }
+}
+
+.hb-error-page .hb-error-whatsapp {
+  gap: 10px;
+}
+
+.hb-error-page .hb-error-whatsapp svg {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  fill: currentColor;
+}
+
+/* ===== Redes sociais ===== */
+
+/* O carrossel de vídeos para sob o mouse; com o teclado, o script para o movimento. */
+.social-page .social-reels:hover .social-reels__track.is-marquee-active {
+  animation-play-state: paused;
+}
+
+/* Anel branco com contorno escuro: fica visível sobre qualquer capa de vídeo. */
+.social-page .social-reel {
+  --hb-focus-ring: #ffffff;
+}
+
+.social-page .social-reel__sound-toggle:focus-visible {
+  box-shadow: 0 0 0 3px #010101;
+}
+
+/* Com o vídeo tocando, o botão some; com o teclado ele aparece para parar o vídeo. */
+.social-page .social-reel.is-playing .social-reel__sound-toggle:focus-visible {
+  opacity: 1;
+}
+
+.social-page .social-reel__progress:focus-visible {
+  border-radius: 4px;
+  box-shadow: 0 0 0 3px #010101;
+}
+
 /* ===== Foco nos vídeos dos tutoriais ===== */
 
 /* O vídeo não recebe o anel global: o anel vai na moldura em volta dele. */

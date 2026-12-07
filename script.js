@@ -6727,7 +6727,7 @@ function performCloseHeaderSearch() {
    return likes;
   }
 
-  function createPlayerControls(isLoopClone) {
+  function createPlayerControls() {
    var controls = document.createElement("div");
    var currentTime = document.createElement("span");
    var progress = document.createElement("input");
@@ -6742,14 +6742,51 @@ function performCloseHeaderSearch() {
    progress.max = "0";
    progress.value = "0";
    progress.step = "0.1";
-   progress.tabIndex = isLoopClone ? -1 : 0;
-    progress.setAttribute("aria-label", "Avanço do vídeo");
+   // O controle só aparece com o vídeo tocando; antes disso ele fica fora da ordem do teclado.
+   progress.tabIndex = -1;
    progressRow.className = "social-reel__progress-row";
    progressRow.appendChild(currentTime);
    controls.appendChild(progressRow);
    controls.appendChild(progress);
 
    return controls;
+  }
+
+  var playIconMarkup = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.14v13.72L19 12z"></path></svg>';
+  var stopIconMarkup = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5"></rect></svg>';
+
+  function feedHasKeyboardFocus() {
+   try {
+    return Boolean(feed.querySelector(":focus-visible"));
+   } catch (error) {
+    return false;
+   }
+  }
+
+  function isSameLoopCard(card, otherCard) {
+   if (!card || !otherCard) {
+    return false;
+   }
+   return card === otherCard
+    || (mobileCarouselQuery.matches && Math.abs(cards.indexOf(card) - cards.indexOf(otherCard)) === baseItems.length);
+  }
+
+  function syncPlaybackControls() {
+   cards.forEach(function (card) {
+    var button = card.querySelector(".social-reel__sound-toggle");
+    var progress = card.querySelector(".social-reel__progress");
+    var videoName = card.getAttribute("data-social-video-name") || "vídeo";
+    var isPlaying = isSameLoopCard(card, playingCard);
+    var isVisualRepeat = card.getAttribute("aria-hidden") === "true";
+
+    if (button instanceof HTMLButtonElement) {
+     button.setAttribute("aria-label", (isPlaying ? "Parar o " : "Assistir ao ") + videoName);
+     button.innerHTML = isPlaying ? stopIconMarkup : playIconMarkup;
+    }
+    if (progress instanceof HTMLInputElement) {
+     progress.tabIndex = card === playingCard && !isVisualRepeat ? 0 : -1;
+    }
+   });
   }
 
   function formatVideoTime(seconds) {
@@ -6789,22 +6826,26 @@ function performCloseHeaderSearch() {
   }
 
   allItems.forEach(function (item, index) {
-   var isLoopClone = index >= baseItems.length;
+   // As repetições existem só para o carrossel parecer contínuo: leitores de tela e teclado veem cada vídeo uma vez.
+   var isVisualRepeat = index >= socialVideoItems.length;
+   var videoNumber = socialVideoItems.indexOf(item) + 1;
+   var videoName = "vídeo " + videoNumber + " de " + socialVideoItems.length;
    var card = document.createElement("article");
    var video = document.createElement("video");
    var loadingIndicator = document.createElement("span");
    var pauseHint = document.createElement("span");
    var playButton = document.createElement("button");
-   var controls = createPlayerControls(isLoopClone);
+   var controls = createPlayerControls();
    var progress = controls.querySelector(".social-reel__progress");
    var currentTime = controls.querySelector("[data-social-current-time]");
 
     card.className = "social-reel social-reel--video is-video-idle";
     card.setAttribute("data-social-video-card", "");
-    if (isLoopClone) {
+    card.setAttribute("data-social-video-name", videoName);
+    if (isVisualRepeat) {
      card.setAttribute("aria-hidden", "true");
     } else {
-     card.setAttribute("aria-label", "Vídeo da HBnets no Instagram");
+     card.setAttribute("aria-label", item.label + " (" + videoNumber + " de " + socialVideoItems.length + "), " + item.likes + " curtidas");
    }
 
    video.className = "social-reel__video";
@@ -6816,26 +6857,27 @@ function performCloseHeaderSearch() {
    video.preload = "none";
    video.setAttribute("data-social-video-source", item.source);
    video.setAttribute("data-social-post-video", "");
-   video.setAttribute("aria-label", item.label);
+   video.setAttribute("aria-label", item.label + " (" + videoNumber + " de " + socialVideoItems.length + ")");
 
    loadingIndicator.className = "social-reel__loading-indicator";
    loadingIndicator.setAttribute("aria-hidden", "true");
    randomizeLoadingIndicator(loadingIndicator);
    pauseHint.className = "social-reel__pause-hint";
-   pauseHint.textContent = "Clique para pausar";
+   pauseHint.textContent = window.matchMedia("(hover: none)").matches ? "Toque para parar" : "Clique para parar";
    pauseHint.setAttribute("aria-hidden", "true");
 
    playButton.className = "social-reel__sound-toggle";
    playButton.type = "button";
-   playButton.tabIndex = isLoopClone ? -1 : 0;
-    playButton.setAttribute("aria-label", "Reproduzir vídeo desde o início");
-   playButton.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.14v13.72L19 12z"></path></svg>';
+   playButton.tabIndex = isVisualRepeat ? -1 : 0;
+   playButton.setAttribute("aria-label", "Assistir ao " + videoName);
+   playButton.innerHTML = playIconMarkup;
 
    card.appendChild(video);
    card.appendChild(loadingIndicator);
    card.appendChild(pauseHint);
    card.appendChild(createLikes(item.likes));
    card.appendChild(playButton);
+   progress.setAttribute("aria-label", "Avanço do " + videoName);
    card.appendChild(controls);
    track.appendChild(card);
    cards.push(card);
@@ -6895,6 +6937,7 @@ function performCloseHeaderSearch() {
    video.addEventListener("timeupdate", function () {
     currentTime.textContent = formatVideoTime(video.currentTime) + " / " + formatVideoTime(video.duration);
     progress.value = String(video.currentTime);
+    progress.setAttribute("aria-valuetext", currentTime.textContent);
     updateVideoProgress(progress, video);
    });
 
@@ -6951,6 +6994,7 @@ function performCloseHeaderSearch() {
    var shouldAnimate = !mobileCarouselQuery.matches
     && feedIsVisible
     && !document.hidden
+    && !feedHasKeyboardFocus()
     && !reducedMotionQuery.matches
     && mobileCarouselLoopWidth > 0;
 
@@ -6993,6 +7037,7 @@ function performCloseHeaderSearch() {
     mobilePointerIsDown
     || playingCard
     || timestamp < mobileCarouselPausedUntil
+    || feedHasKeyboardFocus()
    ) {
     mobileCarouselLastFrame = timestamp;
     return;
@@ -7061,6 +7106,30 @@ function performCloseHeaderSearch() {
     mobilePointerMoved = true;
    }
   }, { passive: true });
+
+  feed.addEventListener("focusin", function (event) {
+   if (!feedHasKeyboardFocus()) {
+    return;
+   }
+
+   updateDesktopCarousel();
+   var focusedCard = event.target instanceof Element ? event.target.closest("[data-social-video-card]") : null;
+   if (focusedCard instanceof HTMLElement && typeof focusedCard.scrollIntoView === "function") {
+    focusedCard.scrollIntoView({ block: "nearest", inline: "nearest" });
+   }
+  });
+
+  feed.addEventListener("focusout", function () {
+   window.setTimeout(function () {
+    if (feedHasKeyboardFocus()) {
+     return;
+    }
+    if (!mobileCarouselQuery.matches) {
+     feed.scrollLeft = 0;
+    }
+    updateDesktopCarousel();
+   }, 0);
+  });
 
   window.addEventListener("pointerup", finishMobilePointer, { passive: true });
   window.addEventListener("pointercancel", finishMobilePointer, { passive: true });
@@ -7294,6 +7363,7 @@ function performCloseHeaderSearch() {
    playingCard = card;
    track.classList.add("is-video-playing");
    card.classList.add("is-playing");
+   syncPlaybackControls();
    centerMobilePlaybackCard(card);
    video.muted = false;
    if (video.readyState > 0) {
@@ -7344,12 +7414,22 @@ function performCloseHeaderSearch() {
     playingCard = null;
     resumeCarouselAfterPreview();
    }
+   syncPlaybackControls();
   }
 
   function toggleCardPlayback(card) {
    var video = card.querySelector("[data-social-post-video]");
    if (!(video instanceof HTMLVideoElement)) {
     return;
+   }
+
+   // No celular o vídeo pode tocar na cópia do cartão; o mesmo botão continua parando o vídeo.
+   if (playingCard && playingCard !== card && isSameLoopCard(card, playingCard)) {
+    card = playingCard;
+    video = card.querySelector("[data-social-post-video]");
+    if (!(video instanceof HTMLVideoElement)) {
+     return;
+    }
    }
 
    if (playingCard === card) {
@@ -7402,6 +7482,7 @@ function performCloseHeaderSearch() {
    }
    track.classList.remove("is-video-playing");
    track.classList.remove("is-video-resuming");
+   syncPlaybackControls();
   }
 
   if ("IntersectionObserver" in window) {
