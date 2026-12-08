@@ -819,8 +819,8 @@ test.describe("seções semânticas da home", () => {
     const faq = page.locator("[data-js-faq]");
     const questions = faq.locator("[data-js-faq-item]");
 
-    // A FAQ passou de cinco para dez perguntas (12fac29).
-    await expect(questions).toHaveCount(10);
+    // A FAQ da home voltou a ter cinco perguntas, a pedido do dono; as outras ficam na Central de Ajuda.
+    await expect(questions).toHaveCount(5);
     await questions.nth(0).locator("[data-js-faq-summary]").click();
     await expect(questions.nth(0)).toHaveAttribute("open", "");
 
@@ -832,13 +832,13 @@ test.describe("seções semânticas da home", () => {
   test("usa o azul solicitado na onda dos cards da FAQ", async ({ page }) => {
     const items = page.locator("#duvidas .faq-home-list details");
 
-    // A FAQ passou de cinco para dez perguntas (12fac29).
-    await expect(items).toHaveCount(10);
+    // A FAQ da home voltou a ter cinco perguntas, a pedido do dono; as outras ficam na Central de Ajuda.
+    await expect(items).toHaveCount(5);
     const backgrounds = await items.evaluateAll((elements) => elements.map((element) => (
       getComputedStyle(element, "::before").backgroundColor
     )));
 
-    expect(backgrounds).toEqual(Array(10).fill("rgb(1, 104, 238)"));
+    expect(backgrounds).toEqual(Array(5).fill("rgb(1, 104, 238)"));
   });
 
   test("usa #0168EE no link da Central de Ajuda", async ({ page }) => {

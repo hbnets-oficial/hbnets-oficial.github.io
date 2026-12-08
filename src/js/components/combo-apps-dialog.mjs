@@ -3,7 +3,7 @@ import { pausedStreamingApps } from '../../streaming-availability.mjs';
 const cards = document.querySelectorAll('.hb-plans [data-js-plan]');
 if (cards.length) {
   const paths = {
-    back: 'm14 6-6 6 6 6M8 12h12', check: 'm5 12 4 4L19 6',
+    close: 'M6 6l12 12M18 6 6 18', check: 'm5 12 4 4L19 6',
     wifi: 'M2 8a16 16 0 0 1 20 0M5 12a11 11 0 0 1 14 0M9 16a5 5 0 0 1 6 0M12 20h.01',
     shield: 'm12 3 8 4v5c0 5-8 9-8 9s-8-4-8-9V7zM8 12l3 3 5-6',
     tag: 'M3 3h8l10 10-8 8L3 11zM7 7h.01', calendar: 'M5 5h14v16H5zM8 2v6M16 2v6M5 10h14m-9 6 2 2 4-4',
@@ -19,8 +19,8 @@ if (cards.length) {
   dialog.setAttribute('aria-labelledby', 'combo-details-title');
   dialog.innerHTML = `
     <div class="combo-details-screen__bar"><div class="combo-details-screen__bar-inner">
-      <button type="button" class="combo-details-screen__close" autofocus>${icon('back')}<span>Voltar aos planos</span></button>
       <img class="combo-details-screen__logo" src="/imgs/hbnets-logo.webp?v=20260928-15" width="144" height="50" alt="HBnets">
+      <button type="button" class="combo-details-screen__close" aria-label="Fechar detalhes do plano" autofocus>${icon('close')}</button>
     </div></div>
     <div class="combo-details-screen__shell">
       <div class="combo-details-screen__intro"><h1 id="combo-details-title"></h1><p>Confira seu plano, veja o que está incluso e escolha com tranquilidade.</p></div>

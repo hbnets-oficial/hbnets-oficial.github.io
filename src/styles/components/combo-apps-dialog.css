@@ -6,12 +6,13 @@
 html.combo-details-open { overflow: hidden; scrollbar-gutter: stable; }
 .combo-details-screen { --combo-details-accent: #6a00b8; position: fixed; inset: 0; width: 100%; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: #f6f5f8; color: #17141c; font-family: 'Outfit', sans-serif; overflow: auto; overflow-x: hidden; overscroll-behavior: contain; box-sizing: border-box; }
 .combo-details-screen *, .combo-details-screen *::before, .combo-details-screen *::after { box-sizing: border-box; }
-.combo-details-screen::backdrop { background: #0101013d; }
+.combo-details-screen::backdrop { background: transparent; }
 .combo-details-screen [hidden] { display: none !important; }
 .combo-details-screen svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
 .combo-details-screen__bar { position: sticky; top: 0; z-index: 10; background: #ffffffed; border-bottom: 1px solid #ebe7f0; backdrop-filter: blur(14px); }
 .combo-details-screen__bar-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; width: min(1200px, calc(100% - 64px)); height: 82px; margin: auto; }
-.combo-details-screen__close { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 10px 14px 10px 8px; border: 0; border-radius: 12px; background: transparent; color: #474050; font: 600 15px/1.2 'Outfit', sans-serif; cursor: pointer; }
+.combo-details-screen__close { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 48px; height: 48px; margin-right: -8px; padding: 0; border: 0; border-radius: 12px; background: transparent; color: #474050; cursor: pointer; }
+.combo-details-screen__close svg { width: 26px; height: 26px; stroke-width: 2; }
 .combo-details-screen__close:hover { background: #f2edf8; color: #6a00b8; }
 .combo-details-screen__logo { display: block; width: 126px; height: auto; object-fit: contain; }
 .combo-details-screen__shell { width: min(1200px, calc(100% - 64px)); margin: auto; padding: 40px 0 64px; }
@@ -97,8 +98,8 @@ html body .combo-details-screen :is(button,a):active { scale: .98; }
 }
 @media (max-width: 767px) {
  .combo-details-screen__bar-inner { width: calc(100% - 32px); height: 66px; }
- .combo-details-screen__close { font-size: 13px; padding-inline: 0 8px; gap: 7px; }
- .combo-details-screen__close svg { width: 19px; height: 19px; }
+ .combo-details-screen__close { width: 44px; height: 44px; }
+ .combo-details-screen__close svg { width: 24px; height: 24px; }
  .combo-details-screen__logo { width: 98px; }
  .combo-details-screen__shell { width: calc(100% - 32px); padding: 25px 0 calc(135px + env(safe-area-inset-bottom)); }
  .combo-details-screen__intro { margin-bottom: 22px; }
