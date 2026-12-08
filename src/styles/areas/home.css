@@ -719,3 +719,10 @@ html[data-theme="light"] .hb-contact-summary__phone:focus-visible {
 .hb-home-reviews .home-review-item {
   height: auto;
 }
+
+/* Globo da cobertura: a imagem de fundo só carrega quando a seção chega perto da tela
+   (src/js/components/coverage-globe.mjs põe a classe is-globe-near). Sem JavaScript, fica
+   como sempre foi. */
+html.js-enabled .hb-coverage-checker:not(.is-globe-near)::after {
+  background-image: none;
+}

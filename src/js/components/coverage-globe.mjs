@@ -311,9 +311,19 @@ function initializeAmbientRotation() {
   document.querySelectorAll("[data-js-coverage]").forEach(checker => {
     const startAmbient = () => checker.dispatchEvent(new CustomEvent("hb:coverage-editing", { bubbles: true }));
     if (!("IntersectionObserver" in window)) {
+      checker.classList.add("is-globe-near");
       startAmbient();
       return;
     }
+    // A imagem do globo (fundo da seção) só carrega quando a seção chega perto da tela,
+    // com folga para já estar pronta quando aparecer. Assim ela não disputa a conexão
+    // com o banner do topo no começo da página.
+    const near = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      checker.classList.add("is-globe-near");
+      near.disconnect();
+    }, { rootMargin: "1200px 0px" });
+    near.observe(checker);
     new IntersectionObserver(entries => {
       if (checker.classList.contains("is-globe-rotating")) return;
       if (entries.some(entry => entry.isIntersecting)) startAmbient();
