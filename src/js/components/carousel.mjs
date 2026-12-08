@@ -404,12 +404,16 @@ export class HBCarouselController {
   }
 
   goTo(index, settings = {}) {
-    const nextIndex = this.normalizeIndex(Number(index) || 0);
+    const requested = Number(index) || 0;
+    const nextIndex = this.normalizeIndex(requested);
     const previousIndex = this.index;
     this.index = nextIndex;
     this.resetCycle();
     this.render({
       behavior: settings.behavior || (this.reducedMotion.matches ? "auto" : "smooth"),
+      // Para onde o pedido apontava antes de dar a volta: 1 para a frente (próximo,
+      // mesmo do último para o primeiro), -1 para trás. Quem desenha o movimento usa isso.
+      direction: Math.sign(requested - previousIndex),
       previousIndex,
       source: settings.source || "programmatic"
     });

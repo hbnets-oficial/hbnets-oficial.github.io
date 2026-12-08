@@ -9,7 +9,6 @@
 .hb-hero {
   --hb-hero-shell: min(1146px, calc(100% - 2 * var(--site-gutter, 20px)));
   --hb-hero-accent: #c4f20a;
-  --hb-hero-fade: 700ms;
   position: relative;
   z-index: 1;
   height: clamp(480px, calc(100vh - var(--site-header-height, 68px) - 120px), 720px);
@@ -33,26 +32,19 @@
   display: none;
 }
 
+/* O destaque ativo e, durante a passagem, o vizinho que entra ou sai. A posição de
+   cada um vem de src/js/components/hero-banner.mjs, que desliza o trilho. */
 .hb-hero__slide.is-active,
-.hb-hero__slide.is-leaving {
+.hb-hero__slide.is-in-view {
   display: block;
-}
-
-.hb-hero__slide.is-leaving {
-  z-index: 1;
 }
 
 .hb-hero__slide.is-active {
   z-index: 2;
 }
 
-.hb-hero.has-rotated .hb-hero__slide.is-active {
-  animation: hb-hero-fade-in var(--hb-hero-fade) ease both;
-}
-
-@keyframes hb-hero-fade-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
+.hb-hero.is-sliding .hb-hero__slide.is-in-view {
+  will-change: transform;
 }
 
 .hb-hero__media {
@@ -203,24 +195,6 @@
   height: 24px;
   fill: #438c12;
   stroke: none;
-}
-
-/* Entrada suave do texto quando o destaque troca (não roda no carregamento). */
-.hb-hero.has-rotated .hb-hero__slide.is-active .hb-hero__copy > * {
-  animation: hb-hero-rise 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.hb-hero.has-rotated .hb-hero__slide.is-active .hb-hero__text {
-  animation-delay: 90ms;
-}
-
-.hb-hero.has-rotated .hb-hero__slide.is-active .hb-hero__cta {
-  animation-delay: 180ms;
-}
-
-@keyframes hb-hero-rise {
-  from { opacity: 0; transform: translateY(14px); }
-  to { opacity: 1; transform: none; }
 }
 
 /* Controles: barrinhas que mostram o tempo de cada destaque e setas. */
@@ -402,22 +376,14 @@ html:not(.js-enabled) .hb-hero__controls {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hb-hero {
-    --hb-hero-fade: 250ms;
-  }
-
-  .hb-hero.has-rotated .hb-hero__slide.is-active .hb-hero__copy > * {
-    animation: none;
-  }
-
   .hb-hero__video {
     transition: none;
   }
 }
 
 /* =====================================================================
-   Combos: para quem é cada combo, atalho para os planos só de internet
-   e explicação curta do que é Watch TV, Premiere e os aplicativos.
+   Combos: para quem é cada combo e explicação curta do que é Watch TV,
+   Premiere e os aplicativos.
    ===================================================================== */
 .hb-plans--combos .hb-plan__combo-fit {
   order: 0;

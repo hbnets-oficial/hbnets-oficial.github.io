@@ -4,8 +4,10 @@ import { HBCarouselController } from "./carousel.mjs";
 // Cada destaque fica na tela tempo suficiente para uma leitura calma, os vídeos só
 // carregam quando o destaque está na tela (ou prestes a entrar) e o pôster continua
 // visível até o vídeo realmente começar a tocar.
+// A troca desliza para o lado: o próximo entra pela direita e o anterior pela
+// esquerda, num trilho sem fim (do último para o primeiro continua no mesmo sentido).
 
-const FADE_MS = 700;
+const SLIDE_MS = 700;
 const PRELOAD_AHEAD_MS = 3500;
 const MIN_DURATION_MS = 7000;
 const MAX_DURATION_MS = 14000;
@@ -26,7 +28,6 @@ function setupHero(root) {
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const mobileScreen = window.matchMedia("(max-width: 767px)");
   const saveData = Boolean(navigator.connection && navigator.connection.saveData);
-  const leaveTimers = new WeakMap();
   let preloadTimer = null;
   let pageReady = document.readyState === "complete";
   let controller = null;
@@ -80,7 +81,7 @@ function setupHero(root) {
     });
     video.addEventListener("playing", () => {
       video.dataset.heroState = "ready";
-      if (slide.classList.contains("is-active") || slide.classList.contains("is-leaving")) {
+      if (slide.classList.contains("is-active") || slide.classList.contains("is-in-view")) {
         slide.classList.add("is-video-playing");
       }
     });
@@ -149,34 +150,120 @@ function setupHero(root) {
     showPoster(slides[(index - 1 + slides.length) % slides.length]);
   }
 
-  function activate(index, previousIndex) {
-    const slide = slides[index];
-    const previous = Number.isInteger(previousIndex) && previousIndex !== index ? slides[previousIndex] : null;
+  // Trilho sem fim: os destaques ficam numa fila que se repete (… 4, 1, 2, 3, 4, 1 …).
+  // "position" diz onde a tela está nessa fila; cada destaque aparece na cópia mais
+  // perto dela. Assim o banner anda sempre para o lado pedido e nunca volta a fila.
+  let position = 0;
+  let target = 0;
+  let motion = null;
+  let frame = 0;
 
-    slides.forEach((item) => {
-      if (item !== previous && item !== slide && !leaveTimers.has(item)) item.classList.remove("is-leaving");
+  const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  const easeOut = (t) => 1 - Math.pow(1 - t, 3);
+
+  function nearestCopy(index, around) {
+    return index + slides.length * Math.round((around - index) / slides.length);
+  }
+
+  // Põe na tela só os destaques que aparecem agora (no máximo dois durante a passagem).
+  function layout() {
+    slides.forEach((slide, index) => {
+      const offset = nearestCopy(index, position) - position;
+      if (Math.abs(offset) < 0.999) {
+        if (!slide.classList.contains("is-in-view")) {
+          slide.classList.add("is-in-view");
+          showPoster(slide);
+        }
+        slide.style.transform = Math.abs(offset) < 0.0005 ? "" : `translate3d(${(offset * 100).toFixed(3)}%, 0, 0)`;
+      } else if (slide.classList.contains("is-in-view")) {
+        slide.classList.remove("is-in-view");
+        slide.style.removeProperty("transform");
+        if (!controller || index !== controller.index) {
+          pauseVideo(slide);
+          slide.classList.remove("is-video-playing");
+        }
+      }
     });
+  }
 
-    if (previous) {
-      root.classList.add("has-rotated");
-      window.clearTimeout(leaveTimers.get(previous));
-      previous.classList.add("is-leaving");
-      leaveTimers.set(previous, window.setTimeout(() => {
-        leaveTimers.delete(previous);
-        previous.classList.remove("is-leaving", "is-video-playing");
-        pauseVideo(previous);
-      }, FADE_MS));
+  // Ao parar, a posição volta a ser o número do destaque, sem mexer em nada na tela.
+  function settle() {
+    position = target = controller ? controller.index : Math.round(position);
+    root.classList.remove("is-sliding");
+    layout();
+  }
+
+  function step(now) {
+    const current = motion;
+    if (!current) {
+      frame = 0;
+      return;
     }
+    const progress = Math.min(1, (now - current.start) / current.duration);
+    position = current.from + (current.to - current.from) * current.ease(progress);
+    layout();
+    if (progress < 1) {
+      frame = window.requestAnimationFrame(step);
+      return;
+    }
+    frame = 0;
+    motion = null;
+    settle();
+  }
 
-    if (leaveTimers.has(slide)) {
-      window.clearTimeout(leaveTimers.get(slide));
-      leaveTimers.delete(slide);
-      slide.classList.remove("is-leaving");
+  function stopSliding() {
+    window.cancelAnimationFrame(frame);
+    frame = 0;
+    motion = null;
+    settle();
+  }
+
+  // Desliza até a posição pedida. Cliques rápidos somam: o movimento em curso
+  // segue de onde está até o novo destino, sem pular.
+  function slideTo(next) {
+    target = next;
+    if (reducedMotion.matches || document.hidden) {
+      stopSliding();
+      return;
+    }
+    const distance = Math.abs(target - position);
+    motion = {
+      from: position,
+      to: target,
+      start: performance.now(),
+      duration: SLIDE_MS * Math.min(1.6, Math.max(0.6, 0.6 + 0.4 * distance)),
+      ease: frame ? easeOut : easeInOut
+    };
+    root.classList.add("is-sliding");
+    if (!frame) frame = window.requestAnimationFrame(step);
+  }
+
+  function activate(index, settings = {}) {
+    const slide = slides[index];
+    const previousIndex = settings.previousIndex;
+    const moved = Number.isInteger(previousIndex) && previousIndex !== index;
+    const wasInView = slide.classList.contains("is-in-view");
+
+    if (moved) {
+      root.classList.add("has-rotated");
+      const count = slides.length;
+      const forward = (((index - previousIndex) % count) + count) % count;
+      let steps;
+      if (settings.source === "dot" || !settings.direction) {
+        // Bolinhas: pelo caminho mais curto, para qualquer lado.
+        steps = forward > count / 2 ? forward - count : forward;
+      } else {
+        // Setas, toque, teclado e troca automática: sempre no sentido pedido.
+        steps = settings.direction > 0 ? forward : forward - count;
+      }
+      slideTo(target + steps);
+    } else if (!motion) {
+      settle();
     }
 
     showPoster(slide);
     const video = videoOf(slide);
-    if (video && previous && video.dataset.heroState) {
+    if (video && moved && !wasInView && video.dataset.heroState) {
       // A paused video shows its last frame: keep the poster until it plays again.
       if (video.paused) slide.classList.remove("is-video-playing");
       try {
@@ -204,7 +291,7 @@ function setupHero(root) {
     keyboardTarget: root,
     swipeTarget: root.querySelector("[data-js-carousel-track]") || root,
     getDuration: readingDuration,
-    onChange: (index, settings) => activate(index, settings ? settings.previousIndex : undefined)
+    onChange: (index, settings) => activate(index, settings || {})
   });
 
   root.addEventListener("hbcarousel:cycle", (event) => {
@@ -214,6 +301,7 @@ function setupHero(root) {
   root.addEventListener("hbcarousel:pause", syncPlayback);
   root.addEventListener("hbcarousel:play", syncPlayback);
   root.addEventListener("hbcarousel:motionchange", () => {
+    if (reducedMotion.matches && motion) stopSliding();
     if (!videosAllowed()) slides.forEach((slide) => {
       pauseVideo(slide);
       slide.classList.remove("is-video-playing");

@@ -126,18 +126,39 @@ test.describe("controlador compartilhado de carrossel", () => {
     await expect.poll(() => readHeroState(hero)).toMatchObject({ index: 3, running: true });
   });
 
-  test("troca com fade somente depois da primeira troca", async ({ page }) => {
+  test("desliza para o lado pedido e continua no mesmo sentido do último para o primeiro", async ({ page }) => {
     const hero = page.locator(HERO);
     const slides = hero.locator("[data-js-carousel-slide]");
+    // Aciona o controle e, no meio da passagem, diz de que lado está cada destaque na
+    // tela: -1 à esquerda, 1 à direita, 0 no centro, null fora da tela.
+    const sides = (selector) => hero.evaluate((root, control) => new Promise((resolve) => {
+      root.querySelector(control).click();
+      window.setTimeout(() => resolve(Array.from(root.querySelectorAll("[data-js-carousel-slide]"), (slide) => (
+        slide.classList.contains("is-in-view") ? Math.sign(new DOMMatrix(getComputedStyle(slide).transform).m41) : null
+      ))), 220);
+    }), selector);
+    const settled = () => hero.evaluate((root) => (root.classList.contains("is-sliding") ? 0 : root.querySelectorAll("[data-js-carousel-slide].is-in-view").length));
 
     await expect(hero).toHaveClass(/\bis-ready\b/);
     await expect(hero).not.toHaveClass(/\bhas-rotated\b/);
 
-    await hero.locator("[data-js-carousel-next]").click();
+    // Próximo: o atual sai pela esquerda e o seguinte entra pela direita.
+    expect(await sides("[data-js-carousel-next]")).toEqual([-1, 1, null, null]);
     await expect(hero).toHaveClass(/\bhas-rotated\b/);
     await expect(slides.nth(1)).toHaveClass(/\bis-active\b/);
-    await expect(slides.nth(0)).not.toHaveClass(/\bis-leaving\b/);
+    await expect.poll(settled).toBe(1);
     await expect(slides.nth(0)).toHaveCSS("display", "none");
+
+    // Do último para o primeiro, o banner continua indo para a frente.
+    await hero.evaluate((root) => root.hbCarousel.goTo(3, { source: "dot" }));
+    await expect.poll(settled).toBe(1);
+    expect(await sides("[data-js-carousel-next]")).toEqual([1, null, null, -1]);
+    await expect.poll(settled).toBe(1);
+
+    // Anterior: o primeiro sai pela direita e o último volta pela esquerda.
+    expect(await sides("[data-js-carousel-prev]")).toEqual([1, null, null, -1]);
+    await expect.poll(() => readHeroState(hero)).toMatchObject({ index: 3 });
+    await expect.poll(settled).toBe(1);
   });
 
   test("mostra o progresso do destaque ativo na barrinha", async ({ page }) => {
@@ -344,7 +365,7 @@ test.describe("controlador compartilhado de carrossel", () => {
     expect(focus).toEqual({ focusVisible: true, outlineStyle: "solid", outlineWidth: "3px" });
   });
 
-  test("mantém só os pôsteres e encurta o fade quando o usuário reduz movimento", async ({ page }) => {
+  test("mantém só os pôsteres e troca sem deslizar quando o usuário reduz movimento", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.reload();
     await page.waitForLoadState("load");
@@ -352,16 +373,21 @@ test.describe("controlador compartilhado de carrossel", () => {
     await page.waitForTimeout(1500);
 
     const hero = page.locator(HERO);
-    const media = await hero.evaluate((element) => {
-      const fade = getComputedStyle(element).getPropertyValue("--hb-hero-fade").trim();
+    const media = await hero.evaluate((element) => ({
+      sources: Array.from(element.querySelectorAll("video[data-hero-video]"), (video) => video.getAttribute("src")),
+      playing: element.querySelectorAll(".is-video-playing").length
+    }));
+
+    expect(media).toEqual({ sources: [null, null, null, null], playing: 0 });
+    // A troca é imediata: logo depois do clique, só o novo destaque está na tela.
+    const swap = await hero.evaluate((element) => {
+      element.querySelector("[data-js-carousel-next]").click();
       return {
-        sources: Array.from(element.querySelectorAll("video[data-hero-video]"), (video) => video.getAttribute("src")),
-        playing: element.querySelectorAll(".is-video-playing").length,
-        fadeMs: fade.endsWith("ms") ? Number.parseFloat(fade) : Number.parseFloat(fade) * 1000
+        inView: element.querySelectorAll("[data-js-carousel-slide].is-in-view").length,
+        active: Array.from(element.querySelectorAll("[data-js-carousel-slide]")).findIndex((slide) => slide.classList.contains("is-active"))
       };
     });
-
-    expect(media).toEqual({ sources: [null, null, null, null], playing: 0, fadeMs: 250 });
+    expect(swap).toEqual({ inView: 1, active: 1 });
     await expect(hero.locator("[data-js-carousel-slide].is-active .hb-hero__poster")).toBeVisible();
     await expect(hero.locator("button[aria-label*='Pausar'], button[aria-label*='Retomar']")).toHaveCount(0);
   });
