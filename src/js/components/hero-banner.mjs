@@ -165,6 +165,11 @@ function setupHero(root) {
     return index + slides.length * Math.round((around - index) / slides.length);
   }
 
+  // A imagem e o texto de um destaque: são eles que deslizam, por baixo e por cima do véu.
+  function partsOf(slide) {
+    return slide.querySelectorAll(":scope > .hb-hero__media, :scope > .hb-hero__content");
+  }
+
   // Põe na tela só os destaques que aparecem agora (no máximo dois durante a passagem).
   // O destaque ativo fica sempre posicionado, mesmo antes de começar a entrar: ele já
   // aparece (classe is-active) no clique e, sem isso, cobria o banner por alguns quadros.
@@ -181,10 +186,11 @@ function setupHero(root) {
           slide.classList.remove("is-in-view");
         }
         const place = Math.max(-1, Math.min(1, offset));
-        slide.style.transform = Math.abs(place) < 0.0005 ? "" : `translate3d(${(place * 100).toFixed(3)}%, 0, 0)`;
+        const shift = Math.abs(place) < 0.0005 ? "" : `translate3d(${(place * 100).toFixed(3)}%, 0, 0)`;
+        partsOf(slide).forEach((part) => { part.style.transform = shift; });
       } else if (slide.classList.contains("is-in-view")) {
         slide.classList.remove("is-in-view");
-        slide.style.removeProperty("transform");
+        partsOf(slide).forEach((part) => part.style.removeProperty("transform"));
         if (!controller || index !== controller.index) {
           pauseVideo(slide);
           slide.classList.remove("is-video-playing");

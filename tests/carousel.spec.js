@@ -134,7 +134,7 @@ test.describe("controlador compartilhado de carrossel", () => {
     const sides = (selector) => hero.evaluate((root, control) => new Promise((resolve) => {
       root.querySelector(control).click();
       window.setTimeout(() => resolve(Array.from(root.querySelectorAll("[data-js-carousel-slide]"), (slide) => (
-        slide.classList.contains("is-in-view") ? Math.sign(new DOMMatrix(getComputedStyle(slide).transform).m41) : null
+        slide.classList.contains("is-in-view") ? Math.sign(new DOMMatrix(getComputedStyle(slide.querySelector(".hb-hero__media")).transform).m41) : null
       ))), 220);
     }), selector);
     const settled = () => hero.evaluate((root) => (root.classList.contains("is-sliding") ? 0 : root.querySelectorAll("[data-js-carousel-slide].is-in-view").length));
@@ -173,7 +173,7 @@ test.describe("controlador compartilhado de carrossel", () => {
       const incoming = root.querySelectorAll("[data-js-carousel-slide]")[root.hbCarousel.index];
       const seen = [];
       const record = () => {
-        seen.push(Math.round((incoming.getBoundingClientRect().left / width) * 100));
+        seen.push(Math.round((incoming.querySelector(".hb-hero__media").getBoundingClientRect().left / width) * 100));
         if (seen.length < 4) requestAnimationFrame(record);
         else resolve(seen);
       };

@@ -32,24 +32,27 @@
   display: none;
 }
 
-/* O destaque ativo e, durante a passagem, o vizinho que entra ou sai. A posição de
-   cada um vem de src/js/components/hero-banner.mjs, que desliza o trilho. */
+/* O destaque ativo e, durante a passagem, o vizinho que entra ou sai. A imagem e o
+   texto de cada um deslizam (src/js/components/hero-banner.mjs); o destaque em si não
+   cria camada própria, para o véu do banner ficar entre a imagem e o texto. */
 .hb-hero__slide.is-active,
 .hb-hero__slide.is-in-view {
   display: block;
 }
 
-.hb-hero__slide.is-active {
-  z-index: 2;
-}
-
-.hb-hero.is-sliding .hb-hero__slide.is-in-view {
+/* As camadas que deslizam são as mesmas parado e em movimento: nada muda de modo de
+   desenho no último quadro da passagem. */
+.hb-hero__slide.is-active > .hb-hero__media,
+.hb-hero__slide.is-active > .hb-hero__content,
+.hb-hero__slide.is-in-view > .hb-hero__media,
+.hb-hero__slide.is-in-view > .hb-hero__content {
   will-change: transform;
 }
 
 .hb-hero__media {
   position: absolute;
   inset: 0;
+  z-index: 0;
   overflow: hidden;
   background: #0d0b12;
 }
@@ -76,11 +79,14 @@
   opacity: 1;
 }
 
-/* Véu: forte à esquerda, onde fica o texto, e na base, onde ficam os controles. */
-.hb-hero__media::after {
+/* Véu: forte à esquerda, onde fica o texto, e na base, onde ficam os controles.
+   É um só para o banner inteiro e fica parado: as imagens passam por baixo dele. */
+.hb-hero__slides::after {
   content: "";
   position: absolute;
   inset: 0;
+  z-index: 1;
+  pointer-events: none;
   background:
     linear-gradient(90deg, rgba(1, 1, 1, 0.88) 0%, rgba(1, 1, 1, 0.78) 30%, rgba(1, 1, 1, 0.42) 56%, rgba(1, 1, 1, 0.1) 78%, rgba(1, 1, 1, 0) 100%),
     linear-gradient(0deg, rgba(1, 1, 1, 0.62) 0%, rgba(1, 1, 1, 0) 34%);
@@ -326,7 +332,7 @@ html:not(.js-enabled) .hb-hero__controls {
     height: clamp(520px, calc(100svh - var(--site-header-height, 62px) - 150px), 640px);
   }
 
-  .hb-hero__media::after {
+  .hb-hero__slides::after {
     background: linear-gradient(0deg, rgba(1, 1, 1, 0.94) 0%, rgba(1, 1, 1, 0.86) 36%, rgba(1, 1, 1, 0.5) 60%, rgba(1, 1, 1, 0.08) 82%, rgba(1, 1, 1, 0) 100%);
   }
 

@@ -199,9 +199,8 @@ for (const file of (await listFiles(outputDir)).filter(name => name.endsWith(".h
   const noindex = /<meta\s+name="robots"\s+content="[^"]*noindex/i.test(html);
 
   const tags = [
-    '<link rel="icon" href="/imgs/marca/favicon.svg" type="image/svg+xml">',
-    '<link rel="icon" href="/imgs/marca/favicon-48.png" sizes="48x48" type="image/png">',
-    '<link rel="apple-touch-icon" href="/imgs/marca/apple-touch-icon.png">'
+    // O ícone da aba é o de sempre da HBnets (decisão do dono), igual em todas as páginas.
+    '<link rel="icon" type="image/webp" href="/imgs/hbicon-transparent.webp?v=20260911-2">'
   ];
   if (canonical) {
     tags.push(
