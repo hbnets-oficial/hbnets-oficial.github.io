@@ -433,37 +433,12 @@ html:not(.js-enabled) .hb-hero__controls {
   text-wrap: balance;
 }
 
-.hb-plans--combos .hb-plans-header .hb-combos-internet-link {
-  margin-top: 10px;
-  color: #3d3842;
-  font-size: 16px;
-  font-weight: 500;
-}
-
-.hb-combos-internet-link a {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: #6a00b8;
-  font-weight: 700;
-  text-decoration: underline;
-  text-decoration-thickness: 1.5px;
-  text-underline-offset: 3px;
-  transition: none;
-}
-
-.hb-combos-internet-link a:hover {
-  color: #a400c3;
-}
-
-.hb-combos-internet-link a:focus-visible,
 .hb-combo-guide__link:focus-visible {
   outline: 3px solid #6a00b8;
   outline-offset: 3px;
   border-radius: 4px;
 }
 
-.hb-combos-internet-link svg,
 .hb-combo-guide__link svg {
   flex: none;
   width: 18px;
