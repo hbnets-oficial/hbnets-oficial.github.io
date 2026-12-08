@@ -1,4 +1,4 @@
-const { test, expect } = require("@playwright/test");
+const { test, expect } = require("./support/fixtures");
 
 const validAddress = {
   cep: "04252-000",
@@ -57,7 +57,7 @@ async function delayCoverageWhatsappNavigation(page) {
   });
 }
 
-test("usa o globo pontilhado como fundo da cobertura nos dois temas", async ({ page }) => {
+test("usa o globo da rede como fundo da cobertura nos dois temas", async ({ page }) => {
   await page.goto("/");
 
   const coverage = page.locator("#cobertura");
@@ -81,7 +81,7 @@ test("usa o globo pontilhado como fundo da cobertura nos dois temas", async ({ p
     });
 
     expect(background.display).toBe("block");
-    expect(background.image).toMatch(/coverage-dotted-globe\.webp/);
+    expect(background.image).toMatch(/coverage-network-globe\.webp/);
     expect(background.opacity).toBe("0.24");
     expect(background.position).toMatch(/^100% 50%/);
     expect(background.size).toMatch(/px$/);
@@ -130,7 +130,7 @@ test("usa a cor solicitada e acompanha o ponteiro no botão da cobertura", async
       glowTransition: getComputedStyle(element, "::after").transitionDuration
     }));
 
-    expect(hover.background).toBe("rgb(90, 27, 96)");
+    expect(hover.background).toBe("rgb(104, 24, 186)");
     expect(hover.glowOpacity).toBe("1");
     expect(parseFloat(hover.glowX)).toBeCloseTo(9, 0);
     expect(parseFloat(hover.glowY)).toBeCloseTo(26, 0);
@@ -203,17 +203,17 @@ for (const theme of ["light"]) {
       await expect(checker).toHaveClass(/is-globe-ambient-rotating/);
       await expect(canvas).toBeVisible();
       if (width >= 640) {
-        // The ocean at the left of the supplied image is almost transparent.
-        // It must not become an opaque dark disk when rendering starts.
-        const oceanAlpha = await canvas.evaluate(element => {
+        // The left part of the supplied image (coverage-network-globe.webp), beside the globe,
+        // is transparent. It must not become an opaque dark area when rendering starts.
+        const outsideAlpha = await canvas.evaluate(element => {
           const bounds = element.getBoundingClientRect();
           const imageWidth = Math.min(940, Math.max(620, innerWidth * 0.64));
-          const x = bounds.width - imageWidth + (1040 - 493 * 0.9) * imageWidth / 1536;
+          const x = bounds.width - imageWidth + 300 * imageWidth / 1536;
           return element.getContext("2d").getImageData(
             Math.floor(x * element.width / bounds.width), Math.floor(element.height / 2), 1, 1
           ).data[3];
         });
-        expect(oceanAlpha).toBeLessThan(40);
+        expect(outsideAlpha).toBeLessThan(40);
       }
       await form.edit.click();
       await expect(checker).toHaveClass(/is-globe-ambient-rotating/);
@@ -1031,8 +1031,8 @@ test.describe("consulta de cobertura ativa", () => {
 
     await form.edit.click();
     await expect(form.headline).toHaveClass(/\bis-typing\b/);
-    expect(await form.headline.textContent()).not.toBe("Corrige o endereço, por favor");
-    await expect(form.headline).toHaveText("Corrige o endereço, por favor", { timeout: 3000 });
+    expect(await form.headline.textContent()).not.toBe("Corrija o endereço, por favor");
+    await expect(form.headline).toHaveText("Corrija o endereço, por favor", { timeout: 3000 });
   });
 
   test("anuncia o carregamento enquanto consulta o endereço", async ({ page }) => {
@@ -1082,7 +1082,7 @@ test.describe("consulta de cobertura ativa", () => {
     await expect(form.street).toHaveValue("Rua Silva Bueno");
     await expect(form.cep).toHaveValue("04252-000");
     await expect(form.number).toHaveValue("120");
-    await expect(form.headline).toHaveText("Corrige o endereço, por favor", { timeout: 3000 });
+    await expect(form.headline).toHaveText("Corrija o endereço, por favor", { timeout: 3000 });
     await expect(form.cep).toBeFocused();
   });
 

@@ -1,11 +1,10 @@
-const { expect, test } = require("@playwright/test");
+const { CONSENT_KEY, expect, test } = require("./support/fixtures");
 
 const routes = [
   "/",
   "/central-de-ajuda/",
   "/quem-somos/",
   "/redes-sociais/",
-  "/quiz-plano/",
   "/trabalhe-conosco/",
   "/politica-de-privacidade/",
   "/termos-de-uso/",
@@ -46,16 +45,17 @@ test.describe("cabeçalho, menu e busca", () => {
   }
 
   test("leva o botão Ver planos de internet do header para os planos em todas as páginas", async ({ page }) => {
+    // O cabeçalho vem de partials/header.html: na home o botão aponta para a âncora dos combos e nas
+    // outras páginas para /#combos, o endereço limpo da home.
     const expectedHrefs = {
-      "/": "#planos",
-      "/central-de-ajuda/": "../index.html#planos",
-      "/quem-somos/": "../index.html#planos",
-      "/redes-sociais/": "../index.html#planos",
-      "/quiz-plano/": "../index.html#planos",
-      "/trabalhe-conosco/": "../index.html#planos",
-      "/politica-de-privacidade/": "../index.html#planos",
-      "/termos-de-uso/": "../index.html#planos",
-      "/404.html": "/index.html#planos"
+      "/": "#combos",
+      "/central-de-ajuda/": "/#combos",
+      "/quem-somos/": "/#combos",
+      "/redes-sociais/": "/#combos",
+      "/trabalhe-conosco/": "/#combos",
+      "/politica-de-privacidade/": "/#combos",
+      "/termos-de-uso/": "/#combos",
+      "/404.html": "/#combos"
     };
 
     for (const route of routes) {
@@ -75,7 +75,7 @@ test.describe("cabeçalho, menu e busca", () => {
 
     for (const route of routes) {
       await page.goto(route);
-      await page.locator(".primary-nav .nav-link").filter({ hasText: "Para você" }).first().hover();
+      await page.locator(".primary-nav .nav-link").filter({ hasText: "Planos" }).first().hover();
 
       const plansLink = page.locator(".nav-dropdown--shared a[href*='#planos']");
 
@@ -89,19 +89,22 @@ test.describe("cabeçalho, menu e busca", () => {
     }
   });
 
-  test("usa o ícone webp no item de descobrir o plano do menu", async ({ page }) => {
+  // O item "Descubra seu plano" saiu junto com o questionário. O menu Planos agora tem os combos e os
+  // planos de internet, cada um com um ícone SVG.
+  test("leva o menu Planos para os combos e para os planos de internet", async ({ page }) => {
     for (const route of routes) {
       await page.goto(route);
-      await page.locator(".primary-nav .nav-link").filter({ hasText: "Para você" }).first().hover();
+      await page.locator(".primary-nav .nav-link").filter({ hasText: "Planos" }).first().hover();
 
-      const quizLink = page
-        .locator(".nav-dropdown--shared a")
-        .filter({ hasText: "Descubra seu plano" });
-
-      await expect(quizLink).toHaveCount(1);
-      await expect(quizLink.locator(".nav-dropdown__icon--quiz")).toHaveCount(1);
-      await expect(quizLink.locator(".nav-dropdown__icon--quiz")).toHaveAttribute("src", /quiz1-header\.webp$/);
-      await expect(quizLink.locator("svg")).toHaveCount(0);
+      // Na home a montagem deixa só a âncora; nas outras páginas o link leva para a home.
+      const homePrefix = route === "/" ? "" : "/";
+      const dropdownLinks = page.locator(".nav-dropdown--shared a");
+      await expect(dropdownLinks).toHaveText(["Combos promocionais", "Planos de internet"]);
+      await expect(dropdownLinks.nth(0)).toHaveAttribute("href", `${homePrefix}#combos`);
+      await expect(dropdownLinks.nth(1)).toHaveAttribute("href", `${homePrefix}#planos`);
+      await expect(dropdownLinks.nth(0).locator("svg.nav-dropdown__icon--combos")).toHaveCount(1);
+      await expect(dropdownLinks.locator("img")).toHaveCount(0);
+      await expect(page.locator(".nav-dropdown--shared").getByText("Descubra seu plano")).toHaveCount(0);
     }
   });
 
@@ -110,11 +113,11 @@ test.describe("cabeçalho, menu e busca", () => {
     await page.goto("/");
 
     await page.locator(".header-signup-btn").click();
-    await expect(page).toHaveURL(/#planos$/);
+    await expect(page).toHaveURL(/#combos$/);
     await expect.poll(() => page.evaluate(() => {
-      const plans = document.querySelector("#planos");
+      const plans = document.querySelector("#combos");
       const heading = plans?.querySelector(".hb-plans-header");
-      const card = plans?.querySelector(".hb-plan");
+      const card = [...(plans?.querySelectorAll(".hb-combo-speed") || [])].find((element) => element.getClientRects().length);
       const headingBox = heading?.getBoundingClientRect();
       const cardBox = card?.getBoundingClientRect();
       const headerHeight = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--site-header-height")) || 0;
@@ -142,7 +145,8 @@ test.describe("cabeçalho, menu e busca", () => {
       await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
       await expect(page.locator("[data-theme-toggle]")).toHaveCount(0);
       await expect(page.locator('script[src*="site-boot.js"]')).toHaveCount(1);
-      expect(await page.evaluate(() => Object.keys(window.localStorage))).toEqual([]);
+      // A única chave guardada é a escolha do aviso de cookies, gravada pela fixture antes da visita.
+      expect(await page.evaluate(() => Object.keys(window.localStorage))).toEqual([CONSENT_KEY]);
     }
   });
 
@@ -259,8 +263,12 @@ test.describe("cabeçalho, menu e busca", () => {
     await expect.poll(() => headerShell.evaluate((element) => getComputedStyle(element, "::after").opacity)).toBe("1");
     await expect.poll(() => getHeaderIndicatorMetrics(page).then((state) => state.width))
       .toBeLessThan(defaultState.activeWidth * 0.6);
-    await expect.poll(() => headerShell.evaluate((element) => getComputedStyle(element, "::after").transitionProperty))
-      .not.toContain("opacity");
+    // A barrinha desliza (transform e width). A transição de opacity, presente desde a importação em
+    // src/styles/components/streaming.css, só age ao aparecer e sumir: durante o hover a opacidade fica em 1.
+    const indicatorTransition = await headerShell.evaluate((element) => getComputedStyle(element, "::after").transitionProperty);
+    expect(indicatorTransition).toContain("transform");
+    expect(indicatorTransition).toContain("width");
+    expect((await getHeaderIndicatorMetrics(page)).opacity).toBe("1");
 
     await searchTrigger.hover();
     await expect.poll(() => getHeaderIndicatorMetrics(page).then((state) => state.width))
@@ -279,6 +287,9 @@ test.describe("cabeçalho, menu e busca", () => {
     const headerShell = page.locator(".header-shell");
     const menuLink = page.locator(".primary-nav .nav-link").filter({ hasText: "A HBnets" }).first();
     const sharedDropdown = page.locator(".nav-dropdown--shared");
+
+    await expect.poll(() => getHeaderIndicatorMetrics(page).then((state) => state.opacity)).toBe("1");
+    const defaultState = await getHeaderIndicatorMetrics(page);
 
     await menuLink.hover();
     await expect(sharedDropdown).toHaveClass(/is-open/);
@@ -307,9 +318,10 @@ test.describe("cabeçalho, menu e busca", () => {
       return Math.abs(indicatorX + indicatorWidth / 2 - (linkRect.left - shellRect.left + linkRect.width / 2));
     })).toBeLessThan(1);
 
+    // Ao sair, a barrinha volta para o item padrão do menu (Planos), não para A HBnets.
     await page.mouse.move(0, 0);
     await expect.poll(() => getHeaderIndicatorMetrics(page).then((state) => state.width))
-      .toBeGreaterThan(menuLinkMetrics.width * 0.9);
+      .toBeGreaterThan(defaultState.activeWidth * 0.9);
   });
 
   test("transforma o card do menu ao trocar o item no desktop", async ({ page }) => {
@@ -319,6 +331,9 @@ test.describe("cabeçalho, menu e busca", () => {
     const nav = page.locator("[data-js-primary-nav]");
     const items = nav.locator(":scope > .nav-item");
     const sharedDropdown = nav.locator(".nav-dropdown--shared");
+    // Planos é o primeiro item e A HBnets o terceiro (TV e Streaming fica entre eles).
+    const aboutItemIndex = 2;
+    await expect(items.nth(aboutItemIndex).locator(".nav-link")).toHaveText("A HBnets");
 
     for (const theme of ["light"]) {
       await page.locator("html").evaluate((element, nextTheme) => {
@@ -329,8 +344,8 @@ test.describe("cabeçalho, menu e busca", () => {
 
       await items.nth(0).hover();
       await expect(sharedDropdown).toHaveClass(/is-open/);
+      await expect(sharedDropdown).toContainText("Combos promocionais");
       await expect(sharedDropdown).toContainText("Planos de internet");
-      await expect(sharedDropdown).toContainText("Descubra seu plano");
       await sharedDropdown.locator("a").first().hover();
       await expect(sharedDropdown).toBeVisible();
 
@@ -379,7 +394,7 @@ test.describe("cabeçalho, menu e busca", () => {
       expect(firstAlignment).not.toBeNull();
       expect(firstAlignment).toBeLessThan(1);
 
-      await items.nth(1).hover();
+      await items.nth(aboutItemIndex).hover();
       await expect(sharedDropdown).toHaveCount(1);
       await expect(sharedDropdown).toContainText("Quem somos");
       await expect(sharedDropdown).toContainText("Nosso endereço");
@@ -395,21 +410,22 @@ test.describe("cabeçalho, menu e busca", () => {
           slideOffset: dropdown ? getComputedStyle(dropdown).getPropertyValue("--nav-dropdown-slide-x").trim() : ""
         };
       });
+      // Quem se move é o card: desde a importação, streaming.css desliga a animação própria dos itens
+      // (.is-changing > a { animation: none }) no desktop.
       expect(switchingState.className).toContain("is-switching");
-      expect(switchingState.animationName).toBe("hb-nav-dropdown-item-switch-in");
-      expect(switchingState.animationDuration).toContain("0.36s");
+      expect(switchingState.animationName).toBe("none");
       expect(switchingState.slideOffset).toBe("18px");
 
       await page.waitForTimeout(520);
 
       const secondBox = await sharedDropdown.boundingBox();
       expect(secondBox).not.toBeNull();
-      expect(secondBox.width).toBeGreaterThan(firstBox.width);
+      expect(secondBox.height).toBeGreaterThan(firstBox.height);
       expect(secondBox.x).toBeGreaterThan(firstBox.x);
 
-      const secondAlignment = await page.evaluate(() => {
+      const secondAlignment = await page.evaluate((index) => {
         const nav = document.querySelector("[data-js-primary-nav]");
-        const item = nav ? nav.querySelectorAll(":scope > .nav-item")[1] : null;
+        const item = nav ? nav.querySelectorAll(":scope > .nav-item")[index] : null;
         const link = item ? item.querySelector(".nav-link") : null;
         const dropdown = nav ? nav.querySelector(".nav-dropdown--shared") : null;
         if (!link || !dropdown) {
@@ -418,7 +434,7 @@ test.describe("cabeçalho, menu e busca", () => {
         const linkRect = link.getBoundingClientRect();
         const dropdownRect = dropdown.getBoundingClientRect();
         return Math.abs((linkRect.left + linkRect.width / 2) - (dropdownRect.left + dropdownRect.width / 2));
-      });
+      }, aboutItemIndex);
       expect(secondAlignment).not.toBeNull();
       expect(secondAlignment).toBeLessThan(1);
 
@@ -524,28 +540,34 @@ test.describe("cabeçalho, menu e busca", () => {
     const items = nav.locator(":scope > .nav-item");
     const sharedDropdown = nav.locator(".nav-dropdown--shared");
 
-    for (const itemIndex of [0, 1, 2]) {
+    await expect(items).toHaveCount(4);
+    for (const itemIndex of [0, 1, 2, 3]) {
       await items.nth(itemIndex).hover();
       await expect(sharedDropdown).toHaveClass(/is-open/);
 
-      const links = sharedDropdown.locator("a");
+      // "Ver tudo", no menu TV e Streaming, tem fundo lilás próprio e fica fora da superfície que desliza.
+      const links = sharedDropdown.locator('a:not(.streaming-menu-link--guide[href="/tv-e-streaming/"])');
       await links.first().hover();
       const firstHighlight = await sharedDropdown.evaluate((element) => {
         const style = getComputedStyle(element);
         const highlight = getComputedStyle(element, "::before");
+        const link = element.querySelector('a:not(.streaming-menu-link--guide[href="/tv-e-streaming/"])');
         return {
           className: element.className,
           y: style.getPropertyValue("--nav-dropdown-highlight-y").trim(),
           opacity: highlight.opacity,
           backgroundColor: highlight.backgroundColor,
-          linkColor: getComputedStyle(element.querySelector("a")).color,
-          iconColor: getComputedStyle(element.querySelector("a .nav-dropdown__icon")).color,
+          linkColor: getComputedStyle(link).color,
+          // Os itens de TV e Streaming usam logotipos e ícones próprios, sem a cor do texto.
+          iconColor: link.querySelector(".nav-dropdown__icon") ? getComputedStyle(link.querySelector(".nav-dropdown__icon")).color : null,
           transitionProperty: highlight.transitionProperty,
           transitionDuration: highlight.transitionDuration,
         };
       });
 
       await links.nth(1).hover();
+      await expect.poll(() => sharedDropdown.evaluate((element) => getComputedStyle(element).getPropertyValue("--nav-dropdown-highlight-y").trim()))
+        .not.toBe(firstHighlight.y);
       const secondHighlight = await sharedDropdown.evaluate((element) => ({
         y: getComputedStyle(element).getPropertyValue("--nav-dropdown-highlight-y").trim(),
         opacity: getComputedStyle(element, "::before").opacity,
@@ -554,10 +576,14 @@ test.describe("cabeçalho, menu e busca", () => {
       expect(firstHighlight.className).toContain("is-nav-dropdown-highlight-visible");
       expect(firstHighlight.opacity).toBe("1");
       expect(firstHighlight.backgroundColor).toBe("rgba(98, 27, 145, 0.08)");
-      expect(firstHighlight.linkColor).toBe("rgb(76, 86, 101)");
-      expect(firstHighlight.iconColor).toBe("rgb(76, 86, 101)");
+      // #39333f, com !important em src/styles/components/streaming.css desde a importação.
+      expect(firstHighlight.linkColor).toBe("rgb(57, 51, 63)");
+      if (firstHighlight.iconColor !== null) {
+        expect(firstHighlight.iconColor).toBe("rgb(57, 51, 63)");
+      }
       expect(firstHighlight.transitionProperty).toContain("transform");
-      expect(firstHighlight.transitionDuration).toContain("0.22s");
+      // O menu TV e Streaming desliza um pouco mais devagar (360ms) por causa da grade de aplicativos.
+      expect(firstHighlight.transitionDuration).toMatch(/^0\.(?:22|36)s/);
       expect(firstHighlight.y).not.toBe(secondHighlight.y);
       expect(secondHighlight.opacity).toBe("1");
     }
@@ -592,8 +618,12 @@ test.describe("cabeçalho, menu e busca", () => {
       };
     });
 
+    // A HBnets (terceiro item) tem uma lista simples de links, sem o destaque próprio de "Ver tudo".
+    const aboutItem = items.nth(2);
+    await expect(aboutItem.locator(".nav-link")).toHaveText("A HBnets");
+
     await page.mouse.move(0, 0);
-    await items.nth(1).hover();
+    await aboutItem.hover();
     await expect(sharedDropdown).toHaveClass(/is-open/);
     await sharedDropdown.locator("a").first().hover();
     const firstHighlight = await readHighlightGeometry();
@@ -607,7 +637,7 @@ test.describe("cabeçalho, menu e busca", () => {
     await page.mouse.move(0, 0);
     await expect(sharedDropdown).toHaveCSS("visibility", "hidden");
 
-    await items.nth(1).hover();
+    await aboutItem.hover();
     await expect(sharedDropdown).toHaveClass(/is-open/);
     await sharedDropdown.locator("a").first().hover();
     const reenteredHighlight = await readHighlightGeometry();
@@ -642,8 +672,10 @@ test.describe("cabeçalho, menu e busca", () => {
     await expect(page.locator(".header-search-result")).toHaveCount(5);
     await expect(page.locator(".header-search-aside a")).toHaveCount(2);
 
+    // site-boot.js troca de página num ouvinte de clique em document (fase de captura) registrado antes
+    // deste teste. O bloqueio fica em window, que recebe o clique antes de document.
     await page.evaluate(() => {
-      document.addEventListener("click", (event) => {
+      window.addEventListener("click", (event) => {
         event.preventDefault();
         event.stopImmediatePropagation();
       }, true);
@@ -669,8 +701,7 @@ test.describe("cabeçalho, menu e busca", () => {
           translate: style.translate,
           scaleValue: style.scale,
           boxShadow: style.boxShadow,
-          animationName: style.animationName,
-          animationDuration: style.animationDuration,
+          transitionProperty: style.transitionProperty,
           originX: origin[0],
           originY: origin[1],
           width: Number.parseFloat(style.width),
@@ -679,35 +710,34 @@ test.describe("cabeçalho, menu e busca", () => {
       });
       const pressedStyle = await readStyle();
       await page.mouse.up();
+      // A volta também é animada (scale em 120 a 140ms): espera terminar antes de ler.
+      await expect.poll(() => locator.evaluate((element) => getComputedStyle(element).scale)).toBe("1");
       return { pressedStyle, releasedStyle: await readStyle() };
     };
 
+    // Desde a importação o toque vem de src/styles/components/streaming.css: scale 0.97 em :active, com
+    // transição só de scale, igual em todos os botões e links do site, inclusive a lupa.
     const controls = [
       page.locator("[data-js-header-search-close]"),
       ...await page.locator(".header-search-panel .search-action-btn").all(),
       ...await page.locator(".header-search-result").all(),
       ...await page.locator(".header-search-aside a").all(),
+      searchTrigger,
     ];
 
     for (const control of controls) {
       await expect(control).toBeVisible();
       const press = await pressAndRead(control);
       expect(press.pressedStyle.translate).toBe("none");
-      expect(press.pressedStyle.scale).toBeCloseTo(0.98, 2);
+      expect(press.pressedStyle.scale).toBeCloseTo(0.97, 2);
       expect(press.pressedStyle.boxShadow).not.toContain("inset");
-      expect(press.pressedStyle.animationName).toBe("hb-control-press-in");
-      expect(press.pressedStyle.animationDuration).toContain("0.16s");
+      expect(press.pressedStyle.transitionProperty).toBe("scale");
       expect(press.pressedStyle.originX).toBeCloseTo(press.pressedStyle.width / 2, 1);
       expect(press.pressedStyle.originY).toBeCloseTo(press.pressedStyle.height / 2, 1);
       expect(press.releasedStyle.translate).toBe("none");
-      expect(press.releasedStyle.scaleValue).toBe("none");
-      expect(press.releasedStyle.animationName).toBe("none");
+      expect(press.releasedStyle.scale).toBe(1);
     }
-
-    const searchPress = await pressAndRead(searchTrigger);
-    expect(searchPress.pressedStyle.animationName).toBe("none");
-    expect(searchPress.pressedStyle.scaleValue).toBe("none");
-    expect(searchPress.pressedStyle.translate).toBe("none");
+    await expect(page.locator("html")).toHaveClass(/header-search-open/);
   });
 
   test("Área do cliente fica do mesmo tamanho que Ver planos de internet no celular", async ({ page }) => {
@@ -808,8 +838,8 @@ test.describe("cabeçalho, menu e busca", () => {
     const darkSearchIcon = page.locator(".header-search-open .brand-icon--dark");
     const lightSearchIcon = page.locator(".header-search-open .brand-icon--light");
 
-    await expect(darkSearchIcon).toHaveAttribute("src", "imgs/hbicon-transparent.png?v=20260911-2");
-    await expect(lightSearchIcon).toHaveAttribute("src", "imgs/hbicon-search-light.webp");
+    await expect(darkSearchIcon).toHaveAttribute("src", "/imgs/hbicon-transparent.webp?v=20260911-2");
+    await expect(lightSearchIcon).toHaveAttribute("src", "/imgs/hbicon-search-light.webp");
     await expect(darkSearchIcon).toHaveCSS("display", "none");
     await expect(lightSearchIcon).toHaveCSS("display", "block");
 

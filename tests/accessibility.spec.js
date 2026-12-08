@@ -1,11 +1,10 @@
-const { expect, test } = require("@playwright/test");
+const { expect, test } = require("./support/fixtures");
 const AxeBuilder = require("@axe-core/playwright").default;
 
 const routes = [
   ["home", "/"],
   ["central de ajuda", "/central-de-ajuda/"],
   ["quem somos", "/quem-somos/"],
-  ["quiz de plano", "/quiz-plano/"],
   ["redes sociais", "/redes-sociais/"],
   ["trabalhe conosco", "/trabalhe-conosco/"],
   ["política de privacidade", "/politica-de-privacidade/"],
@@ -26,17 +25,23 @@ function formatViolations(violations) {
     .join("\n\n");
 }
 
-for (const [name, route] of routes) {
-  test(`axe sem violações WCAG 2.2 AA em ${name}`, async ({ page }) => {
-    await page.goto(route);
+// Primeira visita: o aviso de cookies está aberto e também passa pela análise.
+test.describe("primeira visita, com o aviso de cookies", () => {
+  test.use({ consentSeeded: false });
 
-    const results = await new AxeBuilder({ page })
-      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
-      .analyze();
+  for (const [name, route] of routes) {
+    test(`axe sem violações WCAG 2.2 AA em ${name}`, async ({ page }) => {
+      await page.goto(route);
+      await expect(page.locator(".hb-consent")).toBeVisible();
 
-    expect(results.violations, formatViolations(results.violations)).toEqual([]);
-  });
-}
+      const results = await new AxeBuilder({ page })
+        .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+        .analyze();
+
+      expect(results.violations, formatViolations(results.violations)).toEqual([]);
+    });
+  }
+});
 
 test("foco do teclado permanece visível nos controles principais", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
@@ -46,7 +51,8 @@ test("foco do teclado permanece visível nos controles principais", async ({ pag
     "[data-js-header-search-trigger]",
     ".header-client-btn",
     ".header-signup-btn",
-    ".hero-slider__arrow"
+    "[data-js-hero] [data-js-carousel-next]",
+    "[data-js-hero] [data-js-carousel-dot]"
   ];
 
   for (const selector of controls) {

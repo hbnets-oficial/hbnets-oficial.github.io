@@ -11,8 +11,8 @@
       "source_library": "Official HBO Box library supplied by user",
       "source_file": "DonaBeja_S1_MO_LATAM_POR_KA_16x9_Continuity_A.jpg",
       "original_sha256": "1870e52cb2f9ed87d32414c1a65673f9cb7601f1ab99172ef6dac986ea2e8538",
-      "sha256": "c5d3e7b9ff804300840e76c771effef1376979fc8f1ab4bea8594ce799f3f151",
-      "bytes": 229486,
+      "sha256": "9a7c43e63b2a1c69e544c8d429dda46115db2a58abc4b3d2cd5a559650d6c676",
+      "bytes": 97526,
       "processing": "Proportionally resized and encoded as WebP. Complete frame, including embedded marks and legal text.",
       "service": "hbo",
       "title": "Dona Beja",
@@ -37,8 +37,8 @@
       "source_library": "Official HBO Box library supplied by user",
       "source_file": "HOTD-S3-TRAILER_KA_16x9_LAUNCH_BRA.jpg",
       "original_sha256": "819aa2eb91664ec7f8e51515cb8a190c23b01ed8aa5e676e259f63b245c59e40",
-      "sha256": "23968862ec193af878f6f98892800d1658ebd8e0ea569e8f657da16b16a0932c",
-      "bytes": 332106,
+      "sha256": "3c52586f8b58a7df437c5edff421241193814fdf93b68424942fba925aad97e3",
+      "bytes": 148326,
       "processing": "Proportionally resized and encoded as WebP. Complete frame, including embedded marks and legal text.",
       "service": "hbo",
       "title": "A Casa do Dragão, temporada 3",
@@ -63,8 +63,8 @@
       "source_library": "Official HBO Box library supplied by user",
       "source_file": "THE GILDED AGE_KA_16x9_LAUNCH_BRA.jpg",
       "original_sha256": "efe5393e0928c39e0260afd6c43e97c63d97d83527da0a864394c178a6e1764f",
-      "sha256": "e752bbd68f62a3ab368e2eda17bb1e6c65a8e99c5ae1cc5aa5c08140e31547e7",
-      "bytes": 408778,
+      "sha256": "ccd61c197d86920f4b538de6f11af4c2192693d20cd51cce40f03084c36c7f08",
+      "bytes": 223378,
       "processing": "Proportionally resized and encoded as WebP. Complete frame, including embedded marks and legal text.",
       "service": "hbo",
       "title": "A Idade Dourada, temporada 4",
@@ -89,8 +89,8 @@
       "source_library": "Official HBO Box library supplied by user",
       "source_file": "CDD_KA_LATAM_POR_OP_B_16x9_Continuity_A.jpg",
       "original_sha256": "9c5de19eb01d3accb4e58bd616ca039a2c170f71290f2e1028ed98ba4f20a5dd",
-      "sha256": "f6f2706cf71889b56092c76810c5c69c2efb2b11cd4ab3af040e555b60c1338d",
-      "bytes": 494158,
+      "sha256": "e9a9931922b06a3f424a543d6b82c1cf103644193c80d1b0d9ba97c26b8f2434",
+      "bytes": 263566,
       "processing": "Proportionally resized and encoded as WebP. Complete frame, including embedded marks and legal text.",
       "service": "hbo",
       "title": "Cidade de Deus: A Luta Não Para, temporada 2",
@@ -115,8 +115,8 @@
       "source_library": "Official HBO Box library supplied by user",
       "source_file": "WAR_KA_16x9_LAUNCH_BRA.jpg",
       "original_sha256": "c4f73f537698b5b0da019cf4d66ed3e87fcae9e1740825c898ed4f03f6775cc6",
-      "sha256": "1ed7bbc84846ee1b2374cb5f416944f4301fcfde3e02aa615bf0bb9ff0a4222f",
-      "bytes": 248050,
+      "sha256": "6d21524fc1a68b60280ab9d384eccd0bdfb9eee74d09cc19a1c41102c7b50051",
+      "bytes": 101768,
       "processing": "Proportionally resized and encoded as WebP. Complete frame, including embedded marks and legal text.",
       "service": "hbo",
       "title": "Guerra",
@@ -141,8 +141,8 @@
       "source_library": "Official HBO Box library supplied by user",
       "source_file": "Amarte_NA_LATAM_POR_KA_16x9_Continuity_A.jpg",
       "original_sha256": "24891894cfd51545fcbee18860d5c8b960eb3241470caa73a927ceac2f3c78b3",
-      "sha256": "bc4e6e915d5938a1aaedac7e4011469e03996f0f222721c12ca6d4c1167cdaac",
-      "bytes": 248674,
+      "sha256": "4f068696dcdee24f689189e9ff7cdfeb51248b74c514d7b724e98ec9fef18437",
+      "bytes": 110946,
       "processing": "Proportionally resized and encoded as WebP. Complete frame, including embedded marks and legal text.",
       "service": "hbo",
       "title": "Romance de Outro Mundo",
@@ -167,8 +167,8 @@
       "source_library": "Disney partner library supplied by user",
       "source_file": "disney-greys-anatomy-t22.png",
       "original_sha256": "8dc58e0d9a8823630d47589c8c7f01b2e5e10601f1ca5771c392d06177568a27",
-      "sha256": "3a5eead3fa3c6c18928d0b080a899b8dd4974f941c14a6af8863553bce76dd23",
-      "bytes": 1249316,
+      "sha256": "d3ec565f37f5ea5ac8e9b22817604fca0c7f682071c1ae599da0f506a212cf83",
+      "bytes": 71904,
       "processing": "Proportionally resized and encoded as WebP. Complete frame, including embedded marks and legal text.",
       "service": "disney",
       "title": "Grey’s Anatomy, temporada 22",
@@ -183,7 +183,7 @@
           1080
         ],
         "reference_rgba_sha256": "6c89a00f37204eb8bd59b566e5bf87de30915e0800ae8c59acedc6cf4d38dcf4",
-        "published_rgba_sha256": "6c89a00f37204eb8bd59b566e5bf87de30915e0800ae8c59acedc6cf4d38dcf4"
+        "published_rgba_sha256": "81607764cf6173c8023b78b65e95380daf2974ca301782255934622d9974865c"
       }
     },
     {
@@ -194,8 +194,8 @@
       "source_library": "Disney partner library supplied by user",
       "source_file": "tudo-e-justo_kv-16x9-772459.png",
       "original_sha256": "75d5d3805dd2f6f3b33aae86452a43bfb104430e8947336ffa1fe346b51cd10d",
-      "sha256": "b863a5a9ff870f458b1d6b5bda2a42ba3dc7a5dea740c9b06e23f2369fbff141",
-      "bytes": 1341450,
+      "sha256": "368e9e3e37c5d1bb8aaba7608dfca9463fb5c72c13924a54e9d8b38a4b6b81ea",
+      "bytes": 61498,
       "processing": "Proportionally resized and encoded as WebP. Complete frame, including embedded marks and legal text.",
       "service": "disney",
       "title": "Tudo É Justo",
@@ -210,7 +210,7 @@
           1080
         ],
         "reference_rgba_sha256": "c01484bf9a1632bbad5289b64688e088c260bab8e89cbe9502f4ac2f5885e4d2",
-        "published_rgba_sha256": "c01484bf9a1632bbad5289b64688e088c260bab8e89cbe9502f4ac2f5885e4d2"
+        "published_rgba_sha256": "8018b55cde2e257c5d775d2188d74d84a1d2774d1a4660e2d5a2aa8c60058603"
       }
     },
     {
@@ -248,8 +248,8 @@
       "source_library": "General PlayHub materials supplied by user",
       "source_file": "universal-elis-e-eu-16x9.jpg",
       "original_sha256": "9a3cc7e7051c423eede53fc840294a5fbce5c957870c37ab3a7e19437aceb6da",
-      "sha256": "220c81641887bba5d31109fd75d06ff41b73da3580edb4b2ffaaa374ddf2a8d7",
-      "bytes": 163258,
+      "sha256": "37c5cfba945456c8b15cddf6f7f9a7c1a1191d87ea5fa9a06b17b686b8c3d080",
+      "bytes": 63918,
       "processing": "Proportionally resized and encoded as WebP. Complete frame, including embedded marks and legal text.",
       "service": "universal",
       "title": "Elis & Eu",
@@ -274,8 +274,8 @@
       "source_library": "General PlayHub materials supplied by user",
       "source_file": "universal-chicago-fire-16x9.jpg",
       "original_sha256": "3999225ad8b952bade844dd5346a0ea332f71900b3a22cb3e1501f0ffc6dbb76",
-      "sha256": "a94bec873d155af0d4aac5c7084619a15aee277d23ec15421d4d01484d5c7899",
-      "bytes": 251244,
+      "sha256": "ecef4cab8c48112714e38972679bb13a14bfdf94a408b09048e2f5aee59d3db1",
+      "bytes": 105204,
       "processing": "Proportionally resized and encoded as WebP. Complete frame, including embedded marks and legal text.",
       "service": "universal",
       "title": "Chicago Fire",
@@ -300,8 +300,8 @@
       "source_library": "General PlayHub materials supplied by user",
       "source_file": "universal-oppenheimer-16x9.jpg",
       "original_sha256": "e0923a433e753a0cfbf849567f927a51a375d2a1bb89e5644923656ee37d5213",
-      "sha256": "39a095937fbe5418f5404280b4bb79a47b77f0fecbc4943e2756a9deb7e8a18c",
-      "bytes": 270974,
+      "sha256": "1f6833addbde2ba0b0b71e64fc536968178ab3a1fac2f4d1b0793f0d63d0c0ee",
+      "bytes": 122054,
       "processing": "Proportionally resized and encoded as WebP. Complete frame, including embedded marks and legal text.",
       "service": "universal",
       "title": "Oppenheimer",
@@ -326,8 +326,8 @@
       "source_library": "General PlayHub materials supplied by user",
       "source_file": "universal-super-mario-16x9.jpg",
       "original_sha256": "379ba3f99d5abd064fccb788dfd9df17c29475e78a296d7d1d568738f1956b75",
-      "sha256": "04fc10f575669865ee67bc629ad637c7612fe2f0d5efcc9577b6bfb11a8f3bcb",
-      "bytes": 275360,
+      "sha256": "8eb9bd79a330ae6da552b2e5508625af12ea2123e729b2e8f4312860c2dec768",
+      "bytes": 130772,
       "processing": "Proportionally resized and encoded as WebP. Complete frame, including embedded marks and legal text.",
       "service": "universal",
       "title": "Super Mario Bros.",
@@ -351,8 +351,8 @@
       "source_library": "User-supplied square artwork",
       "source_file": "codex-clipboard-8cfc8f59-406e-4107-95af-d0eb1a6e353a.png",
       "original_sha256": "7900054510956feaae7875288c6eff088815b9969e2b494ed1a079b20a681287",
-      "sha256": "9c03414de8243e7f950204b5f7e482998e8a04181e410396f9059b85341ec35c",
-      "bytes": 103202,
+      "sha256": "f6e2ca5112ec1695f1e80e49911cd0835bc9ff31b8e025d672899ba6292919c5",
+      "bytes": 6816,
       "dimensions": [
         512,
         512
@@ -368,8 +368,8 @@
       "source_library": "General PlayHub materials supplied by user",
       "source_file": "UNIVERSAL+_ASSINATURA_BRANCO.png",
       "original_sha256": "b196b7bd0b592ae5adf1a35eac74d1b4f5be7324308b1c9c0faeec68886ccfee",
-      "sha256": "b79337093756cde1b8798b9d4534239bd0e32ff321d05a1b9654810f599af844",
-      "bytes": 10712,
+      "sha256": "14c8687e649db63bf43bfc7c1da5c89edc02ddfe4c6d285f110b9e0d9bce94be",
+      "bytes": 4958,
       "processing": "Original PNG; no editing.",
       "service": "universal",
       "dimensions": [
@@ -407,8 +407,8 @@
       "source_library": "https://drive.google.com/drive/folders/15AJwK3Q-q7zCGoRou7Y-QtkVv3q6RIir",
       "source_file": "streaming-by-watch-tv-7.svg",
       "original_sha256": "030f5b272869b62e83b7c41b61eb226dc131e416fa5def130e7b74ddc9474607",
-      "sha256": "44fed1116d99b363d3d662dd3dd8f2f562369e45c4c0c4471007299127f78ccc",
-      "bytes": 6245,
+      "sha256": "eed99c470933dcbcdb6d96a77ba4040e619df4019ca55790ca58bccbc7087de4",
+      "bytes": 6282,
       "processing": "Original vector paths, classes and colors unchanged. Removed Illustrator metadata and excess empty canvas only; clear space of one visible letter height preserved.",
       "service": "watch",
       "viewBox": "70 236 702 123"
@@ -421,8 +421,8 @@
       "source_library": "https://drive.google.com/drive/folders/15AJwK3Q-q7zCGoRou7Y-QtkVv3q6RIir",
       "source_file": "streaming-by-watch-tv-5.svg",
       "original_sha256": "626dbd29aa64944b8c2ede9da9f0cdb1993a890a1798b2178405e4fa5913b3ba",
-      "sha256": "d7e2f5fd487c11d7c716c9a1a89087e7ed8beb26142fd16ba44121486228ab3a",
-      "bytes": 6246,
+      "sha256": "4b36636b52cd9d747656ce17ef5ade7d8900ed1419c9486b3004b4b767ad62e1",
+      "bytes": 6283,
       "processing": "Original vector paths, classes and colors unchanged. Removed Illustrator metadata and excess empty canvas only; clear space of one visible letter height preserved.",
       "service": "watch",
       "viewBox": "75 262 702 123"
@@ -435,8 +435,8 @@
       "source_library": "Globoplay materials supplied by user",
       "source_file": "KV_VermelhoSangue_120x68cm.jpg",
       "original_sha256": "33fe53d12e3f716e1e1228ba045fea83a47acebb757b4f7762d21e3a6ac746c9",
-      "sha256": "f536b83e49bdf60afddd9a5330fce276bbf5bd931ed813a356fa5c7ca9b9fddf",
-      "bytes": 3116512,
+      "sha256": "e65491a34c90cfbc36037fa6e4416924b2821f1a0ba277e323b55be3408346d0",
+      "bytes": 330350,
       "processing": "Full frame scaled proportionally for web, then lossless WebP; no crop, overlay, filter, recoloring or repositioning. Original preserved.",
       "service": "globoplay",
       "title": "Vermelho Sangue, segunda temporada",
@@ -451,7 +451,7 @@
           5354
         ],
         "reference_rgba_sha256": "686ac9d8c7c655fec54d750fe59fce97ef39dbda7311b47c7647b3bad96f758d",
-        "published_rgba_sha256": "686ac9d8c7c655fec54d750fe59fce97ef39dbda7311b47c7647b3bad96f758d"
+        "published_rgba_sha256": "7816949357f9f748d405c85e0b01b6ea289e7f7e083f1fd5e57f38e8a13a5ca0"
       }
     },
     {
@@ -462,8 +462,8 @@
       "source_library": "Globoplay materials supplied by user",
       "source_file": "Emergencia_53_KV_Principal_Hori.jpg",
       "original_sha256": "326ea25e6ebe8ba6332ac0fbb2afc7fab97354e09b2351441e7193c03be38056",
-      "sha256": "d18f82f3ab068c0cb00ce386a33f307f770fb2d95a74f90cc98d128b84bf208e",
-      "bytes": 2357550,
+      "sha256": "96be027a544de26c379f4ce30e9fa5e0975ae50f134e534f41b3de3964213194",
+      "bytes": 125166,
       "processing": "Full frame scaled proportionally for web, then lossless WebP; no crop, overlay, filter, recoloring or repositioning. Original preserved.",
       "service": "globoplay",
       "title": "Emergência 53",
@@ -478,7 +478,7 @@
           1080
         ],
         "reference_rgba_sha256": "12c782c7e7e38a89e39ccb6547cbcadb5be824fc7b03a48a30e2745ca3148187",
-        "published_rgba_sha256": "12c782c7e7e38a89e39ccb6547cbcadb5be824fc7b03a48a30e2745ca3148187"
+        "published_rgba_sha256": "7d521fa82ecf3e9c2fc0c9a94ec64ecceeede6c92150e610051f7c67e7a7b484"
       }
     },
     {
@@ -489,8 +489,8 @@
       "source_library": "Globoplay materials supplied by user",
       "source_file": "KV-Grupo_JogadaRisco_120x68cm (1).jpg",
       "original_sha256": "8d6373397a53e445f8b0b8594fc78cdb89b92ec4e0872a908c3b35145ccba51e",
-      "sha256": "ce8fe3ea6b63ade711d8b4780a921ce30c04467cb9981fbf067d9890cbcc7e6f",
-      "bytes": 2770916,
+      "sha256": "5923e93d73f4518963aa662b1720b3ba427cf29243bae42f8e9ce36053060237",
+      "bytes": 257752,
       "processing": "Full frame scaled proportionally for web, then lossless WebP; no crop, overlay, filter, recoloring or repositioning. Original preserved.",
       "service": "globoplay",
       "title": "Jogada de Risco",
@@ -505,7 +505,7 @@
           4724
         ],
         "reference_rgba_sha256": "a2b79f18251cce45f9474ce1cdbc2a9f8041c14e956f29125bb2c844d5c9e724",
-        "published_rgba_sha256": "a2b79f18251cce45f9474ce1cdbc2a9f8041c14e956f29125bb2c844d5c9e724"
+        "published_rgba_sha256": "8ed8e6561e20674c4705460bc8c485af3fa5e42f3f311fc79bc3296a56b6fdc7"
       }
     },
     {
@@ -516,8 +516,8 @@
       "source_library": "Globoplay materials supplied by user",
       "source_file": "KV_Trio_QAC_120x68cm.jpg",
       "original_sha256": "e90c09c1e3e1f694d188dbd8bc8c8b327f8dff9bfd88ccc8b10b3a41beff4011",
-      "sha256": "1d410f0c748021931132abf0870fae180fd0ab55a03e148b211ee87b78488776",
-      "bytes": 2255168,
+      "sha256": "eaa35532c976fd2e5714e0c9fa995a5b08800d4d0c4161b09e636e3274e328a3",
+      "bytes": 262662,
       "processing": "Full frame scaled proportionally for web, then lossless WebP; no crop, overlay, filter, recoloring or repositioning. Original preserved.",
       "service": "globoplay",
       "title": "Quem Ama Cuida",
@@ -532,7 +532,7 @@
           5354
         ],
         "reference_rgba_sha256": "3d907536fd488b3226b214ae12dbff61b4bd24ae2e242fdb5695e7e76bee8481",
-        "published_rgba_sha256": "3d907536fd488b3226b214ae12dbff61b4bd24ae2e242fdb5695e7e76bee8481"
+        "published_rgba_sha256": "61a2ca93deb60ac109ac4bcbf2f8b782bb21fab3efe1397e577e5737aa3ef612"
       }
     },
     {
@@ -543,8 +543,8 @@
       "source_library": "Globoplay materials supplied by user",
       "source_file": "KV_CoracaoAcelerado_120x68cm.jpg",
       "original_sha256": "dc540a622f1c0bd2cf18909e0b2973495f4eff55ba7526398f1906c77246e433",
-      "sha256": "431acff9ea811e5d4f16c5e565359cce55a2681e2fcd50b50fa570f25ab43cc2",
-      "bytes": 2220606,
+      "sha256": "79e7f52b804d7b1b789f5babc8bbc777c8cddf05dbf09cb33f323a5fe13eb458",
+      "bytes": 144320,
       "processing": "Full frame scaled proportionally for web, then lossless WebP; no crop, overlay, filter, recoloring or repositioning. Original preserved.",
       "service": "globoplay",
       "title": "Coração Acelerado",
@@ -559,7 +559,7 @@
           4820
         ],
         "reference_rgba_sha256": "2798651b4a5840cc8633beeffb5fee4a0897401e942945d07843ab83a054ab02",
-        "published_rgba_sha256": "2798651b4a5840cc8633beeffb5fee4a0897401e942945d07843ab83a054ab02"
+        "published_rgba_sha256": "dbe5b8d354360ae86dee08de1d56e7a8cb5266fa6c1730bb0cc9431f0a1a4184"
       }
     },
     {
@@ -570,8 +570,8 @@
       "source_library": "Globoplay materials supplied by user",
       "source_file": "KV_VOEPASS_120x68cm.jpg",
       "original_sha256": "01a3368fbb417673e1967e0347b6d6b0beee574da7f1ac77f3a35c3a8561d3c4",
-      "sha256": "49ea3ac0e62abe25ffc9492edae537e61ab968380287f42247487fd9ce2fe4f6",
-      "bytes": 3801678,
+      "sha256": "09654934730de57e13b284685fd67497b323ebaa8ffe498aa8e1828d11ebd305",
+      "bytes": 464374,
       "processing": "Full frame scaled proportionally for web, then lossless WebP; no crop, overlay, filter, recoloring or repositioning. Original preserved.",
       "service": "globoplay",
       "title": "Voepass 2283: A Queda",
@@ -586,7 +586,7 @@
           4819
         ],
         "reference_rgba_sha256": "f35651319e3a6e64c4c2bfb4644d16552f4a19b66efffd154437d9d47668fbc3",
-        "published_rgba_sha256": "f35651319e3a6e64c4c2bfb4644d16552f4a19b66efffd154437d9d47668fbc3"
+        "published_rgba_sha256": "8901889e15edf9f886c3f7ff8660e859c43b09075d4fba971e5fdc8940dd3bc6"
       }
     },
     {
@@ -597,8 +597,8 @@
       "source_library": "Apple TV materials supplied by user",
       "source_file": "F1TheMovie_Ensemble_BRA_Screen_16x9.png",
       "original_sha256": "c2c66cce8ca26b66d6f802011945fe22861be6edaedf7a0ce91e970feba3c81f",
-      "sha256": "ea6fd0ef25bc9753cb145e05ada7c9aab52bff239619ce6db82fe5c372e56efa",
-      "bytes": 2357188,
+      "sha256": "329ada037287689ff2e8b1e88619c8747da04052de9d8f2d165fab4f9221284f",
+      "bytes": 208284,
       "processing": "Full frame scaled proportionally for web, then lossless WebP; no crop, overlay, filter, recoloring or repositioning. Original preserved.",
       "service": "apple",
       "title": "F1 O Filme",
@@ -613,7 +613,7 @@
           2160
         ],
         "reference_rgba_sha256": "2e3583416647c86949144d086a8824be15ccb6c90f539f20be7de3bda72ef08c",
-        "published_rgba_sha256": "2e3583416647c86949144d086a8824be15ccb6c90f539f20be7de3bda72ef08c"
+        "published_rgba_sha256": "47c3768ef41777dd9cd95e87872fb92c7ccbfc81b1d0f2fd4b67fba6f651a688"
       }
     },
     {
@@ -624,8 +624,8 @@
       "source_library": "Apple TV materials supplied by user",
       "source_file": "SEV2_Hero_Elevator_BR-PT_16x9_3840x2160_wBranding_ALT_flat.png",
       "original_sha256": "f7ea93d8b3e670ad421b60582b37bf51aaa40a4ae3ed0bd3605037c1905573d0",
-      "sha256": "8051e0520da11558bc5f77bd99343755dc00115ea40a39b817cde30b120cdc7d",
-      "bytes": 2299882,
+      "sha256": "4adec1bbf40bccc47559dd4e46b8ff61962582c7a61c156bac6ee584c0cb2e79",
+      "bytes": 158068,
       "processing": "Full frame scaled proportionally for web, then lossless WebP; no crop, overlay, filter, recoloring or repositioning. Original preserved.",
       "service": "apple",
       "title": "Ruptura",
@@ -640,7 +640,7 @@
           2160
         ],
         "reference_rgba_sha256": "6024ab8aa588d46356f596c340f8e67ebc3b660f43b143621d5f334f0080993d",
-        "published_rgba_sha256": "6024ab8aa588d46356f596c340f8e67ebc3b660f43b143621d5f334f0080993d"
+        "published_rgba_sha256": "3079bc407390a4aaf00e1fc4e186765dac98f8a2ec3eb212c268d69da9cb5265"
       }
     },
     {
@@ -651,8 +651,8 @@
       "source_library": "Apple TV materials supplied by user",
       "source_file": "MON2_Hero_Ensemble_BRA_Screen_16x9.png",
       "original_sha256": "3c98e78e883d02646c9434d0d1e6f713174f0ffc8b4468d506ad51cb0b11ca4e",
-      "sha256": "f68d1929038496017e16a02aba0ad5c9a6c0cd8cab941e05abe716d936fd4868",
-      "bytes": 2945826,
+      "sha256": "f7252bbdb678ec10d99d721263405c0a16e4e31e7b13ec73b1c8c58c0370c53e",
+      "bytes": 271636,
       "processing": "Full frame scaled proportionally for web, then lossless WebP; no crop, overlay, filter, recoloring or repositioning. Original preserved.",
       "service": "apple",
       "title": "Monarch: Legado de Monstros",
@@ -667,7 +667,7 @@
           2160
         ],
         "reference_rgba_sha256": "7dbcbe6425925baf6571e633feb7c6595c631fd6c65cdf090297474e8ab12f44",
-        "published_rgba_sha256": "7dbcbe6425925baf6571e633feb7c6595c631fd6c65cdf090297474e8ab12f44"
+        "published_rgba_sha256": "65c5b11886a0ff9d7fe27150fa5b201bc2932d36255e33cbc4774e1453d139a2"
       }
     },
     {
@@ -678,8 +678,8 @@
       "source_library": "Apple TV materials supplied by user",
       "source_file": "TED4_KA_ENG_Screen_16x9.png",
       "original_sha256": "43bb95460a6cc19a6ab944b9c39eb2b184e80abca32a103da7b3030ddaf79251",
-      "sha256": "33fc0f5c07797ea7101e67f07b240e1d5fe33ed585d9a29c518e8f03de333bee",
-      "bytes": 2338532,
+      "sha256": "3ee54fbe58f76fbd42ff9c2a2738abd7eafa6a73a9ed70515d0b337468e61f23",
+      "bytes": 163232,
       "processing": "Full frame scaled proportionally for web, then lossless WebP; no crop, overlay, filter, recoloring or repositioning. Original preserved.",
       "service": "apple",
       "title": "Ted Lasso",
@@ -694,7 +694,7 @@
           2160
         ],
         "reference_rgba_sha256": "8037b462f1ccc27a7b0148071e610b124e3cb9fb14277b55a20ad0c869a6595b",
-        "published_rgba_sha256": "8037b462f1ccc27a7b0148071e610b124e3cb9fb14277b55a20ad0c869a6595b"
+        "published_rgba_sha256": "3e23680b81f037e735308b0bb82795fc0530d21b0ae6ff393011e5fb09f79ebb"
       }
     },
     {
@@ -705,8 +705,8 @@
       "source_library": "Apple TV materials supplied by user",
       "source_file": "SPSM_Hero_Singing_16x9_3840x2160_BRA-PRT.png",
       "original_sha256": "7e7b16df0725f3e1de9d00fda1a50d56df050fcbb40b1061c83214481f7ccf53",
-      "sha256": "e34a01dcf8ee9562150c039407ab7a1251fe1af93a96e6f8dd1d1aabcea68708",
-      "bytes": 1674870,
+      "sha256": "58d87eb0da970b13a8772b778b090f84855be4003cf944c5141ddd2078f1ec1c",
+      "bytes": 134468,
       "processing": "Full frame scaled proportionally for web, then lossless WebP; no crop, overlay, filter, recoloring or repositioning. Original preserved.",
       "service": "apple",
       "title": "Snoopy Apresenta: Um Musical de Verão",
@@ -721,7 +721,7 @@
           2160
         ],
         "reference_rgba_sha256": "e110970fe770b03349ebe822af93fc932f5c87255487c47d6e95129826a86dec",
-        "published_rgba_sha256": "e110970fe770b03349ebe822af93fc932f5c87255487c47d6e95129826a86dec"
+        "published_rgba_sha256": "5f84f5367cc19fb92f5117ef7f14a4d68fe85c1f8ce06f96380d86038848ce4e"
       }
     },
     {
@@ -732,8 +732,8 @@
       "source_library": "Apple TV materials supplied by user",
       "source_file": "GOR_CS_FacingForward_CVR_16x9_RGB_BRA.png",
       "original_sha256": "aed397e46c11c442f00c2f956764da385ba27ec7450463d3ebf62835b921b7a2",
-      "sha256": "665deb9909cabc27af10004f4a19a529d0d6f03de90bda3da6e52b4234c5c01d",
-      "bytes": 2984470,
+      "sha256": "c2f78b6807653d05b8b57346ad30ad0695ddb5f57382a643032d3c8aefbebed6",
+      "bytes": 292660,
       "processing": "Full frame scaled proportionally for web, then lossless WebP; no crop, overlay, filter, recoloring or repositioning. Original preserved.",
       "service": "apple",
       "title": "Entre Montanhas",
@@ -748,7 +748,7 @@
           2160
         ],
         "reference_rgba_sha256": "15ba9b18981044f223a3d1da0a14fc38798d58ddbf89a31d9c60bdd442d53300",
-        "published_rgba_sha256": "15ba9b18981044f223a3d1da0a14fc38798d58ddbf89a31d9c60bdd442d53300"
+        "published_rgba_sha256": "233e3df3d821bda17aaf4b6fcbd0ac49682eb0c15ab3c5cdfb11abf06be988b6"
       }
     },
     {
@@ -758,8 +758,8 @@
       "source_library": "User supplied joint SKY+ and Amazon Prime brand asset",
       "source_file": "codex-clipboard-83092322-9f72-466e-b2f7-0a8d84316c73.png",
       "original_sha256": "f16407d3f6f6892fa5b2561582e18521202d2bcc08e6483f580dcf4943dab9a4",
-      "sha256": "57dd0781cc98b9d7148d1bd400f673b69f798e786d40b9c123c1d167499ef3ef",
-      "bytes": 25792,
+      "sha256": "d0e52bbdd9c043299e04caa62a7d31bb628f75e8149489c902c58bf9db53aff6",
+      "bytes": 11828,
       "processing": "Original user supplied bytes; complete joint logo retained.",
       "service": "prime",
       "dimensions": [
@@ -774,8 +774,8 @@
       "source_library": "User supplied joint SKY+ and Amazon Prime brand asset",
       "source_file": "SKY+_AmazonPrime_branco (1).png",
       "original_sha256": "4b5a5a0ea96190fa6a5a24e1a63d6ecae4729e4887b0291db73790658d054204",
-      "sha256": "342254511c037d40ac5f0222462b0262530249df7c559e8663ab15b3666dc9f8",
-      "bytes": 66510,
+      "sha256": "6fa2ab8305cc083b551cceeb25043703deada66aa258274db7b0c0302a5c6da2",
+      "bytes": 30598,
       "processing": "Original user supplied bytes; complete joint logo retained.",
       "service": "prime",
       "dimensions": [
@@ -790,8 +790,8 @@
       "source_library": "User supplied joint SKY+ and Amazon Prime brand asset",
       "source_file": "SKY+_Amazon_Prime_azul.png",
       "original_sha256": "af04f30f1948a47a19720fe4e211fa931ebf7c59ddf5dfecd524a942d93b305c",
-      "sha256": "59ca3e35f11147871870b2103a043a985356f6496f35db3161c943b0d3dd2b8f",
-      "bytes": 99862,
+      "sha256": "675c0ad23c3147e1fe3f70809652cfa09552bf4fa6e963b1d32eb003ac2c203d",
+      "bytes": 32060,
       "processing": "Original user supplied bytes; complete joint logo retained.",
       "service": "prime",
       "dimensions": [
@@ -808,8 +808,8 @@
       "source_library": "Prime Video official Brazilian title page; complete Open Graph artwork",
       "source_file": "a68dae2d49d655b17f082fa17b88d3238feba4cb22154e88c0426e1739342629.png",
       "original_sha256": "a68dae2d49d655b17f082fa17b88d3238feba4cb22154e88c0426e1739342629",
-      "sha256": "435aba08e0012a91d2f903872c4934de0d4f42e071c579687568500324aa04f9",
-      "bytes": 1150988,
+      "sha256": "925a8bd6982c2f1184ed775b599fe6c86b27d53c1e53d080721ba2e3e155af2a",
+      "bytes": 269470,
       "processing": "Full frame proportional resize; lossless WebP; no crop, overlays, recoloring, effects or retouching.",
       "service": "prime",
       "title": "Fallout",
@@ -823,7 +823,7 @@
           2560,
           1920
         ],
-        "published_rgba_sha256": "d2d7c8947167865adc875511e2deac1c47e5f1235570e69fb1e6135b4f5bbbb0",
+        "published_rgba_sha256": "89de5062731bbce4c9a805495997b54b92a50021679de59a189301a416e5c081",
         "reference_rgba_sha256": "d2d7c8947167865adc875511e2deac1c47e5f1235570e69fb1e6135b4f5bbbb0"
       }
     },
@@ -836,8 +836,8 @@
       "source_library": "Prime Video official Brazilian title page; complete Open Graph artwork",
       "source_file": "df1ffa967958ef4dd1d5794d239efd1c0273c02342042f50faad3cd22bc27025.jpg",
       "original_sha256": "df1ffa967958ef4dd1d5794d239efd1c0273c02342042f50faad3cd22bc27025",
-      "sha256": "9445d2f7f9c7171e79277a749f2c00b3583141d048f6f16079df9064d8e7ef54",
-      "bytes": 1360788,
+      "sha256": "9438b6202dbfb510455397ba79ae0360371d925aef023de304ff570db788358d",
+      "bytes": 357414,
       "processing": "Full frame proportional resize; lossless WebP; no crop, overlays, recoloring, effects or retouching.",
       "service": "prime",
       "title": "The Boys",
@@ -851,7 +851,7 @@
           2560,
           1920
         ],
-        "published_rgba_sha256": "4912b2ad45ddf17ad44cb29085e1fdb9054e90010fe2de2af4d9aff5f1984eda",
+        "published_rgba_sha256": "b52c8a77fa60b2e052929cea0a939ec9889026d777147a0848934dad8bff84ce",
         "reference_rgba_sha256": "4912b2ad45ddf17ad44cb29085e1fdb9054e90010fe2de2af4d9aff5f1984eda"
       }
     },
@@ -864,8 +864,8 @@
       "source_library": "Prime Video official Brazilian title page; complete Open Graph artwork",
       "source_file": "6f59557dec7c2fa4d838605c34d5ecdb52f847e6735dfc217de2c78d9f823681.png",
       "original_sha256": "6f59557dec7c2fa4d838605c34d5ecdb52f847e6735dfc217de2c78d9f823681",
-      "sha256": "09f2600cacd29db985354b869b2e8ca92d8aac7beee990bd19f13ca57ff632d1",
-      "bytes": 1288814,
+      "sha256": "34fdbfb2adb67642057a7749dbabafd9747f4646b99df8ff6c408132227b9bb0",
+      "bytes": 322344,
       "processing": "Full frame proportional resize; lossless WebP; no crop, overlays, recoloring, effects or retouching.",
       "service": "prime",
       "title": "Reacher",
@@ -879,7 +879,7 @@
           2560,
           1920
         ],
-        "published_rgba_sha256": "4e09f2db6478137fd0734c080f7b30bfa0476551562964a45dfe532fb3f7a7bc",
+        "published_rgba_sha256": "5b80b4ac4af1f8fdd943273ffd8343fa165d8359a4f473b1fab39c6c08fdc3e6",
         "reference_rgba_sha256": "4e09f2db6478137fd0734c080f7b30bfa0476551562964a45dfe532fb3f7a7bc"
       }
     },
@@ -892,8 +892,8 @@
       "source_library": "Prime Video official Brazilian title page; complete Open Graph artwork",
       "source_file": "06a558d0056ba2bf866e9b64c6bd01ea2dd21fb5985a9e8c11c22e67a1920272.jpg",
       "original_sha256": "06a558d0056ba2bf866e9b64c6bd01ea2dd21fb5985a9e8c11c22e67a1920272",
-      "sha256": "98f05e18c0c0b347ce16965070e0cb996cdb392a3570452d947ebb929d3c2ffa",
-      "bytes": 1390628,
+      "sha256": "5bd34d61d4b549a862eef09fcf29cb5a09eeb40b42bb1938fa30c865fdfc3b45",
+      "bytes": 330898,
       "processing": "Full frame proportional resize; lossless WebP; no crop, overlays, recoloring, effects or retouching.",
       "service": "prime",
       "title": "O Senhor dos Anéis: Os Anéis de Poder",
@@ -907,7 +907,7 @@
           2560,
           1920
         ],
-        "published_rgba_sha256": "32efb52ff1dacddad5637a5cdf9f428674d3f89c190eac4d4fa4040fc1ae88b1",
+        "published_rgba_sha256": "d26ce73239ce3f2feea9d2e70073f4c58ea4ae68b01164d2533d4507a1959fe6",
         "reference_rgba_sha256": "32efb52ff1dacddad5637a5cdf9f428674d3f89c190eac4d4fa4040fc1ae88b1"
       }
     },
@@ -920,8 +920,8 @@
       "source_library": "Prime Video official Brazilian title page; complete Open Graph artwork",
       "source_file": "6d3ef69de2f86c0e227d8a817cfd271e1d84fbcca094f69f7b005c0cbaf2b591.png",
       "original_sha256": "6d3ef69de2f86c0e227d8a817cfd271e1d84fbcca094f69f7b005c0cbaf2b591",
-      "sha256": "5be6f3dc101b5e08915e36cfb02c77bf653b377ef96675b36d8e9b5e7c1eee43",
-      "bytes": 1595288,
+      "sha256": "f92c0d4be16c20a5686985c7dbd98e30b5ce22e7108b259396b34b8aec8a79a5",
+      "bytes": 356306,
       "processing": "Full frame proportional resize; lossless WebP; no crop, overlays, recoloring, effects or retouching.",
       "service": "prime",
       "title": "Gen V",
@@ -935,7 +935,7 @@
           2560,
           1920
         ],
-        "published_rgba_sha256": "3bbe0c2ba5bfa88d398d63ce56f0688e70dd5f05eb06129c55b959d02c0d458e",
+        "published_rgba_sha256": "1ebd59c6a8480a1911856f599e7f80db8324f33db2687dd40332f308a67161a2",
         "reference_rgba_sha256": "3bbe0c2ba5bfa88d398d63ce56f0688e70dd5f05eb06129c55b959d02c0d458e"
       }
     },
@@ -948,8 +948,8 @@
       "source_library": "Prime Video official Brazilian title page; complete Open Graph artwork",
       "source_file": "5421f5b9aad7d0158aae681bf647612a57f02633c06d6aa2a0cf00fb2423ee1c.png",
       "original_sha256": "5421f5b9aad7d0158aae681bf647612a57f02633c06d6aa2a0cf00fb2423ee1c",
-      "sha256": "ff2f3f03d0b666d7184e30033eebd1062ba97d336c46ab8f024d90dc790f170b",
-      "bytes": 1220308,
+      "sha256": "3484a5ac76431b95dd422077055f26d131e44ac35351f95d4e1c78cf15222bab",
+      "bytes": 281016,
       "processing": "Full frame proportional resize; lossless WebP; no crop, overlays, recoloring, effects or retouching.",
       "service": "prime",
       "title": "Cangaço Novo",
@@ -963,7 +963,7 @@
           2560,
           1920
         ],
-        "published_rgba_sha256": "c5361be65e5e89b623d75120b948639b96242b898951ac1ddcde74aa4d7e3cb9",
+        "published_rgba_sha256": "a0f260899f65bdb2b46189b720f2c47a4dfb91e0d7ca38cf00b475521b219919",
         "reference_rgba_sha256": "c5361be65e5e89b623d75120b948639b96242b898951ac1ddcde74aa4d7e3cb9"
       }
     }

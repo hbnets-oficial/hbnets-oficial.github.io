@@ -1,11 +1,10 @@
-const { test, expect } = require("@playwright/test");
+const { test, expect } = require("./support/fixtures");
 
 const headerRoutes = [
   "/",
   "/central-de-ajuda/",
   "/quem-somos/",
   "/redes-sociais/",
-  "/quiz-plano/",
   "/trabalhe-conosco/",
   "/politica-de-privacidade/",
   "/termos-de-uso/",
@@ -13,7 +12,7 @@ const headerRoutes = [
 ];
 
 const expectedAnswer = {
-  pathname: "/central-de-ajuda/index.html",
+  pathname: "/central-de-ajuda/",
   busca: "Endereço da HBnets",
   direto: "1",
   resposta: "endereco-hbnets"
@@ -42,7 +41,7 @@ test("leva Nosso endereço do menu Sobre a HB para a resposta direta", async ({ 
 
     if (route === "/") {
       await addressLink.click();
-      await expect(page).toHaveURL(/\/central-de-ajuda\/index\.html\?busca=Endere%C3%A7o%20da%20HBnets&direto=1&resposta=endereco-hbnets$/);
+      await expect(page).toHaveURL(/\/central-de-ajuda\/\?busca=Endere%C3%A7o%20da%20HBnets&direto=1&resposta=endereco-hbnets$/);
       await expect(page.locator("#endereco-hbnets")).toHaveAttribute("open", "");
     }
   }
