@@ -1,4 +1,4 @@
-const { expect, test } = require("@playwright/test");
+const { expect, test } = require("./support/fixtures");
 
 async function tabTo(page, selector, limit = 120) {
   const target = page.locator(selector).first();
@@ -24,8 +24,8 @@ test.describe("smoke test completo por teclado", () => {
     await page.keyboard.press("Escape");
     await expect(searchTrigger).toBeFocused();
 
-    const hero = page.locator("[data-js-hero-carousel]");
-    const next = await tabTo(page, "[data-js-hero-carousel] [data-js-carousel-next]");
+    const hero = page.locator("[data-js-hero]");
+    const next = await tabTo(page, "[data-js-hero] [data-js-carousel-next]");
     const initialIndex = await hero.evaluate((element) => element.hbCarousel.index);
     await page.keyboard.press("Enter");
 
@@ -70,13 +70,17 @@ test.describe("smoke test completo por teclado", () => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto("/");
 
-    const card = page.locator("[data-js-plan]").first();
-    const detailsToggle = card.locator("[data-js-plan-details-toggle]");
-    await detailsToggle.focus();
+    // Os detalhes do plano abrem em uma tela própria (<dialog>), que devolve o foco ao fechar.
+    const card = page.locator("#planos [data-js-plan]").first();
+    const detailsButton = card.locator(".hb-plan__more-details");
+    const detailsDialog = page.locator("#combo-details-screen");
+    await detailsButton.focus();
     await page.keyboard.press("Enter");
-    await expect(card).toHaveClass(/\bis-details-open\b/);
+    await expect(detailsDialog).toHaveJSProperty("open", true);
+    await expect(detailsDialog.locator(".combo-details-screen__close")).toBeFocused();
     await page.keyboard.press("Escape");
-    await expect(detailsToggle).toBeFocused();
+    await expect(detailsDialog).toHaveJSProperty("open", false);
+    await expect(detailsButton).toBeFocused();
 
     const cep = page.locator("[data-js-coverage-cep]");
     const number = page.locator("[data-js-coverage-number]");
@@ -111,6 +115,6 @@ test.describe("smoke test completo por teclado", () => {
     await expect(footerCta).toBeFocused();
     await page.keyboard.press("Enter");
 
-    await expect(page).toHaveURL(/#planos$/);
+    await expect(page).toHaveURL(/\/#combos$/);
   });
 });

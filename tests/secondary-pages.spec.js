@@ -1,6 +1,6 @@
 const { readFile } = require("node:fs/promises");
 const { resolve } = require("node:path");
-const { expect, test } = require("@playwright/test");
+const { expect, test } = require("./support/fixtures");
 
 const projectRoot = resolve(__dirname, "..");
 const routes = [
@@ -13,6 +13,9 @@ const routes = [
   "/404.html",
 ];
 
+// Em /quem-somos/ e /trabalhe-conosco/ o h1 só aparece depois da escrita de hero-typewriter.mjs. O
+// commit 12fac29 tirou esse módulo do bundle e os títulos ficaram invisíveis: estes dois casos, e os
+// testes da onda e da escrita mais abaixo, falham até o módulo voltar (correção em andamento em melhorias).
 for (const route of routes) {
   test(`mantém um h1 visível e a CTA do rodapé com SVG em ${route}`, async ({ page }) => {
     await page.goto(route);
@@ -50,15 +53,17 @@ test("páginas secundárias usam componentes base sem typewriter", async () => {
   expect(social.match(/social-channel[^\"]*hb-card/g)).toHaveLength(3);
   expect(career).toContain("career-action hb-card");
   expect(career).toContain('class="career-top-banner"');
-  expect(career).toContain('src="../imgs/career-top-banner-v2.png"');
+  expect(career).toContain('src="../imgs/career-top-banner-v2.webp"');
   expect(career).not.toContain('career-top-banner__shade');
   expect(career.match(/career-(?:whatsapp-button|in-person|about-cta__button)[^\"]*hb-button/g)).toHaveLength(3);
   expect(help).toContain("help-search-submit hb-button hb-button--icon hb-button--primary");
   expect(help.match(/help-channel-card[^\"]*hb-card/g)).toHaveLength(2);
   expect(privacy).toContain("legal-content hb-card");
   expect(terms).toContain("legal-content hb-card");
-  expect(errorPage.match(/hb-error-(?:primary|secondary)[^\"]*hb-button/g)).toHaveLength(2);
-  expect(career).toContain("Deixe seu currículo aqui");
+  // A 404 ganhou um terceiro botão, para falar com a HBnets pelo WhatsApp.
+  expect(errorPage.match(/hb-error-(?:primary|secondary)[^\"]*hb-button/g)).toHaveLength(3);
+  expect(errorPage).toContain("hb-error-secondary hb-error-whatsapp hb-button hb-button--secondary");
+  expect(career).toContain("Como enviar seu currículo");
   expect(career).not.toContain('class="career-action__pdf-icon"');
   expect(career).not.toContain('class="career-in-person__icon"');
 
@@ -86,7 +91,7 @@ test("remove o ícone de PDF e usa a nova headline no card de entrega", async ({
   await page.goto("/trabalhe-conosco/");
 
   const card = page.locator(".career-action");
-  await expect(card.locator("h2")).toHaveText("Deixe seu currículo aqui");
+  await expect(card.locator("h2")).toHaveText("Como enviar seu currículo");
   await expect(card.locator(".career-action__pdf-icon")).toHaveCount(0);
 
   const state = await card.evaluate((element) => {
@@ -124,7 +129,7 @@ test("atualiza a CTA de quem somos na página Trabalhe conosco", async ({ page }
   await page.goto("/trabalhe-conosco/");
 
   const button = page.locator(".career-about-cta__button");
-  await expect(button.locator("span")).toHaveText("Veja sobre nós");
+  await expect(button.locator("span")).toHaveText("Ler nossa história");
 
   const styles = await button.evaluate((element) => {
     const computed = getComputedStyle(element);
@@ -137,7 +142,7 @@ test("atualiza a CTA de quem somos na página Trabalhe conosco", async ({ page }
 
   expect(styles.backgroundColor).toBe("rgb(79, 2, 160)");
   expect(styles.color).toBe("rgb(255, 255, 255)");
-  expect(styles.href).toBe("../quem-somos/index.html");
+  expect(styles.href).toBe("/quem-somos/");
 });
 
 test("deixa o HBicon da CTA de quem somos visível no fundo escuro", async ({ page }) => {
@@ -233,15 +238,20 @@ test("usa roxo na onda da headline de Trabalhe Conosco", async ({ page }) => {
   expect(styles.waveColor).toBe("#4F02A0");
 });
 
+// O banner novo da home não tem mais escrita: o h1 vem pronto no HTML. Quem somos e Trabalhe conosco
+// continuam escondendo o título até o primeiro quadro da escrita.
 test("oculta a headline pendente antes do primeiro frame da escrita", async () => {
-  const [home, about] = await Promise.all([
+  const [home, about, career] = await Promise.all([
     readFile(resolve(projectRoot, "index.html"), "utf8"),
     readFile(resolve(projectRoot, "quem-somos/index.html"), "utf8"),
+    readFile(resolve(projectRoot, "trabalhe-conosco/index.html"), "utf8"),
   ]);
 
-  [home, about].forEach((source) => {
+  expect(home).not.toContain("is-typewriter-pending");
+  [about, career].forEach((source) => {
     expect(source).toContain('<style>.js-enabled .hero-slide__title.is-typewriter-pending{visibility:hidden}</style>');
     expect(source).toContain('document.documentElement.classList.add("js-enabled")');
+    expect(source).toMatch(/<h1[^>]*class="[^"]*is-typewriter-pending/);
   });
 });
 
@@ -384,6 +394,14 @@ test("mostra capas dos vídeos sociais e só carrega o vídeo após o clique", a
   expect(idleState.every((video) => video.readyState === 0 && video.paused)).toBe(true);
 
   const playableCard = cards.nth(1);
+  // Rolar a página encerra o vídeo em reprodução (listener de scroll de setupSocialVideoFeed). Se o clique rolar a
+  // página até o botão, esse scroll chega depois do clique e libera o vídeo que acabou de carregar (instável desde
+  // 9cf0f0f). Como faria uma pessoa, o card entra na tela antes, e o clique só vem depois do quadro que entrega o scroll.
+  // A rolagem é instantânea porque o html usa scroll-behavior: smooth, e a animação seguiria disparando scroll.
+  await playableCard.evaluate((card) => new Promise((resolve) => {
+    card.scrollIntoView({ block: "center", behavior: "instant" });
+    requestAnimationFrame(() => requestAnimationFrame(resolve));
+  }));
   await playableCard.locator(".social-reel__sound-toggle").click({ force: true });
   const playableVideo = playableCard.locator("video");
   await expect(playableVideo).toHaveAttribute("src", "media-kit/post-02.mp4");
@@ -546,14 +564,18 @@ for (const [route, selector] of hoverCases) {
 
     const styles = await control.evaluate((element) => {
       const computed = getComputedStyle(element);
+      const properties = computed.transitionProperty.split(",").map((value) => value.trim());
+      const durations = computed.transitionDuration.split(",").map((value) => Number.parseFloat(value));
       return {
         transform: computed.transform,
-        transitionDuration: computed.transitionDuration,
+        animatedProperties: properties.filter((property, index) => durations[index % durations.length] > 0),
       };
     });
 
     expect(styles.transform).toBe("none");
-    expect(styles.transitionDuration.split(",").every((duration) => Number.parseFloat(duration) === 0)).toBe(true);
+    // Só o scale do toque (src/styles/components/streaming.css, desde a importação) é animado; cor e fundo
+    // trocam na hora.
+    expect(styles.animatedProperties.every((property) => property === "scale")).toBe(true);
     expect(box.width).toBeGreaterThanOrEqual(44);
     expect(box.height).toBeGreaterThanOrEqual(44);
   });
@@ -607,41 +629,44 @@ test("lupa da Central clareia e acompanha o ponteiro com glow apenas no desktop"
   });
 });
 
-test("CTAs da página não exibem efeito de hover no celular", async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/trabalhe-conosco/");
+// No celular o toque passa por src/js/components/touch-button-feedback.mjs: o build protege :hover e :active com
+// .hb-touch-idle. O hover do mouse numa janela estreita não representa o celular (desde df8a0b1 o verde do
+// WhatsApp escurece com o mouse em qualquer largura), por isso o teste toca no botão com o clique bloqueado.
+test.describe("CTAs de Trabalhe conosco no toque", () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
 
   for (const selector of [".career-whatsapp-button", ".career-in-person", ".career-about-cta__button"]) {
-    const control = page.locator(selector);
-    await expect(control).toBeVisible();
+    test(`CTA ${selector} de Trabalhe conosco não exibe efeito de hover no celular`, async ({ page }) => {
+      await page.goto("/trabalhe-conosco/");
+      await page.evaluate(() => {
+        window.addEventListener("click", (event) => {
+          event.preventDefault();
+          event.stopImmediatePropagation();
+        }, true);
+      });
 
-    const before = await control.evaluate((element) => {
-      const computed = getComputedStyle(element);
-      const overlay = getComputedStyle(element, "::after");
-      return {
-        background: computed.background,
-        filter: computed.filter,
-        boxShadow: computed.boxShadow,
-        transform: computed.transform,
-        overlayOpacity: overlay.opacity,
-      };
+      const control = page.locator(selector);
+      await expect(control).toBeVisible();
+
+      const readStyle = () => control.evaluate((element) => {
+        const computed = getComputedStyle(element);
+        const overlay = getComputedStyle(element, "::after");
+        return {
+          background: computed.background,
+          filter: computed.filter,
+          boxShadow: computed.boxShadow,
+          transform: computed.transform,
+          scale: computed.scale,
+          overlayOpacity: overlay.opacity,
+        };
+      });
+      const before = await readStyle();
+
+      await control.tap();
+      await expect.poll(() => control.evaluate((element) => element.matches(":hover"))).toBe(true);
+
+      expect(await readStyle()).toEqual(before);
     });
-
-    await control.hover();
-
-    const after = await control.evaluate((element) => {
-      const computed = getComputedStyle(element);
-      const overlay = getComputedStyle(element, "::after");
-      return {
-        background: computed.background,
-        filter: computed.filter,
-        boxShadow: computed.boxShadow,
-        transform: computed.transform,
-        overlayOpacity: overlay.opacity,
-      };
-    });
-
-    expect(after).toEqual(before);
   }
 });
 

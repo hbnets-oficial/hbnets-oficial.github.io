@@ -1,4 +1,4 @@
-const { expect, test } = require("@playwright/test");
+const { expect, test } = require("./support/fixtures");
 
 const routes = [
   "/",
@@ -8,7 +8,6 @@ const routes = [
   "/trabalhe-conosco/",
   "/politica-de-privacidade/",
   "/termos-de-uso/",
-  "/quiz-plano/",
   "/404.html"
 ];
 
@@ -75,28 +74,23 @@ test.describe("cor dos CTAs de planos e do rodape", () => {
   }
 });
 
-test.describe("cores temáticas dos CTAs de planos do hero", () => {
+test.describe("cores dos CTAs de planos do banner", () => {
   for (const viewport of viewports) {
-    test(`mantém azul e laranja nos banners em ${viewport.name}`, async ({ page }) => {
+    test(`usa o degradê roxo da HBnets nos CTAs de planos em ${viewport.name}`, async ({ page }) => {
       await page.setViewportSize({ width: viewport.width, height: viewport.height });
       await page.goto("/");
-      await page.evaluate(() => {
-        document.documentElement.dataset.theme = "light";
-      });
 
-      const heroCtas = await page.evaluate(() => [
-        document.querySelector('.hero-slide[data-banner-slot="1"] .hero-slide__btn'),
-        document.querySelector('.hero-slide[data-banner-slot="4"] .hero-slide__btn')
-      ].map((element) => ({
-        text: element?.textContent.trim(),
-        background: element ? getComputedStyle(element).backgroundColor : "",
-        backgroundImage: element ? getComputedStyle(element).backgroundImage : ""
+      const heroCtas = await page.locator("[data-js-hero] .hb-hero__cta:not(.hb-hero__cta--whatsapp)").evaluateAll((elements) => elements.map((element) => ({
+        text: element.textContent.trim(),
+        color: getComputedStyle(element).color,
+        backgroundImage: getComputedStyle(element).backgroundImage
       })));
 
-      expect(heroCtas).toEqual([
-        { text: "Ver planos de internet", background: "rgb(1, 104, 238)", backgroundImage: "none" },
-        { text: "Ver planos de internet", background: "rgb(239, 58, 4)", backgroundImage: "none" }
-      ]);
+      expect(heroCtas.map((cta) => cta.text)).toEqual(["Ver planos", "Ver combos", "Ver planos"]);
+      for (const cta of heroCtas) {
+        expect(cta.color).toBe("rgb(255, 255, 255)");
+        expect(cta.backgroundImage).toBe("linear-gradient(100deg, rgb(106, 0, 184), rgb(164, 0, 195))");
+      }
     });
   }
 });

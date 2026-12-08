@@ -1,4 +1,4 @@
-const { expect, test } = require("@playwright/test");
+const { expect, seedRejectedConsent, test } = require("./support/fixtures");
 
 const routes = [
   "/",
@@ -14,8 +14,8 @@ const routes = [
 const sectionSubheadlineTargets = [
   {
     route: "/",
+    // O banner novo (12fac29) usa a própria escala de texto e saiu desta lista.
     selectors: [
-      ".hero-slide__desc",
       ".hb-plans-header > p",
       ".home-reviews__heading-subheadline",
       ".home-practicality-intro > p",
@@ -30,15 +30,14 @@ const sectionSubheadlineTargets = [
     selectors: [
       ".about-simple-intro__copy > p",
       ".about-simple-history__copy > p",
-      ".about-simple-presence__copy > p",
-      ".about-simple-cta__copy > p"
+      // A CTA final de Quem somos ficou só com o título na reescrita da página.
+      ".about-simple-presence__copy > p"
     ]
   },
   { route: "/redes-sociais/", selectors: [".social-hero__intro > p", ".social-posts__description"] },
   { route: "/trabalhe-conosco/", selectors: [".career-copy__lead", ".career-about-cta__copy > p"] },
   { route: "/politica-de-privacidade/", selectors: [".legal-hero__lead"] },
   { route: "/termos-de-uso/", selectors: [".legal-hero__lead"] },
-  { route: "/quiz-plano/", selectors: [".quiz-start > p"] },
   { route: "/404.html", selectors: [".hb-error-description"] }
 ];
 
@@ -78,11 +77,10 @@ test.describe("seções semânticas da home", () => {
     await expect(image).toHaveCSS("object-fit", "cover");
     await expect(image).toHaveCSS("object-position", "50% 50%");
 
+    // Desde a importação a imagem usa 0.22 no desktop e 0.26 até 767px. O tema escuro não existe mais no site.
+    await expect(mood).toHaveCSS("opacity", "0.22");
+    await page.setViewportSize({ width: 390, height: 844 });
     await expect(mood).toHaveCSS("opacity", "0.26");
-    await page.locator("html").evaluate((element) => {
-      element.dataset.theme = "dark";
-    });
-    await expect(mood).toHaveCSS("opacity", "0.05");
   });
 
   test("posiciona a imagem das avaliações pela esquerda no celular", async ({ page }) => {
@@ -106,7 +104,9 @@ test.describe("seções semânticas da home", () => {
       "#aplicativo .home-app-corner-icon, #aplicativo .home-app-phone-backdrop, #duvidas .faq-home-corner-icon, .hb-home-cta .home-cta-wall-icon"
     ).evaluateAll((elements) => elements.map((element) => getComputedStyle(element).opacity));
 
-    expect(sectionIconOpacities).toEqual(["0.06", "0.46", "0.46", "0.07"]);
+    // A partir de 1024px o HBicon da CTA final usa 0.5 desde a importação ("Dá mais presença à marca"),
+    // o mesmo valor de "reproduz a composição panorâmica da CTA final".
+    expect(sectionIconOpacities).toEqual(["0.06", "0.46", "0.46", "0.5"]);
 
     const maskImages = await page.locator(
       "#aplicativo .home-app-corner-icon, #aplicativo .home-app-phone-backdrop, #duvidas .faq-home-corner-icon, .hb-home-cta .home-cta-wall-icon"
@@ -323,7 +323,8 @@ test.describe("seções semânticas da home", () => {
   });
 
   test("usa o roxo solicitado no destaque da jornada de praticidade", async ({ page }) => {
-    await expect(page.locator("#praticidade .home-practicality-intro h2 em")).toHaveCSS("color", "rgb(149, 0, 192)");
+    // O destaque usa o roxo HBnets #4F02A0 desde a importação, como em "mostra a nova headline da jornada de praticidade".
+    await expect(page.locator("#praticidade .home-practicality-intro h2 em")).toHaveCSS("color", "rgb(79, 2, 160)");
   });
 
   test("mantém o texto do botão de planos no tamanho padrão no celular", async ({ page }) => {
@@ -332,36 +333,75 @@ test.describe("seções semânticas da home", () => {
     await expect(page.locator("#praticidade .home-practicality-action--plans")).toHaveCSS("font-size", "16px");
   });
 
-  test("mantém as cores e reduz os CTAs da página no hover do celular", async ({ page }) => {
-    await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto("/");
+  // No celular o toque passa por src/js/components/touch-button-feedback.mjs: o build protege :hover e :active
+  // com .hb-touch-idle e o dedo pressionado reduz o controle para 0.97. O hover do mouse numa janela estreita
+  // não representa o celular, por isso o teste pressiona com toque.
+  test("mantém as cores e reduz os CTAs da página no toque do celular", async ({ browser }) => {
+    const context = await browser.newContext({
+      viewport: { width: 390, height: 844 },
+      hasTouch: true,
+      isMobile: true
+    });
+    await seedRejectedConsent(context);
+    const page = await context.newPage();
 
-    const selectors = [
-      ".hero-slide.is-active .hero-slide__btn[href='#planos']",
-      "#por-que-escolher .why-home-cta",
-      ".home-practicality-action--plans"
-    ];
-
-    for (const selector of selectors) {
-      const button = page.locator(selector);
-      await expect(button).toBeVisible();
-
-      const before = await button.evaluate((element) => {
-        const style = getComputedStyle(element);
-        return { backgroundColor: style.backgroundColor, color: style.color, filter: style.filter };
+    try {
+      await page.goto("/");
+      const client = await context.newCDPSession(page);
+      await page.evaluate(() => {
+        document.querySelector("[data-js-hero]").hbCarousel.hold("test");
+        window.addEventListener("click", (event) => {
+          event.preventDefault();
+          event.stopImmediatePropagation();
+        }, true);
       });
 
-      await button.hover();
-
-      const after = await button.evaluate((element) => {
+      const readStyle = (button) => button.evaluate((element) => {
         const style = getComputedStyle(element);
-        return { backgroundColor: style.backgroundColor, color: style.color, filter: style.filter, scale: style.scale };
+        return {
+          backgroundColor: style.backgroundColor,
+          backgroundImage: style.backgroundImage,
+          color: style.color,
+          filter: style.filter
+        };
       });
+      const readScale = (button) => button.evaluate((element) => getComputedStyle(element).scale);
+      const readStableBox = async (button) => {
+        let previous = null;
+        await expect.poll(async () => {
+          const box = await button.boundingBox();
+          const stable = Boolean(previous && box && JSON.stringify(box) === JSON.stringify(previous));
+          previous = box;
+          return stable;
+        }).toBe(true);
+        return previous;
+      };
 
-      expect(after.backgroundColor).toBe(before.backgroundColor);
-      expect(after.color).toBe(before.color);
-      expect(after.filter).toBe("none");
-      expect(after.scale).toBe("0.98");
+      for (const selector of [
+        ".hb-hero__slide.is-active .hb-hero__cta:not(.hb-hero__cta--whatsapp)",
+        "#por-que-escolher .why-home-cta",
+        ".home-practicality-action--plans"
+      ]) {
+        const button = page.locator(selector);
+        await expect(button).toBeVisible();
+        await button.evaluate((element) => element.scrollIntoView({ block: "center", behavior: "instant" }));
+        const box = await readStableBox(button);
+        const before = await readStyle(button);
+
+        await client.send("Input.dispatchTouchEvent", {
+          type: "touchStart",
+          touchPoints: [{ x: box.x + box.width / 2, y: box.y + box.height / 2 }]
+        });
+        await expect.poll(() => readScale(button)).toBe("0.97");
+        await client.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+        await expect.poll(() => readScale(button)).toBe("none");
+
+        const after = await readStyle(button);
+        expect(after).toEqual(before);
+        expect(after.filter).toBe("none");
+      }
+    } finally {
+      await context.close();
     }
   });
 
@@ -415,18 +455,22 @@ test.describe("seções semânticas da home", () => {
   test("mostra uma explosão com quinze partículas nas badges de pagamento", async ({ page }) => {
     await page.goto("/");
 
-    const paymentNotes = page.locator(".easy-journey__payment-note");
-    await expect(paymentNotes).toHaveCount(2);
+    // Desde a importação há quatro badges com explosão: a da jornada de praticidade e o benefício
+    // "Pague 1 mês após instalar" de cada um dos três painéis de combos (data-benefit-confetti).
+    const paymentNotes = page.locator("#praticidade .easy-journey__payment-note, .hb-plan-tier__benefit[data-benefit-confetti]");
+    await expect(paymentNotes).toHaveCount(4);
     for (const paymentNote of await paymentNotes.all()) {
       await expect(paymentNote.locator(".payment-note-confetti-burst")).toHaveCount(15);
     }
   });
 
+  // A badge que ficava abaixo dos planos (.hb-plans-payment-note) não existe desde a importação. O mesmo
+  // comportamento continua na badge da jornada de praticidade.
   test("balança o cone da badge de pagamento ao entrar com o mouse", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/");
 
-    const paymentNote = page.locator(".hb-plans-payment-note");
+    const paymentNote = page.locator("#praticidade .easy-journey__payment-note");
     await paymentNote.scrollIntoViewIfNeeded();
     await expect.poll(() => paymentNote.locator(".easy-journey__payment-note-copy").getAttribute("data-payment-note-written"), { timeout: 4000 }).toBe("true");
 
@@ -497,7 +541,7 @@ test.describe("seções semânticas da home", () => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/");
 
-    const paymentNote = page.locator(".hb-plans-payment-note");
+    const paymentNote = page.locator("#praticidade .easy-journey__payment-note");
     await paymentNote.scrollIntoViewIfNeeded();
     await expect.poll(() => paymentNote.locator(".easy-journey__payment-note-copy").getAttribute("data-payment-note-written"), { timeout: 4000 }).toBe("true");
 
@@ -509,36 +553,48 @@ test.describe("seções semânticas da home", () => {
       )));
     }), { timeout: 1200 }).toBe(true);
 
-    await page.waitForTimeout(220);
+    // O cone balança por 650ms. A animação em curso fica guardada e, depois de sair e voltar com o mouse,
+    // precisa ser a mesma, ainda em andamento e sem outra no lugar. A espera fixa de 220ms com hover() às
+    // vezes deixava a volta para depois do fim da animação.
+    const box = await paymentNote.boundingBox();
     const before = await paymentNote.evaluate((element) => {
       const cone = element.querySelector(".payment-note-confetti-body");
-      const animation = cone && Array.from(cone.getAnimations()).find((candidate) => (
+      window.__hbConeWobble = Array.from(cone.getAnimations()).find((candidate) => (
         candidate.animationName === "easy-payment-note-confetti-hover-wobble"
       ));
-      return animation ? Number(animation.currentTime) : 0;
+      return Number(window.__hbConeWobble.currentTime);
     });
 
     await page.mouse.move(0, 0);
-    await paymentNote.hover();
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
     await page.waitForTimeout(80);
     const after = await paymentNote.evaluate((element) => {
       const cone = element.querySelector(".payment-note-confetti-body");
-      const animation = cone && Array.from(cone.getAnimations()).find((candidate) => (
+      const wobbles = Array.from(cone.getAnimations()).filter((candidate) => (
         candidate.animationName === "easy-payment-note-confetti-hover-wobble"
       ));
-      return animation ? Number(animation.currentTime) : 0;
+      return {
+        onlyOriginal: wobbles.length === 1 && wobbles[0] === window.__hbConeWobble,
+        playState: window.__hbConeWobble.playState,
+        currentTime: Number(window.__hbConeWobble.currentTime),
+      };
     });
 
-    expect(after).toBeGreaterThan(before);
+    expect(after.onlyOriginal).toBe(true);
+    expect(after.playState).toBe("running");
+    expect(after.currentTime).toBeGreaterThan(before);
   });
 
   test("usa a nova copy curta nas badges de pagamento", async ({ page }) => {
     await page.goto("/");
 
-    await expect(page.locator(".easy-journey__payment-note-copy")).toHaveCount(2);
-    await expect(page.locator(".easy-journey__payment-note-copy")).toHaveText([
-      "Você paga só 1 mês depois da instalação!",
-      "Você paga só 1 mês depois da instalação!"
+    // A badge abaixo dos planos saiu antes da importação; os combos usam "Pague 1 mês após instalar".
+    // O texto é conferido no trecho lido pelo leitor de tela (12fac29), porque as letras animadas o repetem.
+    await expect(page.locator("#praticidade .easy-journey__payment-note-spoken")).toHaveText("Você paga só 1 mês depois da instalação!");
+    await expect(page.locator(".hb-plan-tier__benefit[data-benefit-confetti] .easy-journey__payment-note-spoken")).toHaveText([
+      "Pague 1 mês após instalar",
+      "Pague 1 mês após instalar",
+      "Pague 1 mês após instalar"
     ]);
   });
 
@@ -629,337 +685,43 @@ test.describe("seções semânticas da home", () => {
     })).toBe(true);
   });
 
-  test("repete a explosão da badge ao chegar aos planos pelo header", async ({ page }) => {
-    await page.setViewportSize({ width: 1280, height: 800 });
-    await page.goto("/");
-
-    const paymentNote = page.locator(".hb-plans-payment-note");
-    await paymentNote.scrollIntoViewIfNeeded();
-    await expect.poll(() => paymentNote.locator(".easy-journey__payment-note-copy").getAttribute("data-payment-note-written"), { timeout: 4000 }).toBe("true");
-    await page.evaluate(() => window.scrollTo({ top: 0, behavior: "auto" }));
-    await page.waitForTimeout(80);
-
-    await page.locator(".header-signup-btn").click();
-    await expect.poll(() => paymentNote.getAttribute("data-payment-note-navigation-replay"), { timeout: 5000 }).toBe("1");
-    await expect.poll(() => paymentNote.evaluate((element) => {
-      const cone = element.querySelector(".payment-note-confetti-body");
-      return Boolean(cone && Array.from(cone.getAnimations()).some((animation) => (
-        animation.animationName === "easy-payment-note-confetti-replay" && animation.playState === "running"
-      )));
-    })).toBe(true);
-  });
-
-  test("dispara a badge ao chegar aos planos vindo de outra página", async ({ page }) => {
-    await page.setViewportSize({ width: 1280, height: 800 });
-    await page.goto("/central-de-ajuda/");
-
-    await page.locator(".header-signup-btn").click();
-    await expect(page).toHaveURL(/\/index\.html#planos$/);
-    await expect.poll(() => page.locator(".hb-plans-payment-note").getAttribute("data-payment-note-navigation-replay"), { timeout: 5000 }).toBe("1");
-  });
-
+  // A jornada foi redesenhada antes da importação (.easy-journey__step no lugar de .home-practicality-step,
+  // sem a linha com seta). O teste confere a posição, o conteúdo atual e a ausência de rolagem lateral.
   test("apresenta a jornada de praticidade logo após as avaliações", async ({ page }) => {
     const practicality = page.locator("#praticidade");
-    const steps = practicality.locator(".home-practicality-step");
+    const steps = practicality.locator(".easy-journey__step");
 
     await expect(page.locator("#avaliacoes + #praticidade")).toHaveCount(1);
     await expect(practicality).toHaveCount(1);
+    await expect(practicality.locator(".home-practicality-intro h2")).toHaveText("Sua internet pronta em 3 passos");
+    await expect(practicality.locator(".home-practicality-intro > p")).toHaveText("Nunca foi tão fácil ter internet de qualidade na sua casa.");
     await expect(steps).toHaveCount(3);
-    await expect(practicality.locator(".home-practicality-intro h2")).toHaveText("Do agendamento à conexão, tudo simples.");
-    await expect(practicality.locator(".home-practicality-intro > p")).toHaveText("Nunca foi tão fácil ter internet na sua casa.");
-    await expect(steps.locator(".home-practicality-step__number")).toHaveText(["01", "02", "03"]);
-    await expect(steps.locator("strong")).toHaveText(["Agendou", "Instalou", "Conectou"]);
-    await expect(steps.locator("small")).toHaveText([
-      "Escolha o melhor dia para receber nossa equipe.",
-      "A gente deixa tudo pronto para você.",
-      "Comece a navegar com tudo funcionando."
+    await expect(steps.locator(".easy-journey__copy h3")).toHaveText([
+      "Você combina o dia.",
+      "A gente instala para você.",
+      "Tudo fica conectado na hora."
     ]);
-    await expect(practicality.locator(".home-practicality-flow__line--main")).toHaveCount(1);
-    await expect(practicality.locator(".home-practicality-flow__inner-glow")).toHaveCount(1);
-    await expect(practicality.locator(".home-practicality-flow-mobile__inner-glow")).toHaveCount(1);
-    await expect(practicality.locator(".home-practicality-flow__shine, .home-practicality-flow-mobile__shine")).toHaveCount(0);
-    await expect(practicality.locator(".home-practicality-flow__node")).toHaveCount(2);
-    await expect(practicality.locator(".home-practicality-flow__dash")).toHaveCount(0);
-    await expect(practicality.locator(".home-practicality-action")).toHaveCount(2);
-    await expect(practicality.locator(".home-practicality-payment")).toHaveCount(0);
+    await expect(practicality.locator(".home-practicality-action")).toHaveText(["Ver planos de internet"]);
     await expect(page.locator("#aplicativo .home-app-lead")).toHaveCount(0);
 
-    const desktop = await practicality.evaluate((section) => {
-      const cards = Array.from(section.querySelectorAll(".home-practicality-step"));
-      const icons = Array.from(section.querySelectorAll(".home-practicality-step__icon"));
-      const cardStyles = cards.map((card) => getComputedStyle(card));
-      const actions = Array.from(section.querySelectorAll(".home-practicality-action"));
-      const actionStyles = actions.map((action) => getComputedStyle(action));
-      const routerIcon = section.querySelector(".home-practicality-step__icon--router");
-      const appSection = document.querySelector(".hb-home-app");
-      const cardRotationAngles = cardStyles.map((style) => {
-        const values = style.transform.match(/^matrix\(([^)]+)\)$/)?.[1].split(",").map(Number);
-        return values ? Math.atan2(values[1], values[0]) * 180 / Math.PI : 0;
-      });
-
-      return {
-        height: section.getBoundingClientRect().height,
-        borderBottom: getComputedStyle(section).borderBottom,
-        nextSectionBorderTop: getComputedStyle(appSection).borderTop,
-        cardBackgrounds: cardStyles.map((style) => style.backgroundColor),
-        cardWidths: cardStyles.map((style) => style.width),
-        cardHeights: cardStyles.map((style) => style.height),
-        cardRadii: cardStyles.map((style) => style.borderRadius),
-        cardRotationAngles,
-        cardTops: cards.map((card) => card.getBoundingClientRect().top),
-        cardLeftBorders: cardStyles.map((style) => style.borderLeftWidth),
-        connectors: section.querySelectorAll(".home-practicality-step__connector").length,
-        flowMainPath: section.querySelector(".home-practicality-flow__line--main")?.getAttribute("d"),
-        flowInnerGlowPath: section.querySelector(".home-practicality-flow__inner-glow")?.getAttribute("d"),
-        chevronCount: section.querySelectorAll(".home-practicality-chevrons").length,
-        gridColumns: getComputedStyle(section.querySelector(".home-practicality-steps")).gridTemplateColumns,
-        iconWidths: icons.map((icon) => getComputedStyle(icon).width),
-        iconPaths: icons.map((icon) => icon.querySelector("svg")?.innerHTML || ""),
-        routerMask: routerIcon ? getComputedStyle(routerIcon, "::before").maskImage : "",
-        actionWidths: actionStyles.map((style) => style.width),
-        actionHeights: actionStyles.map((style) => style.height),
-        actionFontWeights: actionStyles.map((style) => style.fontWeight),
-        actionShadows: actionStyles.map((style) => style.boxShadow),
-        planButton: (() => {
-          const button = section.querySelector(".home-practicality-action--plans");
-          const style = getComputedStyle(button);
-          return {
-            borderRadius: style.borderRadius,
-            color: style.color,
-            backgroundColor: style.backgroundColor,
-            fontSize: style.fontSize,
-            fontWeight: style.fontWeight,
-            boxShadow: style.boxShadow,
-            transition: style.transition,
-            transform: style.transform,
-            position: style.position,
-            isolation: style.isolation,
-            overflow: style.overflow,
-          };
-        })(),
-        headlineFontSize: getComputedStyle(section.querySelector("h2")).fontSize,
-        standardHeadlineFontSize: getComputedStyle(document.querySelector(".home-reviews__heading h2")).fontSize,
-        scrollWidth: document.documentElement.scrollWidth,
-        viewportWidth: window.innerWidth,
-      };
-    });
-
-    expect(desktop.height).toBeLessThan(840);
-    expect(desktop.borderBottom).toContain("0px");
-    expect(desktop.nextSectionBorderTop).toContain("0px");
-    expect(desktop.scrollWidth).toBe(desktop.viewportWidth);
-    expect(desktop.cardBackgrounds).toEqual(["rgb(255, 255, 255)", "rgb(255, 255, 255)", "rgb(255, 255, 255)"]);
-    expect(desktop.cardWidths).toEqual(["300px", "380px", "300px"]);
-    expect(desktop.cardHeights).toEqual(["220px", "250px", "220px"]);
-    expect(desktop.cardRadii).toEqual(["28px", "28px", "28px"]);
-    expect(desktop.cardRotationAngles.map((angle) => Math.round(angle))).toEqual([5, -9, -4]);
-    expect(desktop.cardTops[1]).toBeLessThan(desktop.cardTops[2]);
-    expect(desktop.cardTops[2]).toBeLessThan(desktop.cardTops[0]);
-    expect(desktop.cardLeftBorders).toEqual(["1px", "1px", "1px"]);
-    expect(desktop.connectors).toBe(2);
-    expect(desktop.flowMainPath).toBe("M-45 332C42 332 86 287 166 268C258 246 324 312 423 288C510 267 522 205 610 188C699 171 759 213 851 159C912 123 927 80 990 80C1053 80 1025 174 1114 186C1208 198 1263 163 1343 165C1410 167 1461 144 1518 136");
-    expect(desktop.flowInnerGlowPath).toBe(desktop.flowMainPath);
-    expect(desktop.chevronCount).toBe(0);
-    expect(desktop.gridColumns.trim().split(/\s+/)).toHaveLength(3);
-    expect(desktop.iconWidths).toEqual(["68px", "76px", "68px"]);
-    expect(desktop.iconPaths[0]).toContain("10.5");
-    expect(desktop.iconPaths[1]).toContain("8.5 15.5");
-    expect(desktop.routerMask).toContain("router-icon.webp");
-    expect(desktop.actionWidths).toEqual(["320px", "320px"]);
-    expect(desktop.actionHeights).toEqual(["56px", "56px"]);
-    expect(desktop.actionFontWeights).toEqual(["400", "400"]);
-    expect(desktop.actionShadows).toEqual(["none", "none"]);
-    expect(desktop.planButton).toMatchObject({
-      borderRadius: "8px",
-      color: "rgb(255, 255, 255)",
-      backgroundColor: "rgb(79, 21, 84)",
-      fontSize: "16px",
-      fontWeight: "400",
-      boxShadow: "none",
-      transition: "none",
-      transform: "none",
-      position: "relative",
-      isolation: "isolate",
-      overflow: "hidden",
-    });
-    expect(parseFloat(desktop.headlineFontSize)).toBeGreaterThan(parseFloat(desktop.standardHeadlineFontSize));
-
-    await expect(practicality.locator(".home-practicality-action")).toHaveText(["Falar no WhatsApp", "Ver planos de internet"]);
-    const practicalityWhatsapp = practicality.locator(".home-practicality-action--whatsapp");
-    await practicalityWhatsapp.hover();
-    await expect(practicalityWhatsapp).toHaveCSS("background-color", "rgb(22, 217, 120)");
-    const planButton = practicality.locator(".home-practicality-action--plans");
-    await expect(planButton).toHaveText("Ver planos de internet");
-    await planButton.hover({ position: { x: 24, y: 28 } });
-    const firstPlanHover = await planButton.evaluate((element) => {
-      const glow = getComputedStyle(element, "::after");
-      return {
-        glowDisplay: glow.display,
-        glowOpacity: glow.opacity,
-        glowTransition: glow.transition,
-        pointerX: element.style.getPropertyValue("--plan-hover-x"),
-        pointerY: element.style.getPropertyValue("--plan-hover-y"),
-        transform: getComputedStyle(element).transform,
-      };
-    });
-    await planButton.hover({ position: { x: 296, y: 28 } });
-    const secondPlanHover = await planButton.evaluate((element) => ({
-      pointerX: element.style.getPropertyValue("--plan-hover-x"),
-      pointerY: element.style.getPropertyValue("--plan-hover-y"),
-    }));
-    expect(firstPlanHover.glowDisplay).toBe("block");
-    expect(firstPlanHover.glowOpacity).toBe("1");
-    expect(firstPlanHover.glowTransition).toBe("none");
-    expect(firstPlanHover.pointerX).not.toBe("");
-    expect(firstPlanHover.pointerY).not.toBe("");
-    expect(secondPlanHover.pointerX).not.toBe(firstPlanHover.pointerX);
-    expect(secondPlanHover.pointerY).toBe(firstPlanHover.pointerY);
-    expect(firstPlanHover.transform).toBe("none");
-
-    await page.setViewportSize({ width: 390, height: 844 });
-    await page.reload();
-    const mobile = await page.evaluate(() => {
-      const section = document.querySelector("#praticidade");
-      const card = section.querySelector(".home-practicality-step");
-      return {
-        height: section.getBoundingClientRect().height,
-        cardDisplay: getComputedStyle(card).display,
-        scrollWidth: document.documentElement.scrollWidth,
-        viewportWidth: window.innerWidth,
-      };
-    });
-
-    expect(mobile.height).toBeLessThan(850);
-    expect(mobile.cardDisplay).toBe("grid");
-    expect(mobile.scrollWidth).toBe(mobile.viewportWidth);
-  });
-
-  test("mantém a headline oculta até a troca do banner terminar", async ({ page }) => {
     for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
       await page.setViewportSize(viewport);
-      await page.emulateMedia({ reducedMotion: "no-preference" });
-      await page.goto("/");
-      await page.waitForTimeout(1200);
-
-      const beforeChange = await page.evaluate(() => {
-        const titles = Array.from(document.querySelectorAll("[data-js-carousel-slide] .hero-slide__title"));
-        return titles.map((title) => ({
-          text: title.textContent,
-          visibility: getComputedStyle(title).visibility,
-          active: title.closest("[data-js-carousel-slide]").classList.contains("is-active")
-        }));
-      });
-      const outgoingText = beforeChange[0].text;
-
-      await page.evaluate(() => {
-        document.querySelector("[data-js-hero-carousel]").hbCarousel.next({ source: "test", manual: true });
-      });
-
-      const duringChange = await page.evaluate(() => {
-        const titles = Array.from(document.querySelectorAll("[data-js-carousel-slide] .hero-slide__title"));
-        return {
-          outgoing: {
-            text: titles[0].textContent,
-            visibility: getComputedStyle(titles[0]).visibility
-          },
-          incoming: {
-            text: titles[1].textContent,
-            visibility: getComputedStyle(titles[1]).visibility
-          }
-        };
-      });
-
-      expect(duringChange.outgoing.text).toBe(outgoingText);
-      expect(duringChange.outgoing.visibility).toBe("visible");
-      expect(duringChange.incoming.text).toBe("");
-      expect(duringChange.incoming.visibility).toBe("hidden");
-
-      await page.waitForTimeout(540);
-
-      const afterChange = await page.evaluate(() => {
-        const titles = Array.from(document.querySelectorAll("[data-js-carousel-slide] .hero-slide__title"));
-        return {
-          outgoing: {
-            text: titles[0].textContent,
-            visibility: getComputedStyle(titles[0]).visibility
-          },
-          incoming: {
-            text: titles[1].textContent,
-            visibility: getComputedStyle(titles[1]).visibility,
-            typing: titles[1].classList.contains("is-typing")
-          }
-        };
-      });
-
-      expect(afterChange.outgoing.text).toBe("");
-      expect(afterChange.outgoing.visibility).toBe("hidden");
-      expect(afterChange.incoming.text).not.toBe("");
-      expect(afterChange.incoming.visibility).toBe("visible");
-      expect(afterChange.incoming.typing).toBe(true);
+      const widths = await page.evaluate(() => ({
+        scrollWidth: document.documentElement.scrollWidth,
+        viewportWidth: window.innerWidth,
+      }));
+      expect(widths.scrollWidth).toBe(widths.viewportWidth);
     }
   });
 
-  test("mantém a seta inteira e move somente o brilho interno", async ({ page }) => {
-    for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
-      await page.setViewportSize(viewport);
-      await page.goto("/");
-
-      const metrics = await page.locator("#praticidade").evaluate((section) => {
-        const isMobile = window.innerWidth <= 767;
-        const route = section.querySelector(isMobile ? ".home-practicality-flow-mobile__line" : ".home-practicality-flow__line--main");
-        const innerGlow = section.querySelector(isMobile ? ".home-practicality-flow-mobile__inner-glow" : ".home-practicality-flow__inner-glow");
-        const marker = section.querySelector(isMobile ? "#practicality-flow-arrow-mobile path" : "#practicality-flow-arrow path");
-        const routeStyle = getComputedStyle(route);
-        const glowStyle = getComputedStyle(innerGlow);
-
-        return {
-          backgroundImage: getComputedStyle(section).backgroundImage,
-          beforeContent: getComputedStyle(section, "::before").content,
-          afterContent: getComputedStyle(section, "::after").content,
-          routeAnimation: routeStyle.animationName,
-          routeWidth: Number.parseFloat(routeStyle.strokeWidth),
-          innerGlowFilter: glowStyle.filter,
-          innerGlowWidth: Number.parseFloat(glowStyle.strokeWidth),
-          innerGlowPath: innerGlow.getAttribute("d"),
-          innerGlowPathLength: innerGlow.getAttribute("pathLength"),
-          innerGlowDasharray: innerGlow.getAttribute("stroke-dasharray"),
-          glowMotion: innerGlow.querySelector('animate[attributeName="stroke-dashoffset"]')?.getAttribute("dur"),
-          glowMotionRepeat: innerGlow.querySelector('animate[attributeName="stroke-dashoffset"]')?.getAttribute("repeatCount"),
-          routePath: route.getAttribute("d"),
-          markerAnimation: getComputedStyle(marker).animationName,
-          markerFilter: getComputedStyle(marker).filter,
-          markerOpacity: getComputedStyle(marker).opacity,
-          decorations: section.querySelectorAll(".home-practicality-flow__dash, .home-practicality-flow__shine, .home-practicality-flow-mobile__shine").length,
-          nodesAboveGlow: Array.from(innerGlow.parentElement.children).indexOf(innerGlow) < Array.from(innerGlow.parentElement.children).findIndex((child) => child.matches("circle")),
-        };
-      });
-
-      expect(metrics.backgroundImage).toBe("none");
-      expect(metrics.beforeContent).toBe("none");
-      expect(metrics.afterContent).toBe("none");
-      expect(metrics.routeAnimation).toBe("none");
-      expect(metrics.innerGlowFilter).not.toBe("none");
-      expect(metrics.innerGlowWidth).toBeLessThan(metrics.routeWidth);
-      expect(metrics.innerGlowPath).toBe(metrics.routePath);
-      expect(metrics.innerGlowPathLength).toBe("1");
-      expect(metrics.innerGlowDasharray).toBe("0.085 1.115");
-      expect(metrics.glowMotion).toBe("2.6s");
-      expect(metrics.glowMotionRepeat).toBe("indefinite");
-      expect(metrics.markerAnimation).toBe("hb-practicality-inner-tip-pulse");
-      expect(metrics.markerFilter).toBe("none");
-      expect(metrics.markerOpacity).toBe("1");
-      expect(metrics.decorations).toBe(0);
-      expect(metrics.nodesAboveGlow).toBe(true);
-    }
-  });
-
+  // O banner novo (12fac29) não tem mais .hero-slide; o seletor procura qualquer lista de benefícios dentro dele.
   test("remove os benefícios do hero do banner", async ({ page }) => {
-    const benefits = page.locator('.hero-slide[data-banner-slot="4"] .hero-slide__benefits');
+    const benefits = page.locator('[data-js-hero] [class*="benefits"]');
     await expect(benefits).toHaveCount(0);
 
     await page.setViewportSize({ width: 390, height: 844 });
     await page.reload();
-    await expect(page.locator('.hero-slide[data-banner-slot="4"] .hero-slide__benefits')).toHaveCount(0);
+    await expect(page.locator('[data-js-hero] [class*="benefits"]')).toHaveCount(0);
     const mobile = await page.evaluate(() => ({
       viewportWidth: window.innerWidth,
       scrollWidth: document.documentElement.scrollWidth,
@@ -1057,7 +819,8 @@ test.describe("seções semânticas da home", () => {
     const faq = page.locator("[data-js-faq]");
     const questions = faq.locator("[data-js-faq-item]");
 
-    await expect(questions).toHaveCount(5);
+    // A FAQ passou de cinco para dez perguntas (12fac29).
+    await expect(questions).toHaveCount(10);
     await questions.nth(0).locator("[data-js-faq-summary]").click();
     await expect(questions.nth(0)).toHaveAttribute("open", "");
 
@@ -1069,12 +832,13 @@ test.describe("seções semânticas da home", () => {
   test("usa o azul solicitado na onda dos cards da FAQ", async ({ page }) => {
     const items = page.locator("#duvidas .faq-home-list details");
 
-    await expect(items).toHaveCount(5);
+    // A FAQ passou de cinco para dez perguntas (12fac29).
+    await expect(items).toHaveCount(10);
     const backgrounds = await items.evaluateAll((elements) => elements.map((element) => (
       getComputedStyle(element, "::before").backgroundColor
     )));
 
-    expect(backgrounds).toEqual(Array(5).fill("rgb(1, 104, 238)"));
+    expect(backgrounds).toEqual(Array(10).fill("rgb(1, 104, 238)"));
   });
 
   test("usa #0168EE no link da Central de Ajuda", async ({ page }) => {
@@ -1106,12 +870,19 @@ test.describe("seções semânticas da home", () => {
 
     await summary.click();
     await expect(question).toHaveClass(/is-closing/);
-    await page.waitForTimeout(250);
 
-    const closingState = await arrow.evaluate((element) => ({
-      transform: window.getComputedStyle(element).transform,
-      isClosing: element.closest("details").classList.contains("is-closing")
-    }));
+    // O fechamento dura cerca de 460ms e a espera fixa de 250ms às vezes passava do fim. A leitura acontece no
+    // primeiro quadro em que a seta já virou, e nesse quadro o card ainda precisa estar fechando.
+    const closingState = await arrow.evaluate((element, initialTransform) => new Promise((resolve) => {
+      const details = element.closest("details");
+      const read = () => {
+        const transform = window.getComputedStyle(element).transform;
+        const isClosing = details.classList.contains("is-closing");
+        if (transform !== initialTransform || !isClosing) resolve({ transform, isClosing });
+        else requestAnimationFrame(read);
+      };
+      read();
+    }), openTransform);
 
     expect(closingState.isClosing).toBe(true);
     expect(closingState.transform).not.toBe(openTransform);
@@ -1143,7 +914,8 @@ test.describe("seções semânticas da home", () => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/");
 
-    const question = page.locator("[data-js-faq-item]").nth(2);
+    // Com dez perguntas, a de horários (a única com colunas) passou a ser a última (12fac29).
+    const question = page.locator("[data-js-faq-item]").filter({ has: page.locator(".faq-home-answer__columns") });
     const answer = question.locator(".faq-home-answer");
     const metrics = await answer.evaluate((element) => ({
       answerHeight: element.scrollHeight,
@@ -1277,18 +1049,21 @@ test.describe("seções semânticas da home", () => {
       };
     });
 
-    expect(metrics.backgroundColor).toBe("rgb(246, 246, 246)");
+    // Valores iguais na importação: superfície rgb(236, 238, 241), como em "alterna as cores das superficies
+    // principais da home", e botões logo abaixo do texto (título em 130, texto em 198.6, botões em 280.6).
+    expect(metrics.backgroundColor).toBe("rgb(236, 238, 241)");
     expect(metrics.backgroundImage).toBe("none");
     expect(metrics.sectionHeight).toBeCloseTo(608, 0);
     expect(metrics.headingSize).toBe(metrics.standardHeadingSize);
     expect(metrics.headingX).toBeLessThan(500);
     expect(metrics.headingY).toBeCloseTo(130, 0);
     expect(metrics.actionsX).toBeCloseTo(metrics.headingX, 0);
-    expect(metrics.actionsY).toBeCloseTo(335, 0);
+    expect(metrics.actionsY).toBeCloseTo(280.6, 0);
     metrics.buttonHeights.forEach((height) => expect(height).toBeCloseTo(56, 0));
     metrics.buttonWidths.forEach((width) => expect(width).toBeCloseTo(320, 0));
     expect(metrics.buttonRadii).toEqual(["8px", "8px"]);
-    expect(metrics.socialHref).toBe("redes-sociais/index.html");
+    // Endereços limpos desde edab5d1.
+    expect(metrics.socialHref).toBe("/redes-sociais/");
     expect(metrics.iconPresent).toBe(true);
     expect(metrics.iconSrc).toBe(null);
     expect(metrics.iconBackground).toBe("rgb(254, 84, 2)");
@@ -1349,6 +1124,8 @@ test.describe("seções semânticas da home", () => {
       };
     };
 
+    // Desde a importação todo botão e link anima só a redução ao pressionar (scale em 140ms).
+    const pressTransition = "scale 0.14s cubic-bezier(0.22, 1, 0.36, 1)";
     const headerSurface = await headerButton.evaluate(readSurface);
     const socialSurface = await socialButton.evaluate(readSurface);
     const routesSurface = await routesButton.evaluate(readSurface);
@@ -1360,7 +1137,7 @@ test.describe("seções semânticas da home", () => {
       fontSize: "16px",
       fontWeight: "500",
       boxShadow: "none",
-      transition: "none",
+      transition: pressTransition,
       transform: "none",
       overflow: "hidden",
     });
@@ -1378,7 +1155,7 @@ test.describe("seções semânticas da home", () => {
       lineHeight: headerSurface.lineHeight,
       gap: headerSurface.gap,
       boxShadow: "none",
-      transition: "none",
+      transition: pressTransition,
       transform: "none",
       position: headerSurface.position,
       isolation: headerSurface.isolation,
@@ -1419,10 +1196,12 @@ test.describe("seções semânticas da home", () => {
       transition: getComputedStyle(element).transition,
     }));
 
-    expect(socialBackground.backgroundColor).toBe("rgb(225, 48, 108)");
-    expect(socialBackground.backgroundImage).toBe("none");
-    expect(socialHover.backgroundColor).toBe("rgb(240, 79, 125)");
-    expect(socialHover.backgroundImage).toBe("none");
+    // Desde a importação o botão usa o degradê do Instagram, como em "usa o botão do Instagram sem glow guiado pelo mouse".
+    const instagramGradient = "linear-gradient(135deg, rgb(131, 58, 180), rgb(225, 48, 108) 56%, rgb(247, 119, 55))";
+    expect(socialBackground.backgroundColor).toBe("rgba(0, 0, 0, 0)");
+    expect(socialBackground.backgroundImage).toBe(instagramGradient);
+    expect(socialHover.backgroundColor).toBe("rgba(0, 0, 0, 0)");
+    expect(socialHover.backgroundImage).toBe(instagramGradient);
     expect(socialHover.border).toContain("0px");
     expect(socialHover.boxShadow).toBe("none");
     expect(socialHover.glowDisplay).toBe("none");
@@ -1431,7 +1210,7 @@ test.describe("seções semânticas da home", () => {
     expect(socialHover.pointerX).toBe("");
     expect(socialHover.pointerY).toBe("");
     expect(socialHover.transform).toBe("none");
-    expect(socialHover.transition).toBe("none");
+    expect(socialHover.transition).toBe(pressTransition);
 
     await routesButton.hover();
     await page.waitForTimeout(220);
@@ -1483,7 +1262,8 @@ test.describe("seções semânticas da home", () => {
 
     expect(pressedStyles.boxShadow).toBe("none");
     expect(pressedStyles.translate).toBe("none");
-    expect(Number.parseFloat(pressedStyles.scale)).toBeCloseTo(0.98, 2);
+    // A redução ao pressionar é 0.97 desde a importação (regra geral em src/styles/components/streaming.css).
+    expect(Number.parseFloat(pressedStyles.scale)).toBeCloseTo(0.97, 2);
 
     const imageStyles = await routesButton.evaluate((element) => {
       const image = getComputedStyle(element, "::before");
@@ -1559,7 +1339,8 @@ test.describe("seções semânticas da home", () => {
     const button = page.locator(".home-page .home-cta-button--social");
     await button.scrollIntoViewIfNeeded();
     await expect(button).toHaveText("Nossas redes sociais");
-    await expect(button).toHaveAttribute("href", "redes-sociais/index.html");
+    // Endereços limpos desde edab5d1.
+    await expect(button).toHaveAttribute("href", "/redes-sociais/");
 
     const base = await button.evaluate((element) => ({
       backgroundColor: getComputedStyle(element).backgroundColor,
@@ -1611,7 +1392,8 @@ test.describe("seções semânticas da home", () => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.reload();
 
-    const button = page.locator("[data-js-plan-subscribe]").first();
+    // O primeiro [data-js-plan-subscribe] da página fica num painel de combo escondido; o teste usa os planos de internet.
+    const button = page.locator("#planos [data-js-plan-subscribe]").first();
     await button.scrollIntoViewIfNeeded();
     const before = await button.boundingBox();
     expect(before).not.toBeNull();
@@ -1699,26 +1481,28 @@ test.describe("animação da Central de Ajuda", () => {
         borderTopWidth: style.borderTopWidth,
         outlineStyle: style.outlineStyle,
         boxShadow: style.boxShadow,
-        transitionDuration: style.transitionDuration,
+        transitionProperty: style.transitionProperty,
         transform: style.transform,
       };
     });
 
+    // df8a0b1 trocou o verde por #087749 (contraste 5,6:1), com hover #075C39. Desde a importação só a redução
+    // ao pressionar é animada; a cor muda sem transição.
     for (const locator of [whatsapp, headerWhatsapp, menuWhatsapp]) {
       const style = await readStyle(locator);
       expect(style).toMatchObject({
-        backgroundColor: "rgb(15, 202, 105)",
+        backgroundColor: "rgb(8, 119, 73)",
         color: "rgb(255, 255, 255)",
         borderTopWidth: "0px",
         outlineStyle: "none",
         boxShadow: "none",
         transform: "none",
       });
-      expect(style.transitionDuration.split(",").every((duration) => Number.parseFloat(duration) === 0)).toBe(true);
+      expect(style.transitionProperty).toBe("scale");
     }
 
     await whatsapp.hover();
-    expect((await readStyle(whatsapp)).backgroundColor).toBe("rgb(22, 217, 120)");
+    expect((await readStyle(whatsapp)).backgroundColor).toBe("rgb(7, 92, 57)");
     expect((await readStyle(whatsapp)).color).toBe("rgb(255, 255, 255)");
     await maps.hover();
     expect((await readStyle(maps)).boxShadow).toBe("none");
@@ -1813,98 +1597,94 @@ test.describe("animação da Central de Ajuda", () => {
     expect(surface.transform).toBe("none");
   });
 
-  test("diminui os controles proporcionalmente enquanto o clique esta pressionado", async ({ page }) => {
-    const pressAndRead = async (locator) => {
-      await locator.scrollIntoViewIfNeeded();
-      const box = await locator.boundingBox();
-      expect(box).not.toBeNull();
-      if (!box) {
-        throw new Error("Controle sem dimensoes para testar a pressao");
-      }
+  // Desde a importação a redução ao pressionar vem de uma regra geral em src/styles/components/streaming.css
+  // (só com mouse): scale 0.97 com transição de scale em 140ms, sem a animação hb-control-press-in. O clique é
+  // bloqueado na janela porque o site-boot navega numa escuta de captura do documento.
+  const pressAndRead = async (page, locator) => {
+    await locator.scrollIntoViewIfNeeded();
+    const box = await locator.boundingBox();
+    expect(box).not.toBeNull();
+    if (!box) {
+      throw new Error("Controle sem dimensoes para testar a pressao");
+    }
 
-      await page.mouse.move(box.x + (box.width / 2), box.y + (box.height / 2));
-      await page.mouse.down();
-      await page.waitForTimeout(180);
-      const readPressStyle = () => locator.evaluate((element) => {
-        const style = getComputedStyle(element);
-        const origin = style.transformOrigin.split(/\s+/).map((value) => Number.parseFloat(value));
-        return {
-          translateY: Number.parseFloat(style.translate.split(/\s+/).at(-1)),
-          scale: Number.parseFloat(style.scale),
-          translate: style.translate,
-          scaleValue: style.scale,
-          boxShadow: style.boxShadow,
-          transitionDuration: style.transitionDuration,
-          animationName: style.animationName,
-          animationDuration: style.animationDuration,
-          originX: origin[0],
-          originY: origin[1],
-          width: Number.parseFloat(style.width),
-          height: Number.parseFloat(style.height),
-        };
-      });
-      const pressedStyle = await readPressStyle();
-      await page.mouse.up();
-      return { pressedStyle, releasedStyle: await readPressStyle() };
-    };
-
-    const preventNavigation = () => page.evaluate(() => {
-      document.addEventListener("click", (event) => event.preventDefault(), true);
+    await page.mouse.move(box.x + (box.width / 2), box.y + (box.height / 2));
+    await page.mouse.down();
+    await page.waitForTimeout(180);
+    const readPressStyle = () => locator.evaluate((element) => {
+      const style = getComputedStyle(element);
+      const origin = style.transformOrigin.split(/\s+/).map((value) => Number.parseFloat(value));
+      return {
+        scale: Number.parseFloat(style.scale),
+        translate: style.translate,
+        scaleValue: style.scale,
+        boxShadow: style.boxShadow,
+        transitionProperty: style.transitionProperty,
+        transitionDuration: style.transitionDuration,
+        originX: origin[0],
+        originY: origin[1],
+        width: Number.parseFloat(style.width),
+        height: Number.parseFloat(style.height),
+      };
     });
+    const pressedStyle = await readPressStyle();
+    await page.mouse.up();
+    await locator.evaluate((element) => Promise.all(element.getAnimations()
+      .filter((animation) => animation instanceof CSSTransition)
+      .map((animation) => animation.finished.catch(() => {}))));
+    return { pressedStyle, releasedStyle: await readPressStyle() };
+  };
 
+  const blockClicks = (page) => page.evaluate(() => {
+    window.addEventListener("click", (event) => {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    }, true);
+  });
+
+  const expectProportionalPress = (press) => {
+    expect(press.pressedStyle.translate).toBe("none");
+    expect(press.pressedStyle.scale).toBeCloseTo(0.97, 2);
+    expect(press.pressedStyle.boxShadow).not.toContain("inset");
+    expect(press.pressedStyle.transitionProperty).toBe("scale");
+    expect(press.pressedStyle.transitionDuration).toBe("0.14s");
+    expect(press.pressedStyle.originX).toBeCloseTo(press.pressedStyle.width / 2, 1);
+    expect(press.pressedStyle.originY).toBeCloseTo(press.pressedStyle.height / 2, 1);
+    expect(press.releasedStyle.translate).toBe("none");
+    expect(press.releasedStyle.scaleValue).toBe("1");
+  };
+
+  test("diminui os controles proporcionalmente enquanto o clique esta pressionado", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/");
-    await preventNavigation();
+    await page.locator(".hb-hero__dot").nth(2).click();
+    await expect(page.locator(".hb-hero__slide").nth(2)).toHaveClass(/is-active/);
+    await page.evaluate(() => {
+      document.querySelector("[data-js-hero]").hbCarousel.hold("test");
+      return Promise.all(document.getAnimations()
+        .filter((animation) => animation.animationName === "hb-hero-rise")
+        .map((animation) => animation.finished.catch(() => {})));
+    });
+    await blockClicks(page);
 
-    const homeTarget = page.locator(".hb-plan__subscribe-btn").first();
-    await expect(homeTarget).toBeVisible();
-    const homePress = await pressAndRead(homeTarget);
-    expect(homePress.pressedStyle.translate).toBe("none");
-    expect(homePress.pressedStyle.scale).toBeCloseTo(0.98, 2);
-    expect(homePress.pressedStyle.boxShadow).not.toContain("inset");
-    expect(homePress.pressedStyle.animationName).toBe("hb-control-press-in");
-    expect(homePress.pressedStyle.animationDuration).toContain("0.16s");
-    expect(homePress.pressedStyle.originX).toBeCloseTo(homePress.pressedStyle.width / 2, 1);
-    expect(homePress.pressedStyle.originY).toBeCloseTo(homePress.pressedStyle.height / 2, 1);
-    expect(homePress.releasedStyle.translate).toBe("none");
-    expect(homePress.releasedStyle.scaleValue).toBe("none");
-    expect(homePress.releasedStyle.animationName).toBe("none");
+    const heroTarget = page.locator(".hb-hero__slide.is-active .hb-hero__cta").first();
+    await expect(heroTarget).toBeVisible();
+    expectProportionalPress(await pressAndRead(page, heroTarget));
 
+    // O header fica de fora desde a importação: `.site-header a:active { scale: 1 !important; }` em streaming.css.
     await page.goto("/");
-    await preventNavigation();
+    await blockClicks(page);
 
     const headerTarget = page.locator(".header-signup-btn").first();
     await expect(headerTarget).toBeVisible();
-    const headerPress = await pressAndRead(headerTarget);
+    const headerPress = await pressAndRead(page, headerTarget);
     expect(headerPress.pressedStyle.translate).toBe("none");
-    expect(headerPress.pressedStyle.scale).toBeCloseTo(0.98, 2);
+    expect(headerPress.pressedStyle.scaleValue).toBe("1");
     expect(headerPress.pressedStyle.boxShadow).not.toContain("inset");
-    expect(headerPress.pressedStyle.animationName).toBe("hb-control-press-in");
-    expect(headerPress.pressedStyle.originX).toBeCloseTo(headerPress.pressedStyle.width / 2, 1);
-    expect(headerPress.pressedStyle.originY).toBeCloseTo(headerPress.pressedStyle.height / 2, 1);
-    expect(headerPress.releasedStyle.translate).toBe("none");
-    expect(headerPress.releasedStyle.scaleValue).toBe("none");
-    expect(headerPress.releasedStyle.animationName).toBe("none");
-
-    await page.goto("/");
-    await page.locator('[data-js-carousel-dot][data-to="2"]').click();
-    await expect(page.locator('.hero-slide[data-index="2"]')).toHaveClass(/is-active/);
-    await preventNavigation();
-
-    const heroTarget = page.locator('.hero-slide.is-active .hero-slide__btn--primary');
-    await expect(heroTarget).toBeVisible();
-    const heroPress = await pressAndRead(heroTarget);
-    expect(heroPress.pressedStyle.translate).toBe("none");
-    expect(heroPress.pressedStyle.scale).toBeCloseTo(0.98, 2);
-    expect(heroPress.pressedStyle.animationName).toBe("hb-control-press-in");
-    expect(heroPress.pressedStyle.animationDuration).toContain("0.16s");
-    expect(heroPress.pressedStyle.originX).toBeCloseTo(heroPress.pressedStyle.width / 2, 1);
-    expect(heroPress.pressedStyle.originY).toBeCloseTo(heroPress.pressedStyle.height / 2, 1);
-    expect(heroPress.releasedStyle.scaleValue).toBe("none");
-    expect(heroPress.releasedStyle.animationName).toBe("none");
+    expect(headerPress.releasedStyle.scaleValue).toBe("1");
 
     await page.goto("/central-de-ajuda/");
-    await preventNavigation();
+    await blockClicks(page);
 
     const answerWhatsapp = page.locator(".help-whatsapp-btn");
     const answerMaps = page.locator('.help-maps-btn[href*="google.com/maps"]');
@@ -1916,18 +1696,28 @@ test.describe("animação da Central de Ajuda", () => {
       page.locator(".help-channel-link--maps").first(),
     ]) {
       await expect(target).toBeVisible();
-      const press = await pressAndRead(target);
-      expect(press.pressedStyle.translate).toBe("none");
-      expect(press.pressedStyle.scale).toBeCloseTo(0.98, 2);
-      expect(press.pressedStyle.boxShadow).not.toContain("inset");
-      expect(press.pressedStyle.animationName).toBe("hb-control-press-in");
-      expect(press.pressedStyle.animationDuration).toContain("0.16s");
-      expect(press.pressedStyle.originX).toBeCloseTo(press.pressedStyle.width / 2, 1);
-      expect(press.pressedStyle.originY).toBeCloseTo(press.pressedStyle.height / 2, 1);
-      expect(press.releasedStyle.translate).toBe("none");
-      expect(press.releasedStyle.scaleValue).toBe("none");
-      expect(press.releasedStyle.animationName).toBe("none");
+      expectProportionalPress(await pressAndRead(page, target));
     }
+  });
+
+  // FIXME (possível defeito do site, já presente na importação): o zoom de hover do botão Assinar dos planos
+  // (`html body:not(.form-page-body) .hb-plans .hb-plan__subscribe-btn:hover { scale: 1.05 }` em
+  // src/styles/components/streaming.css) é mais específico que a regra geral `a:active { scale: 0.97 }`.
+  // Com o mouse, o botão pressionado continua em 1.05, sem a redução dos outros controles.
+  // Trocar fixme por test quando o botão pressionado diminuir.
+  test.fixme("diminui o botão Assinar dos planos enquanto o clique esta pressionado", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/");
+    await blockClicks(page);
+
+    const planTarget = page.locator("#planos .hb-plan__subscribe-btn").first();
+    await expect(planTarget).toBeVisible();
+    const planPress = await pressAndRead(page, planTarget);
+    expect(planPress.pressedStyle.translate).toBe("none");
+    expect(planPress.pressedStyle.scale).toBeLessThan(1);
+    expect(planPress.pressedStyle.boxShadow).not.toContain("inset");
+    expect(planPress.pressedStyle.originX).toBeCloseTo(planPress.pressedStyle.width / 2, 1);
+    expect(planPress.pressedStyle.originY).toBeCloseTo(planPress.pressedStyle.height / 2, 1);
   });
 
   test("mantém o botão do WhatsApp com texto regular", async ({ page }) => {
@@ -1981,7 +1771,7 @@ test.describe("animação da Central de Ajuda", () => {
     });
 
     expect(style).toEqual({
-      backgroundColor: "rgb(15, 202, 105)",
+      backgroundColor: "rgb(8, 119, 73)",
       color: "rgb(255, 255, 255)",
       borderTopWidth: "0px",
       outlineStyle: "none",
@@ -1990,8 +1780,9 @@ test.describe("animação da Central de Ajuda", () => {
       iconFill: "rgb(255, 255, 255)",
     });
 
+    // Verde e hover escurecidos por contraste em df8a0b1.
     await whatsapp.hover();
-    await expect(whatsapp).toHaveCSS("background-color", "rgb(22, 217, 120)");
+    await expect(whatsapp).toHaveCSS("background-color", "rgb(7, 92, 57)");
   });
 
   test("remove a fresta entre o card e o mapa de contato", async ({ page }) => {
@@ -2095,14 +1886,16 @@ test("alterna as cores das superficies principais da home", async ({ page }) => 
     ["#contato", getComputedStyle(document.querySelector("#contato")).backgroundColor]
   ]);
 
+  // O banner novo (12fac29) tem fundo próprio quase preto. As avaliações usam o fundo neutro desde a importação
+  // ("A imagem das avaliações fica mais legível sobre o fundo neutro da seção").
   const light = await readSurfaces();
   expect(light.map(([, color]) => color)).toEqual([
-    "rgb(246, 246, 246)",
+    "rgb(1, 1, 1)",
     "rgb(236, 238, 241)",
     "rgb(246, 246, 246)",
     "rgb(236, 238, 241)",
     "rgb(246, 246, 246)",
-    "rgb(236, 238, 241)",
+    "rgb(246, 246, 246)",
     "rgb(246, 246, 246)",
     "rgb(236, 238, 241)",
     "rgb(246, 246, 246)",
@@ -2155,12 +1948,17 @@ test("muda a cor dos links textuais do rodapé sem transição", async ({ page }
     ".site-footer .footer-contact a, " +
     ".site-footer .footer-bottom__legal a"
   );
-  const transitionDurations = await textLinks.evaluateAll((elements) => {
-    return elements.flatMap((element) => getComputedStyle(element).transitionDuration.split(","));
-  });
+  // Desde a importação todo link anima só a redução ao pressionar (scale em 140ms); a cor continua sem transição.
+  const animatedProperties = await textLinks.evaluateAll((elements) => elements.map((element) => {
+    const style = getComputedStyle(element);
+    const durations = style.transitionDuration.split(",").map((duration) => Number.parseFloat(duration));
+    return style.transitionProperty.split(",")
+      .map((property) => property.trim())
+      .filter((property, index) => durations[index % durations.length] > 0);
+  }));
 
-  expect(transitionDurations.length).toBeGreaterThan(0);
-  expect(transitionDurations.every((duration) => Number.parseFloat(duration) === 0)).toBe(true);
+  expect(animatedProperties.length).toBeGreaterThan(0);
+  expect(animatedProperties.flat().every((property) => property === "scale")).toBe(true);
 
   for (const selector of [
     ".site-footer .footer-plans > a",

@@ -9,8 +9,14 @@ const dist = resolve('dist/client/_hbnets_content');
 const hash = value => createHash('sha256').update(value).digest('hex');
 const manifest = JSON.parse(await readFile('docs/streaming-assets-20261104.json', 'utf8'));
 const official = new Map(manifest.assets.map(asset => [asset.path, asset]));
+// The build leaves out materials that no page uses; those must stay unreferenced (checked below).
+const unpublished = [];
 for (const asset of manifest.assets) {
-  const content = await readFile(resolve(dist, asset.path));
+  const content = await readFile(resolve(dist, asset.path)).catch(error => (error.code === 'ENOENT' ? null : Promise.reject(error)));
+  if (!content) {
+    unpublished.push(asset.path);
+    continue;
+  }
   assert.equal(hash(content), asset.sha256, 'Built asset changed: ' + asset.path);
   if (asset.role === 'KV') {
     if (asset.optimization) {
@@ -41,6 +47,7 @@ const pages = await htmlFiles(dist);
 for (const file of pages) {
   const html = await readFile(file, 'utf8');
   assert.ok(!retired.test(html), 'Retired material referenced by ' + file);
+  for (const path of unpublished) assert.ok(!html.includes(path), 'Unpublished material referenced by ' + file + ': ' + path);
   assert.ok(!/\b(?:a|da|na) Globoplay\b/.test(html), 'Wrong Globoplay article in ' + file);
   assert.ok(!/\b(?:o|do|no|ao) HBO Max\b/.test(html), 'Wrong HBO article in ' + file);
   for (const tag of html.matchAll(/<(?:img|source|video)\b[^>]*>/g)) {
@@ -102,6 +109,7 @@ const embedded = watch.match(/data:image\/png;base64,([^"<>]+)/)?.[1];
 assert.ok(embedded, 'Watch source image was not preserved');
 assert.equal(hash(Buffer.from(embedded, 'base64')), official.get('imgs/streaming-logos/watch-tv-official.webp').original_sha256, 'Watch PNG pixels were edited');
 for (const name of ['streaming-by-watch-tv-official.svg', 'streaming-by-watch-tv-white.svg']) {
+  if (unpublished.includes('imgs/streaming-logos/' + name)) continue;
   const svg = await readFile(resolve(dist, 'imgs/streaming-logos', name), 'utf8');
   assert.ok(!/<script\b|<foreignObject\b/.test(svg), 'Unexpected active content in logo');
 }

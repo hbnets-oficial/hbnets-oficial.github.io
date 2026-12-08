@@ -1,4 +1,4 @@
-const { expect, test } = require("@playwright/test");
+const { expect, test } = require("./support/fixtures");
 
 const themes = ["light"];
 const homeViewports = [
@@ -18,7 +18,6 @@ const secondaryViewports = [
 const secondaryRoutes = [
   ["ajuda", "/central-de-ajuda/"],
   ["quem-somos", "/quem-somos/"],
-  ["quiz", "/quiz-plano/"],
   ["redes-sociais", "/redes-sociais/"],
   ["trabalhe-conosco", "/trabalhe-conosco/"],
   ["privacidade", "/politica-de-privacidade/"],
@@ -72,8 +71,21 @@ async function prepareVisualPage(page, route, theme, width, height) {
   });
   await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
 
-  if (route === "/quem-somos/") {
-    await expect(page.locator(".about-cover__title")).not.toHaveClass(/is-typewriter-pending/);
+  // O banner da home troca de destaque sozinho, inclusive com movimento reduzido. Para a foto ficar
+  // estável, todos os carrosséis ficam parados e o banner volta ao primeiro destaque.
+  await page.evaluate(() => {
+    document.querySelectorAll("*").forEach((element) => {
+      if (element.hbCarousel) element.hbCarousel.hold("visual-test");
+    });
+    document.querySelector("[data-js-hero]")?.hbCarousel?.goTo(0, { behavior: "auto", source: "visual-test" });
+  });
+
+  // Quem somos e Trabalhe conosco só mostram o h1 depois que hero-typewriter.mjs o libera. Com movimento
+  // reduzido o texto entra inteiro de uma vez, sem a classe is-typing-done.
+  const typedTitle = { "/quem-somos/": ".about-cover__title", "/trabalhe-conosco/": ".career-top-banner__title" }[route];
+  if (typedTitle) {
+    await expect(page.locator(typedTitle)).not.toHaveClass(/is-typewriter-pending/);
+    await expect(page.locator(typedTitle)).toBeVisible();
   }
 }
 
@@ -140,12 +152,15 @@ test.describe("estados visuais da home", () => {
     await compareViewport(page, "state-search-mode-390x844.png");
   });
 
+  // Os detalhes saíram do verso do card: "Ver mais detalhes" abre a tela de detalhes do plano.
   test("detalhes do plano abertos", async ({ page }) => {
     await prepareVisualPage(page, "/", "light", 1440, 900);
-    const card = page.locator("[data-js-plan]").first();
-    await card.locator("[data-js-plan-details-toggle]").click();
-    await expect(card).toHaveClass(/\bis-details-open\b/);
-    await compareElement(card, "state-plan-details-1440x900.png");
+    const card = page.locator("#planos [data-js-plan]").first();
+    await card.locator(".hb-plan__more-details").click();
+    const dialog = page.locator("#combo-details-screen");
+    await expect(dialog).toHaveJSProperty("open", true);
+    await expect(dialog.locator("#combo-details-title")).toHaveText("Internet 50 Mega");
+    await compareViewport(page, "state-plan-details-1440x900.png");
   });
 
   test("erro da consulta de cobertura", async ({ page }) => {
