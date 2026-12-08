@@ -61,6 +61,9 @@ test("usa o globo da rede como fundo da cobertura nos dois temas", async ({ page
   await page.goto("/");
 
   const coverage = page.locator("#cobertura");
+  // A imagem do globo só entra quando a seção chega perto da tela (economiza dados no começo da página).
+  await coverage.scrollIntoViewIfNeeded();
+  await expect(coverage).toHaveClass(/is-globe-near/);
   for (const theme of ["light"]) {
     await page.evaluate((nextTheme) => {
       document.documentElement.dataset.theme = nextTheme;
