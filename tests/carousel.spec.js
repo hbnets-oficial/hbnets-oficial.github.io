@@ -416,6 +416,9 @@ test.describe("controlador compartilhado de carrossel", () => {
   });
 
   test("suporta setas de teclado nos planos sem interceptar Tab", async ({ page }) => {
+    // O carrossel dos planos só existe no celular; no computador os 5 cards ficam à vista.
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/");
     const planRoot = page.locator("#planos[data-js-plan-carousel-root]");
     const planTrack = planRoot.locator("[data-js-carousel-track]");
     const initialPlan = await planRoot.evaluate((element) => element.hbCarousel.index);

@@ -4881,8 +4881,11 @@ function performCloseHeaderSearch() {
     scrollPlanGridTo(targetScrollLeft, state.behavior);
    },
    onChange: function (index) {
+    // Com todos os cards à vista (computador e tablet) não existe card "atual";
+    // a marca (com o brilho no botão) só vale quando a faixa rola de lado, no celular.
+    var hasCarousel = planGrid.scrollWidth > planGrid.clientWidth + 1;
     planCards.forEach(function (card, cardIndex) {
-     card.classList.toggle("is-current-plan", cardIndex === index);
+     card.classList.toggle("is-current-plan", hasCarousel && cardIndex === index);
     });
    }
   });

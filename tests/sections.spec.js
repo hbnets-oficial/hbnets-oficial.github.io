@@ -588,13 +588,13 @@ test.describe("seções semânticas da home", () => {
   test("usa a nova copy curta nas badges de pagamento", async ({ page }) => {
     await page.goto("/");
 
-    // A badge abaixo dos planos saiu antes da importação; os combos usam "Pague 1 mês após instalar".
+    // O primeiro pagamento vem cerca de 30 dias após a instalação, com valor proporcional (informação do dono).
     // O texto é conferido no trecho lido pelo leitor de tela (12fac29), porque as letras animadas o repetem.
-    await expect(page.locator("#praticidade .easy-journey__payment-note-spoken")).toHaveText("Você paga só 1 mês depois da instalação!");
+    await expect(page.locator("#praticidade .easy-journey__payment-note-spoken")).toHaveText("Primeiro pagamento só após cerca de 30 dias!");
     await expect(page.locator(".hb-plan-tier__benefit[data-benefit-confetti] .easy-journey__payment-note-spoken")).toHaveText([
-      "Pague 1 mês após instalar",
-      "Pague 1 mês após instalar",
-      "Pague 1 mês após instalar"
+      "Pague após cerca de 30 dias",
+      "Pague após cerca de 30 dias",
+      "Pague após cerca de 30 dias"
     ]);
   });
 

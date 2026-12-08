@@ -111,37 +111,77 @@ test.describe("planos", () => {
       }, PLANS);
 
       expect(metrics.positionIndicatorCount).toBe(0);
-
-      if (viewport.width >= 1024) {
-        expect(metrics.navDisplay).toBe("flex");
-        expect(metrics.previousButton).toBe(true);
-        expect(metrics.nextButton).toBe(true);
-        continue;
-      }
-
+      // Sem setas: no celular o card anda com o dedo; no computador os 5 já estão à vista.
       expect(metrics.navDisplay).toBe("none");
     }
   });
 
-  test("centraliza verticalmente as setas laterais dos planos", async ({ page }) => {
+  // Decisão do dono: no computador e no tablet os 5 cards (planos e combos) ficam todos à
+  // vista, sem rolar de lado e sem card escondido, como no formulário. No celular segue o carrossel.
+  test("mostra os 5 cards inteiros, sem rolagem lateral, no computador e no tablet", async ({ page }) => {
     for (const viewport of [
-      { width: 1024, height: 900 },
-      { width: 1440, height: 900 }
+      { width: 800, height: 1024 },
+      { width: 1024, height: 768 },
+      { width: 1280, height: 800 },
+      { width: 1440, height: 900 },
+      { width: 1920, height: 1080 }
     ]) {
       await page.setViewportSize(viewport);
       await page.goto("/");
 
-      const centers = await page.evaluate((selector) => {
-        const card = document.querySelector(`${selector} .hb-plan--150`);
-        const arrow = document.querySelector(`${selector} .hb-plan-mobile-nav__arrow[data-js-plan-nav="next"]`);
+      const grids = await page.evaluate(() => Array.from(document.querySelectorAll("#planos .hb-plan-grid, #combo-panel-350 .hb-plan-grid")).map((grid) => {
+        const cards = Array.from(grid.querySelectorAll(":scope > [data-js-plan]"));
         return {
-          card: card.getBoundingClientRect().top + (card.getBoundingClientRect().height / 2),
-          arrow: arrow.getBoundingClientRect().top + (arrow.getBoundingClientRect().height / 2)
+          scrolls: grid.scrollWidth > grid.clientWidth + 1,
+          scrollLeft: grid.scrollLeft,
+          inside: cards.every((card) => {
+            const box = card.getBoundingClientRect();
+            return box.width > 200 && box.left >= -1 && box.right <= window.innerWidth + 1;
+          }),
+          sameRow: new Set(cards.map((card) => Math.round(card.getBoundingClientRect().top))).size === 1,
+          current: cards.filter((card) => card.classList.contains("is-current-plan")).length
         };
-      }, PLANS);
+      }));
 
-      expect(centers.arrow).toBeCloseTo(centers.card, 0);
+      expect(grids).toHaveLength(2);
+      for (const grid of grids) {
+        expect(grid).toMatchObject({ scrolls: false, scrollLeft: 0, inside: true, current: 0 });
+        if (viewport.width >= 1280) expect(grid.sameRow).toBe(true);
+      }
     }
+  });
+
+  test("continua com 1 card por vez no celular", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/");
+
+    const metrics = await page.locator(`${PLANS} .hb-plan-grid`).evaluate((grid) => {
+      const visible = Array.from(grid.querySelectorAll(":scope > [data-js-plan]")).filter((card) => {
+        const box = card.getBoundingClientRect();
+        return box.left >= 0 && box.right <= window.innerWidth;
+      });
+      return { scrolls: grid.scrollWidth > grid.clientWidth, visible: visible.length };
+    });
+
+    expect(metrics).toEqual({ scrolls: true, visible: 1 });
+  });
+
+  test("mostra o roteador e o ponto extra certos em cada plano", async ({ page }) => {
+    const cards = await page.locator(`${PLANS} [data-js-plan]`).evaluateAll((items) => items.map((card) => ({
+      speed: card.dataset.jsPlanSpeed,
+      router: card.querySelector(".feat-router .hb-plan__feature-copy > span").textContent.replace(/\s+/g, " ").trim(),
+      routerHighlight: Boolean(card.querySelector(".feat-router strong")),
+      mesh: card.querySelector(".feat-mesh .hb-plan__feature-note")?.textContent.trim() || null,
+      installation: card.querySelector(".feat-installation").textContent.trim()
+    })));
+
+    expect(cards).toEqual([
+      { speed: "50", router: "Roteador Wi-Fi incluso", routerHighlight: false, mesh: null, installation: "Instalação sem custo" },
+      { speed: "150", router: "Roteador Wi-Fi incluso", routerHighlight: false, mesh: null, installation: "Instalação sem custo" },
+      { speed: "250", router: "Roteador Wi-Fi 6 incluso", routerHighlight: true, mesh: "sujeito a avaliação técnica", installation: "Instalação sem custo" },
+      { speed: "350", router: "Roteador Wi-Fi 6 incluso", routerHighlight: true, mesh: "sujeito a avaliação técnica", installation: "Instalação sem custo" },
+      { speed: "650", router: "Roteador Wi-Fi 6 incluso", routerHighlight: true, mesh: "sujeito a avaliação técnica", installation: "Instalação sem custo" }
+    ]);
   });
 
   test("deixa os feixes do plano de 50 Mega mais lentos e com menos camadas", async ({ page }) => {

@@ -111,7 +111,7 @@ if (cards.length) {
       const block = document.createElement('article'); block.className = 'combo-details-channel';
       const image = tv.querySelector('img').cloneNode(true); image.className = 'combo-details-channel__watch'; image.loading = 'eager';
       const title = document.createElement('h3'); title.textContent = packageName;
-      const copy = document.createElement('p'); copy.textContent = packageName === 'Pacote Basic' ? '34 canais de TV ao vivo pelo aplicativo Watch TV.' : packageName === 'Pacote Full' ? '99 canais de TV ao vivo pelo aplicativo Watch TV.' : 'Canais de TV ao vivo pelo aplicativo Watch TV.';
+      const copy = document.createElement('p'); copy.textContent = packageName === 'Pacote Basic' ? '35 canais de TV ao vivo pelo aplicativo Watch TV.' : packageName === 'Pacote Full' ? '99 canais de TV ao vivo pelo aplicativo Watch TV.' : 'Canais de TV ao vivo pelo aplicativo Watch TV.';
       block.append(image, title, copy); channels.append(block);
     }
     if (premier) {
@@ -126,18 +126,18 @@ if (cards.length) {
     const details = isCombo ? null : planDetails.get(card);
     if (!details) benefits.append(benefit('Sem fidelidade', 'Sem período de permanência obrigatório.', 'shield'));
     if (isCombo) {
-      benefits.append(benefit('Instalação sem custo', 'Sua conexão instalada sem cobrança pela instalação.', 'tag'), benefit(router, 'Equipamento incluso para conectar os dispositivos da sua casa.', 'wifi'), benefit('Pague um mês após instalar', 'A primeira mensalidade vence um mês após a instalação.', 'calendar'));
+      benefits.append(benefit('Instalação sem custo', 'Sua conexão instalada sem cobrança pela instalação.', 'tag'), benefit(router, 'Equipamento incluso para conectar os dispositivos da sua casa.', 'wifi'), benefit('Primeiro pagamento após cerca de 30 dias', 'O valor é proporcional aos dias de uso desde a instalação.', 'calendar'));
     } else if (details) {
       details.forEach(item => benefits.append(benefit(item.title, item.note, item.symbol)));
     } else {
       card.querySelectorAll('.hb-plan__features > li').forEach(feature => {
         const title = feature.querySelector('.hb-plan__feature-copy > span')?.textContent || feature.textContent;
         const note = feature.querySelector('small')?.textContent || (feature.classList.contains('feat-installation') ? 'Sem cobrança pela instalação da sua conexão.' : 'Incluso no plano escolhido.');
-        benefits.append(benefit(clean(title).replace('Instalação grátis', 'Instalação sem custo'), clean(note), feature.classList.contains('feat-mesh') ? 'mesh' : feature.classList.contains('feat-installation') ? 'tag' : 'wifi'));
+        benefits.append(benefit(clean(title).replace('Instalação sem custo', 'Instalação sem custo'), clean(note), feature.classList.contains('feat-mesh') ? 'mesh' : feature.classList.contains('feat-installation') ? 'tag' : 'wifi'));
       });
     }
     const summary = dialog.querySelector('[data-details-summary-items]'); summary.replaceChildren();
-    [`Internet fibra de ${speed} Mega`, router, hasApps ? '1 aplicativo à sua escolha' : null, tv ? `Watch TV · ${packageName}` : null, premier ? 'Premiere incluso' : null, card.querySelector('.feat-mesh') ? 'Ponto extra com Wi-Fi Mesh' : null].filter(Boolean).forEach(value => {
+    [`Internet fibra de ${speed} Mega`, router, hasApps ? '1 aplicativo à sua escolha' : null, tv ? `Watch TV · ${packageName}` : null, premier ? 'Premiere incluso' : null, card.querySelector('.feat-mesh') ? 'Ponto extra com Wi-Fi Mesh, sujeito a avaliação técnica' : null].filter(Boolean).forEach(value => {
       const li = document.createElement('li'); li.innerHTML = icon('check'); li.append(document.createTextNode(value)); summary.append(li);
     });
     dialog.querySelectorAll('[data-details-subscribe]').forEach(link => { link.href = card.querySelector('[data-js-plan-subscribe]').href; });

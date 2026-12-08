@@ -6,7 +6,7 @@
   // passam disso, então quem preenche de verdade nunca é barrado.
   var MIN_FILL_SECONDS = 15;
   // O script atual aceita só estes nomes de streaming.
-  var streamingNames = {'SKY+ com Amazon Prime': 'Prime Video', 'UNIVERSAL+': 'Universal+'};
+  var streamingNames = {'SKY+ Light com Amazon Prime': 'Prime Video', 'UNIVERSAL+': 'Universal+'};
   var attempt = null;
   function text(value) { return String(value || '').trim(); }
   function payload(values) {
@@ -35,7 +35,7 @@
       telefone_1: text(values.telefone_contato), telefone_2: text(values.telefone_adicional), email: text(values.email),
       plano: plan.name + (app ? ' | ' + app : ''), plano_id: plan.id, plano_base: plan.name,
       velocidade: plan.speed, valor_mensal: plan.price, streaming: app,
-      tv: /^(tv|apps-tv)$/.test(plan.type) ? '99 canais Watch + Premiere' : plan.type === 'apps-premier' ? '34 canais com Premiere' : plan.type === 'premier' ? '34 canais com Premiere' : '',
+      tv: /^(tv|apps-tv)$/.test(plan.type) ? '99 canais Watch + Premiere' : plan.type === 'apps-premier' ? '35 canais com Premiere' : plan.type === 'premier' ? '35 canais com Premiere' : '',
       vencimento: text(values.vencimento), nome_wifi: text(values.wifi_ssid), senha_wifi: text(values.wifi_password),
       origem: text(values.origem_contato), aceite_contrato: text(values.aceite_contrato_comodato)
     };
