@@ -161,6 +161,29 @@ test.describe("controlador compartilhado de carrossel", () => {
     await expect.poll(settled).toBe(1);
   });
 
+  test("não mostra o próximo destaque no meio do banner antes de ele deslizar", async ({ page }) => {
+    const hero = page.locator(HERO);
+    await expect(hero).toHaveClass(/\bis-ready\b/);
+
+    // Registra, quadro a quadro, onde está a borda esquerda do destaque que entra
+    // (em % da largura do banner). 0 seria o destaque cobrindo o banner de repente.
+    const frames = await hero.evaluate((root) => new Promise((resolve) => {
+      const width = root.getBoundingClientRect().width;
+      root.querySelector("[data-js-carousel-next]").click();
+      const incoming = root.querySelectorAll("[data-js-carousel-slide]")[root.hbCarousel.index];
+      const seen = [];
+      const record = () => {
+        seen.push(Math.round((incoming.getBoundingClientRect().left / width) * 100));
+        if (seen.length < 4) requestAnimationFrame(record);
+        else resolve(seen);
+      };
+      requestAnimationFrame(record);
+    }));
+
+    expect(frames[0]).toBeGreaterThan(5);
+    expect(frames.every((left, index) => index === 0 || left <= frames[index - 1])).toBe(true);
+  });
+
   test("mostra o progresso do destaque ativo na barrinha", async ({ page }) => {
     const hero = page.locator(HERO);
     const dots = hero.locator("[data-js-carousel-dot]");

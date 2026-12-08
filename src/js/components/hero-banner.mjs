@@ -166,15 +166,22 @@ function setupHero(root) {
   }
 
   // Põe na tela só os destaques que aparecem agora (no máximo dois durante a passagem).
+  // O destaque ativo fica sempre posicionado, mesmo antes de começar a entrar: ele já
+  // aparece (classe is-active) no clique e, sem isso, cobria o banner por alguns quadros.
   function layout() {
     slides.forEach((slide, index) => {
       const offset = nearestCopy(index, position) - position;
-      if (Math.abs(offset) < 0.999) {
-        if (!slide.classList.contains("is-in-view")) {
+      const visible = Math.abs(offset) < 0.999;
+      const active = controller ? index === controller.index : slide.classList.contains("is-active");
+      if (visible || active) {
+        if (visible && !slide.classList.contains("is-in-view")) {
           slide.classList.add("is-in-view");
           showPoster(slide);
+        } else if (!visible) {
+          slide.classList.remove("is-in-view");
         }
-        slide.style.transform = Math.abs(offset) < 0.0005 ? "" : `translate3d(${(offset * 100).toFixed(3)}%, 0, 0)`;
+        const place = Math.max(-1, Math.min(1, offset));
+        slide.style.transform = Math.abs(place) < 0.0005 ? "" : `translate3d(${(place * 100).toFixed(3)}%, 0, 0)`;
       } else if (slide.classList.contains("is-in-view")) {
         slide.classList.remove("is-in-view");
         slide.style.removeProperty("transform");
@@ -199,7 +206,8 @@ function setupHero(root) {
       frame = 0;
       return;
     }
-    const progress = Math.min(1, (now - current.start) / current.duration);
+    // O horário do quadro pode ser um pouco anterior ao clique: nunca anda para trás.
+    const progress = Math.max(0, Math.min(1, (now - current.start) / current.duration));
     position = current.from + (current.to - current.from) * current.ease(progress);
     layout();
     if (progress < 1) {
@@ -219,8 +227,9 @@ function setupHero(root) {
   }
 
   // Desliza até a posição pedida. Cliques rápidos somam: o movimento em curso
-  // segue de onde está até o novo destino, sem pular.
-  function slideTo(next) {
+  // segue de onde está até o novo destino, sem pular. Quando a pessoa clica ou
+  // arrasta, o banner responde na hora e freia no fim; a troca automática começa suave.
+  function slideTo(next, gentle) {
     target = next;
     if (reducedMotion.matches || document.hidden) {
       stopSliding();
@@ -232,9 +241,11 @@ function setupHero(root) {
       to: target,
       start: performance.now(),
       duration: SLIDE_MS * Math.min(1.6, Math.max(0.6, 0.6 + 0.4 * distance)),
-      ease: frame ? easeOut : easeInOut
+      ease: frame || !gentle ? easeOut : easeInOut
     };
     root.classList.add("is-sliding");
+    // Posiciona já, antes do próximo quadro ser desenhado.
+    layout();
     if (!frame) frame = window.requestAnimationFrame(step);
   }
 
@@ -256,7 +267,7 @@ function setupHero(root) {
         // Setas, toque, teclado e troca automática: sempre no sentido pedido.
         steps = settings.direction > 0 ? forward : forward - count;
       }
-      slideTo(target + steps);
+      slideTo(target + steps, settings.source === "autoplay");
     } else if (!motion) {
       settle();
     }
