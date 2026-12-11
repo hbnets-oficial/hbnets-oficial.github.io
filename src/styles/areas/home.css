@@ -2,7 +2,7 @@
 
 /* =====================================================================
    Banner principal (destaques)
-   Uma mensagem por destaque, texto alinhado ao logo, véu escuro sob o
+   Uma mensagem por destaque, texto alinhado ao logo, imagem escurecida atrás do
    texto para manter o contraste sobre qualquer quadro do vídeo e altura
    fixa para nada na página se mexer quando o destaque troca.
    ===================================================================== */
@@ -33,8 +33,7 @@
 }
 
 /* O destaque ativo e, durante a passagem, o vizinho que entra ou sai. A imagem e o
-   texto de cada um deslizam (src/js/components/hero-banner.mjs); o destaque em si não
-   cria camada própria, para o véu do banner ficar entre a imagem e o texto. */
+   texto de cada um deslizam (src/js/components/hero-banner.mjs). */
 .hb-hero__slide.is-active,
 .hb-hero__slide.is-in-view {
   display: block;
@@ -42,17 +41,35 @@
 
 /* As camadas que deslizam são as mesmas parado e em movimento: nada muda de modo de
    desenho no último quadro da passagem. */
-.hb-hero__slide.is-active > .hb-hero__media,
+.hb-hero__slide.is-active .hb-hero__media,
 .hb-hero__slide.is-active > .hb-hero__content,
-.hb-hero__slide.is-in-view > .hb-hero__media,
+.hb-hero__slide.is-in-view .hb-hero__media,
 .hb-hero__slide.is-in-view > .hb-hero__content {
   will-change: transform;
+}
+
+/* Palco da imagem: fica parado e apaga a imagem aos poucos sobre o fundo preto, forte à
+   esquerda, onde fica o texto, e na base, onde ficam os controles.
+   É uma máscara, e não uma camada escura por cima: o navegador costuma entregar o vídeo
+   direto à placa de vídeo, separado do resto da página, e uma camada por cima dele sumia e
+   voltava ao rolar ou trocar de destaque. Com a máscara, a imagem já sai escurecida. */
+.hb-hero__stage {
+  --hb-hero-fade:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.12) 0%, rgba(0, 0, 0, 0.22) 30%, rgba(0, 0, 0, 0.58) 56%, rgba(0, 0, 0, 0.9) 78%, #000 100%),
+    linear-gradient(0deg, rgba(0, 0, 0, 0.38) 0%, #000 34%);
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  -webkit-mask-image: var(--hb-hero-fade);
+  -webkit-mask-composite: source-in;
+  mask-image: var(--hb-hero-fade);
+  mask-composite: intersect;
 }
 
 .hb-hero__media {
   position: absolute;
   inset: 0;
-  z-index: 0;
   overflow: hidden;
   background: #0d0b12;
 }
@@ -77,19 +94,6 @@
 
 .hb-hero__slide.is-video-playing .hb-hero__video {
   opacity: 1;
-}
-
-/* Véu: forte à esquerda, onde fica o texto, e na base, onde ficam os controles.
-   É um só para o banner inteiro e fica parado: as imagens passam por baixo dele. */
-.hb-hero__slides::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  background:
-    linear-gradient(90deg, rgba(1, 1, 1, 0.88) 0%, rgba(1, 1, 1, 0.78) 30%, rgba(1, 1, 1, 0.42) 56%, rgba(1, 1, 1, 0.1) 78%, rgba(1, 1, 1, 0) 100%),
-    linear-gradient(0deg, rgba(1, 1, 1, 0.62) 0%, rgba(1, 1, 1, 0) 34%);
 }
 
 .hb-hero__slide--preco { --hb-hero-focus: 62% 42%; }
@@ -332,8 +336,8 @@ html:not(.js-enabled) .hb-hero__controls {
     height: clamp(520px, calc(100svh - var(--site-header-height, 62px) - 150px), 640px);
   }
 
-  .hb-hero__slides::after {
-    background: linear-gradient(0deg, rgba(1, 1, 1, 0.94) 0%, rgba(1, 1, 1, 0.86) 36%, rgba(1, 1, 1, 0.5) 60%, rgba(1, 1, 1, 0.08) 82%, rgba(1, 1, 1, 0) 100%);
+  .hb-hero__stage {
+    --hb-hero-fade: linear-gradient(0deg, rgba(0, 0, 0, 0.06) 0%, rgba(0, 0, 0, 0.14) 36%, rgba(0, 0, 0, 0.5) 60%, rgba(0, 0, 0, 0.92) 82%, #000 100%);
   }
 
   .hb-hero__slide--preco { --hb-hero-focus: 64% 30%; }

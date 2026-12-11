@@ -165,9 +165,10 @@ function setupHero(root) {
     return index + slides.length * Math.round((around - index) / slides.length);
   }
 
-  // A imagem e o texto de um destaque: são eles que deslizam, por baixo e por cima do véu.
+  // A imagem e o texto de um destaque: são eles que deslizam. O palco da imagem, que
+  // escurece a parte de trás do texto, fica parado.
   function partsOf(slide) {
-    return slide.querySelectorAll(":scope > .hb-hero__media, :scope > .hb-hero__content");
+    return slide.querySelectorAll(":scope > .hb-hero__stage > .hb-hero__media, :scope > .hb-hero__content");
   }
 
   // Põe na tela só os destaques que aparecem agora (no máximo dois durante a passagem).

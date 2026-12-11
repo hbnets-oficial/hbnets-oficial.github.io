@@ -126,6 +126,22 @@ test.describe("controlador compartilhado de carrossel", () => {
     await expect.poll(() => readHeroState(hero)).toMatchObject({ index: 3, running: true });
   });
 
+  test("escurece a imagem do banner com máscara, sem camada solta por cima do vídeo", async ({ page }) => {
+    for (const width of [390, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto("/");
+      const state = await page.evaluate(() => ({
+        loose: [".hb-hero", ".hb-hero__slides", ".hb-hero__slide", ".hb-hero__content"].flatMap((selector) => ["::before", "::after"].map((pseudo) => getComputedStyle(document.querySelector(selector), pseudo).content)).filter((content) => content !== "none" && content !== "normal"),
+        stages: Array.from(document.querySelectorAll(".hb-hero__slide"), (slide) => {
+          const stage = slide.querySelector(":scope > .hb-hero__stage");
+          const style = getComputedStyle(stage);
+          return style.maskImage.includes("linear-gradient") && style.transform === "none" && Boolean(stage.querySelector(":scope > .hb-hero__media > video"));
+        })
+      }));
+      expect(state).toEqual({ loose: [], stages: [true, true, true, true] });
+    }
+  });
+
   test("desliza para o lado pedido e continua no mesmo sentido do último para o primeiro", async ({ page }) => {
     const hero = page.locator(HERO);
     const slides = hero.locator("[data-js-carousel-slide]");
