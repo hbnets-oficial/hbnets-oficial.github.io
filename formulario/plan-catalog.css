@@ -1198,8 +1198,7 @@ html body.form-page-body .form-page .form-plan-catalog [data-form-plan-card]:has
  html body.form-page-body .form-page .form-plan-catalog .hb-plans--combos [data-form-plan-card] .hb-plan__combo-part--premier img:is(.hb-plan__brand-image--premier,.hb-plan__brand-image--streaming-watch) { width: 100% !important; }
  html body.form-page-body .form-page .form-plan-catalog .hb-plans--combos [data-form-plan-card] :is(.hb-plan__combo-part--tv,.hb-plan__combo-part--premier) { row-gap: var(--combo-channel-gap) !important; }
  html body.form-page-body .form-page .form-plan-catalog .hb-plans--combos [data-form-plan-card] .hb-plan__combo-part--premier img.hb-plan__brand-image--streaming-watch { width: 92% !important; margin-top: -6px !important; }
- html body.form-page-body .form-page .form-plan-catalog .hb-plans--combos [data-form-plan-card]:is(.hb-plan--combo-apps-premier,.hb-plan--combo-apps-tv) .hb-plan__combo-part--premier { row-gap: 0 !important; gap: 0 !important; }
- html body.form-page-body .form-page .form-plan-catalog .hb-plans--combos [data-form-plan-card]:is(.hb-plan--combo-apps-premier,.hb-plan--combo-apps-tv) .hb-plan__combo-part--premier img.hb-plan__brand-image--streaming-watch { margin-top: 0 !important; }
+ html body.form-page-body .form-page .form-plan-catalog .hb-plans--combos [data-form-plan-card]:is(.hb-plan--combo-apps-premier,.hb-plan--combo-apps-tv) .hb-plan__combo-part--premier img.hb-plan__brand-image--streaming-watch { margin-top: -6px !important; }
  @media(prefers-reduced-motion:reduce) { html body.form-page-body .form-page .form-page__stage { transition: none !important; } }
 }
 /* Text only for screen readers. */

@@ -36,14 +36,15 @@ if (groups.length) {
   groups.forEach(group => {
     if (!group.classList.contains('hb-plan__apps')) {
       const images = [...group.querySelectorAll(':scope > img')];
-      images.forEach(image => {
+      if (images.length) {
+        // As marcas de cada bloco ficam juntas num link só: área de toque maior e sem espaço entre elas.
         const link = document.createElement('a');
         link.className = 'hb-plan__channel-link';
         link.href = '/tv-e-streaming/';
-        link.setAttribute('aria-label', 'Ver tudo em TV e Streaming, ' + image.alt);
-        image.before(link);
-        link.append(image);
-      });
+        link.setAttribute('aria-label', 'Ver tudo em TV e Streaming, ' + images.map(image => image.alt).join(', '));
+        images[0].before(link);
+        link.append(...images);
+      }
     }
     group.querySelectorAll('a').forEach(link => link.setAttribute('aria-describedby', tooltip.id));
     group.addEventListener('pointermove', event => {

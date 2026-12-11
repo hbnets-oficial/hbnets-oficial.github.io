@@ -76,6 +76,30 @@ test.describe("planos", () => {
     }
   });
 
+  test("mantém o Streaming by Watch colado no Premiere e o Globoplay junto do texto dele", async ({ page }) => {
+    for (const path of ["/", "/formulario/"]) {
+      await page.goto(path);
+      const result = await page.evaluate(() => Array.from(document.querySelectorAll(".hb-plans--combos [data-js-plan]"), (card) => {
+        const box = (selector) => card.querySelector(selector)?.getBoundingClientRect();
+        const premiere = box(".hb-plan__brand-image--premier");
+        const streaming = box(".hb-plan__brand-image--streaming-watch");
+        const globo = box('img[alt="Globoplay: Plano Premium"]');
+        const note = box(".hb-plan__app-plan-note");
+        return {
+          logoGap: premiere ? streaming.top - premiere.bottom : 0,
+          globoAbove: globo ? Math.abs((globo.left + globo.right) - (note.left + note.right)) < 4 && note.top - globo.bottom < 12 : true
+        };
+      }));
+      expect(result).toHaveLength(5);
+      for (const card of result) {
+        // O arquivo do logo já traz uma folga em branco; menos de -4 faria as letras encostarem no Premiere.
+        expect(card.logoGap).toBeGreaterThanOrEqual(-4);
+        expect(card.logoGap).toBeLessThanOrEqual(1);
+        expect(card.globoAbove).toBe(true);
+      }
+    }
+  });
+
   test("leva os links diretos ao combo certo no celular, até os links antigos", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     for (const [hash, name] of [["combo-700-app", "Combo Streaming"], ["combo-700-tv", "Combo TV + Premiere"], ["combo-650-tv", "Combo TV + Premiere"]]) {
