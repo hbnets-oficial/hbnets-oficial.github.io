@@ -96,6 +96,35 @@
 }
 
 /* Faixa de velocidades e link para a página de cada serviço, dentro dos cards escuros. */
+/* Fundo de cada aplicativo. As imagens já vêm escurecidas no mesmo nível (mesmo brilho
+   médio e mesmo contraste em todas): não some camada escura nem opacidade por cima aqui,
+   senão um fundo volta a parecer mais claro ou mais escuro que o outro. */
+.streaming-overview-page .streaming-combo__backdrop,
+.streaming-overview-page .streaming-combo__backdrop img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  border-radius: 0;
+}
+
+.streaming-overview-page .streaming-combo__backdrop {
+  z-index: -1;
+  pointer-events: none;
+}
+
+.streaming-overview-page .streaming-combo__backdrop img {
+  object-fit: cover;
+  object-position: center;
+}
+
+/* O arquivo do logo da Watch TV tem fundo preto: aqui ele some sobre a imagem. */
+.streaming-overview-page .streaming-service-brand--watch { mix-blend-mode: screen; }
+
+.streaming-overview-page .streaming-combo--disney .streaming-combo__offer-plus { color: #6bc8e8; }
+
 .streaming-overview-page .streaming-combo p.streaming-combo__speeds {
   margin-top: -8px;
   margin-bottom: 24px;
