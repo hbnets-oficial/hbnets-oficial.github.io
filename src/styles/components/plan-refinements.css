@@ -62,7 +62,7 @@
   --combo-gap: 3px;
   --combo-part-gap: 4px;
   --combo-copy-size: 13px;
-  --combo-app-width: 196px;
+  --combo-app-width: 182px;
   --combo-logo-width: 112px;
   --combo-channel-gap: 5px;
 }
@@ -95,7 +95,7 @@
 .hb-plans--combos .hb-plan.hb-card:is(.hb-plan--combo-apps-premier, .hb-plan--combo-apps-tv) .hb-plan__combo-part--premier img.hb-plan__brand-image--premier { border-radius: 3px; }
 .hb-plans--combos .hb-plan.hb-card:is(.hb-plan--combo-apps-premier, .hb-plan--combo-apps-tv) .hb-plan__combo-part--tv img.hb-plan__brand-image--watch { border-radius: 4px; }
 .hb-plans--combos .hb-plan.hb-card:is(.hb-plan--combo-apps-premier, .hb-plan--combo-apps-tv) .hb-plan__combo-part--premier img.hb-plan__brand-image--streaming-watch { margin-top: -3px; }
-.hb-plans--combos .hb-plan.hb-card:is(.hb-plan--combo-apps-premier, .hb-plan--combo-apps-tv) .hb-plan__package-name { margin-bottom: 1px; font-size: 14px; white-space: nowrap; }
+.hb-plans--combos .hb-plan.hb-card:is(.hb-plan--combo-apps-premier, .hb-plan--combo-apps-tv) .hb-plan__package-name { margin-bottom: 1px; font-size: 14px; line-height: 1.1; white-space: normal; text-wrap: balance; }
 .hb-plans--combos .hb-plan.hb-card .hb-plan__combo-part--tv .hb-plan__brand-image--watch { width: 100%; max-width: var(--combo-logo-width); height: auto; aspect-ratio: 4 / 1; }
 .hb-plans--combos .hb-plan.hb-card .hb-plan__combo-label { margin: 0; font-size: var(--combo-copy-size); font-weight: 700; line-height: 1.2; }
 .hb-plans--combos .hb-plan.hb-card .hb-plan__combo-part--apps .hb-plan__combo-label {

@@ -111,7 +111,7 @@ if (cards.length) {
       const block = document.createElement('article'); block.className = 'combo-details-channel';
       const image = tv.querySelector('img').cloneNode(true); image.className = 'combo-details-channel__watch'; image.loading = 'eager';
       const title = document.createElement('h3'); title.textContent = packageName;
-      const copy = document.createElement('p'); copy.textContent = packageName === 'Pacote Basic' ? '35 canais de TV ao vivo pelo aplicativo Watch TV.' : packageName === 'Pacote Full' ? '99 canais de TV ao vivo pelo aplicativo Watch TV.' : 'Canais de TV ao vivo pelo aplicativo Watch TV.';
+      const copy = document.createElement('p'); copy.textContent = packageName === 'TV Pacote Básico' ? '35 canais de TV ao vivo pelo aplicativo Watch TV.' : packageName === 'TV Pacote Completo' ? '99 canais de TV ao vivo pelo aplicativo Watch TV.' : 'Canais de TV ao vivo pelo aplicativo Watch TV.';
       block.append(image, title, copy); channels.append(block);
     }
     if (premier) {
