@@ -100,6 +100,23 @@ test.describe("planos", () => {
     }
   });
 
+  test("mostra os aplicativos na mesma ordem e na mesma grade em todos os combos", async ({ page }) => {
+    for (const path of ["/", "/formulario/"]) {
+      await page.goto(path);
+      const grids = await page.evaluate(() => Array.from(document.querySelectorAll(".hb-plans--combos .hb-plan__apps"), (list) => {
+        const rows = [];
+        for (const item of list.children) {
+          const top = item.getBoundingClientRect().bottom;
+          const row = rows.find((entry) => Math.abs(entry.top - top) < 6) || rows[rows.push({ top, apps: [] }) - 1];
+          row.apps.push(item.querySelector("img").alt);
+        }
+        return rows.map((row) => row.apps);
+      }));
+      const expected = [["HBO Max", "SKY+ Light com Amazon Prime", "Disney+ Premium"], ["UNIVERSAL+", "Globoplay: Plano Premium", "Apple TV"]];
+      expect(grids).toEqual([expected, expected, expected]);
+    }
+  });
+
   test("separa Watch TV e Premiere por uma linha, com os textos inteiros em cada lado", async ({ page }) => {
     for (const path of ["/", "/formulario/"]) {
       for (const viewport of [{ width: 390, height: 844 }, { width: 800, height: 1000 }, { width: 1024, height: 800 }, { width: 1280, height: 800 }, { width: 1440, height: 900 }]) {

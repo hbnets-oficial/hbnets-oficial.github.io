@@ -47,15 +47,13 @@
 .hb-plans--combos .hb-plan.hb-card .hb-plan__apps li:has(img[src$="/sky-amazon-prime-compact.webp"]) { --app-grid-radius: 0; }
 .hb-plans--combos .hb-plan.hb-card .hb-plan__apps li:nth-child(2) { grid-column: span 4; aspect-ratio: auto; align-self: stretch; }
 .hb-plans--combos .hb-plan.hb-card .hb-plan__apps li:nth-child(4) { grid-column: 2 / span 2; }
-.hb-plans--combos .hb-plan.hb-card.hb-plan--combo-app .hb-plan__combo-part--apps .hb-plan__apps {
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  grid-template-rows: auto;
-  gap: 6px;
+/* O Combo Streaming só tem aplicativos: a mesma grade dos outros cards, maior. */
+.hb-plans--combos .hb-plan.hb-card.hb-plan--combo-app {
+  --combo-app-title-size: 22px;
+  --combo-note-size: 13px;
+  --combo-app-width: 270px;
+  --combo-part-gap: 10px;
 }
-.hb-plans--combos .hb-plan.hb-card.hb-plan--combo-app .hb-plan__apps li { grid-column: span 2; aspect-ratio: 1; }
-/* SKY+ ocupa dois espaços e o Globoplay fica sozinho na última fileira, junto do texto do plano dele. */
-.hb-plans--combos .hb-plan.hb-card.hb-plan--combo-app .hb-plan__apps li:nth-child(2) { grid-column: span 4; aspect-ratio: auto; }
-.hb-plans--combos .hb-plan.hb-card.hb-plan--combo-app .hb-plan__apps li:last-child { grid-column: 3 / span 2; }
 .hb-plans--combos .hb-plan.hb-card .hb-plan__app-link { overflow: hidden; border-radius: inherit; }
 .hb-plans--combos .hb-plan.hb-card .hb-plan__apps img { width: 100%; height: 100%; max-width: 100%; border-radius: inherit; object-fit: contain; }
 .hb-plans--combos .hb-plan.hb-card:is(.hb-plan--combo-apps-premier, .hb-plan--combo-apps-tv) {
@@ -153,3 +151,4 @@
 .home-page .hb-plans--combos .hb-plan-carousel-container { margin-block-start: 8px; }
 /* Premiere e Streaming by Watch formam um bloco só, com um único link. */
 .hb-plans--combos .hb-plan.hb-card .hb-plan__combo-part--premier .hb-plan__channel-link { row-gap: 2px; }
+.hb-plans--combos .hb-plan.hb-card.hb-plan--combo-app .hb-plan__app-plan-note { margin-top: -6px; }
