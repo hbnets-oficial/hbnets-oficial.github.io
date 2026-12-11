@@ -455,10 +455,10 @@ test.describe("seções semânticas da home", () => {
   test("mostra uma explosão com quinze partículas nas badges de pagamento", async ({ page }) => {
     await page.goto("/");
 
-    // Desde a importação há quatro badges com explosão: a da jornada de praticidade e o benefício
-    // "Pague 1 mês após instalar" de cada um dos três painéis de combos (data-benefit-confetti).
+    // Há duas badges com explosão: a da jornada de praticidade e o benefício
+    // "Pague após cerca de 30 dias" abaixo dos combos (data-benefit-confetti).
     const paymentNotes = page.locator("#praticidade .easy-journey__payment-note, .hb-plan-tier__benefit[data-benefit-confetti]");
-    await expect(paymentNotes).toHaveCount(4);
+    await expect(paymentNotes).toHaveCount(2);
     for (const paymentNote of await paymentNotes.all()) {
       await expect(paymentNote.locator(".payment-note-confetti-burst")).toHaveCount(15);
     }
@@ -592,8 +592,6 @@ test.describe("seções semânticas da home", () => {
     // O texto é conferido no trecho lido pelo leitor de tela (12fac29), porque as letras animadas o repetem.
     await expect(page.locator("#praticidade .easy-journey__payment-note-spoken")).toHaveText("Primeiro pagamento só após cerca de 30 dias!");
     await expect(page.locator(".hb-plan-tier__benefit[data-benefit-confetti] .easy-journey__payment-note-spoken")).toHaveText([
-      "Pague após cerca de 30 dias",
-      "Pague após cerca de 30 dias",
       "Pague após cerca de 30 dias"
     ]);
   });

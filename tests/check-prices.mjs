@@ -48,7 +48,7 @@ for (const file of await htmlPages(siteRoot)) {
     }
   }
 
-  // Oferta das páginas de cada streaming: "650 Mega com Apple TV por R$ 174,99" = Combo Streaming;
+  // Oferta das páginas de cada streaming: "700 Mega com Apple TV por R$ 144,99" = Combo Streaming;
   // na página da Watch TV a oferta é o Combo TV + Premiere.
   for (const offer of html.matchAll(/class="platform-offer" aria-label="[^"]*com ([^"]+?) por R\$[\s\S]*?class="platform-offer__speed"><strong>(\d+)<\/strong>[\s\S]*?class="platform-offer__price"><span>R\$<\/span><strong>([\d.,]+)<\/strong>/g)) {
     const type = /watch tv/i.test(offer[1]) ? "tv" : "app";

@@ -1231,7 +1231,8 @@
     continueButton.dataset.planSpeed = speed;
     continueButton.style.background = selectedButton.__formPlanBackground;
     continueButton.style.color = "#fff";
-    continueButton.classList.add("is-plan-themed", "hb-plan--" + speed);
+    // Os combos de 700 Mega usam a cor roxa do plano de 650.
+    continueButton.classList.add("is-plan-themed", "hb-plan--" + (speed === "700" ? "650" : speed));
   }
 
   function clearPlanContinueAppearance() {
@@ -1597,12 +1598,6 @@
     planList.setAttribute("role", "radiogroup");
     planList.setAttribute("aria-label", "Planos disponíveis");
   }
-
-  page.addEventListener("hb:combo-speed-change", function (event) {
-    if (selectedCatalogButton && selectedCatalogButton.__formPlanCard.closest("[data-combo-speed-panel][hidden]")) {
-      clearPlanSelection();
-    }
-  });
 
   planButtons.forEach(function (button) {
     bindActivation(button, function (event) {

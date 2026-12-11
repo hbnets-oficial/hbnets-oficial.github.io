@@ -1121,7 +1121,7 @@ html body.form-page-body .form-page .form-plan-catalog [data-form-plan-card]:has
 /* Taller combo choices keep the value readable without changing internet cards. */
 @layer legacy {
  html body.form-page-body .form-page .form-plan-catalog .hb-plans--combos [data-form-plan-card] { height: 460px !important; min-height: 460px !important; }
- html body.form-page-body .form-page .form-plan-catalog .hb-plans--combos [data-form-plan-card] .hb-plan__price strong { font-size: 44px !important; line-height: 1 !important; }
+ html body.form-page-body .form-page .form-plan-catalog .hb-plans--combos [data-form-plan-card] .hb-plan__price strong { font-size: 32px !important; line-height: 1 !important; }
  html body.form-page-body .form-page .form-plan-catalog .hb-plans--combos [data-form-plan-card] .hb-plan__offer { min-height: 64px !important; flex-basis: 64px !important; }
  html body.form-page-body .form-page .form-plan-catalog .hb-plans--combos [data-form-plan-card] .hb-plan__combo { padding-top: 18px !important; }
  html body.form-page-body .form-page .form-plan-catalog .hb-plans--combos [data-form-plan-card] .hb-plan__combo-label { color: #242129 !important; }
@@ -1138,9 +1138,9 @@ html body.form-page-body .form-page .form-plan-catalog [data-form-plan-card]:has
 @layer legacy {
  html body.form-page-body .form-page .form-plan-catalog .hb-plans:not(.hb-plans--combos) .hb-plan-grid { padding-top: 48px !important; }
  html body.form-page-body .form-page .form-plan-catalog .hb-plan:has(.hb-plan__featured-badge) .form-plan-catalog__selected { top: 28px !important; min-height: 30px !important; padding: 7px 12px !important; font-size: 12px !important; border-radius: 12px 0 0 12px !important; }
- html body.form-page-body .form-page .form-plan-catalog .hb-plans--combos [data-form-plan-card] { height: 486px !important; min-height: 486px !important; --combo-boundary-top: 90px !important; }
+ html body.form-page-body .form-page .form-plan-catalog .hb-plans--combos [data-form-plan-card] { height: 486px !important; min-height: 486px !important; --combo-boundary-top: 78px !important; }
  html body.form-page-body .form-page .form-plan-catalog .hb-plans--combos [data-form-plan-card] .hb-plan__header { height: var(--combo-boundary-top) !important; min-height: var(--combo-boundary-top) !important; max-height: var(--combo-boundary-top) !important; flex-basis: var(--combo-boundary-top) !important; padding-block: 8px !important; justify-content: center !important; }
- html body.form-page-body .form-page .form-plan-catalog .hb-plans--combos [data-form-plan-card] .hb-plan__speed { transform: none !important; gap: 4px !important; }
+ html body.form-page-body .form-page .form-plan-catalog .hb-plans--combos [data-form-plan-card] .hb-plan__speed { transform: none !important; gap: 6px !important; }
 }
 
 /* A barrinha das telas intermediárias acompanha o tempo delas (INTERLUDE_HOLD_MS em formulario.js). */
@@ -1149,7 +1149,7 @@ html body.form-page-body .form-page .form-plan-catalog [data-form-plan-card]:has
 
 /* The catalog uses the same growing combo layout as the home page. */
 .form-plan-catalog .hb-plans--combos [data-form-plan-card] .form-plan-catalog__selected {
-  top: calc(var(--combo-boundary-top, 90px) + 4px);
+  top: calc(var(--combo-boundary-top, 78px) + 4px);
   right: 12px;
   min-height: 20px;
   padding: 3px 8px;
@@ -1159,7 +1159,7 @@ html body.form-page-body .form-page .form-plan-catalog [data-form-plan-card]:has
 @layer legacy {
   html body.form-page-body .form-page .form-plan-catalog .hb-plans--combos [data-form-plan-card] {
     height: auto !important;
-    min-height: 432px !important;
+    min-height: 430px !important;
     max-height: none !important;
   }
   html body.form-page-body .form-page .form-plan-catalog .hb-plans--combos [data-form-plan-card] .hb-plan__combo {
@@ -1169,10 +1169,10 @@ html body.form-page-body .form-page .form-plan-catalog [data-form-plan-card]:has
     padding: var(--combo-padding) !important;
   }
   html body.form-page-body .form-page .form-plan-catalog .hb-plans--combos [data-form-plan-card] .hb-plan__combo-part { flex: 0 0 auto !important; gap: var(--combo-part-gap) !important; }
-  html body.form-page-body .form-page .form-plan-catalog .hb-plans--combos [data-form-plan-card] .hb-plan__combo-divider--between { flex: 0 0 18px !important; margin-block: 0 !important; }
-  html body.form-page-body .form-page .form-plan-catalog .hb-plans--combos [data-form-plan-card] .hb-plan__offer { flex: 0 0 auto !important; min-height: 50px !important; padding-top: 12px !important; }
+  html body.form-page-body .form-page .form-plan-catalog .hb-plans--combos [data-form-plan-card] .hb-plan__combo-divider--between { flex: 0 0 14px !important; margin-block: 0 !important; }
+  html body.form-page-body .form-page .form-plan-catalog .hb-plans--combos [data-form-plan-card] .hb-plan__offer { flex: 0 0 auto !important; min-height: 42px !important; padding-top: 8px !important; }
   @media (max-width: 767px) {
-    html body.form-page-body .form-page .form-plan-catalog .hb-plans--combos [data-form-plan-card] { min-height: 464px !important; }
+    html body.form-page-body .form-page .form-plan-catalog .hb-plans--combos [data-form-plan-card] { min-height: 408px !important; }
   }
 }
 
@@ -1192,12 +1192,14 @@ html body.form-page-body .form-page .form-plan-catalog [data-form-plan-card]:has
  html body.form-page-body .form-page .form-plan-catalog .hb-plans--combos [data-form-plan-card] .hb-plan__apps { display: grid !important; grid-template-columns: repeat(8,minmax(0,1fr)) !important; grid-template-rows: repeat(2,auto) !important; width: min(100%, var(--combo-app-width)) !important; gap: 5px !important; }
  html body.form-page-body .form-page .form-plan-catalog .hb-plans--combos [data-form-plan-card] .hb-plan__apps li { width: 100% !important; height: auto !important; min-width: 0 !important; margin: 0 !important; border-radius: var(--app-grid-radius) !important; }
  html body.form-page-body .form-page .form-plan-catalog .hb-plans--combos [data-form-plan-card].hb-plan--combo-app .hb-plan__apps { grid-template-columns: repeat(6,minmax(0,1fr)) !important; grid-template-rows: auto !important; gap: 6px !important; }
- html body.form-page-body .form-page .form-plan-catalog .hb-plans--combos [data-form-plan-card] .hb-plan__combo-part--tv .hb-plan__brand-image--watch { width: 100% !important; max-width: 100% !important; height: auto !important; }
+ html body.form-page-body .form-page .form-plan-catalog .hb-plans--combos [data-form-plan-card] .hb-plan__combo-part--tv .hb-plan__brand-image--watch { width: 100% !important; max-width: var(--combo-logo-width) !important; height: auto !important; }
  html body.form-page-body .form-page .form-plan-catalog .hb-plans--combos [data-form-plan-card] :is(.hb-plan__combo-part--tv,.hb-plan__combo-part--premier) .hb-plan__combo-label { margin: 0 !important; font-size: var(--combo-copy-size) !important; line-height: 1.2 !important; }
  html body.form-page-body .form-page .form-plan-catalog .hb-plans--combos [data-form-plan-card] .hb-plan__combo-part--apps .hb-plan__combo-label { margin: 0 !important; font-size: var(--combo-app-title-size) !important; line-height: 1.1 !important; }
  html body.form-page-body .form-page .form-plan-catalog .hb-plans--combos [data-form-plan-card] .hb-plan__combo-part--premier img:is(.hb-plan__brand-image--premier,.hb-plan__brand-image--streaming-watch) { width: 100% !important; }
  html body.form-page-body .form-page .form-plan-catalog .hb-plans--combos [data-form-plan-card] :is(.hb-plan__combo-part--tv,.hb-plan__combo-part--premier) { row-gap: var(--combo-channel-gap) !important; }
  html body.form-page-body .form-page .form-plan-catalog .hb-plans--combos [data-form-plan-card] .hb-plan__combo-part--premier img.hb-plan__brand-image--streaming-watch { width: 92% !important; margin-top: -6px !important; }
+ html body.form-page-body .form-page .form-plan-catalog .hb-plans--combos [data-form-plan-card]:is(.hb-plan--combo-apps-premier,.hb-plan--combo-apps-tv) .hb-plan__combo-part--premier { row-gap: 0 !important; gap: 0 !important; }
+ html body.form-page-body .form-page .form-plan-catalog .hb-plans--combos [data-form-plan-card]:is(.hb-plan--combo-apps-premier,.hb-plan--combo-apps-tv) .hb-plan__combo-part--premier img.hb-plan__brand-image--streaming-watch { margin-top: 0 !important; }
  @media(prefers-reduced-motion:reduce) { html body.form-page-body .form-page .form-page__stage { transition: none !important; } }
 }
 /* Text only for screen readers. */

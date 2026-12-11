@@ -161,7 +161,7 @@ if (cards.length) {
       if (items.length) planDetails.set(card, items);
     }
     card.querySelectorAll('[data-js-plan-details-toggle], .hb-plan__face--details').forEach(element => element.remove());
-    subscribe.after(button); button.addEventListener('click', () => openDetails(button, card));
+    (card.querySelector('.hb-plan__combo-fit') || subscribe).after(button); button.addEventListener('click', () => openDetails(button, card));
   });
   dialog.querySelector('.combo-details-screen__close').addEventListener('click', () => transitionDetails(false));
   dialog.addEventListener('cancel', event => { event.preventDefault(); transitionDetails(false); });

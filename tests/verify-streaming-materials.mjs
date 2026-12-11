@@ -90,7 +90,7 @@ for (const slug of ['hbo-max', 'disney-plus', 'globoplay', 'apple-tv', 'prime-vi
   const html = await readFile(resolve(dist, `tv-e-streaming/${slug}/index.html`), 'utf8');
   assert.equal((html.match(/<h1\b/g) || []).length, 1, 'Expected one headline on ' + slug);
   for (const id of ['platform-discover-title', 'platform-connection-title', 'platform-offer-title']) assert.ok(html.includes(`id="${id}"`), 'Missing section ' + slug + ' ' + id);
-  const target = 'combo-650-' + (slug === 'watch-tv' ? 'tv' : 'app');
+  const target = 'combo-700-' + (slug === 'watch-tv' ? 'tv' : 'app');
   assert.ok(html.includes(`href="/#${target}"`) && home.includes(`id="${target}"`), 'Broken combo destination ' + slug);
   assert.ok(html.includes(`/tv-e-streaming/como-acessar/#${slug}`) && guide.includes(`data-guide-panel="${slug}"`), 'Broken guide destination ' + slug);
 }

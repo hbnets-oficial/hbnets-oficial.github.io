@@ -29,6 +29,65 @@ test.describe("planos", () => {
     )))).toBe(true);
   });
 
+  test("oferece só cinco combos, todos de 700 Mega, com os preços certos", async ({ page }) => {
+    const readCombos = (selector) => page.locator(selector).evaluateAll((cards) => cards.map((card) => [
+      card.querySelector(".hb-plan__combo-name").textContent,
+      card.querySelector(".hb-plan__speed").textContent.replace(/\s+/g, ""),
+      card.querySelector(".hb-plan__price strong").textContent
+    ]));
+    const combos = [
+      ["Combo Premiere", "700MEGA", "139,99"],
+      ["Combo Streaming", "700MEGA", "144,99"],
+      ["Combo TV + Premiere", "700MEGA", "154,99"],
+      ["Combo Streaming + Premiere", "700MEGA", "174,99"],
+      ["Combo Streaming + TV", "700MEGA", "194,99"]
+    ];
+
+    expect(await readCombos(".hb-plans--combos [data-js-plan]")).toEqual(combos);
+    await expect(page.locator("[data-combo-speed]")).toHaveCount(0);
+
+    await page.goto("/formulario/");
+    expect(await readCombos(".hb-plans--combos [data-js-plan]")).toEqual(combos);
+    await expect(page.locator("[data-combo-speed]")).toHaveCount(0);
+  });
+
+  test("deixa os combos da altura dos planos de internet, com a descrição acima de Ver mais detalhes", async ({ page }) => {
+    for (const viewport of [{ width: 390, height: 844 }, { width: 800, height: 1000 }, { width: 1024, height: 800 }, { width: 1280, height: 800 }, { width: 1440, height: 900 }, { width: 1920, height: 1080 }]) {
+      await page.setViewportSize(viewport);
+      await page.goto("/");
+
+      const result = await page.evaluate(() => {
+        const height = (card) => card.getBoundingClientRect().height;
+        const combos = Array.from(document.querySelectorAll("#combos [data-js-plan]"));
+        return {
+          difference: Math.max(...combos.map(height)) - Math.max(...Array.from(document.querySelectorAll("#planos [data-js-plan]"), height)),
+          descriptionAboveDetails: combos.every((card) => {
+            const fit = card.querySelector(".hb-plan__combo-fit").getBoundingClientRect();
+            const details = card.querySelector(".hb-plan__more-details").getBoundingClientRect();
+            const button = card.querySelector(".hb-plan__subscribe-btn").getBoundingClientRect();
+            return fit.top >= button.bottom && details.top >= fit.bottom && details.top - fit.bottom < 12;
+          }),
+          detailsInside: combos.every((card) => card.querySelector(".hb-plan__more-details").getBoundingClientRect().bottom <= card.getBoundingClientRect().bottom)
+        };
+      });
+
+      expect(Math.abs(result.difference)).toBeLessThanOrEqual(20);
+      expect(result).toMatchObject({ descriptionAboveDetails: true, detailsInside: true });
+    }
+  });
+
+  test("leva os links diretos ao combo certo no celular, até os links antigos", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    for (const [hash, name] of [["combo-700-app", "Combo Streaming"], ["combo-700-tv", "Combo TV + Premiere"], ["combo-650-tv", "Combo TV + Premiere"]]) {
+      await page.goto("about:blank");
+      await page.goto(`/#${hash}`);
+      await expect.poll(() => page.evaluate(() => {
+        const visible = document.elementsFromPoint(innerWidth / 2, innerHeight / 2).map((element) => element.closest("#combos [data-js-plan]")).find(Boolean);
+        return visible?.querySelector(".hb-plan__combo-name").textContent || "";
+      })).toBe(name);
+    }
+  });
+
   test("nomeia os planos só pela velocidade", async ({ page }) => {
     const summaryFaces = page.locator(`${PLANS} .hb-plan__face--summary`);
 
@@ -129,7 +188,7 @@ test.describe("planos", () => {
       await page.setViewportSize(viewport);
       await page.goto("/");
 
-      const grids = await page.evaluate(() => Array.from(document.querySelectorAll("#planos .hb-plan-grid, #combo-panel-350 .hb-plan-grid")).map((grid) => {
+      const grids = await page.evaluate(() => Array.from(document.querySelectorAll("#planos .hb-plan-grid, #combo-panel-700 .hb-plan-grid")).map((grid) => {
         const cards = Array.from(grid.querySelectorAll(":scope > [data-js-plan]"));
         return {
           scrolls: grid.scrollWidth > grid.clientWidth + 1,

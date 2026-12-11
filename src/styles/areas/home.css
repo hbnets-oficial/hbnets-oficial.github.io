@@ -392,15 +392,15 @@ html:not(.js-enabled) .hb-hero__controls {
    Premiere e os aplicativos.
    ===================================================================== */
 .hb-plans--combos .hb-plan__combo-fit {
-  order: 0;
+  order: 4;
   flex: none;
-  margin: 18px 18px 0;
-  padding: 0 4px 14px;
-  border-bottom: 1px solid rgba(32, 29, 37, 0.11);
+  margin: 12px 16px 0;
+  padding: 10px 0 0;
+  border-top: 1px solid rgba(32, 29, 37, 0.11);
   color: #201d25;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 600;
-  line-height: 1.42;
+  line-height: 1.35;
   text-align: center;
   text-wrap: balance;
 }

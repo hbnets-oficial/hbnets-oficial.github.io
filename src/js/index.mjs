@@ -6,7 +6,7 @@ import "./components/hero-banner.mjs";
 import "./components/coverage-globe.mjs";
 import "./components/coverage-focus-indicator.mjs";
 import "../../script.js";
-import "./components/combo-speed-picker.mjs";
+import "./components/combo-link.mjs";
 import "./components/platform-destination.mjs";
 import "./components/combo-apps-dialog.mjs";
 import "./components/plan-carousel-focus.mjs";

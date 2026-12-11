@@ -117,7 +117,7 @@ test.describe("cabeçalho, menu e busca", () => {
     await expect.poll(() => page.evaluate(() => {
       const plans = document.querySelector("#combos");
       const heading = plans?.querySelector(".hb-plans-header");
-      const card = [...(plans?.querySelectorAll(".hb-combo-speed") || [])].find((element) => element.getClientRects().length);
+      const card = [...(plans?.querySelectorAll(".hb-plan__combo-name") || [])].find((element) => element.getClientRects().length);
       const headingBox = heading?.getBoundingClientRect();
       const cardBox = card?.getBoundingClientRect();
       const headerHeight = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--site-header-height")) || 0;

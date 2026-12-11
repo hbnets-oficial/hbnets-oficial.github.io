@@ -166,7 +166,7 @@ const shareImage = {
   url: `${siteUrl}/imgs/marca/compartilhar.jpg`,
   width: 1200,
   height: 630,
-  alt: "HBnets: internet fibra sem fidelidade, planos de 50 a 650 Mega com roteador Wi-Fi incluso. Sacomã, São Paulo."
+  alt: "HBnets: internet fibra sem fidelidade, planos de 50 a 700 Mega com roteador Wi-Fi incluso. Sacomã, São Paulo."
 };
 // O formulário é o link que a equipe manda pelo WhatsApp: não deve aparecer na busca do Google.
 const noindexPages = new Set(["404.html", "formulario/index.html"]);
