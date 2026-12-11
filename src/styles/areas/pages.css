@@ -95,12 +95,12 @@
   border-radius: 4px;
 }
 
-/* Faixa de velocidades e link para a página de cada serviço, dentro dos cards escuros. */
 /* Fundo de cada aplicativo. As imagens já vêm escurecidas no mesmo nível (mesmo brilho
-   médio e mesmo contraste em todas): não some camada escura nem opacidade por cima aqui,
-   senão um fundo volta a parecer mais claro ou mais escuro que o outro. */
+   médio e mesmo contraste em todas) e o degradê é um só para todas: fundo novo precisa
+   passar pelo mesmo ajuste, senão fica mais claro ou mais escuro que os outros. */
 .streaming-overview-page .streaming-combo__backdrop,
-.streaming-overview-page .streaming-combo__backdrop img {
+.streaming-overview-page .streaming-combo__backdrop img,
+.streaming-overview-page .streaming-combo__backdrop::after {
   position: absolute;
   inset: 0;
   display: block;
@@ -120,11 +120,49 @@
   object-position: center;
 }
 
+/* Degradê: escuro à esquerda, onde ficam as informações, e aberto à direita. */
+.streaming-overview-page .streaming-combo__backdrop::after {
+  background: linear-gradient(90deg, rgba(1, 1, 1, 0.95) 0%, rgba(1, 1, 1, 0.92) 30%, rgba(1, 1, 1, 0.82) 46%, rgba(1, 1, 1, 0.56) 62%, rgba(1, 1, 1, 0.28) 80%, rgba(1, 1, 1, 0.12) 100%);
+  content: "";
+}
+
 /* O arquivo do logo da Watch TV tem fundo preto: aqui ele some sobre a imagem. */
 .streaming-overview-page .streaming-service-brand--watch { mix-blend-mode: screen; }
 
 .streaming-overview-page .streaming-combo--disney .streaming-combo__offer-plus { color: #6bc8e8; }
 
+/* Informações alinhadas à esquerda em todos os aplicativos. */
+.streaming-overview-page .streaming-combo { justify-items: start; }
+.streaming-overview-page .streaming-combo .streaming-combo__content { max-width: 560px; text-align: left; }
+.streaming-overview-page .streaming-combo .streaming-combo__logo,
+.streaming-overview-page .streaming-combo h3,
+.streaming-overview-page .streaming-combo p,
+.streaming-overview-page .streaming-combo .streaming-combo__more { margin-inline: 0; }
+.streaming-overview-page .streaming-combo .streaming-combo__logo { object-position: left center; }
+.streaming-overview-page .streaming-combo .streaming-combo__offer { justify-content: flex-start; margin-inline: 0; }
+.streaming-overview-page .streaming-combo .streaming-combo__cta { justify-content: flex-start; text-align: left; }
+
+@media (max-width: 1000px) {
+  .streaming-overview-page .streaming-combo__backdrop::after {
+    background: linear-gradient(90deg, rgba(1, 1, 1, 0.94) 0%, rgba(1, 1, 1, 0.88) 45%, rgba(1, 1, 1, 0.72) 72%, rgba(1, 1, 1, 0.4) 100%);
+  }
+}
+
+@media (max-width: 767px) {
+  .streaming-overview-page .streaming-service-brand { justify-items: start; }
+
+  /* A sobra preta à esquerda do desenho do logo não conta no alinhamento. */
+  .streaming-overview-page .streaming-service-brand--watch .streaming-service-brand__logo { margin-inline-start: -10px; }
+
+  .streaming-overview-page .streaming-combo--hbo { padding: 60px 24px; }
+  .streaming-overview-page .streaming-combo--hbo .streaming-combo__logo--image { width: 84px; height: 84px; }
+
+  .streaming-overview-page .streaming-combo__backdrop::after {
+    background: linear-gradient(90deg, rgba(1, 1, 1, 0.92) 0%, rgba(1, 1, 1, 0.84) 50%, rgba(1, 1, 1, 0.64) 80%, rgba(1, 1, 1, 0.42) 100%);
+  }
+}
+
+/* Faixa de velocidades e link para a página de cada serviço, dentro dos cards escuros. */
 .streaming-overview-page .streaming-combo p.streaming-combo__speeds {
   margin-top: -8px;
   margin-bottom: 24px;
@@ -162,12 +200,6 @@
 .streaming-overview-page .streaming-combo,
 .streaming-overview-page .streaming-film-carousel {
   --hb-focus-ring: #ffffff;
-}
-
-@media (min-width: 768px) {
-  .streaming-overview-page .streaming-combo--brand .streaming-combo__more {
-    margin-inline: 0;
-  }
 }
 
 /* Carrosséis de destaques: pausam sob o mouse e, sem animação, podem ser rolados pelo teclado. */
