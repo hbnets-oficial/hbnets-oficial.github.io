@@ -100,6 +100,31 @@ test.describe("planos", () => {
     }
   });
 
+  test("separa Watch TV e Premiere por uma linha, com os textos inteiros em cada lado", async ({ page }) => {
+    for (const path of ["/", "/formulario/"]) {
+      for (const viewport of [{ width: 390, height: 844 }, { width: 800, height: 1000 }, { width: 1024, height: 800 }, { width: 1280, height: 800 }, { width: 1440, height: 900 }]) {
+        await page.setViewportSize(viewport);
+        await page.goto(path);
+        const cards = await page.evaluate(() => Array.from(document.querySelectorAll(".hb-plan--combo-apps-premier, .hb-plan--combo-apps-tv"), (card) => {
+          const line = card.querySelector(".hb-plan__combo-part--tv + .hb-plan__combo-divider").getBoundingClientRect();
+          const textBox = (element) => {
+            const range = document.createRange();
+            range.selectNodeContents(element);
+            return range.getBoundingClientRect();
+          };
+          const tv = card.querySelector(".hb-plan__combo-part--tv .hb-plan__combo-label");
+          const premiere = card.querySelector(".hb-plan__combo-part--premier .hb-plan__combo-label");
+          return {
+            line: Math.round(line.width) === 1 && line.height > 40,
+            apart: textBox(tv).right <= line.left && textBox(tv).left >= card.getBoundingClientRect().left && textBox(premiere).left >= line.right && textBox(premiere).right <= card.getBoundingClientRect().right,
+            oneLine: premiere.getClientRects().length === 1 && textBox(premiere).height < 24
+          };
+        }));
+        expect(cards).toEqual([{ line: true, apart: true, oneLine: true }, { line: true, apart: true, oneLine: true }]);
+      }
+    }
+  });
+
   test("leva os links diretos ao combo certo no celular, até os links antigos", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     for (const [hash, name] of [["combo-700-app", "Combo Streaming"], ["combo-700-tv", "Combo TV + Premiere"], ["combo-650-tv", "Combo TV + Premiere"]]) {
