@@ -28,11 +28,11 @@
       }
     </style>
     <link rel="stylesheet" href="../styles.css?v=20261118-06">
-    <link rel="stylesheet" href="plan-catalog.css?v=20261207-02">
+    <link rel="stylesheet" href="plan-catalog.css?v=20261214-01">
     <script src="../script.js?v=20261104-01" defer></script>
-    <script src="formulario.js?v=20261207-02" defer></script>
+    <script src="formulario.js?v=20261214-01" defer></script>
     <script src="submission.js?v=20261207-01" defer></script>
-    <script src="review.js?v=20261207-01" defer></script>
+    <script src="review.js?v=20261214-01" defer></script>
   <style>.form-page__source-option{touch-action:manipulation}.form-page__source-option > :not(input){pointer-events:none}</style>
   </head>
   <body class="form-page-body">
@@ -138,14 +138,66 @@
               <input type="hidden" name="plano" value="" data-form-plan-value>
               <input type="hidden" name="vencimento" value="" data-form-due-value>
 
-            <section class="form-page__step-panel form-page__step-panel--plan is-active" data-form-step-panel="plan" aria-labelledby="form-question-title">
+            <section class="form-page__step-panel form-page__step-panel--kind is-active" data-form-step-panel="kind" aria-labelledby="form-kind-title">
+              <div class="form-page__question-heading">
+                <span class="form-page__question-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 10h18M7 15h4"></path></svg>
+                </span>
+                <h2 id="form-kind-title" tabindex="-1">O que você quer contratar?</h2>
+              </div>
+              <div class="form-kind" role="group" aria-labelledby="form-kind-title">
+                <button class="form-kind__combos" type="button" data-form-kind-option="combos" aria-pressed="false" aria-label="Combos: internet 700 Mega com TV ao vivo ou aplicativo de filmes e séries">
+                  <span class="form-kind__header">
+                    <span class="form-kind__beams" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+                    <span class="form-kind__label">Combos</span>
+                    <span class="form-kind__speed"><strong>700</strong><span>MEGA</span></span>
+                    <span class="form-kind__tagline">com TV ao vivo ou aplicativo de filmes e séries</span>
+                  </span>
+                  <span class="form-kind__content">
+                    <span class="form-kind__logos">
+                      <span class="form-kind__tv">
+                        <img class="form-kind__watch" src="/imgs/streaming-logos/watch-tv-official.webp" width="460" height="174" alt="" decoding="async">
+                        <img class="form-kind__premiere" src="/imgs/plan-combos/premiere-channel.webp" width="477" height="71" alt="" decoding="async">
+                      </span>
+                      <span class="form-kind__apps">
+                        <img src="/imgs/streaming-logos/hbo-max-app.webp" width="96" height="96" alt="" decoding="async">
+                        <img class="form-kind__app-wide" src="/imgs/streaming-logos/sky-amazon-prime-compact.webp" width="521" height="252" alt="" decoding="async">
+                        <img src="/imgs/streaming-logos/disney-plus-official.webp" width="96" height="96" alt="" decoding="async">
+                        <img src="/imgs/streaming-logos/universal-plus-official.webp" width="96" height="96" alt="" decoding="async">
+                        <img src="/imgs/streaming-logos/globoplay-official.webp" width="96" height="96" alt="" decoding="async">
+                        <img src="/imgs/streaming-logos/apple-tv-app.webp" width="96" height="96" alt="" decoding="async">
+                      </span>
+                      <span class="form-kind__app-note">Globoplay: Plano Premium</span>
+                    </span>
+                    <span class="form-kind__price" data-form-kind-price="combos"></span>
+                    <span class="form-kind__cta">Ver os combos <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+                  </span>
+                </button>
+                <button class="form-kind__internet" type="button" data-form-kind-option="internet" aria-pressed="false" aria-label="Só internet: planos de internet sem TV">
+                  <span class="form-kind__internet-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.07 2.93 1 9Zm8 8 3 3 3-3c-1.66-1.66-4.34-1.66-6 0Zm-4-4 2 2c2.76-2.76 7.24-2.76 10 0l2-2c-3.86-3.86-10.14-3.86-14 0Z"></path></svg></span>
+                  <span class="form-kind__internet-text">
+                    <span class="form-kind__internet-title">Só internet</span>
+                    <span class="form-kind__internet-description" data-form-kind-description="internet">Sem TV</span>
+                    <span class="form-kind__price" data-form-kind-price="internet"></span>
+                  </span>
+                  <span class="form-kind__internet-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+                </button>
+              </div>
+              <ul class="form-kind__benefits" aria-label="Em todos os planos">
+                <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 19 6v5c0 4.5-2.8 7.8-7 10-4.2-2.2-7-5.5-7-10V6l7-3Z"></path><path d="m9 12 2 2 4-4"></path></svg><span>Sem fidelidade</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8L3 12Z"></path><circle cx="7.5" cy="8.5" r="1.5"></circle></svg><span>Instalação sem custo</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="14" width="18" height="6" rx="2"></rect><path d="M7 14V9M17 14V9M7 17h.01M11 17h.01"></path><path d="M9 6.5a4 4 0 0 1 6 0M7 4a7.5 7.5 0 0 1 10 0"></path></svg><span>Roteador Wi&#8209;Fi incluso</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M16 3v4M8 3v4M3 10h18"></path></svg><span>Pague após cerca de 30 dias</span></li>
+              </ul>
+            </section>
+
+            <section class="form-page__step-panel form-page__step-panel--plan" data-form-step-panel="plan" aria-labelledby="form-question-title" aria-hidden="true" inert>
               <div class="form-page__question-heading">
               <span class="form-page__question-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 10h18M7 15h4"></path></svg>
               </span>
               <h2 id="form-question-title" tabindex="-1">Escolha seu plano</h2>
               </div>
-              <p class="form-page__plan-hint">Escolha o plano que você quer.</p>
 
 <div class="form-plan-catalog" data-form-plans=""><section class="hb-section hb-plans hb-plans--combos" id="form-combos" aria-label="Combos de internet HBnets">
         <div class="plans-shell">
@@ -228,7 +280,7 @@
 
 
               <div class="hb-plan__combo-part hb-plan__combo-part--apps">
-                <p class="hb-plan__combo-label">Escolha <span class="hb-plan__combo-label-highlight">1</span> entre:</p>
+                <p class="hb-plan__combo-label">Escolha <span class="hb-plan__combo-label-highlight">1</span> na próxima tela:</p>
                 <ul class="hb-plan__apps" aria-label="Aplicativos incluídos">
                   <li><img src="/imgs/streaming-logos/hbo-max-app.webp" width="96" height="96" alt="HBO Max" loading="lazy" decoding="async"></li>
                   <li><img src="/imgs/streaming-logos/sky-amazon-prime-compact.webp" width="521" height="252" alt="SKY+ Light com Amazon Prime" loading="lazy" decoding="async"></li>
@@ -327,7 +379,7 @@
 
 
               <div class="hb-plan__combo-part hb-plan__combo-part--apps">
-                <p class="hb-plan__combo-label">Escolha <span class="hb-plan__combo-label-highlight">1</span> entre:</p>
+                <p class="hb-plan__combo-label">Escolha <span class="hb-plan__combo-label-highlight">1</span> na próxima tela:</p>
                 <ul class="hb-plan__apps" aria-label="Aplicativos incluídos">
                   <li><img src="/imgs/streaming-logos/hbo-max-app.webp" width="96" height="96" alt="HBO Max" loading="lazy" decoding="async"></li>
                   <li><img src="/imgs/streaming-logos/sky-amazon-prime-compact.webp" width="521" height="252" alt="SKY+ Light com Amazon Prime" loading="lazy" decoding="async"></li>
@@ -384,7 +436,7 @@
 
 
               <div class="hb-plan__combo-part hb-plan__combo-part--apps">
-                <p class="hb-plan__combo-label">Escolha <span class="hb-plan__combo-label-highlight">1</span> entre:</p>
+                <p class="hb-plan__combo-label">Escolha <span class="hb-plan__combo-label-highlight">1</span> na próxima tela:</p>
                 <ul class="hb-plan__apps" aria-label="Aplicativos incluídos">
                   <li><img src="/imgs/streaming-logos/hbo-max-app.webp" width="96" height="96" alt="HBO Max" loading="lazy" decoding="async"></li>
                   <li><img src="/imgs/streaming-logos/sky-amazon-prime-compact.webp" width="521" height="252" alt="SKY+ Light com Amazon Prime" loading="lazy" decoding="async"></li>
@@ -802,7 +854,7 @@
                   </label>
                   <label class="form-page__app-option">
                     <input type="checkbox" name="aplicativo" value="Universal+" data-form-app-option>
-                    <span class="form-page__app-option-card"><span class="form-page__app-artwork" style="--app-artwork-bg:#facb10"><img src="/imgs/streaming-logos/universal-plus-official.webp" width="96" height="96" alt="" loading="lazy" decoding="async"></span><span>Universal+</span></span>
+                    <span class="form-page__app-option-card"><span class="form-page__app-artwork" style="--app-artwork-bg:#facb10"><img src="/imgs/streaming-logos/universal-plus-official.webp" width="96" height="96" alt="" loading="lazy" decoding="async"></span><span>UNIVERSAL+</span></span>
                   </label>
                   <label class="form-page__app-option">
                     <input type="checkbox" name="aplicativo" value="Apple TV" data-form-app-option>
@@ -1097,11 +1149,9 @@
               </div>
               <div class="form-rooms" data-form-rooms>
                 <div class="form-rooms__stepper">
-                  <button class="form-rooms__step" type="button" data-form-rooms-adjust="-1" aria-label="Tirar um cômodo" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path></svg></button>
                   <div class="form-rooms__value" id="form-rooms-value" role="spinbutton" tabindex="0" aria-labelledby="form-rooms-title" aria-describedby="form-rooms-hint form-rooms-help" aria-valuemin="1" aria-valuemax="30" aria-valuetext="Nenhum número escolhido" aria-required="true" data-form-rooms-value>
                     <strong data-form-rooms-count></strong><span data-form-rooms-unit>Escolha</span>
                   </div>
-                  <button class="form-rooms__step" type="button" data-form-rooms-adjust="1" aria-label="Somar um cômodo" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
                 </div>
                 <div class="form-rooms__chips" role="group" aria-label="Escolha rápida">
                   <button class="form-rooms__chip" type="button" data-form-rooms-chip="1" aria-pressed="false" tabindex="-1">1</button>
@@ -1163,9 +1213,9 @@
                 </div>
 
                 <div class="form-page__personal-field form-page__contact-field">
-                  <label class="form-page__personal-label" for="form-contact-email">E-mail <span class="form-page__optional">(opcional)</span></label>
+                  <label class="form-page__personal-label" for="form-contact-email">E-mail <span class="form-page__optional" data-form-contact-email-optional>(opcional)</span></label>
                   <input class="form-page__personal-input form-page__contact-input" id="form-contact-email" type="email" name="email" inputmode="email" autocomplete="email" maxlength="150" placeholder="Ex.: nome@email.com" aria-describedby="form-contact-email-hint form-contact-email-error" data-form-contact-email>
-                  <p class="form-page__contact-hint" id="form-contact-email-hint">Os boletos chegam no seu e-mail. Sem e-mail? Tudo bem, enviamos pelo WhatsApp e pelo aplicativo.</p>
+                  <p class="form-page__contact-hint" id="form-contact-email-hint" data-form-contact-email-hint>Os boletos chegam no seu e-mail. Sem e-mail? Tudo bem, enviamos pelo WhatsApp e pelo aplicativo.</p>
                   <div class="form-page__email-suggestions" data-form-email-suggestions role="group" aria-label="Sugestões para completar o e-mail" hidden></div>
                   <span class="form-page__personal-error" id="form-contact-email-error" data-form-contact-email-error aria-live="polite" hidden></span>
                 </div>

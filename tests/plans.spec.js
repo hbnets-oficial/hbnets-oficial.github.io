@@ -100,9 +100,19 @@ test.describe("planos", () => {
     }
   });
 
+  // No formulário, a lista de combos só aparece depois de escolher "Combos" na primeira etapa.
+  const openFormCombos = async (page, path) => {
+    if (path !== "/formulario/") return;
+    await page.locator("[data-form-start]").click();
+    await page.locator('[data-form-kind-option="combos"]').click();
+    await expect(page.locator('[data-form-step-panel="plan"]')).toHaveClass(/is-active/);
+    await page.waitForTimeout(500);
+  };
+
   test("mostra os aplicativos na mesma ordem e na mesma grade em todos os combos", async ({ page }) => {
     for (const path of ["/", "/formulario/"]) {
       await page.goto(path);
+      await openFormCombos(page, path);
       const grids = await page.evaluate(() => Array.from(document.querySelectorAll(".hb-plans--combos .hb-plan__apps"), (list) => {
         const rows = [];
         for (const item of list.children) {
@@ -122,6 +132,7 @@ test.describe("planos", () => {
       for (const viewport of [{ width: 390, height: 844 }, { width: 800, height: 1000 }, { width: 1024, height: 800 }, { width: 1280, height: 800 }, { width: 1440, height: 900 }]) {
         await page.setViewportSize(viewport);
         await page.goto(path);
+        await openFormCombos(page, path);
         const cards = await page.evaluate(() => Array.from(document.querySelectorAll(".hb-plan--combo-apps-premier, .hb-plan--combo-apps-tv"), (card) => {
           const line = card.querySelector(".hb-plan__combo-part--tv + .hb-plan__combo-divider").getBoundingClientRect();
           const textBox = (element) => {

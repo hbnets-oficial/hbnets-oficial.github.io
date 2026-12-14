@@ -1239,14 +1239,10 @@ html body.form-page-body .form-page .form-plan-catalog [data-form-plan-card]:has
  }
 }
 
-/* Rooms: minus and plus buttons, the number in the middle and quick choices. */
+/* Rooms: quick choices from 1 to 6+, with the chosen number above them. */
 .form-page .form-rooms__hint { color: #536077; font-size: 16px; line-height: 1.45; }
 .form-page .form-rooms { display: grid; justify-items: center; gap: 20px; width: min(560px, 100%); margin: 0 auto; padding: 0; border: 0; background: transparent; }
-.form-rooms__stepper { display: grid; grid-template-columns: 60px minmax(120px, 1fr) 60px; align-items: center; gap: 16px; width: min(340px, 100%); }
-.form-rooms__step { display: grid; place-items: center; width: 60px; height: 60px; padding: 0; border: 2px solid #d8c5e9; border-radius: 50%; background: #fff; color: #6a00b8; cursor: pointer; touch-action: manipulation; }
-.form-rooms__step svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
-.form-rooms__step:disabled { border-color: #e6e3ea; color: #b9b4c2; cursor: default; }
-.form-rooms__step:not(:disabled):active { background: #f3eafb; }
+.form-rooms__stepper { display: grid; grid-template-columns: minmax(120px, 1fr); align-items: center; width: min(340px, 100%); }
 .form-rooms__value { display: grid; justify-items: center; align-content: center; min-height: 104px; border-radius: 16px; color: #25212f; }
 .form-rooms__value strong { color: #6a00b8; font-size: 64px; font-weight: 800; line-height: 1; }
 .form-rooms__value span { color: #536077; font-size: 17px; line-height: 1.4; }
@@ -1259,7 +1255,7 @@ html body.form-page-body .form-page .form-plan-catalog [data-form-plan-card]:has
 .form-rooms__chip[aria-pressed="true"] { border-color: #6a00b8; background: #6a00b8; color: #fff; }
 .form-rooms .form-page__validation-error { margin: 0; text-align: center; }
 @media (hover: hover) and (pointer: fine) {
- .form-rooms__step:not(:disabled):hover, .form-rooms__chip:not([aria-pressed="true"]):hover { background: #f6f0fb; }
+ .form-rooms__chip:not([aria-pressed="true"]):hover { background: #f6f0fb; }
 }
 
 /* Device loan card: short summary first, details in smaller text. */
@@ -1297,3 +1293,103 @@ html body.form-page-body .form-page .form-plan-catalog [data-form-plan-card]:has
 .form-plan-summary.form-plan-summary--card h3, .form-plan-summary.form-plan-summary--card .form-plan-summary__price strong { color: color-mix(in srgb, var(--summary-color) 70%, #010101); }
 /* Speed headings became h3 in the form; keep the size they had as h4. */
 .form-page .form-plan-catalog h3.hb-plan__speed { font-size: 1em; }
+
+/* Combos ou só internet. O cartão dos combos segue o cartão de 700 Mega do site e fica em
+   destaque; o de só internet é menor, mas aparece na mesma tela, sem precisar rolar.
+   Os benefícios valem para os dois e ficam numa faixa só, embaixo. */
+.form-kind { display: grid; gap: 12px; width: 100%; margin: 0; }
+.form-kind button { font: inherit; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.form-kind img, .form-kind__benefits svg { display: block; max-width: none; }
+.form-kind__combos { display: block; width: 100%; padding: 0; overflow: hidden; border: 2px solid transparent; border-radius: 24px; background: #fff; color: #17141c; text-align: center; box-shadow: 0 10px 24px rgba(9, 11, 16, 0.12), 0 2px 6px rgba(9, 11, 16, 0.08); }
+.form-kind__header { position: relative; display: grid; justify-items: center; gap: 4px; padding: 16px 20px 18px; overflow: hidden; background: radial-gradient(circle at 88% 16%, rgba(164, 0, 195, 0.32), transparent 40%), radial-gradient(circle at 10% 92%, rgba(255, 0, 213, 0.22), transparent 44%), linear-gradient(142deg, #08050d, #4a0844); color: #fff; }
+.form-kind__beams { position: absolute; inset: 0; pointer-events: none; }
+.form-kind__beams span { position: absolute; left: -10%; width: 120%; height: 2px; background: linear-gradient(90deg, transparent, rgba(255, 0, 213, 0.75), transparent); opacity: 0.5; transform: rotate(-8deg); }
+.form-kind__beams span:nth-child(1) { top: 20%; }
+.form-kind__beams span:nth-child(2) { top: 36%; opacity: 0.25; }
+.form-kind__beams span:nth-child(3) { top: 72%; background: linear-gradient(90deg, transparent, rgba(164, 0, 195, 0.9), transparent); }
+.form-kind__beams span:nth-child(4) { top: 88%; opacity: 0.25; }
+.form-kind__label, .form-kind__speed, .form-kind__tagline { position: relative; }
+.form-kind__label { padding: 3px 12px; border-radius: 999px; background: linear-gradient(90deg, #a400c3, #ff00d5); font-size: 13px; font-weight: 800; letter-spacing: 0.02em; }
+.form-kind__speed { display: flex; align-items: baseline; justify-content: center; gap: 6px; line-height: 1; }
+.form-kind__speed strong { font-size: 56px; font-weight: 800; letter-spacing: -0.05em; }
+.form-kind__speed span { font-size: 18px; font-weight: 800; }
+.form-kind__tagline { color: #f1e4fb; font-size: 15px; font-weight: 600; line-height: 1.3; }
+.form-kind__content { display: grid; justify-items: center; gap: 14px; padding: 18px 20px 20px; }
+.form-kind__logos { display: grid; justify-items: center; gap: 10px; width: 100%; }
+.form-kind__tv, .form-kind__apps { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; width: 100%; }
+.form-kind__tv { gap: 10px; }
+.form-kind__watch { width: auto; height: 28px; border-radius: 6px; }
+.form-kind__premiere { width: auto; height: 22px; }
+.form-kind__apps { gap: 5px; }
+.form-kind__apps img { width: 38px; height: 38px; border-radius: 9px; object-fit: cover; }
+.form-kind__apps .form-kind__app-wide { width: 79px; }
+.form-kind__app-note { margin-top: -4px; color: #4a4453; font-size: 12px; line-height: 1.2; }
+.form-kind__price { color: #4a4453; font-size: 15px; line-height: 1.3; }
+.form-kind__price strong { color: #4f02a0; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
+.form-kind__amount { white-space: nowrap; }
+.form-kind__combos .form-kind__price { width: 100%; padding-top: 14px; border-top: 1px solid #ece4f4; }
+.form-kind__cta { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 50px; border-radius: 12px; background: #5b00a6; color: #fff; font-size: 17px; font-weight: 700; }
+.form-kind__cta svg, .form-kind__internet-arrow svg { width: 20px; height: 20px; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.form-kind__internet { display: grid; grid-template-columns: 44px minmax(0, 1fr) 20px; align-items: center; gap: 14px; width: 100%; padding: 12px 18px; border: 1px solid #e3dcea; border-radius: 18px; background: #fff; color: #17141c; text-align: left; }
+.form-kind__internet-icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: linear-gradient(135deg, #c4f20a, #438c12); color: #010101; }
+.form-kind__internet-icon svg { width: 26px; height: 26px; }
+.form-kind__internet-text { display: grid; gap: 1px; }
+.form-kind__internet-title { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; }
+.form-kind__internet-description { color: #4a4453; font-size: 14px; line-height: 1.3; }
+.form-kind__internet .form-kind__price { font-size: 14px; }
+.form-kind__internet .form-kind__price strong { color: #2f640c; font-size: 16px; }
+.form-kind__internet-arrow { display: grid; place-items: center; color: #6a00b8; }
+.form-kind__benefits { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; width: 100%; margin: 16px 0 0; padding: 0; list-style: none; }
+.form-kind__benefits li { display: grid; justify-items: center; align-content: start; gap: 6px; color: #25212f; font-size: 13px; font-weight: 700; line-height: 1.2; text-align: center; text-wrap: balance; }
+.form-kind__benefits svg { width: 24px; height: 24px; stroke: #6a00b8; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.form-kind__combos.is-selected { border-color: #a400c3; }
+.form-kind__internet.is-selected { border-color: #6a00b8; box-shadow: inset 0 0 0 1px #6a00b8; }
+.form-kind button:focus-visible { outline: 3px solid #6a00b8; outline-offset: 3px; }
+.form-kind__combos:active .form-kind__cta { background: #4f02a0; }
+.form-kind__internet:active { background: #f6f0fb; }
+@media (hover: hover) and (pointer: fine) {
+  .form-kind__combos:hover { border-color: #a400c3; }
+  .form-kind__combos:hover .form-kind__cta { background: #4f02a0; }
+  .form-kind__internet:hover { border-color: #6a00b8; }
+}
+@media (min-width: 768px) {
+  .form-kind__speed strong { font-size: 68px; }
+  .form-kind__speed span { font-size: 21px; }
+  .form-kind__tagline { font-size: 16px; }
+  .form-kind__watch { height: 32px; }
+  .form-kind__premiere { height: 25px; }
+  .form-kind__apps img { width: 46px; height: 46px; }
+  .form-kind__apps .form-kind__app-wide { width: 95px; }
+  .form-kind__benefits li { font-size: 14px; }
+}
+@media (max-width: 430px) {
+  .form-kind__tagline { font-size: 14px; }
+}
+@media (max-width: 380px) {
+  .form-kind__header { padding-inline: 14px; }
+  .form-kind__tagline { font-size: 14px; }
+  .form-kind__content { padding-inline: 14px; }
+  .form-kind__apps { gap: 5px; }
+  .form-kind__apps img { width: 34px; height: 34px; border-radius: 8px; }
+  .form-kind__apps .form-kind__app-wide { width: 71px; }
+  .form-kind__benefits li { font-size: 12px; }
+}
+/* Celulares de tela baixa: o cartão encolhe para o "Só internet" continuar à vista. */
+@media (max-width: 767px) and (max-height: 800px) {
+  .form-kind__header { gap: 2px; padding-block: 10px 12px; }
+  .form-kind__label { padding: 2px 10px; font-size: 12px; }
+  .form-kind__speed strong { font-size: 44px; }
+  .form-kind__speed span { font-size: 15px; }
+  .form-kind__content { gap: 10px; padding-block: 12px 14px; }
+  .form-kind__combos .form-kind__price { padding-top: 10px; }
+  .form-kind__cta { display: none; }
+}
+
+/* Planos: só o grupo escolhido aparece. */
+.form-plan-catalog[data-form-plan-kind="combos"] #form-planos,
+.form-plan-catalog[data-form-plan-kind="internet"] #form-combos { display: none; }
+.form-plan-catalog[data-form-plan-kind="internet"] #form-planos .hb-plans-header { display: none; }
+
+/* Vencimento: o plano já foi escolhido logo antes, então a etapa mostra só o calendário. */
+.form-page__step-panel--due .form-page__selected-plan-label,
+.form-page__step-panel--due .form-page__chosen-plan-card { display: none; }

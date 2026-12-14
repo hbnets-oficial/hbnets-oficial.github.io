@@ -43,6 +43,10 @@
   var progressFill = page.querySelector("[data-form-progress-fill]");
   var displayedProgressPercentage = null;
   var stepLabel = page.querySelector("[data-form-step]");
+  var kindPanel = page.querySelector('[data-form-step-panel="kind"]');
+  var kindTitle = page.querySelector("#form-kind-title");
+  var kindButtons = Array.prototype.slice.call(page.querySelectorAll("[data-form-kind-option]"));
+  var planKind = "";
   var planPanel = page.querySelector('[data-form-step-panel="plan"]');
   var appPanel = page.querySelector('[data-form-step-panel="app"]');
   var duePanel = page.querySelector('[data-form-step-panel="due"]');
@@ -140,7 +144,7 @@
   var activeStepTransition = null;
   var interludeTimer = null;
   var activeInterlude = null;
-  var currentStepId = "plan";
+  var currentStepId = "kind";
   var usesPlanCatalog = Boolean(page.querySelector(".form-plan-catalog"));
 
   var selectedCatalogButton = null;
@@ -304,7 +308,7 @@
       }
       var chosenApp = appOptions.find(function (option) { return option.checked && !option.disabled; });
       if (card.querySelector(".hb-plan__combo-part--apps") && chosenApp) {
-        addSummaryRow("Streaming", chosenApp.value === "Globoplay" ? "Globoplay: Plano Premium" : chosenApp.value === "Disney+" ? "Disney+ Premium" : chosenApp.value, [chosenApp.closest(".form-page__app-option").querySelector("img")]);
+        addSummaryRow("Streaming", chosenApp.value === "Globoplay" ? "Globoplay: Plano Premium" : chosenApp.value === "Disney+" ? "Disney+ Premium" : chosenApp.value === "Universal+" ? "UNIVERSAL+" : chosenApp.value, [chosenApp.closest(".form-page__app-option").querySelector("img")]);
       }
       var tv = card.querySelector(".hb-plan__combo-part--tv");
       var premiere = card.querySelector(".hb-plan__combo-part--premier");
@@ -725,12 +729,13 @@
     if (field === addressStreet) return addressStreet.value.trim() ? "" : "Digite o nome da rua.";
     if (field === addressNumber) return addressNumber.value.trim() ? "" : "Digite o número da casa. Se não tiver número, escreva S/N.";
     if (field === addressReference) return addressReference.value.trim() ? "" : "Digite um ponto de referência para o técnico achar sua casa.";
-    if (field === roomsValue) return addressRooms && /^\d{1,3}$/.test(addressRooms.value) && Number(addressRooms.value) >= 1 ? "" : "Escolha um número ou use os botões de mais e menos.";
+    if (field === roomsValue) return addressRooms && /^\d{1,3}$/.test(addressRooms.value) && Number(addressRooms.value) >= 1 ? "" : "Escolha quantos cômodos tem sua casa.";
     if (field === contactPhone) return phoneError(contactPhone, true);
     if (field === contactPhoneExtra) return phoneError(contactPhoneExtra, false);
     if (field === contactEmail) {
       var email = contactEmail.value.trim();
-      return !email || isValidEmail(email) ? "" : "Confira o e-mail. Ex.: nome@email.com";
+      if (!email) return contactEmailRequired() ? "Digite seu e-mail. É nele que você recebe o acesso ao aplicativo do combo." : "";
+      return isValidEmail(email) ? "" : "Confira o e-mail. Ex.: nome@email.com";
     }
     if (field === wifiSsid) return wifiSsidError();
     if (field === wifiPassword) return wifiPasswordError();
@@ -856,6 +861,31 @@
     updateContinueActions();
   }
 
+  // Nos combos, o e-mail é obrigatório: é por ele que a HBnets libera o acesso ao aplicativo.
+  var CONTACT_EMAIL_HINTS = {
+    combo: "É nele que você recebe o acesso ao aplicativo do combo e os boletos.",
+    internet: "Os boletos chegam no seu e-mail. Sem e-mail? Tudo bem, enviamos pelo WhatsApp e pelo aplicativo."
+  };
+  function selectedPlanIsCombo() {
+    if (!usesPlanCatalog || !planValue || !planValue.value) return false;
+    var selected = planButtons.find(function (button) { return button.dataset.value === planValue.value; });
+    var card = selected && selected.closest("[data-form-plan-card]");
+    return Boolean(card && card.querySelector(".hb-plan__combo-name"));
+  }
+  function contactEmailRequired() {
+    return selectedPlanIsCombo();
+  }
+  function syncContactEmailRequirement() {
+    if (!contactEmail) return;
+    var required = contactEmailRequired();
+    contactEmail.required = required;
+    contactEmail.setAttribute("aria-required", String(required));
+    var optional = page.querySelector("[data-form-contact-email-optional]");
+    if (optional) optional.hidden = required;
+    var hint = page.querySelector("[data-form-contact-email-hint]");
+    if (hint) hint.textContent = CONTACT_EMAIL_HINTS[required ? "combo" : "internet"];
+  }
+
   function updateContactFeedback() {
     refreshFieldError(contactPhone);
     if (contactPhoneExtra && !contactPhoneExtra.disabled) refreshFieldError(contactPhoneExtra);
@@ -910,7 +940,7 @@
     node.tabIndex = -1;
     node.setAttribute("role", "alert");
     node.hidden = true;
-    if (id === "plan") page.querySelector(".form-page__plan-hint").after(node);
+    if (id === "plan") planPanel.querySelector(".form-page__question-heading").after(node);
     else if (id === "app") appPanel.querySelector(".form-page__app-picker legend").after(node);
     else duePanel.querySelector(".form-page__due-date-question legend").after(node);
     stepMessageNodes[id] = node;
@@ -1310,16 +1340,19 @@
 
   // Ordem das etapas. "birth" é a segunda parte do painel de dados pessoais (só com CPF).
   // "interlude" é a tela intermediária mostrada ao avançar para a etapa.
+  // "kind" é a escolha entre combos e só internet; a etapa de planos mostra só o grupo escolhido.
+  // As escolhas simples vêm primeiro e os dados pessoais e de contato ficam para o fim.
   var STEP_DEFS = [
+    { id: "kind", panel: kindPanel, state: "question-ready", pageClass: "is-kind-choice", title: kindTitle },
     { id: "plan", panel: planPanel, state: "question-ready", pageClass: "", title: questionTitle },
     { id: "app", panel: appPanel, state: "app-selection", pageClass: "is-app-selection", title: appTitle, when: function () { return selectedPlanIncludesApp(); } },
-    { id: "personal", panel: personalPanel, state: "personal-details", pageClass: "is-personal-details", title: personalTitle, interlude: "personal" },
-    { id: "birth", panel: personalPanel, state: "personal-details", pageClass: "is-personal-details", title: personalTitle, when: function () { return isCpfMode(); } },
-    { id: "contact", panel: contactPanel, state: "contact-details", pageClass: "is-contact-details", title: contactTitle, interlude: "contact" },
+    { id: "due", panel: duePanel, state: "due-date", pageClass: "is-due-date", title: dueTitle },
     { id: "address", panel: addressPanel, state: "address-details", pageClass: "is-address-details", title: addressTitle, interlude: "address" },
     { id: "rooms", panel: roomsPanel, state: "rooms-details", pageClass: "is-rooms-details", title: roomsTitle },
     { id: "wifi", panel: wifiPanel, state: "wifi-configuration", pageClass: "is-wifi-configuration", title: wifiTitle, interlude: "wifi" },
-    { id: "due", panel: duePanel, state: "due-date", pageClass: "is-due-date", title: dueTitle },
+    { id: "personal", panel: personalPanel, state: "personal-details", pageClass: "is-personal-details", title: personalTitle, interlude: "personal" },
+    { id: "birth", panel: personalPanel, state: "personal-details", pageClass: "is-personal-details", title: personalTitle, when: function () { return isCpfMode(); } },
+    { id: "contact", panel: contactPanel, state: "contact-details", pageClass: "is-contact-details", title: contactTitle, interlude: "contact" },
     { id: "additional", panel: additionalPanel, state: "additional-details", pageClass: "is-additional-details", title: additionalTitle, interlude: "additional" }
   ];
   var INTERLUDES = {
@@ -1333,6 +1366,57 @@
   var INTERLUDE_PAGE_CLASSES = Object.keys(INTERLUDES).reduce(function (list, key) {
     return list.concat([INTERLUDES[key].pageClass, INTERLUDES[key].runningClass].filter(Boolean));
   }, []);
+
+  // Combos ou só internet. Ao escolher, a etapa de planos mostra só aquele grupo.
+  var PLAN_KIND_TITLES = { combos: "Escolha seu combo", internet: "Escolha seu plano de internet" };
+  function planKindOfButton(button) {
+    return button && button.closest("#form-combos") ? "combos" : "internet";
+  }
+  function syncPlanKind() {
+    if (planList) planList.setAttribute("data-form-plan-kind", planKind || "all");
+    if (questionTitle) questionTitle.textContent = PLAN_KIND_TITLES[planKind] || "Escolha seu plano";
+    kindButtons.forEach(function (button) {
+      var selected = button.getAttribute("data-form-kind-option") === planKind;
+      button.setAttribute("aria-pressed", String(selected));
+      button.classList.toggle("is-selected", selected);
+    });
+  }
+  function fillPlanKindPrices() {
+    function price(button) {
+      var card = button.closest("[data-form-plan-card]");
+      var strong = card && card.querySelector(".hb-plan__price strong");
+      return strong ? strong.textContent.trim() : "";
+    }
+    function cents(text) { return Number(text.replace(/\./g, "").replace(",", ".")) || Infinity; }
+    ["combos", "internet"].forEach(function (kind) {
+      var group = planButtons.filter(function (button) { return planKindOfButton(button) === kind; });
+      var prices = group.map(price).filter(Boolean).sort(function (a, b) { return cents(a) - cents(b); });
+      var target = page.querySelector('[data-form-kind-price="' + kind + '"]');
+      if (target && prices.length) {
+        var amount = document.createElement("span");
+        amount.className = "form-kind__amount";
+        var value = document.createElement("strong");
+        value.textContent = "R$ " + prices[0];
+        amount.append(value, document.createTextNode(" /mês"));
+        target.replaceChildren(document.createTextNode("A partir de "), amount);
+      }
+      if (kind === "internet") {
+        var speeds = group.map(function (button) { return Number(button.dataset.planSpeed); }).filter(Boolean).sort(function (a, b) { return a - b; });
+        var description = page.querySelector('[data-form-kind-description="internet"]');
+        if (description && speeds.length > 1) description.textContent = "De " + speeds[0] + " a " + speeds[speeds.length - 1] + " Mega, sem TV";
+      }
+    });
+  }
+  function choosePlanKind(kind) {
+    if (navigationBusy() || currentStepId !== "kind") return;
+    planKind = kind;
+    var selected = planButtons.find(function (button) { return planValue && button.dataset.value === planValue.value; });
+    if (selected && planKindOfButton(selected) !== kind) clearPlanSelection();
+    syncPlanKind();
+    // Os carrosséis do grupo que volta a aparecer refazem as medidas.
+    window.requestAnimationFrame(function () { window.dispatchEvent(new Event("resize")); });
+    goToStep("plan", "forward", isEditingReview ? { direct: true } : undefined);
+  }
 
   function getStep(id) {
     return STEP_DEFS.filter(function (step) { return step.id === id; })[0] || null;
@@ -1468,7 +1552,7 @@
     else if (continueButton.classList.contains("is-plan-themed")) clearPlanContinueAppearance();
 
     var state = page.getAttribute("data-form-state");
-    var isVisible = Boolean(hasStarted && !activeInterlude && state && state !== "intro" && !/-transition$/.test(state));
+    var isVisible = Boolean(hasStarted && !activeInterlude && currentStepId !== "kind" && state && state !== "intro" && !/-transition$/.test(state));
     page.classList.toggle("is-address-continue-visible", isVisible && currentStepId === "address");
     continueActions.classList.toggle("is-visible", isVisible);
     var hiddenState = String(!isVisible);
@@ -2162,7 +2246,7 @@
       stepContent.style.removeProperty("--form-step-enter-x");
     }
 
-    [planPanel, appPanel, duePanel, wifiTransitionPanel, wifiPanel, personalTransitionPanel, personalPanel, addressTransitionPanel, addressPanel, roomsPanel, contactTransitionPanel, contactPanel, additionalTransitionPanel, additionalPanel].forEach(function (panel) {
+    [kindPanel, planPanel, appPanel, duePanel, wifiTransitionPanel, wifiPanel, personalTransitionPanel, personalPanel, addressTransitionPanel, addressPanel, roomsPanel, contactTransitionPanel, contactPanel, additionalTransitionPanel, additionalPanel].forEach(function (panel) {
       if (!panel) {
         return;
       }
@@ -2352,7 +2436,7 @@
     return Boolean(card && card.querySelector(".hb-plan__combo-part--apps"));
   }
 
-  // Cômodos: botões de menos e mais, número no meio e atalhos de 1 a 6+. Começa vazio.
+  // Cômodos: atalhos de 1 a 6+ e o número escolhido no meio (no teclado, setas e números). Começa vazio.
   var ROOMS_MIN = 1;
   var ROOMS_MAX = 30;
   function syncRoomsControl() {
@@ -2524,7 +2608,7 @@
     backButton.disabled = false;
     backButton.setAttribute(
       "aria-label",
-      isEditingReview ? "Voltar à revisão" : currentStepId === "plan" && !activeInterlude ? "Voltar para o início" : "Voltar para a etapa anterior"
+      isEditingReview ? "Voltar à revisão" : currentStepId === "kind" && !activeInterlude ? "Voltar para o início" : "Voltar para a etapa anterior"
     );
   }
 
@@ -2546,7 +2630,8 @@
     page.classList.remove("is-transitioning");
     page.classList.add("is-question-ready");
     page.setAttribute("data-form-state", "question-ready");
-    currentStepId = "plan";
+    currentStepId = "kind";
+    setSettledStepState(getStep("kind"));
     updateProgress();
     updateContinueActions();
     updateBackButton(true);
@@ -2556,8 +2641,8 @@
     if (transition) {
       transition.setAttribute("aria-hidden", "true");
     }
-    if (questionTitle) {
-      questionTitle.focus({ preventScroll: true });
+    if (kindTitle) {
+      kindTitle.focus({ preventScroll: true });
     }
     clearTextSelection();
     transitionTimer = null;
@@ -2573,6 +2658,8 @@
     if (step.id === "due") updateChosenPlan();
     if (step.id === "wifi") updateWifiConfigurationFeedback();
     if (step.id === "rooms") syncRoomsControl();
+    if (step.id === "contact") syncContactEmailRequirement();
+    if (step.id === "plan") syncPlanKind();
   }
 
   function setSettledStepState(step) {
@@ -2770,7 +2857,7 @@
       returnToReview();
       return;
     }
-    if (currentStepId === "plan") {
+    if (currentStepId === "kind") {
       returnToIntro();
       return;
     }
@@ -2926,6 +3013,11 @@
   }
 
   bindActivation(continueButton, continueForward, { deferPointerUp: true });
+  kindButtons.forEach(function (button) {
+    bindActivation(button, function () { choosePlanKind(button.getAttribute("data-form-kind-option")); });
+  });
+  fillPlanKindPrices();
+  syncPlanKind();
 
   function openReview() {
     var continueBounds = continueButton.getBoundingClientRect();
@@ -2959,7 +3051,8 @@
   page.addEventListener("hb:review-edit", function (event) {
     var target = event.detail;
     if (!getStep(target)) return;
-    if (target === "app" && !selectedPlanIncludesApp()) target = "plan";
+    if (target === "plan") target = "kind";
+    if (target === "app" && !selectedPlanIncludesApp()) target = "kind";
     if (target === "birth" && !isCpfMode()) target = "personal";
     isEditingReview = true;
     showStepImmediately(target);

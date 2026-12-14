@@ -98,7 +98,7 @@
     return section;
   }
   function appName(value) {
-    return value === 'Globoplay' ? 'Globoplay: Plano Premium' : value === 'Disney+' ? 'Disney+ Premium' : value;
+    return value === 'Globoplay' ? 'Globoplay: Plano Premium' : value === 'Disney+' ? 'Disney+ Premium' : value === 'Universal+' ? 'UNIVERSAL+' : value;
   }
   function sourceText() {
     var source = form.querySelector('input[name="origem_contato"]:checked');
@@ -143,11 +143,6 @@
     due.insertAdjacentHTML('beforeend', editIcon);
     due.addEventListener('click', function () { closeReview('due'); });
     plan.appendChild(due);
-    createGroup(values.cnpj ? 'Dados da empresa' : 'Dados pessoais', 'personal', personalRows());
-    if (!values.cnpj) createGroup('Nascimento e gênero', 'birth', [
-      ['Data de nascimento', values.data_nascimento], ['Gênero', selectedText('genero')]
-    ]);
-    createGroup('Contato', 'contact', contactRows());
     createGroup('Endereço da instalação', 'address', addressRows());
     createGroup('Cômodos', 'rooms', [['Quantidade de cômodos', values.quantidade_comodos]]);
     var network = createGroup('Sua rede Wi-Fi', 'wifi', [['Nome da rede', values.wifi_ssid], ['Senha da rede', '•'.repeat((values.wifi_password || '').length)]]);
@@ -170,6 +165,12 @@
       passwordValue.replaceChildren(passwordText, passwordToggle);
       renderPassword(false);
     }
+    // Mesma ordem das etapas do formulário.
+    createGroup(values.cnpj ? 'Dados da empresa' : 'Dados pessoais', 'personal', personalRows());
+    if (!values.cnpj) createGroup('Nascimento e gênero', 'birth', [
+      ['Data de nascimento', values.data_nascimento], ['Gênero', selectedText('genero')]
+    ]);
+    createGroup('Contato', 'contact', contactRows());
     createGroup('Últimos detalhes', 'additional', [
       ['Como você conheceu a HBnets', sourceText()],
       ['Empréstimo dos aparelhos', contractText()]
