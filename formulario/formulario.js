@@ -863,7 +863,7 @@
 
   // Nos combos, o e-mail é obrigatório: é por ele que a HBnets libera o acesso ao aplicativo.
   var CONTACT_EMAIL_HINTS = {
-    combo: "É nele que você recebe o acesso ao aplicativo do combo e os boletos.",
+    combo: "Os boletos também chegam nele.",
     internet: "Os boletos chegam no seu e-mail. Sem e-mail? Tudo bem, enviamos pelo WhatsApp e pelo aplicativo."
   };
   function selectedPlanIsCombo() {
@@ -884,6 +884,12 @@
     if (optional) optional.hidden = required;
     var hint = page.querySelector("[data-form-contact-email-hint]");
     if (hint) hint.textContent = CONTACT_EMAIL_HINTS[required ? "combo" : "internet"];
+    // No combo o e-mail cria a conta do aplicativo: o aviso fica logo abaixo do título da etapa.
+    var comboNote = page.querySelector("[data-form-contact-combo-note]");
+    if (comboNote) comboNote.hidden = !required;
+    var describedBy = (contactEmail.getAttribute("aria-describedby") || "").split(/\s+/).filter(function (id) { return id && id !== "form-contact-combo-note"; });
+    if (required) describedBy.unshift("form-contact-combo-note");
+    contactEmail.setAttribute("aria-describedby", describedBy.join(" "));
   }
 
   function updateContactFeedback() {
@@ -1402,8 +1408,8 @@
       }
       if (kind === "internet") {
         var speeds = group.map(function (button) { return Number(button.dataset.planSpeed); }).filter(Boolean).sort(function (a, b) { return a - b; });
-        var description = page.querySelector('[data-form-kind-description="internet"]');
-        if (description && speeds.length > 1) description.textContent = "De " + speeds[0] + " a " + speeds[speeds.length - 1] + " Mega, sem TV";
+        var range = page.querySelector('[data-form-kind-speed="internet"]');
+        if (range && speeds.length > 1) range.textContent = speeds[0] + " a " + speeds[speeds.length - 1];
       }
     });
   }
@@ -2274,6 +2280,8 @@
     var slideWidth = Math.max(stepContent.clientWidth, window.innerWidth);
     fromPanel.style.setProperty("--form-step-out-y", -outgoingScroll + "px");
     var isForward = direction === "forward";
+    var exitX = isForward ? -slideWidth : slideWidth;
+    var enterX = -exitX;
     stepContent.style.setProperty(
       "--form-step-exit-x",
       (isForward ? -slideWidth : slideWidth) + "px"
@@ -2320,14 +2328,25 @@
         fill.style.transform = filledTransform;
       }
     });
-    stepTransitionFrame = window.requestAnimationFrame(function () {
+    stepTransitionFrame = window.requestAnimationFrame(startSlide);
+    function startSlide() {
       stepTransitionFrame = null;
       if (activeStepTransition !== transition) {
         return;
       }
       stepContent.classList.add("is-transitioning-active");
-      fromPanel.classList.add("is-transitioning-out-active");
-      toPanel.classList.add("is-transitioning-in-active");
+      // A etapa que entra está parada à direita (transform do CSS) e a que sai está no lugar.
+      // O deslize usa a propriedade translate, que soma com esse transform. Com Web Animations,
+      // a animação só começa quando o quadro fica pronto, então não pula pedaços num computador
+      // lento, e a troca só termina quando as duas etapas chegam ao fim do caminho.
+      var slideTiming = { duration: transitionDuration, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" };
+      transition.panelAnimations = [
+        fromPanel.animate([{ translate: "0px 0px" }, { translate: exitX + "px 0px" }], slideTiming),
+        toPanel.animate([{ translate: "0px 0px" }, { translate: -enterX + "px 0px" }], slideTiming)
+      ];
+      Promise.all(transition.panelAnimations.map(function (animation) { return animation.finished; })).then(function () {
+        completeStepChange(transition);
+      }, function () {});
       transitionBars.forEach(function (bar) {
         var incoming = bar.transitionPanel === toPanel;
         var outgoing = bar.transitionPanel === fromPanel;
@@ -2363,16 +2382,17 @@
           });
         }
       });
-    });
+    }
 
     var transitionDuration = window.matchMedia("(min-width: 640px)").matches ? 360 : 320;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       transitionDuration = 0;
     }
 
+    // Garantia caso o navegador não termine as animações (aba em segundo plano, por exemplo).
     stepTransitionTimer = window.setTimeout(function () {
       completeStepChange(transition);
-    }, transitionDuration + 20);
+    }, transitionDuration + 1500);
 
     return true;
   }
@@ -2414,6 +2434,10 @@
     activeStepTransition = null;
     transition.fromPanel.style.removeProperty("--form-step-out-y");
     if (transition.fromPanel === contactPanel && contactBadge) contactBadge.style.visibility = "hidden";
+    if (transition.panelAnimations) {
+      transition.panelAnimations.forEach(function (animation) { animation.cancel(); });
+      transition.panelAnimations = null;
+    }
     if (transition.onComplete) {
       transition.onComplete();
     }

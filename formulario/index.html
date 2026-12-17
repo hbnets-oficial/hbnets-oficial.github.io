@@ -112,7 +112,7 @@
 
         <section class="form-page__transition" data-form-transition aria-hidden="true">
           <div class="form-page__transition-card" role="status" aria-live="polite">
-            <span class="form-page__transition-emoji" aria-hidden="true"><span class="form-page__interlude-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"></path></svg></span></span>
+            <span class="form-page__transition-emoji" aria-hidden="true"><span class="form-page__interlude-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"></path></svg></span></span>
             <p data-form-transition-text>Vamos escolher seu plano!</p>
           </div>
           <div class="form-page__transition-progress form-page__transition-progress--intro" aria-hidden="true">
@@ -146,12 +146,11 @@
                 <h2 id="form-kind-title" tabindex="-1">O que você quer contratar?</h2>
               </div>
               <div class="form-kind" role="group" aria-labelledby="form-kind-title">
-                <button class="form-kind__combos" type="button" data-form-kind-option="combos" aria-pressed="false" aria-label="Combos: internet 700 Mega com TV ao vivo ou aplicativo de filmes e séries">
+                <button class="form-kind__option form-kind__option--combos" type="button" data-form-kind-option="combos" aria-pressed="false" aria-label="Combos: internet 700 Mega com TV ao vivo ou aplicativo de filmes e séries">
                   <span class="form-kind__header">
-                    <span class="form-kind__beams" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
-                    <span class="form-kind__label">Combos</span>
+                    <span class="hb-plan__beams" aria-hidden="true"><span class="hb-plan__beam hb-plan__beam--1"></span><span class="hb-plan__beam hb-plan__beam--2"></span><span class="hb-plan__beam hb-plan__beam--3"></span><span class="hb-plan__beam hb-plan__beam--4"></span><span class="hb-plan__beam hb-plan__beam--5"></span><span class="hb-plan__beam hb-plan__beam--6"></span><span class="hb-plan__beam hb-plan__beam--7"></span><span class="hb-plan__beam hb-plan__beam--8"></span></span>
                     <span class="form-kind__speed"><strong>700</strong><span>MEGA</span></span>
-                    <span class="form-kind__tagline">com TV ao vivo ou aplicativo de filmes e séries</span>
+                    <span class="form-kind__tagline">Combos com TV ao vivo ou aplicativo de filmes e séries</span>
                   </span>
                   <span class="form-kind__content">
                     <span class="form-kind__logos">
@@ -173,22 +172,18 @@
                     <span class="form-kind__cta">Ver os combos <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
                   </span>
                 </button>
-                <button class="form-kind__internet" type="button" data-form-kind-option="internet" aria-pressed="false" aria-label="Só internet: planos de internet sem TV">
-                  <span class="form-kind__internet-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.07 2.93 1 9Zm8 8 3 3 3-3c-1.66-1.66-4.34-1.66-6 0Zm-4-4 2 2c2.76-2.76 7.24-2.76 10 0l2-2c-3.86-3.86-10.14-3.86-14 0Z"></path></svg></span>
-                  <span class="form-kind__internet-text">
-                    <span class="form-kind__internet-title">Só internet</span>
-                    <span class="form-kind__internet-description" data-form-kind-description="internet">Sem TV</span>
-                    <span class="form-kind__price" data-form-kind-price="internet"></span>
+                <button class="form-kind__option form-kind__option--internet" type="button" data-form-kind-option="internet" aria-pressed="false" aria-label="Só internet: planos de internet sem TV">
+                  <span class="form-kind__header">
+                    <span class="hb-plan__beams" aria-hidden="true"><span class="hb-plan__beam hb-plan__beam--1"></span><span class="hb-plan__beam hb-plan__beam--2"></span><span class="hb-plan__beam hb-plan__beam--3"></span><span class="hb-plan__beam hb-plan__beam--4"></span><span class="hb-plan__beam hb-plan__beam--5"></span><span class="hb-plan__beam hb-plan__beam--6"></span><span class="hb-plan__beam hb-plan__beam--7"></span><span class="hb-plan__beam hb-plan__beam--8"></span></span>
+                    <span class="form-kind__speed form-kind__speed--range"><strong data-form-kind-speed="internet">100 a 600</strong><span>MEGA</span></span>
+                    <span class="form-kind__tagline">Só internet, sem TV</span>
                   </span>
-                  <span class="form-kind__internet-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+                  <span class="form-kind__content">
+                    <span class="form-kind__price" data-form-kind-price="internet"></span>
+                    <span class="form-kind__cta">Ver os planos <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+                  </span>
                 </button>
               </div>
-              <ul class="form-kind__benefits" aria-label="Em todos os planos">
-                <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 19 6v5c0 4.5-2.8 7.8-7 10-4.2-2.2-7-5.5-7-10V6l7-3Z"></path><path d="m9 12 2 2 4-4"></path></svg><span>Sem fidelidade</span></li>
-                <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8L3 12Z"></path><circle cx="7.5" cy="8.5" r="1.5"></circle></svg><span>Instalação sem custo</span></li>
-                <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="14" width="18" height="6" rx="2"></rect><path d="M7 14V9M17 14V9M7 17h.01M11 17h.01"></path><path d="M9 6.5a4 4 0 0 1 6 0M7 4a7.5 7.5 0 0 1 10 0"></path></svg><span>Roteador Wi&#8209;Fi incluso</span></li>
-                <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M16 3v4M8 3v4M3 10h18"></path></svg><span>Pague após cerca de 30 dias</span></li>
-              </ul>
             </section>
 
             <section class="form-page__step-panel form-page__step-panel--plan" data-form-step-panel="plan" aria-labelledby="form-question-title" aria-hidden="true" inert>
@@ -930,7 +925,7 @@
             <section class="form-page__step-panel form-page__personal-transition" data-form-step-panel="personal-transition" data-form-personal-transition aria-hidden="true" inert tabindex="-1">
               <div class="form-page__transition-card form-page__personal-transition-card" role="status" aria-live="polite">
                 <div class="form-page__personal-transition-icons" aria-hidden="true">
-                  <span class="form-page__personal-transition-icon"><span class="form-page__interlude-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="3.5"></circle><path d="M4.5 20v-1.3a5.2 5.2 0 0 1 5.2-5.2h4.6a5.2 5.2 0 0 1 5.2 5.2V20"></path></svg></span></span>
+                  <span class="form-page__personal-transition-icon"><span class="form-page__interlude-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="7.5" r="4.5"></circle><path d="M3.5 20v-.8a6.2 6.2 0 0 1 6.2-6.2h4.6a6.2 6.2 0 0 1 6.2 6.2v.8a1.5 1.5 0 0 1-1.5 1.5h-14A1.5 1.5 0 0 1 3.5 20Z"></path></svg></span></span>
                 </div>
                 <p id="form-personal-transition-title" data-form-personal-transition-text>Conte um pouco sobre você!</p>
               </div>
@@ -1008,7 +1003,7 @@
             <section class="form-page__step-panel form-page__personal-transition form-page__address-transition" data-form-step-panel="address-transition" data-form-address-transition aria-hidden="true" inert tabindex="-1">
               <div class="form-page__transition-card form-page__personal-transition-card form-page__address-transition-card" role="status" aria-live="polite">
                 <div class="form-page__personal-transition-icons" aria-hidden="true">
-                  <span class="form-page__personal-transition-icon"><span class="form-page__interlude-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 10.2c0 5.2-8 11.3-8 11.3S4 15.4 4 10.2a8 8 0 1 1 16 0Z"></path><circle cx="12" cy="10" r="2.6"></circle></svg></span></span>
+                  <span class="form-page__personal-transition-icon"><span class="form-page__interlude-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12 1.8a8.4 8.4 0 0 0-8.4 8.4c0 5.8 7.1 11.7 7.6 12.1a1.3 1.3 0 0 0 1.6 0c.5-.4 7.6-6.3 7.6-12.1A8.4 8.4 0 0 0 12 1.8Zm0 11.3a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"></path></svg></span></span>
                 </div>
                 <p id="form-address-transition-title" data-form-address-transition-text>Onde vamos instalar a internet?</p>
               </div>
@@ -1074,18 +1069,38 @@
                 <p class="form-rooms__hint" id="form-rooms-hint">Conte quartos, sala e cozinha.</p>
               </div>
               <div class="form-rooms" data-form-rooms>
+                <div class="form-rooms__chips" role="group" aria-label="Escolha rápida">
+                  <button class="form-rooms__chip" type="button" data-form-rooms-chip="1" aria-pressed="false" aria-label="1 cômodo" tabindex="-1">
+                    <svg class="form-rooms__plan" viewBox="0 0 48 36" aria-hidden="true"><rect x="0" y="0" width="48" height="36" rx="2.5"></rect></svg>
+                    <span class="form-rooms__chip-label"><strong>1</strong><span>cômodo</span></span>
+                  </button>
+                  <button class="form-rooms__chip" type="button" data-form-rooms-chip="2" aria-pressed="false" aria-label="2 cômodos" tabindex="-1">
+                    <svg class="form-rooms__plan" viewBox="0 0 48 36" aria-hidden="true"><rect x="0" y="0" width="23" height="36" rx="2.5"></rect><rect x="25" y="0" width="23" height="36" rx="2.5"></rect></svg>
+                    <span class="form-rooms__chip-label"><strong>2</strong><span>cômodos</span></span>
+                  </button>
+                  <button class="form-rooms__chip" type="button" data-form-rooms-chip="3" aria-pressed="false" aria-label="3 cômodos" tabindex="-1">
+                    <svg class="form-rooms__plan" viewBox="0 0 48 36" aria-hidden="true"><rect x="0" y="0" width="23" height="36" rx="2.5"></rect><rect x="25" y="0" width="23" height="17" rx="2.5"></rect><rect x="25" y="19" width="23" height="17" rx="2.5"></rect></svg>
+                    <span class="form-rooms__chip-label"><strong>3</strong><span>cômodos</span></span>
+                  </button>
+                  <button class="form-rooms__chip" type="button" data-form-rooms-chip="4" aria-pressed="false" aria-label="4 cômodos" tabindex="-1">
+                    <svg class="form-rooms__plan" viewBox="0 0 48 36" aria-hidden="true"><rect x="0" y="0" width="23" height="17" rx="2.5"></rect><rect x="25" y="0" width="23" height="17" rx="2.5"></rect><rect x="0" y="19" width="23" height="17" rx="2.5"></rect><rect x="25" y="19" width="23" height="17" rx="2.5"></rect></svg>
+                    <span class="form-rooms__chip-label"><strong>4</strong><span>cômodos</span></span>
+                  </button>
+                  <button class="form-rooms__chip" type="button" data-form-rooms-chip="5" aria-pressed="false" aria-label="5 cômodos" tabindex="-1">
+                    <svg class="form-rooms__plan" viewBox="0 0 48 36" aria-hidden="true"><rect x="0" y="0" width="23" height="17" rx="2.5"></rect><rect x="25" y="0" width="23" height="17" rx="2.5"></rect><rect x="0" y="19" width="14.7" height="17" rx="2.5"></rect><rect x="16.7" y="19" width="14.6" height="17" rx="2.5"></rect><rect x="33.3" y="19" width="14.7" height="17" rx="2.5"></rect></svg>
+                    <span class="form-rooms__chip-label"><strong>5</strong><span>cômodos</span></span>
+                  </button>
+                  <button class="form-rooms__chip" type="button" data-form-rooms-chip="6" aria-pressed="false" aria-label="6 ou mais cômodos" tabindex="-1">
+                    <svg class="form-rooms__plan" viewBox="0 0 48 36" aria-hidden="true"><rect x="0" y="0" width="14.7" height="17" rx="2.5"></rect><rect x="16.7" y="0" width="14.6" height="17" rx="2.5"></rect><rect x="33.3" y="0" width="14.7" height="17" rx="2.5"></rect><rect x="0" y="19" width="14.7" height="17" rx="2.5"></rect><rect x="16.7" y="19" width="14.6" height="17" rx="2.5"></rect><rect x="33.3" y="19" width="14.7" height="17" rx="2.5"></rect></svg>
+                    <span class="form-rooms__chip-label"><strong>6</strong><span>ou mais</span></span>
+                  </button>
+                </div>
                 <div class="form-rooms__stepper">
+                  <button class="form-rooms__adjust" type="button" data-form-rooms-adjust="-1" aria-label="Um cômodo a menos" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"></path></svg></button>
                   <div class="form-rooms__value" id="form-rooms-value" role="spinbutton" tabindex="0" aria-labelledby="form-rooms-title" aria-describedby="form-rooms-hint form-rooms-help" aria-valuemin="1" aria-valuemax="30" aria-valuetext="Nenhum número escolhido" aria-required="true" data-form-rooms-value>
                     <strong data-form-rooms-count></strong><span data-form-rooms-unit>Escolha</span>
                   </div>
-                </div>
-                <div class="form-rooms__chips" role="group" aria-label="Escolha rápida">
-                  <button class="form-rooms__chip" type="button" data-form-rooms-chip="1" aria-pressed="false" tabindex="-1">1</button>
-                  <button class="form-rooms__chip" type="button" data-form-rooms-chip="2" aria-pressed="false" tabindex="-1">2</button>
-                  <button class="form-rooms__chip" type="button" data-form-rooms-chip="3" aria-pressed="false" tabindex="-1">3</button>
-                  <button class="form-rooms__chip" type="button" data-form-rooms-chip="4" aria-pressed="false" tabindex="-1">4</button>
-                  <button class="form-rooms__chip" type="button" data-form-rooms-chip="5" aria-pressed="false" tabindex="-1">5</button>
-                  <button class="form-rooms__chip" type="button" data-form-rooms-chip="6" aria-pressed="false" aria-label="6 ou mais" tabindex="-1">6+</button>
+                  <button class="form-rooms__adjust" type="button" data-form-rooms-adjust="1" aria-label="Um cômodo a mais" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"></path></svg></button>
                 </div>
                 <p class="form-page__field-help" id="form-rooms-help">Essa informação ajuda nossa equipe a planejar a instalação e garantir que o Wi-Fi alcance os ambientes da casa.</p>
                 <input id="form-address-rooms" type="text" name="quantidade_comodos" inputmode="numeric" pattern="[0-9]{1,3}" required hidden data-form-address-rooms>
@@ -1095,7 +1110,7 @@
             <section class="form-page__step-panel form-page__personal-transition form-page__contact-transition" data-form-step-panel="contact-transition" data-form-contact-transition aria-hidden="true" inert tabindex="-1">
               <div class="form-page__transition-card form-page__personal-transition-card form-page__contact-transition-card" role="status" aria-live="polite">
                 <div class="form-page__personal-transition-icons" aria-hidden="true">
-                  <span class="form-page__personal-transition-icon"><span class="form-page__interlude-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.2 3.8h3.1l1.5 4.1-2 1.7a14.8 14.8 0 0 0 4.6 4.6l1.7-2 4.1 1.5v3.1a2 2 0 0 1-2.2 2A16.4 16.4 0 0 1 5.2 6a2 2 0 0 1 2-2.2Z"></path></svg></span></span>
+                  <span class="form-page__personal-transition-icon"><span class="form-page__interlude-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z"></path></svg></span></span>
                 </div>
                 <p id="form-contact-transition-title" data-form-contact-transition-text>Como vamos falar com você?</p>
               </div>
@@ -1111,6 +1126,7 @@
                 </span>
                 <h2 id="form-contact-title" tabindex="-1">Dados de contato</h2>
               </div>
+              <p class="form-page__contact-note" id="form-contact-combo-note" data-form-contact-combo-note hidden>Use um e-mail que você acessa: é com ele que criamos a conta do aplicativo do seu combo.</p>
 
               <div class="form-page__contact-fields" data-form-contact-fields>
                 <div class="form-page__contact-phones">
@@ -1156,7 +1172,7 @@
             <section class="form-page__step-panel form-page__personal-transition form-page__additional-transition" data-form-step-panel="additional-transition" data-form-additional-transition aria-hidden="true" inert tabindex="-1">
               <div class="form-page__transition-card form-page__personal-transition-card form-page__additional-transition-card" role="status" aria-live="polite">
                 <div class="form-page__personal-transition-icons" aria-hidden="true">
-                  <span class="form-page__personal-transition-icon"><span class="form-page__interlude-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="7.2"></circle><path d="m16 16 4.2 4.2"></path></svg></span></span>
+                  <span class="form-page__personal-transition-icon"><span class="form-page__interlude-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10.5 2.5a8 8 0 0 1 6.4 12.8l4.4 4.4a1.4 1.4 0 0 1-2 2l-4.4-4.4A8 8 0 1 1 10.5 2.5Zm0 3a5 5 0 1 0 0 10 5 5 0 0 0 0-10Z"></path></svg></span></span>
                 </div>
                 <p id="form-additional-transition-title" data-form-additional-transition-text>Falta pouco para terminar!</p>
               </div>
