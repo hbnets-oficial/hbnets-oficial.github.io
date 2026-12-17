@@ -13,10 +13,10 @@ test.describe("planos", () => {
     const cards = page.locator(`${PLANS} [data-js-plan]`);
     const internetPlans = cards.filter({ has: page.locator("[data-js-plan-subscribe]") });
 
-    await expect(cards).toHaveCount(5);
-    await expect(internetPlans).toHaveCount(5);
+    await expect(cards).toHaveCount(4);
+    await expect(internetPlans).toHaveCount(4);
 
-    for (let index = 0; index < 5; index += 1) {
+    for (let index = 0; index < 4; index += 1) {
       const card = internetPlans.nth(index);
       await expect(card).toHaveClass(/\bhb-card\b/);
       await expect(card.locator("[data-js-plan-subscribe]")).toHaveClass(/\bhb-button\b/);
@@ -172,11 +172,10 @@ test.describe("planos", () => {
 
     const speedTexts = await summaryFaces.locator(".hb-plan__speed").allTextContents();
     expect(speedTexts.map((text) => text.replace(/\s+/g, " ").trim())).toEqual([
-      "50 MEGA",
-      "150 MEGA",
-      "250 MEGA",
-      "350 MEGA",
-      "650 MEGA"
+      "100 MEGA",
+      "200 MEGA",
+      "300 MEGA",
+      "600 MEGA"
     ]);
   });
 
@@ -194,7 +193,7 @@ test.describe("planos", () => {
   // O selo fica sobre a borda de cima do card, metade para fora (top: -19px com 38px de altura no
   // desktop, -18px com 36px no celular), como no styles.css desde a importação. O texto do selo fica
   // parado: styles.css zera a animação com `.is-animating .hb-plan__featured-text { animation: none }`.
-  test("posiciona o selo mais assinado sobre a borda de cima do plano de 250 Mega", async ({ page }) => {
+  test("posiciona o selo mais assinado sobre a borda de cima do plano de 300 Mega", async ({ page }) => {
     for (const viewport of [
       { width: 1440, height: 900 },
       { width: 390, height: 844 }
@@ -202,7 +201,7 @@ test.describe("planos", () => {
       await page.setViewportSize(viewport);
       await page.goto("/");
 
-      const card = page.locator(`${PLANS} .hb-plan--250`);
+      const card = page.locator(`${PLANS} .hb-plan--300`);
       await expect(card.locator(".hb-plan__featured-badge")).toHaveText("Mais assinado");
       const metrics = await card.evaluate((element) => {
         const badge = element.querySelector(".hb-plan__featured-badge");
@@ -254,7 +253,7 @@ test.describe("planos", () => {
 
   // Decisão do dono: no computador e no tablet os 5 cards (planos e combos) ficam todos à
   // vista, sem rolar de lado e sem card escondido, como no formulário. No celular segue o carrossel.
-  test("mostra os 5 cards inteiros, sem rolagem lateral, no computador e no tablet", async ({ page }) => {
+  test("mostra os cards inteiros, sem rolagem lateral, no computador e no tablet", async ({ page }) => {
     for (const viewport of [
       { width: 800, height: 1024 },
       { width: 1024, height: 768 },
@@ -312,15 +311,14 @@ test.describe("planos", () => {
     })));
 
     expect(cards).toEqual([
-      { speed: "50", router: "Roteador Wi-Fi incluso", routerHighlight: false, mesh: null, installation: "Instalação sem custo" },
-      { speed: "150", router: "Roteador Wi-Fi incluso", routerHighlight: false, mesh: null, installation: "Instalação sem custo" },
-      { speed: "250", router: "Roteador Wi-Fi 6 incluso", routerHighlight: true, mesh: "sujeito a avaliação técnica", installation: "Instalação sem custo" },
-      { speed: "350", router: "Roteador Wi-Fi 6 incluso", routerHighlight: true, mesh: "sujeito a avaliação técnica", installation: "Instalação sem custo" },
-      { speed: "650", router: "Roteador Wi-Fi 6 incluso", routerHighlight: true, mesh: "sujeito a avaliação técnica", installation: "Instalação sem custo" }
+      { speed: "100", router: "Roteador Wi-Fi incluso", routerHighlight: false, mesh: null, installation: "Instalação sem custo" },
+      { speed: "200", router: "Roteador Wi-Fi incluso", routerHighlight: false, mesh: null, installation: "Instalação sem custo" },
+      { speed: "300", router: "Roteador Wi-Fi 6 incluso", routerHighlight: true, mesh: "sujeito a avaliação técnica", installation: "Instalação sem custo" },
+      { speed: "600", router: "Roteador Wi-Fi 6 incluso", routerHighlight: true, mesh: "sujeito a avaliação técnica", installation: "Instalação sem custo" }
     ]);
   });
 
-  test("deixa os feixes do plano de 50 Mega mais lentos e com menos camadas", async ({ page }) => {
+  test("deixa os feixes do plano de 100 Mega mais lentos e com menos camadas", async ({ page }) => {
     const metrics = await page.locator(`${PLANS} [data-js-plan]`).evaluateAll((plans) => plans.map((plan) => {
       const beamGroups = Array.from(plan.querySelectorAll(".hb-plan__beams"));
       return {
@@ -330,15 +328,15 @@ test.describe("planos", () => {
       };
     }));
 
-    expect(metrics[0]).toEqual({ speed: "50", beamCounts: [3], duration: 1.8 });
+    expect(metrics[0]).toEqual({ speed: "100", beamCounts: [3], duration: 1.8 });
     for (let index = 1; index < metrics.length; index += 1) {
       expect(metrics[index].beamCounts[0]).toBeGreaterThan(metrics[index - 1].beamCounts[0]);
       expect(metrics[index].duration).toBeLessThan(metrics[index - 1].duration);
     }
   });
 
-  test("usa uma identidade preta e um CTA escuro no plano de 50 Mega", async ({ page }) => {
-    const palette = await page.locator(`${PLANS} .hb-plan--50`).evaluate((card) => {
+  test("usa uma identidade preta e um CTA escuro no plano de 100 Mega", async ({ page }) => {
+    const palette = await page.locator(`${PLANS} .hb-plan--100`).evaluate((card) => {
       const styles = getComputedStyle(card);
       const header = card.querySelector(".hb-plan__header");
       const body = card.querySelector(".hb-plan__body");
@@ -372,8 +370,8 @@ test.describe("planos", () => {
     expect(palette.headerBackground).toContain("rgb(31, 36, 42)");
   });
 
-  test("usa o degradê roxo 1 da HBnets no plano de 150 Mega", async ({ page }) => {
-    const palette = await page.locator(`${PLANS} .hb-plan--150`).evaluate((card) => {
+  test("usa o degradê roxo 1 da HBnets no plano de 200 Mega", async ({ page }) => {
+    const palette = await page.locator(`${PLANS} .hb-plan--200`).evaluate((card) => {
       const styles = getComputedStyle(card);
       const header = card.querySelector(".hb-plan__header");
       const button = card.querySelector(".hb-plan__subscribe-btn");
@@ -401,8 +399,8 @@ test.describe("planos", () => {
     expect(palette.buttonBackground).toBe("rgb(106, 0, 184)");
   });
 
-  test("usa o azul da HBnets em toda a identidade do plano de 350 Mega", async ({ page }) => {
-    const palette = await page.locator(`${PLANS} .hb-plan--350`).evaluate((card) => {
+  test("usa o azul da HBnets em toda a identidade do plano de 600 Mega", async ({ page }) => {
+    const palette = await page.locator(`${PLANS} .hb-plan--600`).evaluate((card) => {
       const styles = getComputedStyle(card);
       const button = card.querySelector(".hb-plan__subscribe-btn");
       const icon = card.querySelector(".hb-plan__hbicon");
@@ -427,40 +425,9 @@ test.describe("planos", () => {
     });
   });
 
-  test("usa o degradê roxo 2 da HBnets em toda a identidade do plano de 650 Mega", async ({ page }) => {
-    const card = page.locator(`${PLANS} .hb-plan--650`);
-    await expect(card.locator(".hb-plan__featured-badge")).toHaveText("Melhor valor");
-    const palette = await card.evaluate((element) => {
-      const styles = getComputedStyle(element);
-      const button = element.querySelector(".hb-plan__subscribe-btn");
-      const icon = element.querySelector(".hb-plan__hbicon");
-      const badge = element.querySelector(".hb-plan__featured-badge");
-
-      return {
-        vipStart: styles.getPropertyValue("--vip-start").trim().toLowerCase(),
-        vipEnd: styles.getPropertyValue("--vip-end").trim().toLowerCase(),
-        vipGlow: styles.getPropertyValue("--vip-glow").trim().toLowerCase(),
-        vipGlowAlt: styles.getPropertyValue("--vip-glow-alt").trim().toLowerCase(),
-        buttonBackground: getComputedStyle(button).backgroundColor,
-        iconBackground: getComputedStyle(icon).backgroundColor,
-        badgeColor: getComputedStyle(badge).color
-      };
-    });
-
-    expect(palette).toEqual({
-      vipStart: "#a400c3",
-      vipEnd: "#ff00d5",
-      vipGlow: "#a400c3",
-      vipGlowAlt: "#ff00d5",
-      buttonBackground: "rgb(164, 0, 195)",
-      iconBackground: "rgb(164, 0, 195)",
-      badgeColor: "rgb(164, 0, 195)"
-    });
-  });
-
-  test("usa um degradê verde vibrante no plano de 250 Mega e mantém o CTA sólido por plano", async ({ page }) => {
+  test("usa um degradê verde vibrante no plano de 300 Mega e mantém o CTA sólido por plano", async ({ page }) => {
     const palette = await page.evaluate((selector) => {
-      const card = document.querySelector(`${selector} .hb-plan--250`);
+      const card = document.querySelector(`${selector} .hb-plan--300`);
       const styles = getComputedStyle(card);
       const header = card.querySelector(".hb-plan__header");
       const badge = card.querySelector(".hb-plan__featured-badge");
@@ -493,11 +460,10 @@ test.describe("planos", () => {
     });
     expect(palette.headerBackground).toContain("linear-gradient");
     expect(palette.buttonBackgrounds).toEqual({
-      "50": "rgb(32, 37, 43)",
-      "150": "rgb(106, 0, 184)",
-      "250": "rgb(67, 140, 18)",
-      "350": "rgb(1, 104, 238)",
-      "650": "rgb(164, 0, 195)"
+      "100": "rgb(32, 37, 43)",
+      "200": "rgb(106, 0, 184)",
+      "300": "rgb(67, 140, 18)",
+      "600": "rgb(1, 104, 238)"
     });
     expect(new Set(palette.buttonBackgroundImages)).toEqual(new Set(["none"]));
   });
@@ -507,10 +473,10 @@ test.describe("planos", () => {
     await page.goto("/");
 
     const cards = page.locator(`${PLANS} [data-js-plan]`);
-    await expect(cards.locator(".hb-plan__more-details")).toHaveCount(5);
+    await expect(cards.locator(".hb-plan__more-details")).toHaveCount(4);
     await expect(cards.locator("[data-js-plan-details-toggle], .hb-plan__face--details")).toHaveCount(0);
 
-    for (let index = 0; index < 5; index += 1) {
+    for (let index = 0; index < 4; index += 1) {
       const card = cards.nth(index);
       const link = card.locator(".hb-plan__more-details");
       await expect(link).toHaveText("Ver mais detalhes");
@@ -544,9 +510,9 @@ test.describe("planos", () => {
 
       const cards = page.locator(`${PLANS} [data-js-plan]`);
       const dialog = page.locator("#combo-details-screen");
-      await expect(cards).toHaveCount(5);
+      await expect(cards).toHaveCount(4);
 
-      for (let index = 0; index < 5; index += 1) {
+      for (let index = 0; index < 4; index += 1) {
         const card = cards.nth(index);
         const speed = await card.getAttribute("data-js-plan-speed");
         const price = (await card.locator(".hb-plan__price strong").textContent()).trim();
@@ -583,7 +549,7 @@ test.describe("planos", () => {
 
     try {
       await page.goto("/");
-      const card = page.locator(`${PLANS} .hb-plan--50`);
+      const card = page.locator(`${PLANS} .hb-plan--100`);
       const link = card.locator(".hb-plan__more-details");
       await link.scrollIntoViewIfNeeded();
       await expect.poll(() => page.evaluate(() => matchMedia("(hover: hover) and (pointer: fine)").matches)).toBe(false);
@@ -624,7 +590,7 @@ test.describe("planos", () => {
     try {
       await page.goto("/");
 
-      const link = page.locator(`${PLANS} .hb-plan--250 .hb-plan__more-details`);
+      const link = page.locator(`${PLANS} .hb-plan--300 .hb-plan__more-details`);
       const dialog = page.locator("#combo-details-screen");
       const close = dialog.locator(".combo-details-screen__close");
 
@@ -642,7 +608,7 @@ test.describe("planos", () => {
     }
   });
 
-  test("começa no plano de 150 Mega sem mostrar a barra de rolagem no celular", async ({ page }) => {
+  test("começa no plano de 200 Mega sem mostrar a barra de rolagem no celular", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.reload();
 
@@ -659,7 +625,7 @@ test.describe("planos", () => {
     }, PLANS);
 
     expect(state.index).toBe(1);
-    expect(state.speed).toBe("150");
+    expect(state.speed).toBe("200");
     expect(state.scrollLeft).toBeGreaterThan(0);
   });
 

@@ -1252,7 +1252,7 @@
     var speed = selectedButton.dataset.planSpeed;
     if (continueButton.dataset.planSpeed === speed && continueButton.querySelector(".form-page__continue-plan-art")) return;
     Array.prototype.forEach.call(continueButton.querySelectorAll(".form-page__continue-plan-art"), function (art) { art.remove(); });
-    ["50", "150", "250", "350", "650"].forEach(function (value) { continueButton.classList.remove("hb-plan--" + value); });
+    ["100", "200", "300", "600", "650"].forEach(function (value) { continueButton.classList.remove("hb-plan--" + value); });
     var art = document.createElement("span");
     art.className = "form-page__continue-plan-art";
     art.style.background = selectedButton.__formPlanBackground;
@@ -1275,7 +1275,7 @@
         art.remove();
       }
     );
-    ["50", "150", "250", "350", "650"].forEach(function (value) {
+    ["100", "200", "300", "600", "650"].forEach(function (value) {
       continueButton.classList.remove("hb-plan--" + value);
       continueButton.classList.remove("form-page__plan-option--" + value);
     });

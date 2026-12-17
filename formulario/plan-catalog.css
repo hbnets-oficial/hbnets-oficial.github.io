@@ -1064,6 +1064,14 @@ html body.form-page-body .form-page .form-plan-catalog [data-form-plan-card]:has
 @media(min-width:768px) and (max-width:1023px) {
  .form-page .form-plan-catalog .hb-plan-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
+/* Planos só de internet: são 4, então lado a lado a partir de 1024px. Nas telas largas
+   cada card fica da largura de um combo (grade de 5) e a linha fica centralizada. */
+@media(min-width:1024px) {
+ .form-page .form-plan-catalog .hb-plans:not(.hb-plans--combos) .hb-plan-grid { grid-template-columns:repeat(4,minmax(0,1fr)); }
+}
+@media(min-width:1400px) {
+ .form-page .form-plan-catalog .hb-plans:not(.hb-plans--combos) .hb-plan-grid { width:calc((100% - 64px) / 5 * 4 + 48px);margin-inline:auto; }
+}
 
 /* Keep field stages in block flow while sliding so margins never change. */
 @layer legacy {

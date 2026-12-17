@@ -741,6 +741,22 @@ html.js-enabled .hb-coverage-checker:not(.is-globe-near)::after {
   }
 }
 
+/* Planos só de internet: são 4. No tablet ficam 2 por linha; do computador pequeno
+   para cima, os 4 lado a lado. Nas telas largas cada card tem a largura de um combo
+   (a grade dos combos tem 5) e a linha fica centralizada. */
+@media (min-width: 1024px) and (min-height: 560px) {
+  .home-page .hb-plans:not(.hb-plans--combos) .hb-plan-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1280px) and (min-height: 560px) {
+  .home-page .hb-plans:not(.hb-plans--combos) .hb-plan-grid {
+    width: calc((100% - 4 * 16px) / 5 * 4 + 3 * 16px);
+    margin-inline: auto;
+  }
+}
+
 /* Nos cards mais estreitos, a curva do preço acompanha a largura do card
    (mesma solução do formulário), para o "R$" não ficar cortado. */
 @media (min-width: 768px) and (min-height: 560px) {

@@ -44,8 +44,8 @@
 .hb-plans--combos :is(.hb-plan--combo-apps-premier, .hb-plan--combo-apps-tv) .hb-plan__brand-image--streaming-watch { margin-top: 2px; }
 
 /* Each tier keeps its own contour language across cards and controls. */
-.hb-plan--250 { --plan-contour-image: url("/imgs/plan-combos/contour-texture.svg"); --plan-contour-opacity: .075; }
-.hb-plan--350 { --plan-contour-image: url("/imgs/plan-combos/contour-350.svg"); --plan-contour-opacity: .085; }
+.hb-plan--300 { --plan-contour-image: url("/imgs/plan-combos/contour-texture.svg"); --plan-contour-opacity: .075; }
+.hb-plan--600 { --plan-contour-image: url("/imgs/plan-combos/contour-350.svg"); --plan-contour-opacity: .085; }
 .hb-plan--650 { --plan-contour-image: url("/imgs/plan-combos/contour-650.svg"); --plan-contour-opacity: .10; }
 
 /* Make channel descriptions readable on every combo card. */

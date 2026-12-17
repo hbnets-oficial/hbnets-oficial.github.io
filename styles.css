@@ -4761,7 +4761,7 @@ html.js-enabled .hb-proof-strip.is-proof-counter-ready .hb-proof-stat__star {
   z-index: 1;
 }
 
-.hb-plan--50 {
+.hb-plan--100 {
   --vip-start: #181C21;
   --vip-end: #010101;
   --plan-banner-start: #1F242A;
@@ -4783,7 +4783,7 @@ html.js-enabled .hb-proof-strip.is-proof-counter-ready .hb-proof-stat__star {
   --beam-opacity: 0.36;
 }
 
-.hb-plan--150 {
+.hb-plan--200 {
   --vip-start: #6A00B8;
   --vip-end: #E400D0;
   --plan-banner-start: #010101;
@@ -4805,7 +4805,7 @@ html.js-enabled .hb-proof-strip.is-proof-counter-ready .hb-proof-stat__star {
   --beam-opacity: 0.64;
 }
 
-.hb-plan--250 {
+.hb-plan--300 {
   --vip-start: #B6EE1A;
   --vip-end: #6BCB1B;
   --plan-banner-start: #13230D;
@@ -4827,7 +4827,7 @@ html.js-enabled .hb-proof-strip.is-proof-counter-ready .hb-proof-stat__star {
   --beam-opacity: 0.6;
 }
 
-.hb-plan--350 {
+.hb-plan--600 {
   --vip-start: #0168EE;
   --vip-end: #0168EE;
   --plan-banner-start: #010101;
@@ -12061,22 +12061,22 @@ html[data-theme="light"] .hb-plan.is-current-plan {
   --beam-tone: var(--beam-tone-12, var(--beam-color));
 }
 
-.hb-plan--50 .hb-plan__beams {
+.hb-plan--100 .hb-plan__beams {
   --beam-y-shift: 0%;
   --beam-duration: 1.8s;
 }
 
-.hb-plan--150 .hb-plan__beams {
+.hb-plan--200 .hb-plan__beams {
   --beam-y-shift: 3%;
   --beam-duration: 1.16s;
 }
 
-.hb-plan--250 .hb-plan__beams {
+.hb-plan--300 .hb-plan__beams {
   --beam-y-shift: -2%;
   --beam-duration: 0.82s;
 }
 
-.hb-plan--350 .hb-plan__beams {
+.hb-plan--600 .hb-plan__beams {
   --beam-y-shift: 4%;
   --beam-duration: 0.58s;
 }
@@ -12332,7 +12332,7 @@ html[data-theme="light"] .hb-plan__price {
   transition: transform 180ms ease;
 }
 
-.hb-plan--250 .hb-plan__subscribe-btn {
+.hb-plan--300 .hb-plan__subscribe-btn {
   color: #fff;
 }
 
@@ -27993,24 +27993,24 @@ html.js-enabled .easy-journey__payment-note-copy.is-payment-note-wave-visible {
   transform: rotate(-8deg);
 }
 
-/* O plano de 250 Mega usa a paleta verde também na badge de destaque. */
-.hb-plan--250 .hb-plan__featured-badge {
+/* O plano de 300 Mega usa a paleta verde também na badge de destaque. */
+.hb-plan--300 .hb-plan__featured-badge {
   border-color: #C9EC72;
   color: #3D6B0B;
   background: #F3FBDD;
   box-shadow: inset 0 1px 0 #fffff4, 0 3px 0 #6EA916, 0 6px 12px rgb(61 107 11 / 14%);
 }
 
-.hb-plan--250 .hb-plan__featured-icon {
+.hb-plan--300 .hb-plan__featured-icon {
   background: #B9E94A;
   fill: #3D6B0B;
 }
 
-.hb-plan--250 .hb-plan__featured-badge--animated {
+.hb-plan--300 .hb-plan__featured-badge--animated {
   --hb-featured-badge-text-color: #3D6B0B;
 }
 
-.hb-plan--250 .hb-plan__featured-badge--animated .hb-plan__featured-text {
+.hb-plan--300 .hb-plan__featured-badge--animated .hb-plan__featured-text {
   color: #3D6B0B;
 }
 
@@ -28042,12 +28042,12 @@ html .hb-plans .hb-plan__subscribe-btn {
   }
 }
 
-/* O plano de 50 Mega acompanha o degradê do botão de continuar. */
-.hb-plan--50 .hb-plan__header {
+/* O plano de 100 Mega acompanha o degradê do botão de continuar. */
+.hb-plan--100 .hb-plan__header {
   background: linear-gradient(142deg, var(--plan-banner-start) 0%, var(--plan-banner-end) 100%);
 }
 
-html[data-theme="light"] .hb-plan--50 {
+html[data-theme="light"] .hb-plan--100 {
   --plan-surface: #F7F8F9;
   --plan-surface-raised: #FFFFFF;
   --plan-text: #2B2E35;
@@ -33458,7 +33458,7 @@ body.form-page-body .site-header,
   box-shadow: inset 0 -22px 34px rgba(0, 0, 0, 0.26);
 }
 
-.hb-plan--50 .hb-plan__header {
+.hb-plan--100 .hb-plan__header {
   background:
     radial-gradient(circle at 88% 16%, color-mix(in srgb, var(--vip-glow) 15%, transparent), transparent 38%),
     radial-gradient(circle at 10% 92%, color-mix(in srgb, var(--vip-glow-alt) 10%, transparent), transparent 42%),

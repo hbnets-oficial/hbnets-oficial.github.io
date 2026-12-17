@@ -160,7 +160,7 @@ test.describe("estados visuais da home", () => {
     await card.locator(".hb-plan__more-details").click();
     const dialog = page.locator("#combo-details-screen");
     await expect(dialog).toHaveJSProperty("open", true);
-    await expect(dialog.locator("#combo-details-title")).toHaveText("Internet 50 Mega");
+    await expect(dialog.locator("#combo-details-title")).toHaveText("Internet 100 Mega");
     await compareViewport(page, "state-plan-details-1440x900.png");
   });
 
