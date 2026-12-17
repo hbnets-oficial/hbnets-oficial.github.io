@@ -190,38 +190,12 @@ test.describe("planos", () => {
     });
   });
 
-  // O selo fica sobre a borda de cima do card, metade para fora (top: -19px com 38px de altura no
-  // desktop, -18px com 36px no celular), como no styles.css desde a importação. O texto do selo fica
-  // parado: styles.css zera a animação com `.is-animating .hb-plan__featured-text { animation: none }`.
-  test("posiciona o selo mais assinado sobre a borda de cima do plano de 300 Mega", async ({ page }) => {
-    for (const viewport of [
-      { width: 1440, height: 900 },
-      { width: 390, height: 844 }
-    ]) {
-      await page.setViewportSize(viewport);
-      await page.goto("/");
-
-      const card = page.locator(`${PLANS} .hb-plan--300`);
-      await expect(card.locator(".hb-plan__featured-badge")).toHaveText("Mais assinado");
-      const metrics = await card.evaluate((element) => {
-        const badge = element.querySelector(".hb-plan__featured-badge");
-        const cardRect = element.getBoundingClientRect();
-        const badgeRect = badge.getBoundingClientRect();
-        const textStyle = getComputedStyle(badge.querySelector(".hb-plan__featured-text"));
-        return {
-          badgeBottom: badgeRect.bottom,
-          badgeCenterX: badgeRect.left + badgeRect.width / 2,
-          badgeTop: badgeRect.top,
-          cardCenterX: cardRect.left + cardRect.width / 2,
-          cardTop: cardRect.top,
-          animationName: textStyle.animationName
-        };
-      });
-
-      expect(metrics.cardTop - metrics.badgeTop).toBeGreaterThan(16);
-      expect((metrics.badgeTop + metrics.badgeBottom) / 2).toBeCloseTo(metrics.cardTop, 0);
-      expect(metrics.badgeCenterX).toBeCloseTo(metrics.cardCenterX, 0);
-      expect(metrics.animationName).toBe("none");
+  // Decisão do dono (2026-12-17): nenhum plano tem selo ("Mais assinado", "Melhor valor"), nem na
+  // página inicial nem no formulário.
+  test("não mostra selo de destaque em nenhum plano", async ({ page }) => {
+    for (const path of ["/", "/formulario/"]) {
+      await page.goto(path);
+      await expect(page.locator(".hb-plan__featured-badge, .hb-plan--featured")).toHaveCount(0);
     }
   });
 
@@ -430,8 +404,6 @@ test.describe("planos", () => {
       const card = document.querySelector(`${selector} .hb-plan--300`);
       const styles = getComputedStyle(card);
       const header = card.querySelector(".hb-plan__header");
-      const badge = card.querySelector(".hb-plan__featured-badge");
-      const badgeIcon = card.querySelector(".hb-plan__featured-icon");
       const buttons = Array.from(document.querySelectorAll(`${selector} .hb-plan__subscribe-btn`));
 
       return {
@@ -440,8 +412,6 @@ test.describe("planos", () => {
         vipGlow: styles.getPropertyValue("--vip-glow").trim().toLowerCase(),
         vipGlowAlt: styles.getPropertyValue("--vip-glow-alt").trim().toLowerCase(),
         headerBackground: getComputedStyle(header).backgroundImage,
-        badgeColor: getComputedStyle(badge).color,
-        badgeIconBackground: getComputedStyle(badgeIcon).backgroundColor,
         buttonBackgrounds: Object.fromEntries(buttons.map((button) => [
           button.closest("[data-js-plan]")?.getAttribute("data-js-plan-speed"),
           getComputedStyle(button).backgroundColor
@@ -454,9 +424,7 @@ test.describe("planos", () => {
       vipStart: "#b6ee1a",
       vipEnd: "#6bcb1b",
       vipGlow: "#b6ee1a",
-      vipGlowAlt: "#6bcb1b",
-      badgeColor: "rgb(61, 107, 11)",
-      badgeIconBackground: "rgb(185, 233, 74)"
+      vipGlowAlt: "#6bcb1b"
     });
     expect(palette.headerBackground).toContain("linear-gradient");
     expect(palette.buttonBackgrounds).toEqual({
