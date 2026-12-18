@@ -391,8 +391,17 @@ export class HBCarouselController {
       });
     };
 
-    window.addEventListener("resize", handleResize, { passive: true });
-    this.destroyCallbacks.push(() => window.removeEventListener("resize", handleResize));
+    // Observa a própria faixa: refaz as medidas quando a janela muda e também quando um
+    // carrossel que estava escondido aparece.
+    let knownWidth = this.track ? this.track.clientWidth : 0;
+    const observer = new ResizeObserver(() => {
+      const width = this.track.clientWidth;
+      if (!width || width === knownWidth) return;
+      knownWidth = width;
+      handleResize();
+    });
+    if (this.track) observer.observe(this.track);
+    this.destroyCallbacks.push(() => observer.disconnect());
   }
 
   normalizeIndex(index) {

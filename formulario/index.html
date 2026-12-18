@@ -128,7 +128,7 @@
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>
               </button>
               <div class="form-page__progress-track" data-form-progress-track role="progressbar" aria-label="Progresso do formulário" aria-valuemin="1" aria-valuemax="8" aria-valuenow="1">
-                <span data-form-progress-fill style="width: 14.2857%"></span>
+                <span data-form-progress-fill style="--progress: 0%"></span>
               </div>
             </div>
 
@@ -150,10 +150,10 @@
                   <span class="form-kind__header">
                     <span class="hb-plan__beams" aria-hidden="true"><span class="hb-plan__beam hb-plan__beam--1"></span><span class="hb-plan__beam hb-plan__beam--2"></span><span class="hb-plan__beam hb-plan__beam--3"></span><span class="hb-plan__beam hb-plan__beam--4"></span><span class="hb-plan__beam hb-plan__beam--5"></span><span class="hb-plan__beam hb-plan__beam--6"></span><span class="hb-plan__beam hb-plan__beam--7"></span><span class="hb-plan__beam hb-plan__beam--8"></span></span>
                     <span class="form-kind__speed"><strong>700</strong><span>MEGA</span></span>
-                    <span class="form-kind__tagline">Combos com TV ao vivo ou aplicativo de filmes e séries</span>
+                    <span class="form-kind__tagline">Internet com TV ao vivo ou streaming</span>
                   </span>
                   <span class="form-kind__content">
-                    <span class="form-kind__logos">
+                    <span class="form-kind__showcase">
                       <span class="form-kind__tv">
                         <img class="form-kind__watch" src="/imgs/streaming-logos/watch-tv-official.webp" width="460" height="174" alt="" decoding="async">
                         <img class="form-kind__premiere" src="/imgs/plan-combos/premiere-channel.webp" width="477" height="71" alt="" decoding="async">
@@ -175,10 +175,13 @@
                 <button class="form-kind__option form-kind__option--internet" type="button" data-form-kind-option="internet" aria-pressed="false" aria-label="Só internet: planos de internet sem TV">
                   <span class="form-kind__header">
                     <span class="hb-plan__beams" aria-hidden="true"><span class="hb-plan__beam hb-plan__beam--1"></span><span class="hb-plan__beam hb-plan__beam--2"></span><span class="hb-plan__beam hb-plan__beam--3"></span><span class="hb-plan__beam hb-plan__beam--4"></span><span class="hb-plan__beam hb-plan__beam--5"></span><span class="hb-plan__beam hb-plan__beam--6"></span><span class="hb-plan__beam hb-plan__beam--7"></span><span class="hb-plan__beam hb-plan__beam--8"></span></span>
-                    <span class="form-kind__speed form-kind__speed--range"><strong data-form-kind-speed="internet">100 a 600</strong><span>MEGA</span></span>
+                    <span class="form-kind__speed"><strong data-form-kind-speed="internet">100 a 600</strong><span>MEGA</span></span>
                     <span class="form-kind__tagline">Só internet, sem TV</span>
                   </span>
                   <span class="form-kind__content">
+                    <span class="form-kind__showcase">
+                      <span class="form-kind__speeds" data-form-kind-speeds></span>
+                    </span>
                     <span class="form-kind__price" data-form-kind-price="internet"></span>
                     <span class="form-kind__cta">Ver os planos <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
                   </span>

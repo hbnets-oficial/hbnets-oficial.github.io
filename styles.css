@@ -11958,14 +11958,10 @@ html[data-theme="light"] .hb-plan.is-current-plan {
   animation: hb-plan-beam-flow var(--beam-duration, 3.8s) linear infinite;
 }
 
+/* Com src/js/components/plan-beams.mjs, a altura e o voo de cada feixe vêm da animação dele. */
 .hb-plan__beams.is-beam-managed .hb-plan__beam {
-  animation-delay: 0s;
-  animation-iteration-count: 1;
-}
-
-.hb-plan__beam.is-beam-waiting {
+  top: 0;
   animation: none;
-  transform: translate3d(180%, 0, 0);
 }
 
 .hb-plan__beam::after {
@@ -30226,7 +30222,6 @@ body.form-page-body.form-page-running .site-header {
 
 @media (prefers-reduced-motion: reduce) {
   .form-page__progress-track span::after,
-  .form-page__progress-track.is-filling span,
   .form-page__plan-beam {
     animation: none;
     transform: none;
@@ -30769,10 +30764,6 @@ body.form-page-body .site-header,
 }
 
 /* Selecao de plano e segunda etapa do formulario. */
-.form-page__step-panel[aria-hidden="true"] {
-  display: none;
-}
-
 .form-page__step-panel {
   display: block;
 }
@@ -31468,16 +31459,6 @@ body.form-page-body .site-header,
 }
 
 .form-page__progress-track span {
-  transition: width 720ms cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: width, transform;
-}
-
-.form-page__progress-track.is-filling span {
-  animation: form-page-progress-fill-bounce 720ms cubic-bezier(0.22, 1.35, 0.36, 1) both;
-}
-
-.form-page__progress-track.is-unfilling span {
-  animation: form-page-progress-unfill-bounce 720ms cubic-bezier(0.22, 1.35, 0.36, 1) both;
 }
 
 @keyframes form-page-progress-unfill-bounce {
@@ -31499,12 +31480,6 @@ body.form-page-body .site-header,
   .form-page__progress-track span {
     transition: none;
     will-change: auto;
-  }
-
-  .form-page__progress-track.is-filling span,
-  .form-page__progress-track.is-unfilling span {
-    animation: none;
-    transform: none;
   }
 }
 
@@ -32282,32 +32257,6 @@ body.form-page-body .site-header,
   .form-page__plan-metrics .form-page__plan-inclusion-item {
     gap: 4px;
   }
-}
-
-.form-page__step-panel.is-transitioning-out {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  transform: translate3d(0, 0, 0);
-}
-
-.form-page__step-panel.is-transitioning-in {
-  position: relative;
-  width: 100%;
-  transform: translate3d(var(--form-step-enter-x, 100%), 0, 0);
-}
-
-.form-page__step-panel.is-transitioning-out-active,
-.form-page__step-panel.is-transitioning-in-active {
-  transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.form-page__step-panel.is-transitioning-out-active {
-  transform: translate3d(var(--form-step-exit-x, -100%), 0, 0);
-}
-
-.form-page__step-panel.is-transitioning-in-active {
-  transform: translate3d(0, 0, 0);
 }
 
 .form-page.is-step-transitioning .form-page__back {
@@ -34881,11 +34830,6 @@ select,
   background: transparent;
 }
 
-.form-page__step-panel.form-page__personal-transition[aria-hidden="true"],
-.form-page__step-panel.form-page__address-transition[aria-hidden="true"] {
-  display: none;
-}
-
 .form-page.is-address-transitioning .form-page__step-panel.form-page__address-transition {
   position: fixed;
   top: calc(0px - var(--form-visual-stage-offset-two, -200svh));
@@ -35100,10 +35044,6 @@ select,
   stroke-linecap: round;
   stroke-linejoin: round;
   stroke-width: 1.7;
-}
-
-.form-page__step-panel.form-page__contact-transition[aria-hidden="true"] {
-  display: none;
 }
 
 .form-page.is-contact-transitioning .form-page__step-panel.form-page__contact-transition {
@@ -35384,10 +35324,6 @@ select,
   line-height: 1.55;
 }
 
-.form-page__additional-transition[aria-hidden="true"] {
-  display: none;
-}
-
 .form-page.is-additional-transitioning .form-page__step-panel.form-page__additional-transition {
   position: fixed;
   top: calc(0px - var(--form-visual-stage-offset-two, -200svh));
@@ -35611,12 +35547,7 @@ select,
   }
 }
 
-/* Apenas a tela e a acao ativas podem ocupar a area visivel do fluxo. */
-.form-page .form-page__step-panel[aria-hidden="true"] {
-  display: none !important;
-}
-
-.form-page .form-page__action-bar[aria-hidden="true"] {
+.form-page .form-page__action-bar[aria-hidden="true"]:not(.is-sliding-out) {
   visibility: hidden !important;
   pointer-events: none !important;
 }

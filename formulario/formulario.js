@@ -41,7 +41,6 @@
   var backButton = page.querySelector("[data-form-back]");
   var progressTrack = page.querySelector("[data-form-progress-track]");
   var progressFill = page.querySelector("[data-form-progress-fill]");
-  var displayedProgressPercentage = null;
   var stepLabel = page.querySelector("[data-form-step]");
   var kindPanel = page.querySelector('[data-form-step-panel="kind"]');
   var kindTitle = page.querySelector("#form-kind-title");
@@ -140,7 +139,6 @@
   // menos animação não significa menos tempo para ler.
   var INTERLUDE_HOLD_MS = 3000;
   var stepTransitionTimer = null;
-  var stepTransitionFrame = null;
   var activeStepTransition = null;
   var interludeTimer = null;
   var activeInterlude = null;
@@ -149,13 +147,9 @@
 
   var selectedCatalogButton = null;
   if (usesPlanCatalog) {
-    var catalogVisibilityObserver = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) { entry.target.classList.toggle("is-form-visible", entry.isIntersecting); });
-    }, { root: stepContent, rootMargin: "32px", threshold: 0 });
     planButtons.forEach(function (button) {
       var card = button.closest("[data-form-plan-card]");
       button.__formPlanCard = card;
-      catalogVisibilityObserver.observe(card);
       button.__formPlanAccent = window.getComputedStyle(card).getPropertyValue("--plan-button-color").trim();
       var header = card.querySelector(".hb-plan__header");
       button.__formPlanBackground = window.getComputedStyle(header).background;
@@ -1410,6 +1404,17 @@
         var speeds = group.map(function (button) { return Number(button.dataset.planSpeed); }).filter(Boolean).sort(function (a, b) { return a - b; });
         var range = page.querySelector('[data-form-kind-speed="internet"]');
         if (range && speeds.length > 1) range.textContent = speeds[0] + " a " + speeds[speeds.length - 1];
+        var tiles = page.querySelector("[data-form-kind-speeds]");
+        if (tiles) {
+          tiles.replaceChildren.apply(tiles, speeds.map(function (speed) {
+            var tile = document.createElement("span");
+            var number = document.createElement("strong");
+            tile.className = "form-kind__speed-tile";
+            number.textContent = speed;
+            tile.append(number, "Mega");
+            return tile;
+          }));
+        }
       }
     });
   }
@@ -1419,8 +1424,6 @@
     var selected = planButtons.find(function (button) { return planValue && button.dataset.value === planValue.value; });
     if (selected && planKindOfButton(selected) !== kind) clearPlanSelection();
     syncPlanKind();
-    // Os carrosséis do grupo que volta a aparecer refazem as medidas.
-    window.requestAnimationFrame(function () { window.dispatchEvent(new Event("resize")); });
     goToStep("plan", "forward", isEditingReview ? { direct: true } : undefined);
   }
 
@@ -1456,22 +1459,15 @@
     var totalSteps = ids.length + 1;
     var position = Math.max(1, ids.indexOf(targetId || currentStepId) + 1);
     var percentage = Math.round(100 * (1 - Math.pow(1 - position / totalSteps, 1.7)));
-    var previous = displayedProgressPercentage;
-    displayedProgressPercentage = percentage;
 
     if (progressFill) {
-      progressFill.style.width = percentage + "%";
+      progressFill.style.setProperty("--progress", percentage + "%");
     }
 
     if (progressTrack) {
       progressTrack.setAttribute("aria-valuemax", String(totalSteps));
       progressTrack.setAttribute("aria-valuenow", String(position));
       progressTrack.setAttribute("aria-valuetext", "Etapa " + position + " de " + totalSteps);
-      if (previous !== null && percentage !== previous) {
-        progressTrack.classList.remove("is-filling", "is-unfilling");
-        void progressTrack.offsetWidth;
-        progressTrack.classList.add(percentage > previous ? "is-filling" : "is-unfilling");
-      }
     }
 
     if (stepLabel) {
@@ -2240,208 +2236,100 @@
     wifiPasswordToggle.setAttribute("aria-label", shouldShowPassword ? "Ocultar senha" : "Mostrar senha");
   });
 
-  function clearStepTransitionClasses() {
-    if (stepContent) {
-      stepContent.classList.remove(
-        "is-transitioning",
-        "is-transitioning-forward",
-        "is-transitioning-back",
-        "is-transitioning-active"
-      );
-      stepContent.style.removeProperty("--form-step-exit-x");
-      stepContent.style.removeProperty("--form-step-enter-x");
-    }
-
-    [kindPanel, planPanel, appPanel, duePanel, wifiTransitionPanel, wifiPanel, personalTransitionPanel, personalPanel, addressTransitionPanel, addressPanel, roomsPanel, contactTransitionPanel, contactPanel, additionalTransitionPanel, additionalPanel].forEach(function (panel) {
-      if (!panel) {
-        return;
-      }
-      panel.classList.remove(
-        "is-transitioning-out",
-        "is-transitioning-in",
-        "is-transitioning-out-active",
-        "is-transitioning-in-active"
-      );
-    });
+  // Troca de etapa. A etapa nova assume na hora o lugar e o layout definitivos, e a antiga sai do
+  // fluxo congelada exatamente onde estava. Só depois as duas deslizam juntas, por `translate`.
+  // Assim nada muda de posição quando o deslize termina.
+  function freezePanel(panel) {
+    var bounds = panel.getBoundingClientRect();
+    return { panel: panel, left: bounds.left, top: bounds.top, width: bounds.width, height: bounds.height, hadActions: hasVisibleActions() };
   }
 
-  function animateStepChange(fromPanel, toPanel, direction, onComplete) {
-    if (!stepContent || !fromPanel || !toPanel || stepTransitionTimer !== null) {
-      return false;
-    }
+  function hasVisibleActions() {
+    return Boolean(continueActions && continueActions.classList.contains("is-visible"));
+  }
+
+  function animateStepChange(leaving, toPanel, direction, onComplete) {
+    if (!stepContent || !leaving || !toPanel || activeStepTransition) return false;
+    var fromPanel = leaving.panel;
+    var form = toPanel.parentElement;
 
     page.querySelectorAll("[data-form-step-panel]").forEach(function (panel) {
-      if (panel === fromPanel || panel === toPanel) return;
-      panel.classList.remove("is-active");
-      panel.setAttribute("aria-hidden", "true");
-      panel.inert = true;
+      var entering = panel === toPanel;
+      panel.classList.toggle("is-active", entering);
+      panel.classList.toggle("is-leaving", panel === fromPanel);
+      panel.setAttribute("aria-hidden", String(!entering));
+      panel.inert = !entering;
     });
-    var outgoingScroll = stepContent.scrollTop;
-    var slideWidth = Math.max(stepContent.clientWidth, window.innerWidth);
-    fromPanel.style.setProperty("--form-step-out-y", -outgoingScroll + "px");
-    var isForward = direction === "forward";
-    var exitX = isForward ? -slideWidth : slideWidth;
-    var enterX = -exitX;
-    stepContent.style.setProperty(
-      "--form-step-exit-x",
-      (isForward ? -slideWidth : slideWidth) + "px"
-    );
-    stepContent.style.setProperty(
-      "--form-step-enter-x",
-      (isForward ? slideWidth : -slideWidth) + "px"
-    );
-    stepContent.classList.add(
-      "is-transitioning",
-      isForward ? "is-transitioning-forward" : "is-transitioning-back"
-    );
-
-    fromPanel.classList.add("is-transitioning-out");
-    fromPanel.setAttribute("aria-hidden", "false");
-    toPanel.classList.add("is-transitioning-in");
-    toPanel.setAttribute("aria-hidden", "false");
-
-    var transition = {
-      fromPanel: fromPanel,
-      toPanel: toPanel,
-      onComplete: onComplete
-    };
-    activeStepTransition = transition;
-    // Preserve the outgoing viewport while the next panel starts at its top.
+    stepContent.classList.add("is-sliding");
     stepContent.scrollTo({ top: 0, behavior: "instant" });
-    // Commit the starting transforms before enabling the slide transition.
-    void stepContent.offsetWidth;
+    var origin = form.getBoundingClientRect();
+    fromPanel.style.setProperty("--leaving-left", leaving.left - origin.left + "px");
+    fromPanel.style.setProperty("--leaving-top", leaving.top - origin.top + "px");
+    fromPanel.style.setProperty("--leaving-width", leaving.width + "px");
+    fromPanel.style.setProperty("--leaving-height", leaving.height + "px");
 
+    var transition = { fromPanel: fromPanel, toPanel: toPanel, onComplete: onComplete, animations: [] };
+    activeStepTransition = transition;
+    var distance = (direction === "forward" ? 1 : -1) * window.innerWidth;
+    var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var duration = reduced ? 0 : window.matchMedia("(min-width: 640px)").matches ? 420 : 360;
+    function slide(element, start, end) {
+      if (!element) return;
+      transition.animations.push(element.animate(
+        [{ translate: start + "px 0px" }, { translate: end + "px 0px" }],
+        { duration: duration, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "both" }
+      ));
+    }
+    slide(fromPanel, 0, -distance);
+    slide(toPanel, distance, 0);
     transitionBars.forEach(function (bar) {
-      var incoming = bar.transitionPanel === toPanel;
-      var outgoing = bar.transitionPanel === fromPanel;
-      if (!incoming && !outgoing) return;
-      if (bar.stepAnimation) bar.stepAnimation.cancel();
-      bar.classList.add("is-transition-bar-visible");
-      var fill = bar.querySelector(".form-page__transition-progress-fill");
-      if (incoming) {
-        fill.style.removeProperty("animation");
-        fill.style.removeProperty("transform");
-        bar.style.transform = "translateX(" + ((isForward ? 1 : -1) * (window.innerWidth + toPanel.getBoundingClientRect().width)) + "px)";
-      } else {
-        var filledTransform = getComputedStyle(fill).transform;
-        fill.style.animation = "none";
-        fill.style.transform = filledTransform;
-      }
+      if (bar.transitionPanel === toPanel) {
+        bar.classList.add("is-transition-bar-visible");
+        slide(bar, distance, 0);
+      } else if (bar.transitionPanel === fromPanel) slide(bar, 0, -distance);
     });
-    stepTransitionFrame = window.requestAnimationFrame(startSlide);
-    function startSlide() {
-      stepTransitionFrame = null;
-      if (activeStepTransition !== transition) {
-        return;
-      }
-      stepContent.classList.add("is-transitioning-active");
-      // A etapa que entra está parada à direita (transform do CSS) e a que sai está no lugar.
-      // O deslize usa a propriedade translate, que soma com esse transform. Com Web Animations,
-      // a animação só começa quando o quadro fica pronto, então não pula pedaços num computador
-      // lento, e a troca só termina quando as duas etapas chegam ao fim do caminho.
-      var slideTiming = { duration: transitionDuration, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" };
-      transition.panelAnimations = [
-        fromPanel.animate([{ translate: "0px 0px" }, { translate: exitX + "px 0px" }], slideTiming),
-        toPanel.animate([{ translate: "0px 0px" }, { translate: -enterX + "px 0px" }], slideTiming)
-      ];
-      Promise.all(transition.panelAnimations.map(function (animation) { return animation.finished; })).then(function () {
-        completeStepChange(transition);
-      }, function () {});
-      transitionBars.forEach(function (bar) {
-        var incoming = bar.transitionPanel === toPanel;
-        var outgoing = bar.transitionPanel === fromPanel;
-        if (!incoming && !outgoing) return;
-        var panel = incoming ? toPanel : fromPanel;
-        var direction = (incoming ? 1 : -1) * (isForward ? 1 : -1);
-        var away = "translateX(" + (direction * (window.innerWidth + panel.getBoundingClientRect().width)) + "px)";
-        bar.stepAnimation = bar.animate([
-          { transform: incoming ? away : "translateX(0)" },
-          { transform: incoming ? "translateX(0)" : away }
-        ], { duration: transitionDuration, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" });
-      });
-      [
-        { panel: contactPanel, note: contactBadge }
-      ].forEach(function (item) {
-        if (fromPanel !== item.panel && toPanel !== item.panel) return;
-        var note = item.note;
-        if (note) {
-          note.getAnimations().forEach(function (animation) { animation.cancel(); });
-          note.style.visibility = "visible";
-          var offset = fromPanel === item.panel
-            ? (isForward ? "- 100vw - 100%" : "+ 100vw + 100%")
-            : (isForward ? "+ 100vw + 100%" : "- 100vw - 100%");
-          var rest = "translateX(-50%)";
-          var away = "translateX(calc(-50% " + offset + "))";
-          note.animate([
-            { transform: fromPanel === item.panel ? rest : away },
-            { transform: fromPanel === item.panel ? away : rest }
-          ], {
-            duration: transitionDuration,
-            easing: "cubic-bezier(0.22, 1, 0.36, 1)",
-            fill: "forwards"
-          });
-        }
-      });
+    if (contactBadge) {
+      if (toPanel === contactPanel) {
+        contactBadge.style.visibility = "visible";
+        slide(contactBadge, distance, 0);
+      } else if (fromPanel === contactPanel) slide(contactBadge, 0, -distance);
     }
 
-    var transitionDuration = window.matchMedia("(min-width: 640px)").matches ? 360 : 320;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      transitionDuration = 0;
+    // O botão Continuar fica parado quando as duas etapas o usam; senão, entra ou sai com a etapa dele.
+    if (continueActions && leaving.hadActions !== hasVisibleActions()) {
+      if (leaving.hadActions) {
+        continueActions.classList.add("is-visible", "is-sliding-out");
+        slide(continueActions, 0, -distance);
+      } else slide(continueActions, distance, 0);
     }
 
-    // Garantia caso o navegador não termine as animações (aba em segundo plano, por exemplo).
-    stepTransitionTimer = window.setTimeout(function () {
+    Promise.all(transition.animations.map(function (animation) { return animation.finished; })).then(function () {
       completeStepChange(transition);
-    }, transitionDuration + 1500);
-
+    }, function () {});
+    // Garantia caso o navegador não termine as animações (aba em segundo plano, por exemplo).
+    stepTransitionTimer = window.setTimeout(function () { completeStepChange(transition); }, duration + 1500);
     return true;
   }
 
   function completeStepChange(transition) {
-    if (!transition || activeStepTransition !== transition) {
-      return;
-    }
-
-    if (stepTransitionFrame !== null) {
-      window.cancelAnimationFrame(stepTransitionFrame);
-      stepTransitionFrame = null;
-    }
-    if (stepTransitionTimer !== null) {
-      window.clearTimeout(stepTransitionTimer);
-      stepTransitionTimer = null;
-    }
-
-    transitionBars.forEach(function (bar) {
-      if (bar.transitionPanel !== transition.fromPanel && bar.transitionPanel !== transition.toPanel) return;
-      bar.classList.toggle("is-transition-bar-visible", bar.transitionPanel === transition.toPanel);
-      if (bar.stepAnimation) { bar.stepAnimation.cancel(); bar.stepAnimation = null; }
-      bar.style.removeProperty("transform");
-    });
-    transition.fromPanel.classList.remove("is-active");
-    transition.fromPanel.setAttribute("aria-hidden", "true");
-    transition.fromPanel.inert = true;
-    transition.toPanel.classList.add("is-active");
-    transition.toPanel.setAttribute("aria-hidden", "false");
-    transition.toPanel.inert = false;
-    var stepName = transition.toPanel.dataset.formStepPanel;
-    var settledClasses = { plan: "", app: "is-app-selection", due: "is-due-date", wifi: "is-wifi-configuration", personal: "is-personal-details", address: "is-address-details", rooms: "is-rooms-details", contact: "is-contact-details", additional: "is-additional-details" };
-    if (Object.prototype.hasOwnProperty.call(settledClasses, stepName)) {
-      page.classList.remove("is-app-selection", "is-due-date", "is-wifi-configuration", "is-personal-details", "is-address-details", "is-rooms-details", "is-contact-details", "is-additional-details", "is-wifi-transitioning", "is-personal-transitioning", "is-address-transitioning", "is-contact-transitioning", "is-additional-transitioning");
-      if (settledClasses[stepName]) page.classList.add(settledClasses[stepName]);
-    }
-    clearStepTransitionClasses();
-    stepContent.style.removeProperty("min-height");
+    if (!transition || activeStepTransition !== transition) return;
+    window.clearTimeout(stepTransitionTimer);
+    stepTransitionTimer = null;
     activeStepTransition = null;
-    transition.fromPanel.style.removeProperty("--form-step-out-y");
+    transition.fromPanel.classList.remove("is-leaving");
+    ["left", "top", "width", "height"].forEach(function (side) {
+      transition.fromPanel.style.removeProperty("--leaving-" + side);
+    });
+    stepContent.classList.remove("is-sliding");
+    transitionBars.forEach(function (bar) {
+      if (bar.transitionPanel === transition.fromPanel) bar.classList.remove("is-transition-bar-visible");
+    });
     if (transition.fromPanel === contactPanel && contactBadge) contactBadge.style.visibility = "hidden";
-    if (transition.panelAnimations) {
-      transition.panelAnimations.forEach(function (animation) { animation.cancel(); });
-      transition.panelAnimations = null;
+    if (continueActions && continueActions.classList.contains("is-sliding-out")) {
+      continueActions.classList.remove("is-visible", "is-sliding-out");
     }
-    if (transition.onComplete) {
-      transition.onComplete();
-    }
-    updateContinueActions();
+    transition.animations.forEach(function (animation) { animation.cancel(); });
+    if (transition.onComplete) transition.onComplete();
   }
 
   function finishActiveStepChange() {
@@ -2709,8 +2597,10 @@
     });
   }
 
-  // Desliza direto de um painel para a etapa, sem tela intermediária.
-  function slideToStep(fromPanel, step, direction) {
+  // Desliza direto de um painel para a etapa, sem tela intermediária. "leavingClasses" são as classes
+  // que dão aparência à tela que sai e por isso só são retiradas quando ela some.
+  function slideToStep(fromPanel, step, direction, leavingClasses) {
+    var leaving = freezePanel(fromPanel);
     currentStepId = step.id;
     prepareStep(step);
     setSettledStepState(step);
@@ -2718,9 +2608,8 @@
     updateProgress();
     updateBackButton(true);
     updateContinueActions();
-    step.panel.inert = false;
-    window.requestAnimationFrame(resetFormScroll);
-    var started = animateStepChange(fromPanel, step.panel, direction, function () {
+    var started = animateStepChange(leaving, step.panel, direction, function () {
+      page.classList.remove.apply(page.classList, leavingClasses || []);
       afterStepShown(step);
     });
     if (!started) {
@@ -2733,16 +2622,15 @@
   function slideThroughInterlude(fromStep, step) {
     var interlude = INTERLUDES[step.interlude];
     var state = { from: fromStep.id, to: step.id, def: interlude };
+    var leaving = freezePanel(fromStep.panel);
     activeInterlude = state;
-    page.classList.add("is-step-transitioning", interlude.pageClass);
+    page.classList.add("is-step-transitioning", "is-continue-stationary", interlude.pageClass);
     if (interlude.runningClass) page.classList.remove(interlude.runningClass);
     page.setAttribute("data-form-state", interlude.state);
-    interlude.panel.inert = false;
     updateProgress(step.id);
     updateBackButton(true);
     updateContinueActions();
-    resetFormScroll();
-    var started = animateStepChange(fromStep.panel, interlude.panel, "forward", function () {
+    var started = animateStepChange(leaving, interlude.panel, "forward", function () {
       if (activeInterlude !== state) return;
       page.setAttribute("data-form-state", interlude.state);
       interlude.panel.focus({ preventScroll: true });
@@ -2750,20 +2638,19 @@
       interludeTimer = window.setTimeout(function () {
         interludeTimer = null;
         if (activeInterlude !== state) return;
+        var leavingInterlude = freezePanel(interlude.panel);
         if (interlude.runningClass) page.classList.remove(interlude.runningClass);
         currentStepId = step.id;
+        activeInterlude = null;
         prepareStep(step);
         setSettledStepState(step);
-        page.classList.add("is-step-transitioning");
-        step.panel.inert = false;
-        var secondStarted = animateStepChange(interlude.panel, step.panel, "forward", function () {
-          activeInterlude = null;
+        updateBackButton(true);
+        updateContinueActions();
+        var secondStarted = animateStepChange(leavingInterlude, step.panel, "forward", function () {
           page.classList.remove(interlude.pageClass);
-          updateBackButton(true);
           afterStepShown(step);
         });
         if (!secondStarted) {
-          activeInterlude = null;
           showStepImmediately(step.id);
           afterStepShown(step);
         }
@@ -2813,6 +2700,7 @@
       panel.setAttribute("aria-hidden", String(!active));
       panel.inert = !active;
     });
+    if (contactBadge) contactBadge.style.visibility = step.panel === contactPanel ? "visible" : "hidden";
     transitionBars.forEach(function (bar) { bar.classList.remove("is-transition-bar-visible"); });
     currentStepId = step.id;
     prepareStep(step);
@@ -2838,9 +2726,7 @@
       interludeTimer = null;
     }
     activeInterlude = null;
-    page.classList.remove(state.def.pageClass);
-    if (state.def.runningClass) page.classList.remove(state.def.runningClass);
-    slideToStep(state.def.panel, getStep(state.from), "back");
+    slideToStep(state.def.panel, getStep(state.from), "back", [state.def.pageClass, state.def.runningClass].filter(Boolean));
     return true;
   }
 
@@ -3141,18 +3027,6 @@
     if (transitionTimer !== null) {
       window.clearTimeout(transitionTimer);
     }
-    var hadStepTransition = activeStepTransition !== null || stepTransitionTimer !== null || stepTransitionFrame !== null;
-    if (stepTransitionTimer !== null) {
-      window.clearTimeout(stepTransitionTimer);
-      stepTransitionTimer = null;
-    }
-    if (stepTransitionFrame !== null) {
-      window.cancelAnimationFrame(stepTransitionFrame);
-      stepTransitionFrame = null;
-    }
-    activeStepTransition = null;
-    if (hadStepTransition) {
-      clearStepTransitionClasses();
-    }
+    finishActiveStepChange();
   });
 })();
