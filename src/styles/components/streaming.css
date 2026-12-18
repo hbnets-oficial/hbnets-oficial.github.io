@@ -29,7 +29,7 @@
   html.header-menu-open .primary-nav a,
   html.header-menu-open .primary-nav button,
   html.header-menu-open .primary-nav [role="button"] {
-    transition: none !important;
+    transition: none;
   }
 }
 
@@ -615,7 +615,7 @@ html.js-enabled .streaming-typewriter-root .hero-slide__title.is-typewriter-pend
 
 .primary-nav .nav-dropdown .streaming-menu-link--guide:active,
 .primary-nav .nav-dropdown .streaming-menu-link--guide:active .streaming-nav-icon--guide {
-  transform: none !important;
+  transform: none;
   scale: 1 !important;
 }
 

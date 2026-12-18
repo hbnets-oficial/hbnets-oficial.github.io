@@ -8,7 +8,7 @@ img[src*="/streaming-logos/"] {
   transform: none !important;
   scale: 1 !important;
   animation: none;
-  transition: none !important;
+  transition: none;
 }
 
 /* Separate partner offers from service identity and keep all six icons intact. */
