@@ -1,6 +1,7 @@
 const { readFile } = require("node:fs/promises");
 const { resolve } = require("node:path");
 const { expect, test } = require("./support/fixtures");
+const { readSiteScripts } = require("./support/site-source");
 
 const projectRoot = resolve(__dirname, "..");
 const routes = [
@@ -37,7 +38,7 @@ test("páginas secundárias usam componentes base sem typewriter", async () => {
     readFile(resolve(projectRoot, "politica-de-privacidade/index.html"), "utf8"),
     readFile(resolve(projectRoot, "termos-de-uso/index.html"), "utf8"),
     readFile(resolve(projectRoot, "404.html"), "utf8"),
-    readFile(resolve(projectRoot, "script.js"), "utf8"),
+    readSiteScripts(projectRoot),
     readFile(resolve(projectRoot, "styles.css"), "utf8"),
   ]);
 

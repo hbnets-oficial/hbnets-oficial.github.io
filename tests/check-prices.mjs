@@ -1,23 +1,30 @@
-// Confere se os preços mostrados no site montado (dist) são os mesmos do catálogo da planilha
-// (Google Apps Script em integracoes/google-sheets/). Se um preço mudar num lugar e não no outro,
-// o formulário passa a recusar pedidos com "Plano inválido"; este teste avisa antes de publicar.
+// Confere se os preços mostrados no site montado (dist) são os do catálogo (src/planos.mjs) e se a
+// cópia do Apps Script da planilha (integracoes/google-sheets/) tem o mesmo catálogo. Se um preço mudar
+// num lugar e não no outro, a planilha grava outro valor ou recusa o pedido; este teste avisa antes.
 // Uso: npm run build && node tests/check-prices.mjs
 import { readFile, readdir } from "node:fs/promises";
 import { dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
+import { catalogoDaPlanilha, catalogoDoFormulario } from "../src/planos.mjs";
 
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const siteRoot = resolve(projectRoot, "dist/client/_hbnets_content");
-const script = await readFile(resolve(projectRoot, "integracoes/google-sheets/HBnets-Apps-Script.gs"), "utf8");
-const catalogue = JSON.parse(script.match(/const PLANOS_HBNETS = (\{.*\});/)[1]);
+const catalogue = catalogoDaPlanilha;
 const problems = [];
+for (const extension of ["gs", "txt"]) {
+  const script = await readFile(resolve(projectRoot, `integracoes/google-sheets/HBnets-Apps-Script.${extension}`), "utf8");
+  const copy = JSON.parse(script.match(/const PLANOS_HBNETS = (\{.*\});/)[1]);
+  for (const id of new Set([...Object.keys(catalogue), ...Object.keys(copy)])) {
+    if (JSON.stringify(catalogue[id]) !== JSON.stringify(copy[id])) problems.push(`HBnets-Apps-Script.${extension}: "${id}" está diferente de src/planos.mjs (rode "npm run planos:planilha" e implante no Apps Script)`);
+  }
+}
 let checked = 0;
 
 function expect(where, planId, shown) {
   checked++;
   const plan = catalogue[planId];
-  if (!plan) problems.push(`${where}: plano "${planId}" não existe no catálogo da planilha`);
-  else if (plan.price !== shown) problems.push(`${where}: ${plan.name} mostra R$ ${shown}, a planilha diz R$ ${plan.price}`);
+  if (!plan) problems.push(`${where}: plano "${planId}" não existe em src/planos.mjs`);
+  else if (plan.price !== shown) problems.push(`${where}: ${plan.name} mostra R$ ${shown}, o catálogo diz R$ ${plan.price}`);
 }
 
 async function htmlPages(directory) {
@@ -48,6 +55,11 @@ for (const file of await htmlPages(siteRoot)) {
     }
   }
 
+  // O nome que cada cartão do formulário envia tem que existir no catálogo, senão o pedido não sai.
+  for (const [, name] of html.matchAll(/data-form-plan-name="([^"]+)"/g)) {
+    if (!catalogoDoFormulario[name]) problems.push(`${page}: o plano "${name}" do formulário não existe em src/planos.mjs`);
+  }
+
   // Oferta das páginas de cada streaming: "700 Mega com Apple TV por R$ 144,99" = Combo Streaming;
   // na página da Watch TV a oferta é o Combo TV + Premiere.
   for (const offer of html.matchAll(/class="platform-offer" aria-label="[^"]*com ([^"]+?) por R\$[\s\S]*?class="platform-offer__speed"><strong>(\d+)<\/strong>[\s\S]*?class="platform-offer__price"><span>R\$<\/span><strong>([\d.,]+)<\/strong>/g)) {
@@ -58,7 +70,7 @@ for (const file of await htmlPages(siteRoot)) {
 
 if (!checked) problems.push("nenhum preço encontrado: o formato dos cartões mudou e este teste precisa ser atualizado");
 if (problems.length) {
-  console.error(`${problems.length} preço(s) diferente(s) da planilha:\n` + problems.map(line => "  " + line).join("\n"));
+  console.error(`${problems.length} problema(s) de preço:\n` + problems.map(line => "  " + line).join("\n"));
   process.exit(1);
 }
-console.log(`Preços conferidos com a planilha: ${checked} cartões, todos iguais.`);
+console.log(`Preços conferidos com o catálogo e a planilha: ${checked} cartões, todos iguais.`);

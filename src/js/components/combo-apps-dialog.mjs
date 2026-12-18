@@ -150,9 +150,9 @@ if (cards.length) {
     const subscribe = card.querySelector('[data-js-plan-subscribe]'); if (!subscribe) return;
     const button = document.createElement('button'); button.type = 'button'; button.className = 'hb-plan__more-details'; button.textContent = 'Ver mais detalhes';
     button.setAttribute('aria-haspopup', 'dialog'); button.setAttribute('aria-controls', dialog.id);
-    // Pages opt in with data-plan-dialog-details: the dialog then lists the card's own detail lines.
+    // Pages opt in with data-js-plan-dialog-details: the dialog then lists the card's own detail lines.
     // A Mesh line only shows when the card itself offers Mesh.
-    if (!card.dataset.jsPlanCombo && card.closest('[data-plan-dialog-details]')) {
+    if (!card.dataset.jsPlanCombo && card.closest('[data-js-plan-dialog-details]')) {
       const symbols = { 'detail-router': 'wifi', 'detail-symmetric': 'updown', 'detail-contract': 'shield', 'detail-support': 'chat', 'detail-installation': 'calendar', 'detail-mesh': 'mesh' };
       const items = [...card.querySelectorAll('.hb-plan__details-list > li')]
         .filter(item => !item.classList.contains('detail-mesh') || card.querySelector('.feat-mesh'))

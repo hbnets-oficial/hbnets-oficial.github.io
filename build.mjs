@@ -4,6 +4,8 @@ import { build, transform } from "esbuild";
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { pausedStreamingApps } from "./src/streaming-availability.mjs";
+import { preencherPrecos } from "./src/planos.mjs";
+import { features } from "./src/js/features.mjs";
 
 const projectRoot = process.cwd();
 const distDir = resolve(projectRoot, "dist");
@@ -56,7 +58,6 @@ function publishCurrentMaterial(sourcePath) {
 const publicFiles = [
   "index.html",
   "404.html",
-  "styles.css",
   "site-boot.js",
   "journey.js",
   "central-de-ajuda",
@@ -125,6 +126,16 @@ async function injectPartials(directory) {
   }
 }
 await injectPartials(outputDir);
+
+// Preços: as páginas e o formulário citam o catálogo (src/planos.mjs) e aqui recebem o valor.
+for (const file of await listFiles(outputDir)) {
+  if (!file.endsWith(".html") && file !== "formulario/submission.js") continue;
+  const path = resolve(outputDir, file);
+  const source = await readFile(path, "utf8");
+  const filled = preencherPrecos(source, file);
+  if (/\{\{|\/\* catálogo:/.test(filled)) throw new Error(`${file} tem um marcador de preço que o build não reconhece`);
+  if (filled !== source) await writeFile(path, filled, "utf8");
+}
 
 // Keep paused services in the source, but exclude their offers from the published site.
 const pausedNames = pausedStreamingApps.join("|");
@@ -276,18 +287,28 @@ await build({
   logLevel: "silent"
 });
 
-await build({
-  entryPoints: [resolve(projectRoot, "src/js/index.mjs")],
-  bundle: true,
-  outfile: resolve(outputDir, "script.js"),
-  minify: true,
-  legalComments: "none",
-  target: ["chrome96", "firefox91", "safari15"],
-  format: "iife",
-  platform: "browser",
-  charset: "utf8",
-  logLevel: "silent"
-});
+// Junta as partes de src/js/features.mjs em um arquivo só e devolve o código.
+async function bundleFeatures(list) {
+  const result = await build({
+    stdin: {
+      contents: list.map(feature => `import "./${feature.file}";`).join("\n"),
+      resolveDir: resolve(projectRoot, "src/js")
+    },
+    bundle: true,
+    write: false,
+    minify: true,
+    legalComments: "none",
+    target: ["chrome96", "firefox91", "safari15"],
+    format: "iife",
+    platform: "browser",
+    charset: "utf8",
+    logLevel: "silent"
+  });
+  return result.outputFiles[0].text;
+}
+// O script completo continua em /script.js: páginas antigas em cache ainda pedem esse endereço
+// e a conta do estilo por página precisa conhecer todas as classes que o JavaScript usa.
+await writeFile(resolve(outputDir, "script.js"), await bundleFeatures(features), "utf8");
 
 for (const target of minifyTargets) {
   const outputPath = resolve(outputDir, target.file);
@@ -363,11 +384,35 @@ for (const file of await readdir(outputDir, { recursive: true })) {
     .replace("</head>", () => `${consentAssets}</head>`);
   await writeFile(path, instrumented);
 }
+// Script por página: cada uma carrega /assets/js/<resumo>.js só com as partes que usa.
+{
+  const bundles = new Map();
+  const written = new Set();
+  for (const file of (await listFiles(outputDir)).filter(name => name.endsWith(".html"))) {
+    const path = resolve(outputDir, file);
+    const html = await readFile(path, "utf8");
+    const tag = html.match(/<script\s+src="(?:\.\.\/|\/)*script\.js(?:\?[^"]*)?"[^>]*>/i);
+    if (!tag) continue;
+    const used = features.filter(feature => !feature.when || feature.when.test(html));
+    const key = used.map(feature => feature.file).join();
+    if (!bundles.has(key)) {
+      const code = await bundleFeatures(used);
+      const name = createHash("sha256").update(code).digest("hex").slice(0, 12) + ".js";
+      await mkdir(resolve(outputDir, "assets/js"), { recursive: true });
+      await writeFile(resolve(outputDir, "assets/js", name), code, "utf8");
+      bundles.set(key, name);
+      written.add(name);
+    }
+    await writeFile(path, html.replace(tag[0], () => tag[0].replace(/src="[^"]*"/, `src="/assets/js/${bundles.get(key)}"`)), "utf8");
+  }
+  console.log(`Script por página: ${written.size} arquivos (o completo continua em /script.js)`);
+}
+
 // Estilo por página: o styles.css completo tem cerca de 800 KB e cada página usa só uma parte.
 // Cada página passa a carregar /assets/css/<resumo>.css com as regras que podem valer para ela.
-// A conta é conservadora: uma classe conta como usada se aparece no HTML da página OU em qualquer
-// script do site, e prefixos que o JavaScript completa na hora ("hb-plan--" + velocidade) são sempre
-// mantidos. A ordem das regras não muda, então a cascata continua igual.
+// A conta é conservadora: uma classe conta como usada se aparece no HTML da página, no script dela ou em
+// qualquer outro script do site (formulário, guia, aviso de cookies), e prefixos que o JavaScript
+// completa na hora ("hb-plan--" + velocidade) são sempre mantidos. A ordem das regras não muda, então a cascata continua igual.
 // HB_NO_PURGE=1 desliga este passo (usado para comparar a página com o estilo completo).
 if (process.env.HB_NO_PURGE !== "1") {
   const { PurgeCSS } = await import("purgecss");
@@ -387,10 +432,12 @@ if (process.env.HB_NO_PURGE !== "1") {
   });
   const fullCss = await readFile(resolve(outputDir, "styles.css"), "utf8");
   const scripts = [];
+  const pageScripts = new Map();
   const dynamicPrefixes = new Set(["hb-touch-idle"]);
   for (const file of (await listFiles(outputDir)).filter(name => name.endsWith(".js"))) {
     const source = await readFile(resolve(outputDir, file), "utf8");
-    scripts.push({ raw: source, extension: "js" });
+    if (file.startsWith("assets/js/")) pageScripts.set("/" + file, { raw: source, extension: "js" });
+    else if (file !== "script.js") scripts.push({ raw: source, extension: "js" });
     for (const match of source.matchAll(/["'`]([a-z][\w-]*?(?:--|__|-))["'`]\s*\+/g)) dynamicPrefixes.add(match[1]);
     for (const match of source.matchAll(/([a-z][\w-]*?(?:--|__|-))\$\{/g)) dynamicPrefixes.add(match[1]);
   }
@@ -402,8 +449,9 @@ if (process.env.HB_NO_PURGE !== "1") {
     const html = await readFile(path, "utf8");
     const link = html.match(/<link\s+rel="stylesheet"\s+href="((?:\.\.\/|\/)*styles\.css)(?:\?[^"]*)?"[^>]*>/i);
     if (!link) continue;
+    const pageScript = pageScripts.get(html.match(/src="(\/assets\/js\/[^"?]+)"/)?.[1]);
     const [purged] = await new SafePurgeCSS().purge({
-      content: [{ raw: html, extension: "html" }, ...scripts],
+      content: [{ raw: html, extension: "html" }, ...scripts, ...(pageScript ? [pageScript] : [])],
       extractors: [{ extensions: ["html", "js"], extractor }],
       css: [{ raw: fullCss }],
       safelist: { standard: safelist },

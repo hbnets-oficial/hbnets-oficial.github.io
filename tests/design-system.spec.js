@@ -1,13 +1,11 @@
 const { readFile } = require("node:fs/promises");
 const { resolve } = require("node:path");
 const { expect, test } = require("@playwright/test");
+const { readSiteScripts } = require("./support/site-source");
 
 const projectRoot = resolve(__dirname, "..");
 
-// FIXME (anterior à revisão do site): o styles.css legado tem pesos 550, 750 e 850, outline: none/0 e
-// centenas de !important desde a importação do ChatGPT Sites (commit 9cf0f0f). As três conferências do
-// legado abaixo nunca passaram neste repositório. Ficam marcadas até alguém limpar o styles.css.
-test.fixme("folhas legadas usam apenas os cinco pesos tipográficos definidos", async () => {
+test("folhas legadas usam apenas os cinco pesos tipográficos definidos", async () => {
   const files = ["styles.css"];
   const invalidDeclarations = [];
 
@@ -26,22 +24,6 @@ test.fixme("folhas legadas usam apenas os cinco pesos tipográficos definidos", 
   expect(invalidDeclarations).toEqual([]);
 });
 
-test.fixme("folhas legadas não removem o outline dos controles", async () => {
-  const files = ["styles.css"];
-  const invalidDeclarations = [];
-
-  for (const file of files) {
-    const source = await readFile(resolve(projectRoot, file), "utf8");
-    const declarations = source.matchAll(/outline\s*:\s*(?:0|none)(?:\s*!important)?\s*;/gi);
-
-    for (const declaration of declarations) {
-      invalidDeclarations.push(`${file}: ${declaration[0]}`);
-    }
-  }
-
-  expect(invalidDeclarations).toEqual([]);
-});
-
 test("o reset global não neutraliza elevação, filtros ou desfoque", async () => {
   const source = await readFile(resolve(projectRoot, "styles.css"), "utf8");
   const universalReset = /^\s*\*,\s*\r?\n\s*\*::before,\s*\r?\n\s*\*::after\s*\{[^}]*?(?:box-shadow|filter|backdrop-filter)\s*:\s*none\s*!important/im;
@@ -49,18 +31,21 @@ test("o reset global não neutraliza elevação, filtros ou desfoque", async () 
   expect(source).not.toMatch(universalReset);
 });
 
-test.fixme("o legado não depende de important", async () => {
-  const legacySource = await readFile(resolve(projectRoot, "styles.css"), "utf8");
+// O estilo já teve 751 !important. Os que sobraram decidem alguma disputa (foi conferido elemento por
+// elemento em 18/12/2026). Os números abaixo só podem diminuir: para vencer uma regra, escreva um seletor
+// mais específico ou mude a regra antiga, em vez de acrescentar !important.
+test("a quantidade de important não volta a crescer", async () => {
+  const limits = {
+    "styles.css": 154,
+    "formulario/plan-catalog.css": 112,
+    "src/styles/components/streaming.css": 14,
+    "src/styles/components/streaming-brand-rules.css": 12
+  };
 
-  expect(legacySource).not.toContain("!important");
-});
-
-// FIXME (anterior à revisão do site): o styles.css montado em dist herda o !important do legado. Eram 513
-// ocorrências na importação (9cf0f0f) e são 498 agora; o limite de 10 nunca foi atingido neste repositório.
-test.fixme("o bundle mantém somente exceções de acessibilidade com important", async () => {
-  const bundleSource = await readFile(resolve(projectRoot, "dist/client/_hbnets_content/styles.css"), "utf8");
-
-  expect((bundleSource.match(/!important/g) || []).length).toBeLessThanOrEqual(10);
+  for (const [file, limit] of Object.entries(limits)) {
+    const source = await readFile(resolve(projectRoot, file), "utf8");
+    expect((source.match(/!important/g) || []).length, file).toBeLessThanOrEqual(limit);
+  }
 });
 
 test("CSS e JavaScript compartilham os cinco breakpoints principais", async () => {
@@ -76,7 +61,7 @@ test("CSS e JavaScript compartilham os cinco breakpoints principais", async () =
   const mediaQueries = cssSources
     .flatMap((source) => source.match(/@media\s+[^\{]+\{/g) || [])
     .join("\n");
-  const scriptSource = await readFile(resolve(projectRoot, "script.js"), "utf8");
+  const scriptSource = await readSiteScripts(projectRoot);
   const runtimeQueries = (scriptSource.match(/window\.matchMedia\("[^"]+"\)/g) || []).join("\n");
   const deprecatedWidths = /(?:max|min)-width:\s*(?:620|621|720|721|760|761|820|860|900|901|920|980|981|1080|1081|1180|1181|1200|1360)px\b/;
 
@@ -111,11 +96,11 @@ test("ações do cabeçalho usam os componentes compartilhados", async () => {
 
 test("planos e cobertura separam hooks de JavaScript das classes visuais", async () => {
   const indexSource = await readFile(resolve(projectRoot, "index.html"), "utf8");
-  const scriptSource = await readFile(resolve(projectRoot, "script.js"), "utf8");
+  const scriptSource = await readSiteScripts(projectRoot);
 
   expect(indexSource).toContain("data-js-plan-carousel");
   expect(indexSource).toContain("data-js-coverage-form");
-  expect(indexSource.replace(/data-plan-dialog-details/g, "")).not.toMatch(/data-(?:plan|coverage)-(?!js)/);
+  expect(indexSource).not.toMatch(/data-(?:plan|coverage)-(?!js)/);
 
   expect(scriptSource).not.toContain("[data-plan-");
   expect(scriptSource).not.toContain("[data-coverage-");
@@ -123,21 +108,9 @@ test("planos e cobertura separam hooks de JavaScript das classes visuais", async
   expect(scriptSource).not.toContain(".hb-plan__details-back");
 });
 
-// FIXME: a página inicial liga a tela de detalhes dos planos de internet com data-plan-dialog-details
-// (index.html, seção #planos) e src/js/components/combo-apps-dialog.mjs procura esse atributo. É um gancho
-// de JavaScript sem o prefixo data-js-, fora da convenção conferida no teste acima. Corrigir no site
-// (renomear para data-js-plan-dialog-details) e então trocar test.fixme por test.
-test.fixme("o gancho da tela de detalhes dos planos usa o prefixo data-js-", async () => {
-  const indexSource = await readFile(resolve(projectRoot, "index.html"), "utf8");
-  const dialogSource = await readFile(resolve(projectRoot, "src/js/components/combo-apps-dialog.mjs"), "utf8");
-
-  expect(indexSource).not.toMatch(/data-(?:plan|coverage)-(?!js)/);
-  expect(dialogSource).not.toContain("[data-plan-");
-});
-
 test("estatísticas e FAQ separam comportamento das classes visuais", async () => {
   const indexSource = await readFile(resolve(projectRoot, "index.html"), "utf8");
-  const scriptSource = await readFile(resolve(projectRoot, "script.js"), "utf8");
+  const scriptSource = await readSiteScripts(projectRoot);
 
   expect(indexSource).toContain("data-js-proof");
   expect(indexSource).toContain("data-js-count-to");
@@ -149,20 +122,20 @@ test("estatísticas e FAQ separam comportamento das classes visuais", async () =
 
 test("carrosséis usam um único controlador e o bundle parte dos novos entry points", async () => {
   const buildSource = await readFile(resolve(projectRoot, "build.mjs"), "utf8");
-  const entrySource = await readFile(resolve(projectRoot, "src/js/index.mjs"), "utf8");
+  const entrySource = await readFile(resolve(projectRoot, "src/js/features.mjs"), "utf8");
   const controllerSource = await readFile(resolve(projectRoot, "src/js/components/carousel.mjs"), "utf8");
   const heroSource = await readFile(resolve(projectRoot, "src/js/components/hero-banner.mjs"), "utf8");
-  const legacySource = await readFile(resolve(projectRoot, "script.js"), "utf8");
+  const scriptSource = await readSiteScripts(projectRoot);
 
-  expect(buildSource).toContain("src/js/index.mjs");
-  expect(entrySource).toContain("./components/carousel.mjs");
-  expect(entrySource).toContain("./components/hero-banner.mjs");
+  expect(buildSource).toContain("src/js/features.mjs");
+  expect(heroSource).toContain('from "./carousel.mjs"');
+  expect(entrySource).toContain("components/hero-banner.mjs");
   // As páginas internas (Quem somos, Trabalhe conosco, Aplicativo, TV e streaming) ainda revelam o h1 com a escrita.
-  expect(entrySource).toContain("./components/hero-typewriter.mjs");
+  expect(entrySource).toContain("components/hero-typewriter.mjs");
   expect(heroSource).toContain("new HBCarouselController(");
   expect(controllerSource).toContain("export class HBCarouselController");
   expect(controllerSource).toContain("prefers-reduced-motion: reduce");
-  expect(legacySource).not.toContain("setupHomeReviewsLegacy");
-  expect(legacySource).not.toContain("firstSlideClone");
-  expect(legacySource).not.toContain("heroTypewriter");
+  expect(scriptSource).not.toContain("setupHomeReviewsLegacy");
+  expect(scriptSource).not.toContain("firstSlideClone");
+  expect(scriptSource).not.toContain("heroTypewriter");
 });

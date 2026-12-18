@@ -22093,7 +22093,7 @@ body.form-page-body .site-header,
   place-items: center;
   color: #ffffff;
   font-size: clamp(16px, 1.8vw, 18px);
-  font-weight: 750;
+  font-weight: 700;
   line-height: 1;
   content: attr(data-label);
 }
@@ -22286,7 +22286,7 @@ body.form-page-body .site-header,
 
 .form-page__due-date-question .form-page__due-date.is-selected .form-page__due-date-label {
   color: #ffffff;
-  font-weight: 750;
+  font-weight: 700;
 }
 
 .form-page__due-date.is-selected.is-rippling,
@@ -22304,7 +22304,7 @@ body.form-page-body .site-header,
 .form-page__due-date.is-rippling .form-page__due-date-surface > .form-page__due-date-label,
 .form-page__due-date.is-unselecting .form-page__due-date-surface > .form-page__due-date-label {
   color: #263a58;
-  font-weight: 750;
+  font-weight: 700;
 }
 
 .form-page__due-date.is-unselecting .form-page__due-date-ripple {

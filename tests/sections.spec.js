@@ -1667,6 +1667,18 @@ test.describe("animação da Central de Ajuda", () => {
 
     const heroTarget = page.locator(".hb-hero__slide.is-active .hb-hero__cta").first();
     await expect(heroTarget).toBeVisible();
+    // O destaque entra deslizando da direita: só aperta o botão depois que ele para no lugar.
+    await heroTarget.evaluate((button) => new Promise((resolve) => {
+      let last = null;
+      let still = 0;
+      requestAnimationFrame(function check() {
+        const left = button.getBoundingClientRect().left;
+        still = left === last && left < 720 ? still + 1 : 0;
+        last = left;
+        if (still > 10) resolve();
+        else requestAnimationFrame(check);
+      });
+    }));
     expectProportionalPress(await pressAndRead(page, heroTarget));
 
     // O header fica de fora desde a importação: `.site-header a:active { scale: 1 !important; }` em streaming.css.

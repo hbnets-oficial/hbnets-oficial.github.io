@@ -1,7 +1,8 @@
 (function () {
   'use strict';
   var endpoint = 'https://script.google.com/macros/s/AKfycbyByjxKklSsaPKP6oUs48wYymjz4cosl7D20hw2caYxykwcvoQouHnY6wK001JXmwA/exec';
-  var plans = {"Combo 700 Mega TV + Premiere": {"id": "700-tv", "name": "Combo 700 Mega TV + Premiere", "speed": "700", "type": "tv", "price": "154,99"}, "Combo 700 Mega Stream": {"id": "700-app", "name": "Combo 700 Mega Streaming", "speed": "700", "type": "app", "price": "144,99"}, "Combo 700 Mega Premiere": {"id": "700-premier", "name": "Combo 700 Mega Premiere", "speed": "700", "type": "premier", "price": "139,99"}, "Combo 700 Mega Stream + Premiere": {"id": "700-apps-premier", "name": "Combo 700 Mega Streaming + Premiere", "speed": "700", "type": "apps-premier", "price": "174,99"}, "Combo 700 Mega Stream + TV": {"id": "700-apps-tv", "name": "Combo 700 Mega Streaming + TV", "speed": "700", "type": "apps-tv", "price": "194,99"}, "Internet 100 Mega": {"id": "100-internet", "name": "Internet 100 Mega", "speed": "100", "type": "internet", "price": "69,99"}, "Internet 200 Mega": {"id": "200-internet", "name": "Internet 200 Mega", "speed": "200", "type": "internet", "price": "89,99"}, "Internet 300 Mega": {"id": "300-internet", "name": "Internet 300 Mega", "speed": "300", "type": "internet", "price": "109,99"}, "Internet 600 Mega": {"id": "600-internet", "name": "Internet 600 Mega", "speed": "600", "type": "internet", "price": "129,99"}};
+  // O build preenche com o catálogo (nome do plano no formulário, preço e código da planilha).
+  var plans = {/* catálogo: src/planos.mjs */};
   // Tempo mínimo de preenchimento, em segundos. Só as telas de transição já
   // passam disso, então quem preenche de verdade nunca é barrado.
   var MIN_FILL_SECONDS = 15;
