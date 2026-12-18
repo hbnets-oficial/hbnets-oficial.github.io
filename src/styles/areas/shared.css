@@ -1,5 +1,3 @@
-/* Peças compartilhadas por todas as páginas (cabeçalho e rodapé vindos de partials/). */
-
 /* Botão "Preferências de cookies" com a mesma aparência dos links legais do rodapé. */
 .footer-bottom__legal .footer-cookie-prefs {
   display: inline-flex;
@@ -57,7 +55,6 @@
 /* Botões verdes do WhatsApp: texto branco sobre o verde escuro do sistema de design (contraste 5,6:1).
    O verde claro anterior (#0FCA69) ficava com 2,2:1 e era difícil de ler para quem enxerga pouco. */
 .search-action-btn--whatsapp,
-.hero-slide__btn--whatsapp,
 .home-cta-button--whatsapp,
 .modal-action-btn--whatsapp,
 .about-simple-button--whatsapp,
@@ -72,8 +69,6 @@
 
 .search-action-btn--whatsapp:hover,
 .search-action-btn--whatsapp:focus-visible,
-.hero-slide__btn--whatsapp:hover,
-.hero-slide__btn--whatsapp:focus-visible,
 .home-cta-button--whatsapp:hover,
 .home-cta-button--whatsapp:focus-visible,
 .modal-action-btn--whatsapp:hover,

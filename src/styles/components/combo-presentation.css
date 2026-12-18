@@ -30,14 +30,12 @@
   .hb-app-tooltip .streaming-menu-cta-motion::after { animation: none; }
 }
 
-.hb-plans--combos :is(.hb-plan--combo-apps-premier, .hb-plan--combo-apps-tv) .hb-plan__combo { gap: 3px; padding-top: 18px; }
-.hb-plans--combos :is(.hb-plan--combo-apps-premier, .hb-plan--combo-apps-tv) .hb-plan__combo-label { margin-bottom: 2px; }
+.hb-plans--combos :is(.hb-plan--combo-apps-premier, .hb-plan--combo-apps-tv) .hb-plan__combo { padding-top: 18px; }
 .hb-plans--combos :is(.hb-plan--combo-apps-premier, .hb-plan--combo-apps-tv) .hb-plan__combo-divider--between { flex-basis: 18px; font-size: 24px; }
 .hb-plans--combos .hb-plan--combo-apps-premier .hb-plan__combo-part--tv .hb-plan__brand-image--watch { width: 80px; }
 
 .hb-plans--combos .hb-plan__face--summary { position: relative; }
 .form-plan-catalog .hb-plans--combos [data-form-plan-card] { --combo-boundary-top: 78px; }
-.form-plan-catalog__chosen-shell .hb-plan__accent { display: none; }
 .hb-plans--combos .hb-plan__header .hb-plan__speed { transform: translateY(-5px); }
 .hb-plans--combos :is(.hb-plan--combo-apps-premier, .hb-plan--combo-apps-tv) .hb-plan__combo { gap: 1px; }
 .hb-plans--combos :is(.hb-plan--combo-apps-premier, .hb-plan--combo-apps-tv) .hb-plan__combo-label { margin-bottom: 0; }

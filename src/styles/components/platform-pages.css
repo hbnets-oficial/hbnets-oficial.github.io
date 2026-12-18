@@ -65,11 +65,6 @@
 .platform-page h2 { font-size: clamp(32px, 3.8vw, 48px); line-height: 1.08; font-weight: 800; letter-spacing: -.04em; margin: 0; }
 .platform-section-heading h2 { max-width: 19ch; }
 .platform-section-heading p { max-width: 380px; color: #d0ced6; line-height: 1.6; font-size: 17px; margin: 0; }
-.platform-poster-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
-.platform-poster-grid figure { margin: 0; min-width: 0; }
-.platform-poster-grid img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 14px; }
-.platform-poster-grid figcaption { margin-top: 12px; color: #e5e3ec; font-size: 15px; font-weight: 600; }
-.platform-page--apple .platform-poster-grid img { border-radius: 4px; }
 .platform-page--globoplay .platform-showcase { background: linear-gradient(130deg, #35140e, #1b0b15); }
 .platform-moments { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
 .platform-moment { min-height: 190px; padding: 28px; border: 1px solid #ffffff23; border-radius: 18px; background: #08090d55; }
@@ -123,8 +118,6 @@
   .platform-section-heading { display: block; }
   .platform-section-heading p { margin-top: 18px; }
   .platform-showcase, .platform-connection { padding: 48px 0; }
-  .platform-poster-grid { grid-template-columns: repeat(2, 1fr); gap: 22px 14px; }
-  .platform-poster-grid figcaption { font-size: 14px; }
   .platform-moments { grid-template-columns: 1fr; }
   .platform-moment { min-height: 0; }
   .platform-connection__shell, .platform-final__panel { grid-template-columns: 1fr; gap: 24px; }

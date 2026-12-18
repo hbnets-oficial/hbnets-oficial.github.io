@@ -39,7 +39,6 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: 0;
   gap: 5px;
   padding-top: 4px;
   padding-inline: 14px;
@@ -77,28 +76,6 @@
   font-weight: 600;
   line-height: 1.2;
   text-align: center;
-}
-
-.hb-plans--combos .hb-plan__included-note,
-.hb-plan__features .hb-plan__included-note {
-  display: block;
-  min-height: 0;
-  margin: 0 0 2px;
-  padding: 0;
-  color: var(--plan-copy, #3d3842);
-  font-size: 11px;
-  font-weight: 700;
-  line-height: 1.2;
-  text-align: center;
-}
-
-.hb-plans--combos .hb-plan__included-note {
-  font-size: 13px;
-}
-
-.hb-plan__features .hb-plan__included-note::before,
-.hb-plan__features .hb-plan__included-note::after {
-  display: none;
 }
 
 .hb-plans--combos .hb-plan__apps {
@@ -223,14 +200,6 @@
   object-fit: contain;
 }
 
-.hb-plans--combos .hb-plan--combo-apps-tv .hb-plan__combo {
-  gap: 1px;
-}
-
-.hb-plans--combos .hb-plan--combo-apps-tv .hb-plan__combo-label {
-  margin-bottom: 3px;
-}
-
 .hb-plans--combos .hb-plan--combo-apps-premier .hb-plan__combo-part--apps .hb-plan__apps,
 .hb-plans--combos .hb-plan--combo-apps-tv .hb-plan__combo-part--apps .hb-plan__apps {
   display: flex;
@@ -253,19 +222,6 @@
 .hb-plans--combos .hb-plan--combo-apps-premier .hb-plan__combo-part--apps .hb-plan__apps li:first-child,
 .hb-plans--combos .hb-plan--combo-apps-tv .hb-plan__combo-part--apps .hb-plan__apps li:first-child {
   margin-left: 0;
-}
-
-.hb-plans--combos .hb-plan--combo-apps-tv .hb-plan__combo-divider {
-  flex-basis: 12px;
-  font-size: 25px;
-}
-
-.hb-plans--combos .hb-plan--combo-apps-tv .hb-plan__combo-part--tv .hb-plan__brand-image {
-  width: min(150px, 78%);
-}
-
-.hb-plans--combos .hb-plan--combo-apps-tv .hb-plan__combo-part--premier .hb-plan__brand-image--streaming-watch {
-  margin-top: 2px;
 }
 
 .hb-plans--combos .hb-plan__combo-part--premier .hb-plan__brand-image {
@@ -338,9 +294,7 @@
 
 .hb-plans--combos .hb-plan__offer {
   width: 100%;
-  min-height: 72px;
   margin: 0;
-  padding: 12px 12px 4px;
   border-radius: 0;
   background: transparent;
   box-shadow: none;
@@ -352,7 +306,6 @@
 
 .hb-plans--combos .hb-plan__offer::after {
   content: "";
-  top: 4px;
   right: auto;
   bottom: auto;
   left: 50%;
@@ -375,7 +328,6 @@
 }
 
 .hb-plans--combos .hb-plan__price strong {
-  font-size: clamp(32px, 2.6vw, 36px);
   letter-spacing: -1.2px;
   line-height: 1;
 }
@@ -412,7 +364,6 @@
   color: var(--plan-button-color, var(--vip-glow));
   font-weight: 800;
 }
-
 
 /* Flat benefit badges reuse the payment note text animation. */
 .hb-plans--combos .hb-plan-tier--650 { --plan-tier-benefit-color: #a400c3; }
@@ -545,8 +496,7 @@ html.js-enabled .hb-plans--combos .hb-plan-tier__benefit.is-benefit-entering { v
 }
 
 /* Reserve content height before the compact price and button footer. */
-.hb-plans--combos .hb-plan__combo { min-height: min-content; padding-bottom: 10px; }
-.hb-plans--combos .hb-plan__offer { flex: 0 0 auto; min-height: 52px; padding: 14px 12px 0; align-items: flex-end; }
+.hb-plans--combos .hb-plan__offer { flex: 0 0 auto; padding: 14px 12px 0; align-items: flex-end; }
 .hb-plans--combos .hb-plan__offer::after { top: 5px; }
 .hb-plans--combos .hb-plan__price { padding-bottom: 0; }
 .hb-plans--combos .hb-plan__subscribe-btn { margin-top: 6px; }
@@ -554,11 +504,6 @@ html.js-enabled .hb-plans--combos .hb-plan-tier__benefit.is-benefit-entering { v
 .hb-plans--combos .hb-plan__offer { min-height: 46px; padding-top: 10px; }
 .hb-plans--combos .hb-plan__price strong { font-size: 32px; }
 .hb-plans--combos .hb-plan__combo { padding-bottom: 8px; }
-.hb-plans--combos .hb-plan--combo-apps-tv .hb-plan__combo-part--tv .hb-plan__brand-image { width: min(120px, 78%); }
-.hb-plans--combos .hb-plan--combo-apps-tv .hb-plan__combo-part--premier .hb-plan__brand-image { width: min(200px, 90%); }
-.hb-plans--combos .hb-plan--combo-apps-tv .hb-plan__combo-part--premier .hb-plan__brand-image--streaming-watch { width: min(190px, 84%); }
-
-.hb-plans--combos .hb-plan--combo-apps-tv .hb-plan__combo-part--tv .hb-plan__brand-image { width: min(110px, 78%); }
 .hb-plans--combos .hb-plan--combo-apps-tv .hb-plan__combo-divider { flex-basis: 10px; font-size: 23px; }
 
 .hb-plans:not(.hb-plans--combos) .hb-plan__offer { align-items: flex-end; padding-bottom: 6px; }

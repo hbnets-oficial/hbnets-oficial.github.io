@@ -1,7 +1,3 @@
-/* Estilos das páginas internas (TV e streaming, central de ajuda, institucionais, 404). */
-
-/* ===== TV e streaming: página principal ===== */
-
 /* Explicação curta dos combos, logo depois do topo. */
 .streaming-guide {
   padding: 72px 0;
@@ -294,8 +290,6 @@
   }
 }
 
-/* ===== Quem somos ===== */
-
 /* As fotos reais da HBnets já têm moldura roxa: o formato quadrado mostra a foto inteira. */
 .about-page--editorial .about-simple-history__figure,
 .about-page--editorial .about-simple-presence__figure,
@@ -354,8 +348,6 @@
   fill: currentColor;
 }
 
-/* ===== Redes sociais ===== */
-
 /* O carrossel de vídeos para sob o mouse; com o teclado, o script para o movimento. */
 .social-page .social-reels:hover .social-reels__track.is-marquee-active {
   animation-play-state: paused;
@@ -379,8 +371,6 @@
   border-radius: 4px;
   box-shadow: 0 0 0 3px #010101;
 }
-
-/* ===== Foco nos vídeos dos tutoriais ===== */
 
 /* O vídeo não recebe o anel global: o anel vai na moldura em volta dele. */
 .app-guide__player:has(video:focus-visible) {

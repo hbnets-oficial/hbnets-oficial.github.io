@@ -20,17 +20,6 @@
   outline-offset: 0 !important;
 }
 
-.form-page__plans .form-page__plan-option:focus-visible {
-  outline: none !important;
-  outline-offset: 0 !important;
-}
-
-.form-page__plans .form-page__plan-option,
-.form-page__plans .form-page__plan-option * {
-  -webkit-user-select: none;
-  user-select: none;
-}
-
 .header-search-form input:focus,
 .hb-coverage-field input:focus,
 .help-search input:focus {

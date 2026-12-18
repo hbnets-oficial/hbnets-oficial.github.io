@@ -42,10 +42,7 @@ img[src*="/streaming-logos/"] {
 }
 .platform-page--hbo .platform-art img,
 .platform-page--apple .platform-art img,
-.platform-page--globoplay .platform-art img,
-.platform-page--hbo .platform-poster-grid img,
-.platform-page--apple .platform-poster-grid img,
-.platform-page--globoplay .platform-poster-grid img {
+.platform-page--globoplay .platform-art img {
   height: auto;
   aspect-ratio: auto;
   object-fit: contain;
@@ -73,16 +70,11 @@ img[src*="/streaming-logos/"] {
     padding-top: 24px;
   }
 }
-
-.platform-brand-info { border-inline-start: 1px solid #ffffff70; padding: 32px; align-self: center; color: #fff; }
-.platform-brand-info h2 { margin: 0 0 18px; font-size: clamp(26px, 3vw, 40px); line-height: 1.15; }
-.platform-brand-info p { font-size: 18px; line-height: 1.6; }
-.platform-brand-info a { display: inline-block; margin-top: 12px; color: #fff; text-decoration: underline; text-underline-offset: 5px; }
 .platform-brand-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
 .platform-brand-facts article { border-top: 1px solid #ffffff40; padding: 24px 0; }
 .platform-brand-facts h3 { margin: 0 0 12px; font-size: 24px; }
 .platform-brand-facts p { margin: 0; line-height: 1.6; }
-@media (max-width: 767px) { .platform-brand-info { border-inline-start: 0; border-top: 1px solid #ffffff70; padding: 24px 0; } .platform-brand-facts { grid-template-columns: 1fr; gap: 0; } }
+@media (max-width: 767px) { .platform-brand-facts { grid-template-columns: 1fr; gap: 0; } }
 
 /* Define the white Universal+ tile on every surface, including generated cards. */
 img[src*="universal-plus."] {
@@ -159,8 +151,7 @@ img[src*="universal-plus-official.webp"] {
   filter: none;
   box-shadow: none;
 }
-.streaming-combo__art figcaption,
-.streaming-brand-copyright {
+.streaming-combo__art figcaption {
   color: #fff;
   font-size: 14px;
   line-height: 1.6;
@@ -186,8 +177,7 @@ img[src*="universal-plus-official.webp"] {
   border-inline-start: 1px solid #ffffff70;
 }
 .platform-art--official figure { margin: 0; }
-.platform-art.platform-art--official img,
-.platform-poster-grid.platform-poster-grid--official img {
+.platform-art.platform-art--official img {
   width: 100%;
   height: auto;
   aspect-ratio: auto;
@@ -196,7 +186,6 @@ img[src*="universal-plus-official.webp"] {
   filter: none;
   box-shadow: none;
 }
-.platform-poster-grid.platform-poster-grid--official { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (max-width: 767px) {
   .streaming-overview-page .streaming-combo {
     grid-template-columns: minmax(0, 1fr);
@@ -208,5 +197,4 @@ img[src*="universal-plus-official.webp"] {
     padding: 24px 0 0;
   }
   .streaming-film-carousel--disney .streaming-film-card { width: clamp(280px, 86vw, 440px); }
-  .platform-poster-grid.platform-poster-grid--official { grid-template-columns: minmax(0, 1fr); }
 }

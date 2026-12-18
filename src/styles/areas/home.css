@@ -1,5 +1,3 @@
-/* Estilos da página inicial. */
-
 /* =====================================================================
    Banner principal (destaques)
    Uma mensagem por destaque, texto alinhado ao logo, imagem escurecida atrás do
@@ -597,10 +595,6 @@ html:not(.js-enabled) .faq-home-list details[open] > .faq-home-answer {
   white-space: nowrap;
   border: 0;
 }
-
-/* =====================================================================
-   Cobertura e contato
-   ===================================================================== */
 /* "Não sei meu CEP" ficava escondido pelo recorte do campo: agora aparece abaixo dele. */
 .hb-coverage-form__help {
   margin: 10px 0 0;
@@ -730,9 +724,6 @@ html.js-enabled .hb-coverage-checker:not(.is-globe-near)::after {
 }
 
 @media (min-width: 1280px) and (min-height: 560px) {
-  .home-page .hb-plans .hb-plan-carousel-container {
-    max-width: min(1440px, calc(100vw - 48px));
-  }
 
   .home-page .hb-plans .hb-plan-grid {
     grid-template-columns: repeat(5, minmax(0, 1fr));

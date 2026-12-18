@@ -110,16 +110,3 @@
 .hb-card--raised {
   box-shadow: var(--hb-shadow-sm);
 }
-
-.hb-badge {
-  display: inline-flex;
-  min-height: 28px;
-  padding-inline: var(--hb-space-3);
-  align-items: center;
-  border-radius: var(--hb-pill-radius);
-  background: var(--hb-surface-muted);
-  color: var(--hb-text-secondary);
-  font-size: var(--hb-font-size-caption);
-  font-weight: var(--hb-font-weight-semibold);
-  line-height: var(--hb-line-height-caption);
-}
