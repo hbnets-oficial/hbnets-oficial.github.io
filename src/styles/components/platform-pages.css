@@ -5,29 +5,9 @@
 .platform-hero::before { content: ''; position: absolute; inset: 0; z-index: -2; background: var(--platform-wall, none) center / cover; opacity: .26; }
 .platform-hero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, #08090d 5%, #08090de8 38%, #08090d24 100%); }
 .platform-headline-slide.hero-slide { position: relative; flex: none; width: 100%; height: auto; min-height: 0; overflow: visible; pointer-events: auto; }
-.platform-page .streaming-typewriter-root .hero-slide__title { max-width: 18ch; min-height: 0; margin: 0; font-size: clamp(44px, 4.9vw, 70px); line-height: 1.02; clip-path: none; animation: none; }
-.platform-page .hero-slide__wave-letter { --hero-letter-final-color: #fff; }
-.platform-page .hero-slide__wave-letter:nth-child(7n + 1) { --hero-wave-color: #6a00b8; }
-.platform-page .hero-slide__wave-letter:nth-child(7n + 2) { --hero-wave-color: #e400d0; }
-.platform-page .hero-slide__wave-letter:nth-child(7n + 3) { --hero-wave-color: #c4f20a; }
-.platform-page .hero-slide__wave-letter:nth-child(7n + 4) { --hero-wave-color: #438c12; }
-.platform-page .hero-slide__wave-letter:nth-child(7n + 5) { --hero-wave-color: #0168ee; }
-.platform-page .hero-slide__wave-letter:nth-child(7n + 6) { --hero-wave-color: #a400c3; }
-.platform-page .hero-slide__wave-letter:nth-child(7n) { --hero-wave-color: #ff00d5; }
 .platform-button:focus-visible { outline: 3px solid #fff; outline-offset: 5px; }
 .platform-art { grid-template-columns: repeat(3, 1fr); gap: 14px; align-items: center; }
-.platform-art img:nth-child(2) { margin-top: 80px; }
-.platform-page--prime .platform-art { transform: rotate(-5deg); gap: 9px; }
-.platform-page--prime .platform-art img { border-radius: 6px; }
 .platform-page--disney .platform-art { border-radius: 50% 50% 0 0; }
-.platform-page--disney .platform-art img:nth-child(2) { margin-top: 0; margin-bottom: 45px; }
-.platform-page--globoplay .platform-art { gap: 8px; transform: rotate(4deg); }
-.platform-page--globoplay .platform-art img { border-radius: 64px 8px 64px 8px; }
-.platform-page--apple .platform-art { grid-template-columns: 1fr 1fr; gap: 18px; }
-.platform-page--apple .platform-art img:first-child { grid-row: span 2; }
-.platform-page--apple .platform-art img:not(:first-child) { aspect-ratio: 1.35; margin: 0; }
-.platform-page--watch .platform-art { padding: 24px; gap: 8px; border: 9px solid #262b32; border-bottom-width: 28px; border-radius: 24px; background: #010101; }
-.platform-page--watch .platform-art img { border-radius: 5px; margin: 0; }
 .platform-player { position: relative; padding: 30px; border: 1px solid #b875ff48; border-radius: 30px; background: linear-gradient(145deg, #35194a, #100d18); }
 .platform-player__cover { width: 100%; height: 270px; object-fit: cover; object-position: top; border-radius: 16px; }
 .platform-player__track { display: flex; align-items: center; gap: 15px; margin-top: 22px; font-size: 20px; font-weight: 700; }
@@ -49,19 +29,10 @@
 .platform-offer__plus { font-weight: 700; }
 .platform-offer__price span { font-weight: 700; }
 .platform-final__fineprint { margin-top: 18px !important; }
-@media (max-width: 980px) {
-  .platform-page .streaming-typewriter-root .hero-slide__title { font-size: 48px; }
-}
 @media (max-width: 767px) {
-  .platform-page .streaming-typewriter-root .hero-slide__title { font-size: clamp(36px, 10vw, 48px); max-width: 18ch; }
   .platform-art { gap: 10px; }
-  .platform-art img:nth-child(2) { margin-top: 32px; }
-  .platform-page--watch .platform-art img { margin: 0; }
   .platform-player { padding: 22px; }
   .platform-player__cover { height: 240px; }
   .platform-moments { grid-template-columns: 1fr; }
   .platform-moment { min-height: 0; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .platform-page .hero-slide__wave-letter { animation: none !important; opacity: 1; transform: none; color: #fff; }
 }

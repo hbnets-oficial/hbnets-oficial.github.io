@@ -93,8 +93,7 @@
 }
 
 /* Títulos da busca ("Mais acessados"): o cinza anterior (#66717F) ficava com 4,4:1 sobre o fundo da busca. */
-html[data-theme="light"] .header-search-content h2,
-html[data-theme="light"] .header-search-results__head span {
+html[data-theme="light"] .header-search-content h2 {
   color: #555f6d;
 }
 

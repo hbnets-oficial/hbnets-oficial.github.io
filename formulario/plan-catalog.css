@@ -58,7 +58,6 @@
  .form-plan-catalog .hb-plans:not(.hb-plans--combos) .hb-plan__track,
  .form-plan-catalog .hb-plans:not(.hb-plans--combos) .hb-plan__face { flex: 1; height: auto; min-height: 0; }
  .form-plan-catalog .hb-plans:not(.hb-plans--combos) .hb-plan__face--summary > .hb-plan__header { max-height: none; padding: 24px 18px 28px; margin-bottom: 0; justify-content: flex-start; }
- .form-plan-catalog .hb-plans:not(.hb-plans--combos) .hb-plan__speed strong { font-size: clamp(42px, 3.7vw, 56px); }
  .form-plan-catalog .hb-plans:not(.hb-plans--combos) .hb-plan__body { display: flex; flex-direction: column; flex: 1; border-radius: 18px 18px 27px 27px; overflow: hidden; }
  .form-plan-catalog .hb-plans:not(.hb-plans--combos) .hb-plan__normal { flex: 1; margin-top: 0; padding-top: 0; max-height: none; overflow: visible; }
  .form-plan-catalog .hb-plans:not(.hb-plans--combos) .hb-plan__normal-inner { flex: 1; height: 100%; min-height: min-content; }
@@ -192,7 +191,7 @@
 @layer legacy {
  html body.form-page-body .form-page .form-page__question-screen { display: flex; flex-direction: column; overflow: hidden; }
  html body.form-page-body .form-page .form-page__question-shell { display: flex; flex: 1 1 auto; flex-direction: column !important; width: 100%; min-height: 0; margin-inline: 0; }
- html body.form-page-body .form-page .form-page__step-content { display: flex; flex: 1 1 auto !important; flex-direction: column; width: 100vw; min-height: 0; margin-inline: calc((100% - 100vw) / 2); padding-inline: 0; overflow-x: hidden !important; overflow-anchor: none; scrollbar-gutter: stable both-edges; }
+ html body.form-page-body .form-page .form-page__step-content { display: flex; flex: 1 1 auto !important; flex-direction: column; width: 100vw; min-height: 0; margin-inline: calc((100% - 100vw) / 2); padding-inline: 0 !important; overflow-x: hidden !important; overflow-anchor: none; scrollbar-gutter: stable both-edges; }
  html body.form-page-body .form-page .form-page__question-form { position: relative; display: grid; flex: 1 0 auto; grid-template-columns: minmax(0, 1fr); min-height: 0; }
  html body.form-page-body .form-page .form-page__step-panel { box-sizing: border-box; width: min(900px, 100% - 40px); margin-inline: auto !important; }
  html body.form-page-body .form-page .form-page__step-panel--plan { width: 100%; }
@@ -247,7 +246,7 @@
 }
 @media (max-width: 767px) {
  @layer legacy {
-  html body.form-page-body .form-page .form-plan-catalog { width: 100%; margin-inline: 0; }
+  html body.form-page-body .form-page .form-plan-catalog { margin-inline: 0; }
   html body.form-page-body .form-page .form-plan-catalog .hb-plan-carousel-container { width: 100vw !important; max-width: none !important; overflow: visible; }
   html body.form-page-body .form-page .form-plan-catalog .hb-plan-grid { grid-auto-columns: 270px !important; padding-inline: calc((100vw - 270px) / 2) !important; mask: none !important; -webkit-mask: none !important; clip-path: none; }
   html body.form-page-body .form-page .form-plan-catalog [data-form-plan-card] { width: 270px !important; min-width: 270px !important; }
@@ -362,7 +361,6 @@
  html body.form-page-body .form-page .form-page__source-option.is-selected { background: #fff; color: #526783; }
  html body.form-page-body .form-page .form-page__source-ripple.is-rippling { inset: 0; width: 100%; height: 100%; border-radius: 0; transform: none; opacity: 1; animation: none; background: #6a00b8; clip-path: circle(0px at 50% 50%); }
  html body.form-page-body .form-page .form-page__source-option > .form-page__source-ripple.is-rippling { z-index: 3; }
- html body.form-page-body .form-page .form-page__source-ripple > .form-page__source-option-content { display: grid; box-sizing: border-box; width: 100%; height: 100%; align-content: center; color: #fff; }
  html body.form-page-body .form-page .form-page__contract-card,
  html body.form-page-body .form-page .form-page__contract-card.is-checked { background: #f7f9fb; }
  html body.form-page-body .form-page .form-page__contract-card .form-page__source-ripple.is-rippling { background: #eee2fb; }
@@ -379,17 +377,15 @@
 /* Clear question hierarchy and slightly shorter selection cards. */
 @layer legacy {
  html body.form-page-body .form-page .form-page__question-heading { display: grid; grid-template-columns: 26px minmax(0, 1fr); column-gap: 12px; align-items: center; margin-bottom: 6px; }
- html body.form-page-body .form-page .form-page__question-heading > svg { width: 26px; height: 26px; }
  html body.form-page-body .form-page .form-page__question-heading h2 { font-size: 36px; line-height: 1.15; }
  html body.form-page-body .form-page .form-page__question-heading + p { margin: 6px 0 20px 38px; text-align: left; padding: 0; max-width: none; }
  html body.form-page-body .form-page .form-plan-catalog .hb-plan-tier__title { font-size: 28px !important; }
  html body.form-page-body .form-page .form-plan-catalog .hb-plans:not(.hb-plans--combos) [data-form-plan-card] { height: 430px; min-height: 430px; }
- html body.form-page-body .form-page .form-plan-catalog [data-form-plan-card]:not(.hb-plan--combo-app) .hb-plan__apps { max-width: 100%; margin-inline: auto !important; justify-content: center; }
+ html body.form-page-body .form-page .form-plan-catalog [data-form-plan-card]:not(.hb-plan--combo-app) .hb-plan__apps { max-width: 100%; margin-inline: auto !important; }
  html body.form-page-body .form-page .form-plan-catalog [data-form-plan-card]:not(.hb-plan--combo-app) .hb-plan__apps li { flex-basis: 36px !important; }
  html body.form-page-body .form-page .form-page__app-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
  @media (max-width: 767px) {
   html body.form-page-body .form-page .form-page__question-heading h2 { font-size: 30px; }
-  html body.form-page-body .form-page .form-page__step-panel--plan .form-page__question-heading + p { margin-left: 62px !important; margin-right: 24px !important; }
   html body.form-page-body .form-page .form-plan-catalog .hb-plan-tier__title { font-size: 24px !important; }
   html body.form-page-body .form-page .form-plan-catalog .hb-plans:not(.hb-plans--combos) [data-form-plan-card] { height: 408px; min-height: 408px; }
   html body.form-page-body .form-page .form-page__app-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -400,11 +396,9 @@
 .form-plan-summary dl { margin: 0; }
 .form-plan-summary__row { grid-template-columns: 88px minmax(0, 1fr); align-items: center; gap: 14px; }
 .form-plan-summary dt { font-size: 14px; color: #64606e; }
-.form-plan-summary .hb-plan__combo-label-highlight { color: var(--summary-color); font-weight: 800; }
 .form-plan-summary dd { flex-wrap: wrap; margin: 0; font-weight: 600; }
 .form-plan-summary__app { object-fit: contain; }
 .form-plan-summary__brand { object-fit: contain; }
-.form-plan-summary__price > span { font-size: 14px; color: #64606e; }
 .form-plan-summary__price strong { line-height: 1.2; color: var(--summary-color); }
 
 /* Keep the general progress controls close to the top with a clear touch target. */
@@ -536,7 +530,6 @@ body.hb-review-open { overflow: hidden; }
 .form-plan-summary--card .form-plan-summary__speed { display: flex; align-items: baseline; gap: 6px; flex: 0 0 auto; }
 .form-plan-summary--card .form-plan-summary__speed strong { font-size: 44px; line-height: 1; letter-spacing: -2px; }
 .form-plan-summary--card .form-plan-summary__speed span { font-size: 14px; font-weight: 700; }
-.form-plan-summary--card .form-plan-summary__header h3 { margin: 0; color: #fff; font-size: 16px; line-height: 1.3; }
 .form-plan-summary--card dl { display: flex; justify-content: center; align-items: start; gap: 12px; padding: 16px 14px 12px; background: #fff; }
 .form-plan-summary--card dl > .form-plan-summary__row { display: block; flex: 1 1 0; min-width: 0; max-width: 190px; padding: 0; border: 0; }
 .form-plan-summary--card dl > .form-plan-summary__row:first-child { display: none; }
@@ -546,13 +539,11 @@ body.hb-review-open { overflow: hidden; }
 .form-plan-summary--card .form-plan-summary__brand { width: 150px; max-width: 100%; height: auto; max-height: none; border-radius: 5px; }
 .form-plan-summary--card img[alt="Watch TV"] { width: 110px; height: auto; border-radius: 9px; }
 .form-plan-summary--card .form-plan-summary__price { display: flex; align-items: baseline; justify-content: center; flex-wrap: wrap; margin: 0 16px; padding: 12px 0 14px; border-top: 1px solid color-mix(in srgb, var(--summary-color) 18%, white); gap: 6px 12px; text-align: center; }
-.form-plan-summary--card .form-plan-summary__price > span { font-size: 12px; }
 .form-plan-summary--card .form-plan-summary__price strong { font-size: 28px; color: var(--summary-color); }
 @media (max-width: 420px) {
  .form-plan-summary--card .form-plan-summary__header { padding: 12px 14px; gap: 12px; }
  .form-plan-summary--card .form-plan-summary__speed strong { font-size: 38px; }
  .form-plan-summary--card .form-plan-summary__speed span { font-size: 12px; }
- .form-plan-summary--card .form-plan-summary__header h3 { font-size: 14px; }
  .form-plan-summary--card dl { gap: 10px; padding: 14px 12px 12px; }
  .form-plan-summary--card dd { font-size: 12px; }
  .form-plan-summary--card .form-plan-summary__price strong { font-size: 26px; }
@@ -581,27 +572,6 @@ body.hb-review-open { overflow: hidden; }
 .form-page .form-page__action-bar:not([data-form-action="plan"]) .form-page__continue {
   background: #4f02a0;
   color: #fff;
-}
-
-html body.form-page-body .form-page .form-plan-catalog [data-form-plan-card]:has(.hb-plan__app-swap-note) .hb-plan__combo-part {
-  gap: 2px !important;
-}
-html body.form-page-body .form-page .form-plan-catalog [data-form-plan-card]:has(.hb-plan__app-swap-note) .hb-plan__combo-label {
-  margin-bottom: 0 !important;
-}
-html body.form-page-body .form-page .form-plan-catalog [data-form-plan-card] .hb-plan__app-swap-note {
-  margin: 0 !important;
-}
-html body.form-page-body .form-page .form-plan-catalog [data-form-plan-card]:has(.hb-plan__app-swap-note) .hb-plan__body {
-  padding-block: 8px !important;
-}
-html body.form-page-body .form-page .form-plan-catalog [data-form-plan-card]:has(.hb-plan__app-swap-note) .hb-plan__offer {
-  min-height: 40px !important;
-  padding-top: 4px !important;
-}
-html body.form-page-body .form-page .form-plan-catalog [data-form-plan-card]:has(.hb-plan__app-swap-note) .hb-plan__combo-divider {
-  height: 12px !important;
-  flex-basis: 12px !important;
 }
 
 .hb-confirm { font-family: var(--hb-font-family-interface); }
@@ -640,7 +610,7 @@ html body.form-page-body .form-page .form-plan-catalog [data-form-plan-card]:has
 }
 
 @layer legacy {
- html body.form-page-body .form-page .form-plan-catalog [data-form-plan-card] .hb-plan__body { padding-block: 8px; }
+ html body.form-page-body .form-page .form-plan-catalog [data-form-plan-card] .hb-plan__body { padding-block: 8px !important; }
  html body.form-page-body .form-page .form-plan-catalog [data-form-plan-card] .hb-plan__offer { min-height: 40px !important; padding-top: 4px !important; }
 }
 
@@ -672,7 +642,7 @@ html body.form-page-body .form-page .form-plan-catalog [data-form-plan-card]:has
   html body.form-page-body .form-page .form-plan-catalog .hb-plans:not(.hb-plans--combos) [data-form-plan-card] .hb-plan__face--summary > .hb-plan__header {
    height: 166px; min-height: 166px; flex: 0 0 166px;
   }
-  html body.form-page-body .form-page .form-plan-catalog .hb-plans:not(.hb-plans--combos) [data-form-plan-card] .hb-plan__body { padding-top: 0; margin-top: -72px; }
+  html body.form-page-body .form-page .form-plan-catalog .hb-plans:not(.hb-plans--combos) [data-form-plan-card] .hb-plan__body { padding-top: 0 !important; margin-top: -72px; }
   html body.form-page-body .form-page .form-plan-catalog .hb-plans:not(.hb-plans--combos) [data-form-plan-card] .hb-plan__offer {
    flex: 0 0 72px; height: 72px; min-height: 72px !important;
    padding: 10px 11px 10px 44% !important;
@@ -744,7 +714,7 @@ html body.form-page-body .form-page .form-plan-catalog [data-form-plan-card]:has
 /* Keep the mobile internet offer wave and benefits in one consistent flow. */
 @media(max-width:767px) { @layer legacy {
  html body.form-page-body .form-page .form-plan-catalog .hb-plans:not(.hb-plans--combos) [data-form-plan-card] .hb-plan__header { height:166px;min-height:166px;max-height:166px !important;flex:0 0 166px;margin-bottom:0;padding:18px 18px 28px !important;justify-content:flex-start;gap:0; }
- html body.form-page-body .form-page .form-plan-catalog .hb-plans:not(.hb-plans--combos) [data-form-plan-card] .hb-plan__body { margin-top:-72px;padding:0;background:linear-gradient(to bottom,transparent 72px,var(--plan-surface) 72px) !important;overflow:visible !important; }
+ html body.form-page-body .form-page .form-plan-catalog .hb-plans:not(.hb-plans--combos) [data-form-plan-card] .hb-plan__body { margin-top:-72px;padding:0 !important;background:linear-gradient(to bottom,transparent 72px,var(--plan-surface) 72px) !important;overflow:visible !important; }
  html body.form-page-body .form-page .form-plan-catalog .hb-plans:not(.hb-plans--combos) [data-form-plan-card] .hb-plan__normal { margin-top:0;padding-top:0;max-height:none;overflow:visible; }
  html body.form-page-body .form-page .form-plan-catalog .hb-plans:not(.hb-plans--combos) [data-form-plan-card] .hb-plan__normal-inner { padding-top:0; }
  html body.form-page-body .form-page .form-plan-catalog .hb-plans:not(.hb-plans--combos) [data-form-plan-card] .hb-plan__offer { height:72px;min-height:72px !important;flex:0 0 72px;margin:0 -1px 0 0;padding:10px 11px 10px 44% !important;align-items:center !important;background:var(--plan-surface);
@@ -823,7 +793,6 @@ html body.form-page-body .form-page .form-plan-catalog [data-form-plan-card]:has
 /* Taller combo choices keep the value readable without changing internet cards. */
 @layer legacy {
  html body.form-page-body .form-page .form-plan-catalog .hb-plans--combos [data-form-plan-card] .hb-plan__price strong { font-size: 32px !important; line-height: 1 !important; }
- html body.form-page-body .form-page .form-plan-catalog .hb-plans--combos [data-form-plan-card] .hb-plan__combo-label { color: #242129; }
 }
 
 /* Every app uses the same clipped artwork surface. */
@@ -837,7 +806,6 @@ html body.form-page-body .form-page .form-plan-catalog [data-form-plan-card]:has
  html body.form-page-body .form-page .form-plan-catalog .hb-plans:not(.hb-plans--combos) .hb-plan-grid { padding-top: 48px !important; }
  html body.form-page-body .form-page .form-plan-catalog .hb-plans--combos [data-form-plan-card] { --combo-boundary-top: 78px; }
  html body.form-page-body .form-page .form-plan-catalog .hb-plans--combos [data-form-plan-card] .hb-plan__header { height: var(--combo-boundary-top) !important; min-height: var(--combo-boundary-top) !important; max-height: var(--combo-boundary-top) !important; flex-basis: var(--combo-boundary-top) !important; padding-block: 8px !important; justify-content: center; }
- html body.form-page-body .form-page .form-plan-catalog .hb-plans--combos [data-form-plan-card] .hb-plan__speed { transform: none; gap: 6px; }
 }
 
 /* A barrinha das telas intermediárias acompanha o tempo delas (INTERLUDE_HOLD_MS em formulario.js). */
@@ -854,19 +822,15 @@ html body.form-page-body .form-page .form-plan-catalog [data-form-plan-card]:has
 }
 @layer legacy {
   html body.form-page-body .form-page .form-plan-catalog .hb-plans--combos [data-form-plan-card] {
-    height: auto;
     min-height: 430px !important;
-    max-height: none;
   }
   html body.form-page-body .form-page .form-plan-catalog .hb-plans--combos [data-form-plan-card] .hb-plan__combo {
     flex: 1 0 auto !important;
-    min-height: min-content;
     gap: var(--combo-gap) !important;
-    padding: var(--combo-padding);
   }
   html body.form-page-body .form-page .form-plan-catalog .hb-plans--combos [data-form-plan-card] .hb-plan__combo-part { flex: 0 0 auto !important; gap: var(--combo-part-gap) !important; }
-  html body.form-page-body .form-page .form-plan-catalog .hb-plans--combos [data-form-plan-card] .hb-plan__combo-divider--between { flex: 0 0 14px; margin-block: 0 !important; }
-  html body.form-page-body .form-page .form-plan-catalog .hb-plans--combos [data-form-plan-card] .hb-plan__offer { flex: 0 0 auto; min-height: 42px !important; padding-top: 8px !important; }
+  html body.form-page-body .form-page .form-plan-catalog .hb-plans--combos [data-form-plan-card] .hb-plan__combo-divider--between { margin-block: 0 !important; }
+  html body.form-page-body .form-page .form-plan-catalog .hb-plans--combos [data-form-plan-card] .hb-plan__offer { min-height: 42px !important; padding-top: 8px !important; }
   @media (max-width: 767px) {
     html body.form-page-body .form-page .form-plan-catalog .hb-plans--combos [data-form-plan-card] { min-height: 408px !important; }
   }
@@ -883,11 +847,10 @@ html body.form-page-body .form-page .form-plan-catalog [data-form-plan-card]:has
  html body.form-page-body .form-page .form-page__app-artwork { --artwork-radius: var(--streaming-app-radius); box-sizing: border-box; overflow: hidden; border: 0; border-radius: var(--artwork-radius); clip-path: inset(0 round var(--artwork-radius)); isolation: isolate; }
  html body.form-page-body .form-page .form-page__app-artwork img { box-sizing: border-box; width: 100%; height: 100%; min-width: 0; max-width: 100%; max-height: 100%; border: 0 !important; border-radius: inherit !important; object-fit: contain; transform: none; }
  html body.form-page-body .form-page .form-page__app-artwork:has(img[src*="sky-amazon-prime-"]) { border-radius: 0; clip-path: none; }
- html body.form-page-body .form-page .form-plan-catalog .hb-plans--combos [data-form-plan-card] .hb-plan__apps { display: grid; grid-template-columns: repeat(8,minmax(0,1fr)) !important; grid-template-rows: repeat(2,auto) !important; width: min(100%, var(--combo-app-width)); gap: 5px; }
- html body.form-page-body .form-page .form-plan-catalog .hb-plans--combos [data-form-plan-card] .hb-plan__apps li { width: 100%; height: auto; min-width: 0; margin: 0 !important; border-radius: var(--app-grid-radius); }
- html body.form-page-body .form-page .form-plan-catalog .hb-plans--combos [data-form-plan-card] .hb-plan__combo-part--tv .hb-plan__brand-image--watch { width: 100%; max-width: var(--combo-logo-width); height: auto; }
- html body.form-page-body .form-page .form-plan-catalog .hb-plans--combos [data-form-plan-card] :is(.hb-plan__combo-part--tv,.hb-plan__combo-part--premier) .hb-plan__combo-label { margin: 0; font-size: var(--combo-copy-size) !important; line-height: 1.2 !important; }
- html body.form-page-body .form-page .form-plan-catalog .hb-plans--combos [data-form-plan-card] .hb-plan__combo-part--apps .hb-plan__combo-label { margin: 0; font-size: var(--combo-app-title-size) !important; line-height: 1.1 !important; }
+ html body.form-page-body .form-page .form-plan-catalog .hb-plans--combos [data-form-plan-card] .hb-plan__apps { grid-template-columns: repeat(8,minmax(0,1fr)) !important; grid-template-rows: repeat(2,auto) !important; }
+ html body.form-page-body .form-page .form-plan-catalog .hb-plans--combos [data-form-plan-card] .hb-plan__apps li { margin: 0 !important; }
+ html body.form-page-body .form-page .form-plan-catalog .hb-plans--combos [data-form-plan-card] :is(.hb-plan__combo-part--tv,.hb-plan__combo-part--premier) .hb-plan__combo-label { font-size: var(--combo-copy-size) !important; line-height: 1.2 !important; }
+ html body.form-page-body .form-page .form-plan-catalog .hb-plans--combos [data-form-plan-card] .hb-plan__combo-part--apps .hb-plan__combo-label { font-size: var(--combo-app-title-size) !important; line-height: 1.1 !important; }
  html body.form-page-body .form-page .form-plan-catalog .hb-plans--combos [data-form-plan-card] .hb-plan__combo-part--premier img:is(.hb-plan__brand-image--premier,.hb-plan__brand-image--streaming-watch) { width: 100% !important; }
  html body.form-page-body .form-page .form-plan-catalog .hb-plans--combos [data-form-plan-card] :is(.hb-plan__combo-part--tv,.hb-plan__combo-part--premier) { row-gap: var(--combo-channel-gap) !important; }
  html body.form-page-body .form-page .form-plan-catalog .hb-plans--combos [data-form-plan-card] .hb-plan__combo-part--premier img.hb-plan__brand-image--streaming-watch { width: 92% !important; margin-top: -6px !important; }

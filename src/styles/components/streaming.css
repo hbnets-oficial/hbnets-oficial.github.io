@@ -27,7 +27,6 @@
 
 @media (max-width: 1023px) {
   html.header-menu-open .primary-nav a,
-  html.header-menu-open .primary-nav button,
   html.header-menu-open .primary-nav [role="button"] {
     transition: none;
   }
@@ -485,15 +484,6 @@ html.js-enabled .streaming-typewriter-root .hero-slide__title.is-typewriter-pend
   margin: 0 auto;
 }
 
-.app-guide-features > p,
-.app-guide-access > p {
-  max-width: 640px;
-  margin: 0;
-  color: #56515e;
-  font-size: 18px;
-  line-height: 1.65;
-}
-
 .app-guide-feature__icon {
   display: grid;
   place-items: center;
@@ -615,7 +605,7 @@ html.js-enabled .streaming-typewriter-root .hero-slide__title.is-typewriter-pend
 
 .primary-nav .nav-dropdown .streaming-menu-link--guide:active,
 .primary-nav .nav-dropdown .streaming-menu-link--guide:active .streaming-nav-icon--guide {
-  transform: none;
+  transform: none !important;
   scale: 1 !important;
 }
 
@@ -932,9 +922,6 @@ body.streaming-overview-page main {
 }
 
 /* Página do aplicativo: replica o módulo da home com uma headline de página e acesso compacto. */
-.app-guide-page .hb-home-app {
-  --home-app-height: clamp(500px, 50svh, 560px);
-}
 
 html[data-theme="light"] .app-guide-page .app-guide-access--compact h2 {
   color: var(--light-text);
@@ -953,34 +940,6 @@ html[data-theme="light"] .app-guide-page .app-guide-access--compact .app-guide-s
 }
 
 @media (max-width: 767px) {
-  .app-guide-page .hb-home-app {
-    min-height: 0;
-    height: auto;
-    padding-top: 86px;
-    padding-bottom: 34px;
-  }
-
-  .app-guide-page .hb-home-app .home-app-benefits {
-    margin-top: 20px;
-  }
-
-  .app-guide-page .hb-home-app .home-app-visual {
-    min-height: clamp(320px, 84vw, 360px);
-  }
-
-  .app-guide-page .hb-home-app .home-app-phone-viewport {
-    width: min(100%, 240px);
-    height: clamp(320px, 84vw, 360px);
-    margin-top: 8px;
-  }
-
-  .app-guide-page .hb-home-app .home-app-phone {
-    width: min(68vw, 240px);
-  }
-
-  .app-guide-page .hb-home-app .home-app-right {
-    margin-top: 22px;
-  }
 
   .app-guide-page .app-guide-access--compact h2 {
     margin-bottom: 14px;
@@ -1058,7 +1017,6 @@ html[data-theme="light"] .app-guide-page .app-guide-access--compact .app-guide-s
   column-gap: 0.22em;
   row-gap: 2px;
   margin: 0 auto clamp(12px, 1.6vw, 20px);
-  color: #ffffff;
   font-weight: 800;
   line-height: 1.08;
   text-align: center;
@@ -1289,7 +1247,6 @@ body.app-guide-page {
 
 .app-guide-access--compact .app-guide-steps li {
   align-items: center;
-  color: #403b47;
   font-size: 15px;
   line-height: 1.45;
 }
@@ -1484,7 +1441,7 @@ body.app-guide-page {
 .app-guide-page .app-guide-steps { gap: 0; }
 .app-guide-page .app-guide-steps li { padding: 20px 0; border-bottom: 1px solid #e1e4eb; }
 .app-guide-page .app-guide-steps li span { display: block; }
-.app-guide-page .app-guide-steps li strong { display: block; color: #010101; font-size: 20px; margin-bottom: 8px; }
+.app-guide-page .app-guide-steps li strong { display: block; font-size: 20px; margin-bottom: 8px; }
 .app-guide-page .app-guide-access--compact .app-guide-steps li::before { flex: 0 0 38px; width: 38px; height: 38px; background: #f1e8f8; color: #6a00b8; }
 .app-guide-page .app-guide-download-panel { box-shadow: none; background: #f8f9fc; border-color: #e1e4eb; }
 .app-guide-page .app-guide-steps li { animation: app-access-reveal 650ms both; animation-timeline: view(); animation-range: entry 0% entry 90%; }

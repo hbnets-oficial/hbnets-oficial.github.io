@@ -555,28 +555,6 @@ html:not(.js-enabled) .hb-hero__controls {
   background: #010101;
 }
 
-/* =====================================================================
-   Dúvidas frequentes
-   ===================================================================== */
-.faq-home-answer__content > p a {
-  color: #6a00b8;
-  font-weight: 600;
-  text-decoration: underline;
-  text-decoration-thickness: 1.5px;
-  text-underline-offset: 3px;
-  transition: none;
-}
-
-.faq-home-answer__content > p a:hover {
-  color: #a400c3;
-}
-
-.faq-home-answer__content > p a:focus-visible {
-  outline: 3px solid #6a00b8;
-  outline-offset: 2px;
-  border-radius: 3px;
-}
-
 /* Sem JavaScript, a resposta aberta aparece inteira. */
 html:not(.js-enabled) .faq-home-list details[open] > .faq-home-answer {
   max-height: none;

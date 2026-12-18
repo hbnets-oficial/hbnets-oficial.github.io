@@ -84,18 +84,11 @@ img[src*="universal-plus-official.webp"] {
   padding-inline-start: 0;
   border-inline-start: 0;
 }
-.streaming-combo__art figcaption {
-  color: #fff;
-  font-size: 14px;
-  line-height: 1.6;
-  margin: 16px 0 0;
-}
 @media (prefers-reduced-motion: reduce) {
   .streaming-film-carousel__group[aria-hidden="true"], .streaming-film-card--repeat { display: none; }
 }
 .platform-page--prime,
 .platform-page--disney { --platform-wall: none; }
-.platform-art--official figure { margin: 0; }
 @media (max-width: 767px) {
   .streaming-overview-page .streaming-combo {
     gap: 32px;
