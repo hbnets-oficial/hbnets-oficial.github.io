@@ -167,7 +167,6 @@
   overflow: hidden;
   border-radius: 9px;
   color: #ffffff;
-  background: #4f02a0;
 }
 
 .streaming-nav-icon__logo {
@@ -190,8 +189,6 @@
 }
 
 .streaming-nav-icon svg {
-  width: 19px;
-  height: 19px;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.8;
@@ -201,7 +198,6 @@
 
 .streaming-nav-icon--guide {
   color: #010101;
-  background: #f0e8fa;
 }
 
 .streaming-nav-icon--guide svg {
@@ -218,21 +214,18 @@
 
 .streaming-nav-icon--apple {
   color: #ffffff;
-  background: #050505;
   font-size: 18px;
   font-weight: 800;
   letter-spacing: -0.08em;
 }
 
 .streaming-nav-icon--disney {
-  background: #101b53;
   font-size: 13px;
   font-weight: 800;
   letter-spacing: -0.08em;
 }
 
 .streaming-nav-icon--hbo {
-  background: #59238f;
   font-size: 9px;
   font-weight: 900;
   letter-spacing: -0.06em;
@@ -240,7 +233,6 @@
 
 .streaming-nav-icon--globo {
   color: #f5a0e8;
-  background: #1b1731;
 }
 
 .streaming-nav-icon--deezer {
@@ -260,7 +252,6 @@
 
 .streaming-nav-icon--watch {
   color: #b8eaff;
-  background: #102b40;
 }
 
 @layer components {
@@ -310,47 +301,31 @@
   position: relative;
   display: flex;
   align-items: center;
-  min-height: clamp(560px, 76svh, 780px);
-  padding: clamp(92px, 13vh, 142px) max(6vw, calc((100vw - 1240px) / 2)) 76px;
   isolation: isolate;
   color: #ffffff;
-  background:
-    radial-gradient(ellipse at 88% 6%, rgba(1, 104, 238, 0.34), transparent 43%),
-    radial-gradient(ellipse at 10% 96%, rgba(79, 2, 160, 0.42), transparent 49%),
-    #08070c;
 }
 
 .streaming-hero::before {
   position: absolute;
   z-index: -1;
   inset: 0;
-  background: linear-gradient(90deg, rgba(3, 3, 7, 0.95) 0%, rgba(3, 3, 7, 0.82) 38%, rgba(3, 3, 7, 0.32) 76%, rgba(3, 3, 7, 0.5) 100%);
   content: "";
 }
 
 .streaming-hero__content {
   position: relative;
   z-index: 1;
-  width: min(680px, 100%);
 }
 
 .streaming-typewriter-root {
-  display: block;
   min-height: 1px;
 }
 
 .streaming-typewriter-root .hero-slide__title {
-  max-width: 16ch;
-  min-height: 2.1em;
-  margin: 0 0 22px;
   color: #ffffff;
-  font-size: clamp(40px, 6vw, 76px);
   font-weight: 800;
   letter-spacing: -0.055em;
-  line-height: 0.98;
   white-space: normal;
-  clip-path: inset(0 100% 0 0);
-  animation: streaming-title-reveal 1.15s steps(34, end) 100ms both;
 }
 
 @keyframes streaming-title-reveal {
@@ -396,21 +371,12 @@ html.js-enabled .streaming-typewriter-root .hero-slide__title.is-typewriter-pend
   transform: rotate(-8deg);
 }
 
-.streaming-combos {
-  padding-top: 24px;
-  background: #f8f7fb;
-}
-
 .streaming-combo {
   position: relative;
-  display: flex;
-  min-height: clamp(400px, 48vw, 580px);
-  align-items: center;
   padding: 70px max(6vw, calc((100vw - 1180px) / 2));
   overflow: hidden;
   isolation: isolate;
   color: #ffffff;
-  background: #08070c;
 }
 
 .streaming-combo::before {
@@ -419,10 +385,6 @@ html.js-enabled .streaming-typewriter-root .hero-slide__title.is-typewriter-pend
   inset: 0;
   background: linear-gradient(90deg, rgba(3, 3, 7, 0.95) 0%, rgba(3, 3, 7, 0.78) 43%, rgba(3, 3, 7, 0.38) 100%);
   content: "";
-}
-
-.streaming-combo__content {
-  width: min(620px, 100%);
 }
 
 .streaming-combo__logo {
@@ -443,9 +405,7 @@ html.js-enabled .streaming-typewriter-root .hero-slide__title.is-typewriter-pend
 }
 
 .streaming-combo h3 {
-  max-width: 16ch;
   margin: 0 0 14px;
-  color: #ffffff;
   font-size: clamp(31px, 4vw, 50px);
   font-weight: 800;
   letter-spacing: -0.045em;
@@ -455,7 +415,6 @@ html.js-enabled .streaming-typewriter-root .hero-slide__title.is-typewriter-pend
 .streaming-combo p {
   max-width: 540px;
   margin: 0 0 20px;
-  color: rgba(255, 255, 255, 0.82);
   font-size: 18px;
   line-height: 1.55;
 }
@@ -515,29 +474,15 @@ html.js-enabled .streaming-typewriter-root .hero-slide__title.is-typewriter-pend
   --plan-text: #ffffff;
   --plan-muted: rgba(255, 255, 255, 0.72);
 }
-
-.streaming-combo--hbo { background: none right center / cover; }
-.streaming-combo--disney { --stream-accent-light: #0168EE; background: none right center / cover; }
-.streaming-combo--disney .streaming-combo__offer-plus { color: #0168EE; }
-.streaming-combo--globoplay { --stream-accent-light: #ffc0e8; background: none right center / cover; }
-.streaming-combo--apple { --stream-accent-light: #ffffff; background: none right center / cover; }
+.streaming-combo--disney { --stream-accent-light: #0168EE; }
+.streaming-combo--globoplay { --stream-accent-light: #ffc0e8; }
+.streaming-combo--apple { --stream-accent-light: #ffffff; }
 
 /* Guia curto do aplicativo HBnets. */
 
 .app-guide-features,
 .app-guide-access {
-  width: min(1180px, calc(100% - 48px));
   margin: 0 auto;
-}
-
-.app-guide-features h2,
-.app-guide-access h2 {
-  margin: 0 0 18px;
-  color: #17141c;
-  font-size: clamp(30px, 4vw, 48px);
-  font-weight: 800;
-  letter-spacing: -0.045em;
-  line-height: 1.06;
 }
 
 .app-guide-features > p,
@@ -563,20 +508,13 @@ html.js-enabled .streaming-typewriter-root .hero-slide__title.is-typewriter-pend
 }
 
 .app-guide-access {
-  display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(250px, 0.72fr);
   align-items: center;
   gap: clamp(32px, 7vw, 92px);
-  padding: clamp(42px, 7vw, 76px);
-  margin-bottom: 90px;
-  border-radius: 28px;
-  background: #f6f1fb;
 }
 
 .app-guide-steps {
   display: grid;
-  gap: 14px;
-  margin: 28px 0 26px;
   padding: 0;
   list-style: none;
   counter-reset: app-step;
@@ -585,45 +523,22 @@ html.js-enabled .streaming-typewriter-root .hero-slide__title.is-typewriter-pend
 .app-guide-steps li {
   display: grid;
   grid-template-columns: 34px 1fr;
-  align-items: start;
   gap: 12px;
-  color: #403b47;
-  font-size: 16px;
-  line-height: 1.55;
   counter-increment: app-step;
 }
 
 .app-guide-steps li::before {
   display: grid;
-  width: 32px;
-  height: 32px;
   place-items: center;
   border-radius: 50%;
-  color: #ffffff;
-  background: #4f02a0;
   content: counter(app-step);
   font-size: 14px;
   font-weight: 800;
 }
 
-.app-guide-steps strong {
-  color: #17141c;
-}
-
 @media (max-width: 760px) {
   .streaming-hero {
     min-height: 620px;
-    padding: 100px 24px 60px;
-  }
-
-  .streaming-hero::before {
-    background: linear-gradient(90deg, rgba(3, 3, 7, 0.92), rgba(3, 3, 7, 0.7));
-  }
-
-  .streaming-typewriter-root .hero-slide__title {
-    max-width: 15ch;
-    min-height: 2.3em;
-    font-size: clamp(39px, 10vw, 58px);
   }
 
   .app-guide-access {
@@ -631,7 +546,6 @@ html.js-enabled .streaming-typewriter-root .hero-slide__title.is-typewriter-pend
   }
 
   .streaming-combo {
-    min-height: 480px;
     padding: 60px 24px;
   }
 
@@ -643,19 +557,8 @@ html.js-enabled .streaming-typewriter-root .hero-slide__title.is-typewriter-pend
     font-size: 16px;
   }
 
-  .app-guide-features,
-  .app-guide-access {
-    width: calc(100% - 40px);
-  }
-
-  .app-guide-feature-grid {
-    grid-template-columns: 1fr;
-  }
-
   .app-guide-access {
     gap: 30px;
-    padding: 26px 20px;
-    margin-bottom: 56px;
   }
 }
 
@@ -683,10 +586,6 @@ html.js-enabled .streaming-typewriter-root .hero-slide__title.is-typewriter-pend
     height: 30px;
   }
 
-  .streaming-combo {
-    min-height: 440px;
-  }
-
   .streaming-combo__logo {
     font-size: 36px;
   }
@@ -694,14 +593,6 @@ html.js-enabled .streaming-typewriter-root .hero-slide__title.is-typewriter-pend
   .streaming-combo__logo--image {
     width: 84px;
     height: 84px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-
-  .streaming-typewriter-root .hero-slide__title {
-    clip-path: none;
-    animation: none;
   }
 }
 
@@ -716,7 +607,6 @@ html.js-enabled .streaming-typewriter-root .hero-slide__title.is-typewriter-pend
   color: #ffffff;
   fill: currentColor;
   stroke: none;
-  opacity: 1;
 }
 
 .primary-nav .nav-dropdown .streaming-menu-link--guide .streaming-nav-icon--guide {
@@ -743,10 +633,8 @@ body.streaming-overview-page main {
 }
 
 .streaming-overview-hero {
-  min-height: clamp(380px, 52svh, 540px);
   justify-content: center;
   padding: clamp(76px, 10vh, 104px) max(6vw, calc((100vw - 1240px) / 2)) 36px;
-  background: #010101;
 }
 
 .streaming-overview-hero__video {
@@ -760,17 +648,11 @@ body.streaming-overview-page main {
   pointer-events: none;
 }
 
-.streaming-overview-hero::before {
-  background: linear-gradient(180deg, rgba(1, 1, 1, 0.50), rgba(1, 1, 1, 0.56));
-}
-
 .streaming-overview-hero::after {
-  display: none;
   content: none;
 }
 
 .streaming-overview-hero .streaming-hero__content {
-  width: min(1024px, 100%);
   margin: 0 auto;
   text-align: center;
 }
@@ -855,7 +737,6 @@ body.streaming-overview-page main {
 
 .streaming-film-carousel__title {
   width: min(1280px, calc(100% - 40px));
-  margin: 0 auto clamp(26px, 3vw, 42px);
   color: #ffffff;
   font-size: clamp(34px, 5vw, 68px);
   font-weight: 800;
@@ -933,34 +814,13 @@ body.streaming-overview-page main {
 .streaming-film-card {
   position: relative;
   flex: 0 0 auto;
-  width: clamp(174px, 16vw, 248px);
   min-width: 0;
-  aspect-ratio: 3 / 4;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.13);
-  border-radius: 14px;
-  background: #08070c;
 }
 
 .streaming-film-card img {
-  position: absolute;
   inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
   object-position: center;
-}
-
-.streaming-film-carousel--hbo .streaming-film-card {
-  width: clamp(300px, 42vw, 560px);
-  aspect-ratio: 16 / 9;
-}
-
-@media (max-width: 760px) {
-  .streaming-film-carousel--hbo .streaming-film-card {
-    width: clamp(280px, 86vw, 440px);
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -976,37 +836,18 @@ body.streaming-overview-page main {
 
 .streaming-combo--prime {
   --stream-accent-light: #bdeeff;
-  background-color: #03070d;
-  background-image: none;
-  background-position: center;
-  background-size: cover;
 }
 
 .streaming-combo--watch {
   --stream-accent-light: #8ce5ff;
-  background-color: #05070d;
-  background-image:
-    none,
-    none,
-    none,
-    linear-gradient(120deg, #05070d, #071c34 62%, #06101a);
-  background-repeat: no-repeat;
-  background-position: 63% center, 83% center, 103% center, center;
-  background-size: auto 78%, auto 78%, auto 78%, cover;
 }
 
 .streaming-combo--hbo {
   --stream-accent-light: #6bc8e8;
-  min-height: clamp(420px, 44vw, 540px);
-  background-position: right center;
 }
 
 .streaming-combo--hbo::before {
   background: linear-gradient(90deg, rgba(1, 1, 1, 0.82) 0%, rgba(1, 1, 1, 0.62) 48%, rgba(1, 1, 1, 0.34) 100%);
-}
-
-.streaming-combo--hbo .streaming-combo__content {
-  width: min(800px, 100%);
 }
 
 .streaming-combo--hbo .streaming-combo__logo--image {
@@ -1016,7 +857,6 @@ body.streaming-overview-page main {
 }
 
 .streaming-combo--hbo h3 {
-  max-width: 19ch;
   font-size: clamp(32px, 4vw, 48px);
 }
 
@@ -1026,7 +866,6 @@ body.streaming-overview-page main {
 
 @media (max-width: 760px) {
   .streaming-overview-hero {
-    min-height: clamp(250px, 36svh, 300px);
     padding: 52px 20px 24px;
   }
 
@@ -1042,7 +881,6 @@ body.streaming-overview-page main {
 
   .streaming-film-carousel__title {
     width: calc(100% - 36px);
-    margin-bottom: 24px;
     font-size: clamp(30px, 8vw, 44px);
   }
 
@@ -1051,15 +889,8 @@ body.streaming-overview-page main {
     padding-right: 12px;
   }
 
-  .streaming-film-card {
-    width: clamp(152px, 47vw, 198px);
-    border-radius: 12px;
-  }
-
   .streaming-combo--hbo {
-    min-height: 0;
     padding: 44px 20px;
-    background-position: right center;
   }
 
   .streaming-combo--hbo .streaming-combo__logo--image {
@@ -1069,7 +900,6 @@ body.streaming-overview-page main {
   }
 
   .streaming-combo--hbo h3 {
-    max-width: 17ch;
     font-size: clamp(30px, 8vw, 38px);
   }
 
@@ -1152,10 +982,6 @@ html[data-theme="light"] .app-guide-page .app-guide-access--compact .app-guide-s
     margin-top: 22px;
   }
 
-  .app-guide-page .app-guide-access--compact {
-    padding: 22px 0 30px;
-  }
-
   .app-guide-page .app-guide-access--compact h2 {
     margin-bottom: 14px;
     font-size: 21px;
@@ -1218,7 +1044,6 @@ html[data-theme="light"] .app-guide-page .app-guide-access--compact .app-guide-s
 
 .hb-plan-tier-stack {
   display: grid;
-  gap: clamp(38px, 5vw, 68px);
 }
 
 .hb-plan-tier {
@@ -1234,7 +1059,6 @@ html[data-theme="light"] .app-guide-page .app-guide-access--compact .app-guide-s
   row-gap: 2px;
   margin: 0 auto clamp(12px, 1.6vw, 20px);
   color: #ffffff;
-  font-size: clamp(25px, 2.7vw, 34px);
   font-weight: 800;
   line-height: 1.08;
   text-align: center;
@@ -1261,10 +1085,6 @@ html[data-theme="light"] .hb-plan-tier__title {
 
 .hb-plan-tier .hb-plan__face--summary .hb-plan__speed {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
   margin: 0;
   font-size: clamp(64px, 5.6vw, 78px);
   line-height: 0.86;
@@ -1275,9 +1095,7 @@ html[data-theme="light"] .hb-plan-tier__title {
 .hb-plan-tier .hb-plan__face--summary .hb-plan__speed span {
   display: block;
   color: rgba(255, 255, 255, 0.92);
-  font-size: 16px;
   font-weight: 800;
-  line-height: 1;
   letter-spacing: 0.08em;
 }
 
@@ -1295,7 +1113,6 @@ body.app-guide-page {
   overflow: hidden;
   isolation: isolate;
   padding: clamp(42px, 6vw, 76px) 0;
-  background: #eceef1;
 }
 
 .app-guide-app-hero__shell,
@@ -1369,8 +1186,6 @@ body.app-guide-page {
 
 .app-guide-app-hero__actions {
   display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
 }
 
 .app-guide-app-hero__visual {
@@ -1423,31 +1238,15 @@ body.app-guide-page {
 .app-guide-feature-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
   margin-top: 28px;
 }
 
 .app-guide-feature {
   min-height: 0;
-  padding: 24px;
-  border: 1px solid rgba(164, 0, 195, 0.12);
-  border-radius: 20px;
-  background: #ffffff;
-  box-shadow: 0 12px 30px rgba(23, 20, 28, 0.045);
 }
 
 .app-guide-feature__icon {
-  width: 46px;
-  height: 46px;
   margin: 0 0 18px;
-  border-radius: 15px;
-  color: #a400c3;
-  background: rgba(255, 0, 213, 0.1);
-}
-
-.app-guide-feature__icon svg {
-  width: 23px;
-  height: 23px;
 }
 
 .app-guide-feature h3 {
@@ -1466,12 +1265,7 @@ body.app-guide-page {
 
 .app-guide-access--compact {
   display: block;
-  width: 100%;
-  margin: 0;
-  padding: clamp(52px, 7vw, 78px) 0;
-  border: 0;
   border-radius: 0;
-  background: #eceef1;
 }
 
 .app-guide-access__shell {
@@ -1490,7 +1284,6 @@ body.app-guide-page {
 }
 
 .app-guide-access--compact .app-guide-steps {
-  gap: 13px;
   margin: 24px 0 0;
 }
 
@@ -1501,20 +1294,10 @@ body.app-guide-page {
   line-height: 1.45;
 }
 
-.app-guide-access--compact .app-guide-steps li::before {
-  background: #a400c3;
-}
-
-.app-guide-access--compact .app-guide-steps strong {
-  color: #a400c3;
-}
-
 .app-guide-download-panel {
   padding: clamp(22px, 3vw, 32px);
   border: 1px solid rgba(164, 0, 195, 0.12);
   border-radius: 24px;
-  background: #ffffff;
-  box-shadow: 0 15px 38px rgba(23, 20, 28, 0.06);
 }
 
 .app-guide-download-panel h3 {
@@ -1603,10 +1386,6 @@ body.app-guide-page {
     font-size: 16px;
   }
 
-  .app-guide-app-hero__actions {
-    gap: 9px;
-  }
-
   .app-guide-app-hero__visual {
     min-height: 300px;
     margin-top: 2px;
@@ -1623,7 +1402,6 @@ body.app-guide-page {
 
   .app-guide-feature-grid {
     grid-template-columns: 1fr;
-    gap: 12px;
     margin-top: 22px;
   }
 
@@ -1632,7 +1410,6 @@ body.app-guide-page {
     grid-template-columns: 46px minmax(0, 1fr);
     column-gap: 14px;
     align-items: start;
-    padding: 18px;
   }
 
   .app-guide-feature__icon {
@@ -1649,10 +1426,6 @@ body.app-guide-page {
     font-size: 14px;
   }
 
-  .app-guide-access--compact {
-    padding: 44px 0;
-  }
-
   .app-guide-access__shell {
     grid-template-columns: 1fr;
     gap: 22px;
@@ -1660,10 +1433,6 @@ body.app-guide-page {
 
   .app-guide-access--compact .app-guide-steps {
     margin-top: 20px;
-  }
-
-  .app-guide-access--compact .app-guide-steps li {
-    font-size: 14px;
   }
 
   .app-guide-download-panel {
@@ -1684,8 +1453,6 @@ body.app-guide-page {
 @media (max-width: 420px) {
   .app-guide-app-hero__actions {
     align-items: stretch;
-    flex-direction: column;
-    max-width: 280px;
   }
 
   .app-guide-download-panel__stores a {
@@ -1738,48 +1505,33 @@ body.app-guide-page {
 .watch-channels__grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 24px; }
 /* A consistent photographic frame and inset reading panel for every channel. */
 .watch-channel {
- position: relative; display: flex; align-items: flex-end; min-width: 0; min-height: 520px;
- padding: 20px; overflow: hidden; isolation: isolate;
- border: 0; border-radius: 30px; background: #010101;
- box-shadow: 0 12px 28px #0101010c;
+ position: relative; min-width: 0; overflow: hidden; isolation: isolate;
 }
 .watch-channel::after {
  position: absolute; inset: 0; z-index: -1; content: ""; pointer-events: none;
  background: linear-gradient(180deg, transparent 26%, #01010118 45%, #010101b8 100%);
 }
-.watch-channel__image {
- position: absolute; inset: 0; z-index: -2; display: block; width: 100%; height: 100%;
- object-fit: cover; background: #17191c;
+.watch-channel__image { inset: 0; display: block; width: 100%; background: #17191c;
 }
 .watch-channel--premiere .watch-channel__image { object-position: 78% 32%; }
 .watch-channel--espn .watch-channel__image { object-position: 38% 34%; }
 .watch-channel--telecine .watch-channel__image { object-position: center 38%; }
 .watch-channel__copy {
- position: relative; display: grid; grid-template-rows: 38px 58px 75px; gap: 14px;
- width: 100%; padding: 24px; border: 0; border-radius: 20px 0 20px 20px;
- clip-path: polygon(0 0, calc(100% - 32px) 0, 100% 32px, 100% 100%, 0 100%);
- background: #f8faf3ed; color: #010101; backdrop-filter: blur(14px);
- box-shadow: 0 4px 20px #0101010a;
+ width: 100%; border: 0; color: #010101;
 }
-.watch-channel--espn .watch-channel__copy { background: #f5f7faed; }
-.watch-channel--telecine .watch-channel__copy { background: #faf6efed; }
-.watch-channel h4 { display: flex; align-items: center; height: 38px; margin: 0; }
+.watch-channel h4 { display: flex; align-items: center; margin: 0; }
 .watch-channel h4 img { width: 125px; height: auto; }
 .watch-channel__wordmark { font-size: 30px; font-weight: 800; letter-spacing: -.035em; color: #d71920; }
-.watch-channel p { margin: 0; color: #454b56; font-size: 16px; line-height: 1.55; }
+.watch-channel p { margin: 0; }
 .watch-channel p.watch-channel__lead { margin: 0; color: #010101; font-size: 22px; line-height: 1.3; font-weight: 600; }
 @media(max-width:1000px) {
  .watch-channels__grid { gap: 16px; }
- .watch-channel { padding: 16px; min-height: 520px; }
- .watch-channel__copy { padding: 22px 20px; grid-template-rows: 38px 78px 100px; }
  .watch-channel p.watch-channel__lead { font-size: 20px; }
 }
 @media(max-width:767px) {
  .watch-channels { padding: 44px 20px; }
  .watch-channels__grid { grid-template-columns: 1fr; gap: 22px; }
  .watch-channels__intro { font-size: 16px; margin-bottom: 28px; }
- .watch-channel { min-height: 500px; border-radius: 26px; }
- .watch-channel__copy { grid-template-rows: 38px 58px 100px; }
 }
 
 /* One continuous highlight follows the streaming menu options. */
@@ -1793,25 +1545,12 @@ body.app-guide-page {
  .site-header .primary-nav .nav-dropdown--shared:has(.streaming-menu-link)::before { transition: none; }
 }
 
-/* A complete unique cycle extends beyond one frame, including partially visible cards. */
-.streaming-page .streaming-film-carousel .streaming-film-card {
-  width: max(clamp(174px, 16vw, 248px), calc(100vw / (var(--streaming-film-unique-count, 6) - 1)));
-}
-@media (max-width: 760px) {
-  .streaming-page .streaming-film-carousel .streaming-film-card {
-    width: max(clamp(152px, 47vw, 198px), calc(100vw / (var(--streaming-film-unique-count, 6) - 1)));
-  }
-  .streaming-page .streaming-film-carousel--hbo .streaming-film-card,
-  .streaming-page .streaming-film-carousel--disney .streaming-film-card { width: clamp(280px, 86vw, 440px); }
-}
-
 /* Keep the primary CTA independent from the moving menu highlight. */
 @layer legacy {
   html .site-header .primary-nav .nav-dropdown > a.streaming-menu-link--guide[href="/tv-e-streaming/"],
   html .site-header .primary-nav .nav-dropdown > a.streaming-menu-link--guide[href="/tv-e-streaming/"]:hover,
   html .site-header .primary-nav .nav-dropdown > a.streaming-menu-link--guide[href="/tv-e-streaming/"]:focus-visible {
     justify-content: center;
-    min-height: 48px;
     font-size: 15px;
     font-weight: 700;
     text-align: center;

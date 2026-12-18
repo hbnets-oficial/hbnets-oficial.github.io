@@ -31,18 +31,17 @@
 .app-guide__timeline h3 { margin: 0 0 8px; font-size: 20px; }
 .app-guide__timeline p { margin: 0; }
 .app-guide__activation { display: inline-flex; margin-top: 14px; color: #6a00b8; font-weight: 600; }
-.app-guide__video h3 { margin: 0 0 16px; font-size: 18px; }
 .app-guide__video video { display: block; height: auto; border-radius: 16px; background: #010101; }
 .app-guide__video p { font-size: 13px; color: #646c7b; line-height: 1.5; }
 .app-guide__video a { color: #6a00b8; font-size: 13px; }
 .app-guide__downloads { padding-top: 24px; border-top: 1px solid #e6e8ef; }
 .app-guide__downloads h3 { font-size: 20px; margin: 0 0 16px; }
 .app-guide__downloads > div { display: flex; flex-wrap: wrap; gap: 12px; }
-.app-guide__downloads a { display: flex; flex-direction: column; padding: 12px 24px; border-radius: 12px; background: #010101; color: #fff; font-weight: 600; text-decoration: none; }
+.app-guide__downloads a { flex-direction: column; color: #fff; font-weight: 600; text-decoration: none; }
 .app-guide__downloads a span { font-size: 12px; color: #d4d4d8; font-weight: 400; }
-.app-guide__help h2 { font-size: 22px; margin: 0 0 10px; }
+.app-guide__help h2 { margin: 0 0 10px; }
 .app-guide__help p { color: #646c7b; }
-.app-guide__help a { color: #6a00b8; font-weight: 600; }
+.app-guide__help a { font-weight: 600; }
 @media (max-width: 760px) {
   .app-guide__layout { grid-template-columns: minmax(0, 1fr); padding: 24px 20px 48px; gap: 24px; }
   .app-guide__layout > aside { position: static; }
@@ -172,14 +171,14 @@
 .app-guide__player { position: relative; overflow: hidden; border-radius: 16px; background: #010101; }
 .app-guide__video video { width: 100%; max-width: none; margin: 0; aspect-ratio: 9 / 16; object-fit: contain; }
 /* O círculo e o texto ficam na parte de baixo da capa, longe do título e do logo do tutorial; a área de clique continua sendo o vídeo inteiro. */
-.app-guide__play { display: none; position: absolute; inset: 0 0 52px; flex-flow: row wrap; align-content: flex-end; align-items: center; justify-content: center; gap: 8px; padding: 20px 12px; border: 0; background: linear-gradient(transparent 32%, rgb(1 1 1 / .55) 100%); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+.app-guide__play { position: absolute; inset: 0 0 52px; flex-flow: row wrap; align-content: flex-end; align-items: center; justify-content: center; gap: 8px; padding: 20px 12px; border: 0; background: linear-gradient(transparent 32%, rgb(1 1 1 / .55) 100%); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
 .js-enabled .app-guide__play { display: flex; }
 .app-guide__play[hidden] { display: none; }
 .app-guide__play svg { flex: none; width: 52px; height: 52px; padding: 15px; border-radius: 50%; background: #6a00b8; fill: #fff; }
 .app-guide__play span { white-space: nowrap; font-size: 14px; padding: 7px 12px; border-radius: 8px; background: #010101; }
 .app-guide__play:hover svg { background: #a400c3; }
 .app-guide__play:focus-visible { outline: 3px solid #c4f20a; outline-offset: -4px; }
-.app-guide__video-status { margin: 16px 0 0; font-size: 16px; line-height: 1.6; color: #526078; }
+.app-guide__video-status { margin: 16px 0 0; }
 .app-guide__downloads > p { color: #526078; line-height: 1.6; margin: 0 0 18px; }
 .app-guide__trouble { margin-top: 28px; padding-top: 24px; border-top: 1px solid #e6e8ef; }
 .app-guide__trouble summary { cursor: pointer; font-weight: 600; line-height: 1.5; }

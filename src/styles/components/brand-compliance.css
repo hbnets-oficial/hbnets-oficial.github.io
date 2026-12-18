@@ -1,7 +1,6 @@
 /* Partner artwork is shown intact in its own region, separate from HBnets offers. */
 .streaming-overview-page .streaming-combo {
   grid-template-columns: minmax(0, 1fr);
-  justify-items: center;
   background: #010101;
   background-image: none;
   border-bottom: 0;
@@ -20,31 +19,18 @@
   padding-block: 0;
 }
 .streaming-overview-hero::before { display: block; background: #01010180; }
-.streaming-overview-page .streaming-combo .streaming-combo__content { max-width: 760px; text-align: center; }
-.streaming-overview-page .streaming-combo .streaming-combo__logo,
-.streaming-overview-page .streaming-combo h3,
-.streaming-overview-page .streaming-combo p { margin-inline: auto; }
-.streaming-overview-page .streaming-combo__offer { justify-content: center; margin-inline: auto; }
-.streaming-overview-page .streaming-combo__cta { justify-content: center; text-align: center; }
 .streaming-service-brand { display: grid; place-items: center; width: 100%; min-width: 0; margin: 0; }
-.streaming-service-brand__logo { display: block; width: min(320px, 100%); height: auto; border-radius: var(--streaming-app-radius); }
+.streaming-service-brand__logo { display: block; height: auto; }
 .streaming-service-brand--watch .streaming-service-brand__logo { width: min(440px, 100%); border-radius: 0; }
 @media (min-width: 768px) {
   .streaming-overview-page .streaming-combo--brand { grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); }
-  .streaming-overview-page .streaming-combo--brand .streaming-combo__content { max-width: 560px; text-align: left; }
-  .streaming-overview-page .streaming-combo--brand h3,
-  .streaming-overview-page .streaming-combo--brand p { margin-inline: 0; }
-  .streaming-overview-page .streaming-combo--brand .streaming-combo__offer { justify-content: flex-start; margin-inline: 0; }
-  .streaming-overview-page .streaming-combo--brand .streaming-combo__cta { justify-content: flex-start; text-align: left; }
 }
 @media (max-width: 767px) {
   .streaming-service-brand { order: -1; }
-  .streaming-service-brand__logo { width: 160px; max-width: 100%; }
+  .streaming-service-brand__logo { max-width: 100%; }
   .streaming-service-brand--watch .streaming-service-brand__logo { width: min(260px, 100%); }
 }
-.hb-plans--combos .hb-plan.hb-card .hb-plan__combo-part--premier img.hb-plan__brand-image--streaming-watch,
-.hb-plans--combos .hb-plan.hb-card .hb-plan__combo-part--premier img.hb-plan__brand-image--premier { width: min(220px, 90%); }
-.hb-plans--combos .hb-plan.hb-card .hb-plan__combo-part--premier img.hb-plan__brand-image--streaming-watch { aspect-ratio: 702 / 123; height: auto; object-fit: contain; margin-top: 7px; }
+.hb-plans--combos .hb-plan.hb-card .hb-plan__combo-part--premier img.hb-plan__brand-image--streaming-watch { height: auto; object-fit: contain; }
 .streaming-combo__offer-service img[src*="universal-plus-official.webp"] {
   border: 0 !important;
   background: #facb10 !important;
@@ -54,7 +40,6 @@
 .watch-channels .watch-channel__image { position: static; z-index: auto; aspect-ratio: 16 / 10; height: auto; object-fit: cover; }
 .watch-channels .watch-channel__copy { position: static; display: grid; grid-template-rows: 38px 58px 1fr; align-content: start; gap: 14px; flex: 1; padding: 26px; clip-path: none; border-radius: 0; background: #fff; box-shadow: none; backdrop-filter: none; }
 .watch-channels .watch-channel__copy h4 { min-height: 0; height: 38px; line-height: 1; }
-.watch-channels .watch-channel__lead { font-size: 21px; line-height: 1.3; }
 .watch-channels .watch-channel__copy > p:last-child { font-size: 16px; line-height: 1.6; color: #596174; }
 @media (min-width: 768px) and (max-width: 1000px) {
   .watch-channels .watch-channel__copy { grid-template-rows: 38px 104px 1fr; padding: 22px 20px; }
@@ -266,8 +251,7 @@ img[src*="sky-amazon-prime-"] { object-fit: contain !important; border-radius: 0
   border-radius: 0;
 }
 .platform-page--prime .platform-hero__logo { width: min(330px, 100%); height: auto; border-radius: 0; }
-.form-page .form-page__app-artwork:has(img[src*="sky-amazon-prime-"]) { background: transparent; border-radius: 0; }
-.form-page .form-page__app-artwork img[src*="sky-amazon-prime-"] { object-fit: contain; }
+.form-page .form-page__app-artwork:has(img[src*="sky-amazon-prime-"]) { background: transparent; }
 .platform-page--prime .streaming-film-carousel .streaming-film-card {
   width: clamp(300px, 42vw, 640px);
   height: auto;
