@@ -13,6 +13,9 @@
 2. O código do site fica neste repositório Git, cuja cópia oficial está no GitHub. Ele não usa mais o ChatGPT Sites: não tente publicar por lá.
 3. O site é estático. `npm run build` gera a pasta `dist/client/_hbnets_content/`, que é exatamente o que vai ao ar.
 4. Nunca grave credenciais em arquivos, URLs, configurações, remotos, commits ou saídas do terminal.
+5. Preços e planos são escritos só em `src/planos.mjs`. Nas páginas, use `{{preco 700-tv}}` ou `{{menor-preco}}`. Depois de mudar, rode `npm run planos:planilha` e peça a implantação da cópia no Apps Script antes de publicar.
+6. O JavaScript das páginas fica em módulos dentro de `src/js/`. Um módulo novo entra em `src/js/features.mjs`, com a marca do HTML que diz em que páginas ele é usado.
+7. Não acrescente `!important`: um teste impede que a quantidade volte a crescer. Use um seletor mais específico ou mude a regra antiga.
 
 ## Hospedagem e domínio
 
