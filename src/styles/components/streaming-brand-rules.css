@@ -3,11 +3,11 @@
 .streaming-combo p.streaming-brand-legal { font-size: 14px; line-height: 1.5; }
 img[src*="/streaming-logos/"] {
   object-fit: contain !important;
-  filter: none !important;
-  box-shadow: none !important;
+  filter: none;
+  box-shadow: none;
   transform: none !important;
   scale: 1 !important;
-  animation: none !important;
+  animation: none;
   transition: none !important;
 }
 

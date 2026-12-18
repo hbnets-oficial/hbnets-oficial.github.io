@@ -112,7 +112,7 @@
 .app-guide__choice { position: relative; z-index: 1; background: transparent; border: 0; border-radius: 0 10px 10px 0; padding: 13px 16px; color: #010101; transition: none; touch-action: manipulation; user-select: none; }
 .app-guide__choice,
 .app-guide__choice:hover,
-.app-guide__choice:active { transform: none !important; scale: 1 !important; }
+.app-guide__choice:active { transform: none; scale: 1 !important; }
 .app-guide__choice::before { content: ""; position: absolute; inset: -1px 0; pointer-events: auto; }
 .app-guide__choice > * { pointer-events: none; transition: scale 140ms cubic-bezier(.22,1,.36,1); }
 .app-guide__choice:active > * { scale: .97; }

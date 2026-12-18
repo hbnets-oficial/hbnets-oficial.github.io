@@ -72,15 +72,15 @@
 .site-header .nav-dropdown a,
 .site-header .nav-dropdown a:hover,
 .site-header .nav-dropdown a:focus-visible {
-  color: #39333f !important;
+  color: #39333f;
 }
 
 .site-header .nav-dropdown a .nav-dropdown__icon,
 .site-header .nav-dropdown a:hover .nav-dropdown__icon,
 .site-header .nav-dropdown a .streaming-nav-icon,
 .site-header .nav-dropdown a:hover .streaming-nav-icon {
-  opacity: 1 !important;
-  filter: none !important;
+  opacity: 1;
+  filter: none;
 }
 
 .site-header .nav-dropdown a[href$="/redes-sociais/index.html"],
@@ -92,19 +92,19 @@
 
 @media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
   .primary-nav .nav-dropdown--shared.is-position-resetting {
-    transition: none !important;
+    transition: none;
   }
 
   .site-header .primary-nav .nav-dropdown--shared.is-changing > a,
   .site-header .primary-nav .nav-dropdown--shared.is-changing.is-switching > a {
-    animation: none !important;
+    animation: none;
     opacity: 1 !important;
     transform: none !important;
   }
 
   .site-header .primary-nav .nav-dropdown--shared > a:not(:has(.nav-dropdown__icon--whatsapp)):hover,
   .site-header .primary-nav .nav-dropdown--shared > a:not(:has(.nav-dropdown__icon--whatsapp)):focus-visible {
-    color: #39333f !important;
+    color: #39333f;
   }
 }
 
@@ -600,7 +600,7 @@ html.js-enabled .streaming-typewriter-root .hero-slide__title.is-typewriter-pend
 .primary-nav .nav-dropdown a.nav-dropdown__whatsapp-link:hover,
 .primary-nav .nav-dropdown a.nav-dropdown__whatsapp-link:focus-visible,
 .primary-nav .nav-dropdown a.nav-dropdown__whatsapp-link:active {
-  color: #ffffff !important;
+  color: #ffffff;
 }
 
 .primary-nav .nav-dropdown a.nav-dropdown__whatsapp-link .nav-dropdown__icon--whatsapp {
@@ -1463,7 +1463,7 @@ body.app-guide-page {
 
 @media (prefers-reduced-motion: reduce) {
   .app-guide-app-hero .hero-slide__wave-letter {
-    animation: none !important;
+    animation: none;
     opacity: 1;
     transform: none;
     color: var(--hero-letter-final-color, #17141c);
