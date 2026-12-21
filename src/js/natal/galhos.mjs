@@ -71,7 +71,6 @@ function readTexts(top) {
 
 function setupGarland(plan, branch, sprite) {
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const isHome = Boolean(document.querySelector("[data-js-hero]"));
   const isRight = plan.side === "right";
   const outline = readOutline(branch);
   const canvas = document.createElement("canvas");
@@ -85,6 +84,7 @@ function setupGarland(plan, branch, sprite) {
   let headerBottom = 0;
   let width = 0;
   let height = 0;
+  let room = 0;
   let stage = { width: 0, height: 0 };
   let balls = [];
   let sway = { angle: 0, speed: 0 };
@@ -95,7 +95,8 @@ function setupGarland(plan, branch, sprite) {
   let quiet = 0;
   let lastScroll = window.scrollY;
 
-  const isAway = () => window.scrollY > window.innerHeight * (isHome ? 0.55 : 0.18);
+  // Recolhe um pouco antes de o texto chegar no enfeite, para nunca passar por cima do preço.
+  const isAway = () => window.scrollY > Math.max(24, Math.min(room - 30, window.innerHeight * 0.5));
 
   function layout(base, scale) {
     const branchWidth = base * scale;
@@ -109,25 +110,20 @@ function setupGarland(plan, branch, sprite) {
     };
   }
 
-  // O galho não pode encostar em texto. A bolinha que encostar fica de fora.
+  // O galho não pode encostar em texto; a bolinha que encostar fica de fora.
+  // room: quanto a página pode rolar antes de algum texto chegar no enfeite.
   function fitToTexts(option, texts) {
     const origin = isRight ? screen - option.width : 0;
     const boxes = texts.map((box) => ({ left: box.left - origin, right: box.right - origin, top: box.top }));
-    const branchTouches = boxes.some(({ left, right, top }) => {
-      if (right < 0 || left > option.width) return false;
-      const first = Math.max(0, Math.floor(left / option.width * outline.length));
-      const last = Math.min(outline.length - 1, Math.floor(right / option.width * outline.length));
-      for (let column = first; column <= last; column += 1) if (outline[column] * option.height + 4 > top) return true;
-      return false;
-    });
-    if (branchTouches) return null;
-    return {
-      ...option,
-      balls: option.balls.filter((ball) => !boxes.some(({ left, right, top }) => (
-        ball.x + ball.diameter / 2 + 6 > left && ball.x - ball.diameter / 2 - 6 < right
-        && ball.y + ball.length + ball.diameter * BALLS.ratio + 4 > top
-      )))
-    };
+    const column = option.width / outline.length;
+    const roomUnder = (from, to, bottom) => Math.min(...boxes
+      .filter((box) => box.left < to && box.right > from).map((box) => box.top - bottom - 4));
+    const branchRoom = Math.min(...outline.map((depth, index) => roomUnder(index * column, (index + 1) * column, depth * option.height)));
+    if (branchRoom < 0) return null;
+    const kept = option.balls.map((ball) => ({
+      ball, room: roomUnder(ball.x - ball.diameter / 2 - 6, ball.x + ball.diameter / 2 + 6, ball.y + ball.length + ball.diameter * BALLS.ratio)
+    })).filter((item) => item.room >= 0);
+    return { ...option, balls: kept.map((item) => item.ball), room: Math.min(branchRoom, ...kept.map((item) => item.room)) };
   }
 
   function build() {
@@ -144,6 +140,7 @@ function setupGarland(plan, branch, sprite) {
     if (!option) { balls = []; return false; }
     width = option.width;
     height = option.height;
+    room = option.room;
     stage = {
       width: Math.ceil(width + 24),
       height: Math.ceil(Math.max(height, ...option.balls.map((ball) => ball.y + ball.length + ball.diameter * BALLS.ratio)) + 26)
