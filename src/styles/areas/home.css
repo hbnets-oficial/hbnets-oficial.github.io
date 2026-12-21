@@ -730,8 +730,7 @@ html.js-enabled .hb-coverage-checker:not(.is-globe-near)::after {
    (mesma solução do formulário), para o "R$" não ficar cortado. */
 @media (min-width: 768px) and (min-height: 560px) {
   .home-page .hb-plans:not(.hb-plans--combos) .hb-plan-grid .hb-plan__offer {
-    -webkit-mask: linear-gradient(#000 0 0) right top / 53.5% 100% no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 72' preserveAspectRatio='none'%3E%3Cpath fill='white' d='M200 0H170C154 0 145 9 145 24C145 39 135 48 110 48H25C11 48 1 58 1 71V72H200Z'/%3E%3C/svg%3E") left top / 55% 72px no-repeat;
-    mask: linear-gradient(#000 0 0) right top / 53.5% 100% no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 72' preserveAspectRatio='none'%3E%3Cpath fill='white' d='M200 0H170C154 0 145 9 145 24C145 39 135 48 110 48H25C11 48 1 58 1 71V72H200Z'/%3E%3C/svg%3E") left top / 55% 72px no-repeat;
+    background: linear-gradient(var(--plan-surface) 0 0) right top / 53.5% 100% no-repeat, var(--plan-offer-curve-fluid) left top / 55% 72px no-repeat;
   }
 }
 

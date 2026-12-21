@@ -37,7 +37,7 @@ test("o reset global não neutraliza elevação, filtros ou desfoque", async () 
 test("a quantidade de important não volta a crescer", async () => {
   const limits = {
     "styles.css": 154,
-    "formulario/plan-catalog.css": 112,
+    "formulario/plan-catalog.css": 111,
     "src/styles/components/streaming.css": 14,
     "src/styles/components/streaming-brand-rules.css": 12
   };

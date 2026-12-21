@@ -504,6 +504,12 @@ for (const file of outputFiles.filter(name => name.endsWith(".html"))) {
     last = match.index + tag.length;
   }
   versioned += html.slice(last);
+  // No Safari, um script com defer pode rodar antes de o estilo chegar e ler cores e medidas erradas
+  // (foi assim que o botão Continuar ficou branco no branco no iPhone). Um script pequeno logo depois
+  // do estilo faz o navegador esperar por ele antes de seguir para os outros.
+  if (/<link\b[^>]*\srel="stylesheet"/i.test(versioned)) {
+    versioned = versioned.replace(/<\/head>/i, () => '<script>document.documentElement.classList.add("is-css-ready")</script></head>');
+  }
   if (versioned !== html) await writeFile(path, versioned, "utf8");
 }
 

@@ -148,12 +148,8 @@
   var selectedCatalogButton = null;
   if (usesPlanCatalog) {
     planButtons.forEach(function (button) {
-      var card = button.closest("[data-form-plan-card]");
-      button.__formPlanCard = card;
-      button.__formPlanAccent = window.getComputedStyle(card).getPropertyValue("--plan-button-color").trim();
-      var header = card.querySelector(".hb-plan__header");
-      button.__formPlanBackground = window.getComputedStyle(header).background;
-      button.__formPlanBeams = header.querySelector(".hb-plan__beams").cloneNode(true);
+      button.__formPlanCard = button.closest("[data-form-plan-card]");
+      button.__formPlanBeams = button.__formPlanCard.querySelector(".hb-plan__header .hb-plan__beams").cloneNode(true);
     });
   }
 
@@ -256,7 +252,6 @@
       for (var beamIndex = 1; beamIndex <= 8; beamIndex++) {
         var beam = document.createElement("span");
         beam.className = "hb-plan__beam hb-plan__beam--" + beamIndex;
-        beam.style.animationDelay = (-beamIndex * 0.11) + "s";
         beams.appendChild(beam);
       }
       cardHeader.append(beams, speed);
@@ -1253,13 +1248,20 @@
     if (continueButton.dataset.planSpeed === speed && continueButton.querySelector(".form-page__continue-plan-art")) return;
     Array.prototype.forEach.call(continueButton.querySelectorAll(".form-page__continue-plan-art"), function (art) { art.remove(); });
     ["100", "200", "300", "600", "650"].forEach(function (value) { continueButton.classList.remove("hb-plan--" + value); });
+    // As cores são lidas aqui, na hora da escolha: na abertura da página o estilo pode não ter chegado.
+    // A cor firme por baixo garante que o texto branco sempre apareça.
+    var card = selectedButton.__formPlanCard;
+    var background = window.getComputedStyle(card.querySelector(".hb-plan__header")).background;
+    var solidColor = window.getComputedStyle(card).getPropertyValue("--plan-button-color").trim() || "#4f02a0";
     var art = document.createElement("span");
     art.className = "form-page__continue-plan-art";
-    art.style.background = selectedButton.__formPlanBackground;
-    art.appendChild(selectedButton.__formPlanBeams.cloneNode(true));
+    art.style.background = background;
+    // No celular o botão fica só com o fundo do plano, sem feixes: ele nunca pode deixar de aparecer.
+    if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) art.appendChild(selectedButton.__formPlanBeams.cloneNode(true));
     continueButton.prepend(art);
     continueButton.dataset.planSpeed = speed;
-    continueButton.style.background = selectedButton.__formPlanBackground;
+    continueButton.style.background = background;
+    continueButton.style.backgroundColor = solidColor;
     continueButton.style.color = "#fff";
     // Os combos de 700 Mega usam a cor roxa do plano de 650.
     continueButton.classList.add("is-plan-themed", "hb-plan--" + (speed === "700" ? "650" : speed));
@@ -1574,6 +1576,18 @@
     }
   }
 
+  // O toque já vale quando o dedo sai do botão, e a tela pode trocar nesse instante. O clique que o
+  // navegador manda logo depois cairia no que apareceu embaixo do dedo, então ele é descartado.
+  var releasedButton = null;
+  var releasedAt = 0;
+  document.addEventListener("pointerdown", function () { releasedButton = null; }, true);
+  document.addEventListener("click", function (event) {
+    if (!releasedButton || !event.isTrusted || Date.now() - releasedAt > 700 || releasedButton.contains(event.target)) return;
+    releasedButton = null;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+  }, true);
+
   function activateBoundButton(button, handler, event) {
     runNavigation(handler, event);
   }
@@ -1611,6 +1625,8 @@
       }
 
       ignoreClickUntil = Date.now() + 450;
+      releasedButton = button;
+      releasedAt = Date.now();
       if (options && options.deferPointerUp) {
         window.setTimeout(function () {
           if (!button.disabled) {

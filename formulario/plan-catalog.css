@@ -178,11 +178,8 @@
  }
  .form-plan-catalog .hb-plans:not(.hb-plans--combos) .hb-plan__offer {
   width: calc(100% + 1px); margin: 0 -1px 0 0;
-  align-items: center; justify-content: flex-end; background: var(--plan-surface); border-radius: 0;
-  -webkit-mask: linear-gradient(#000 0 0) right top / 53.5% 100% no-repeat,
-   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 72' preserveAspectRatio='none'%3E%3Cpath fill='white' d='M200 0H170C154 0 145 9 145 24C145 39 135 48 110 48H25C11 48 1 58 1 71V72H200Z'/%3E%3C/svg%3E") left top / 55% 72px no-repeat;
-  mask: linear-gradient(#000 0 0) right top / 53.5% 100% no-repeat,
-   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 72' preserveAspectRatio='none'%3E%3Cpath fill='white' d='M200 0H170C154 0 145 9 145 24C145 39 135 48 110 48H25C11 48 1 58 1 71V72H200Z'/%3E%3C/svg%3E") left top / 55% 72px no-repeat;
+  align-items: center; justify-content: flex-end; border-radius: 0;
+  background: linear-gradient(var(--plan-surface) 0 0) right top / 53.5% 100% no-repeat, var(--plan-offer-curve-fluid) left top / 55% 72px no-repeat;
  }
  .form-plan-catalog .hb-plans:not(.hb-plans--combos) .hb-plan__price { padding-bottom: 14px; }
 }
@@ -717,9 +714,8 @@ body.hb-review-open { overflow: hidden; }
  html body.form-page-body .form-page .form-plan-catalog .hb-plans:not(.hb-plans--combos) [data-form-plan-card] .hb-plan__body { margin-top:-72px;padding:0 !important;background:linear-gradient(to bottom,transparent 72px,var(--plan-surface) 72px) !important;overflow:visible !important; }
  html body.form-page-body .form-page .form-plan-catalog .hb-plans:not(.hb-plans--combos) [data-form-plan-card] .hb-plan__normal { margin-top:0;padding-top:0;max-height:none;overflow:visible; }
  html body.form-page-body .form-page .form-plan-catalog .hb-plans:not(.hb-plans--combos) [data-form-plan-card] .hb-plan__normal-inner { padding-top:0; }
- html body.form-page-body .form-page .form-plan-catalog .hb-plans:not(.hb-plans--combos) [data-form-plan-card] .hb-plan__offer { height:72px;min-height:72px !important;flex:0 0 72px;margin:0 -1px 0 0;padding:10px 11px 10px 44% !important;align-items:center !important;background:var(--plan-surface);
-  -webkit-mask:linear-gradient(#000 0 0) right top / 53.5% 100% no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 72' preserveAspectRatio='none'%3E%3Cpath fill='white' d='M200 0H170C154 0 145 9 145 24C145 39 135 48 110 48H25C11 48 1 58 1 71V72H200Z'/%3E%3C/svg%3E") left top / 55% 72px no-repeat !important;
-  mask:linear-gradient(#000 0 0) right top / 53.5% 100% no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 72' preserveAspectRatio='none'%3E%3Cpath fill='white' d='M200 0H170C154 0 145 9 145 24C145 39 135 48 110 48H25C11 48 1 58 1 71V72H200Z'/%3E%3C/svg%3E") left top / 55% 72px no-repeat !important;
+ html body.form-page-body .form-page .form-plan-catalog .hb-plans:not(.hb-plans--combos) [data-form-plan-card] .hb-plan__offer { height:72px;min-height:72px !important;flex:0 0 72px;margin:0 -1px 0 0;padding:10px 11px 10px 44% !important;align-items:center !important;
+  background: linear-gradient(var(--plan-surface) 0 0) right top / 53.5% 100% no-repeat, var(--plan-offer-curve-fluid) left top / 55% 72px no-repeat !important;
  }
 } }
 

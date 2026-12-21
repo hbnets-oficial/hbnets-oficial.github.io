@@ -42,7 +42,7 @@ jobs:
       # Um navegador de verdade abre todas as páginas e preenche o formulário até a confirmação, com uma
       # planilha de mentira. Se algo falhar, nada é publicado e o site no ar continua como estava.
       - name: Instalar o navegador dos testes
-        run: npx playwright install --with-deps --only-shell chromium
+        run: npx playwright install --with-deps --only-shell chromium webkit
       - name: Testar o formulário e as páginas
         run: npm run test:publicar
       - uses: actions/upload-pages-artifact@v3

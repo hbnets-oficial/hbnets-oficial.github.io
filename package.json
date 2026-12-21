@@ -9,7 +9,7 @@
     "planos:planilha": "node scripts/planilha.mjs",
     "test": "npm run test:e2e",
     "test:e2e": "npm run build && playwright test",
-    "test:publicar": "playwright test tests/formulario.spec.js tests/essencial.spec.js --retries=1",
+    "test:publicar": "playwright test tests/formulario.spec.js tests/essencial.spec.js tests/iphone.spec.js --retries=1",
     "test:coverage": "npm run build && playwright test tests/coverage.spec.js",
     "test:plans": "npm run build && playwright test tests/plans.spec.js",
     "test:sections": "npm run build && playwright test tests/sections.spec.js",

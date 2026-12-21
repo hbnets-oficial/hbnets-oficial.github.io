@@ -16,6 +16,7 @@
 5. Preços e planos são escritos só em `src/planos.mjs`. Nas páginas, use `{{preco 700-tv}}` ou `{{menor-preco}}`. Depois de mudar, rode `npm run planos:planilha` e peça a implantação da cópia no Apps Script antes de publicar.
 6. O JavaScript das páginas fica em módulos dentro de `src/js/`. Um módulo novo entra em `src/js/features.mjs`, com a marca do HTML que diz em que páginas ele é usado.
 7. Não acrescente `!important`: um teste impede que a quantidade volte a crescer. Use um seletor mais específico ou mude a regra antiga.
+8. Mudança no formulário ou nos cartões de plano também precisa passar em `tests/iphone.spec.js` (motor do Safari, com o estilo chegando atrasado). Não guarde cores ou medidas lidas na abertura da página: leia na hora de usar.
 
 ## Hospedagem e domínio
 
