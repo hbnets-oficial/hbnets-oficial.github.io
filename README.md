@@ -64,6 +64,14 @@ Um pedido repetido (mesmo número de pedido) não é gravado de novo. O Turnstil
 
 Nos testes, nunca deixe o navegador chegar a `script.google.com`: isso gravaria um pedido de verdade na planilha.
 
+## Tema de Natal
+
+Bolinhas com física no topo, neve e gorro nos botões. Fica em `src/js/natal/`, `src/styles/areas/natal.css` e `imgs/natal/`.
+
+- **Some sozinho depois de 6 de janeiro de 2027.** Para tirar antes ou ligar de novo em outro ano, troque a data `LAST_DAY` em `src/js/natal/temporada.mjs`.
+- Botão novo que deva ganhar neve e gorro: inclua a classe na lista de `src/js/natal/botoes.mjs`. O botão Continuar do formulário fica de fora de propósito (a barra dele é recortada no iPhone).
+- Para ver o site sem o tema em um navegador: `localStorage.setItem("hb_natal", "nao")` e recarregar.
+
 ## Regras importantes
 
 - Regras de texto, cores e publicação para quem edita o site: [AGENTS.md](AGENTS.md).

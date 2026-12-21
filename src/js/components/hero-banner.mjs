@@ -1,9 +1,10 @@
 import { HBCarouselController } from "./carousel.mjs";
 
 // Banner principal da página inicial.
-// Cada destaque fica na tela tempo suficiente para uma leitura calma, os vídeos só
-// carregam quando o destaque está na tela (ou prestes a entrar) e o pôster continua
-// visível até o vídeo realmente começar a tocar.
+// Cada destaque fica na tela tempo suficiente para uma leitura calma. O vídeo do primeiro
+// começa sozinho pelo HTML (autoplay), sem esperar o resto da página, e a imagem dele é o
+// primeiro quadro do vídeo, para não se notar a troca. Os outros só carregam quando o destaque
+// está na tela (ou prestes a entrar), com o pôster visível até o vídeo começar a tocar.
 // A troca desliza para o lado: o próximo entra pela direita e o anterior pela
 // esquerda, num trilho sem fim (do último para o primeiro continua no mesmo sentido).
 
@@ -51,7 +52,7 @@ function setupHero(root) {
 
   function sourceOf(video, kind) {
     const source = video.querySelector(`source[data-hero-source="${kind}"]`);
-    return source ? source.getAttribute("data-src") || "" : "";
+    return source ? source.getAttribute("data-src") || source.getAttribute("src") || "" : "";
   }
 
   // Assigns the video file only when it is needed: the lighter file on phones,
@@ -79,12 +80,18 @@ function setupHero(root) {
       video.dataset.heroState = "failed";
       slide.classList.remove("is-video-playing");
     });
-    video.addEventListener("playing", () => {
+    const onPlaying = () => {
       video.dataset.heroState = "ready";
       if (slide.classList.contains("is-active") || slide.classList.contains("is-in-view")) {
         slide.classList.add("is-video-playing");
       }
-    });
+    };
+    video.addEventListener("playing", onPlaying);
+    // O navegador já está cuidando deste vídeo pelo HTML: não recomeça o carregamento.
+    if (video.autoplay && video.networkState !== HTMLMediaElement.NETWORK_NO_SOURCE) {
+      if (!video.paused && video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) onPlaying();
+      return video;
+    }
     video.preload = "auto";
     video.src = first;
     video.load();
@@ -92,7 +99,8 @@ function setupHero(root) {
   }
 
   function playVideo(slide) {
-    if (!pageReady || blockingPause()) return;
+    const startsAlone = videoOf(slide)?.autoplay;
+    if ((!pageReady && !startsAlone) || blockingPause()) return;
     const video = loadVideo(slide);
     if (!video) return;
     const attempt = video.play();
@@ -361,8 +369,8 @@ function setupHero(root) {
     }, { threshold: 0.01 }).observe(root);
   }
 
-  // The first video only starts after the page has loaded, so the poster (the
-  // largest image on the first screen) and the text are not delayed by it.
+  // The other videos only load after the page has loaded, so the first screen is not
+  // delayed by them.
   function onPageReady() {
     pageReady = true;
     warmNeighbours(controller.index);
@@ -371,6 +379,12 @@ function setupHero(root) {
   }
   if (pageReady) onPageReady();
   else window.addEventListener("load", () => window.setTimeout(onPageReady, 600), { once: true });
+
+  if (saveData) root.querySelectorAll("video[autoplay]").forEach((video) => {
+    video.autoplay = false;
+    video.preload = "none";
+    video.pause();
+  });
 
   root.classList.add("is-ready");
   renderProgress({ duration: controller.cycleDuration, elapsed: 0, remaining: controller.cycleRemaining, running: controller.isAutoplayRunning() });

@@ -214,13 +214,15 @@ test.describe("controlador compartilhado de carrossel", () => {
     await expect(hero.locator("[data-js-carousel-dot].is-running")).toHaveCount(1);
   });
 
-  test("carrega o vídeo do destaque só depois da página e usa o arquivo leve no celular", async ({ page }) => {
+  test("começa o vídeo do primeiro destaque junto com a página e usa o arquivo leve no celular", async ({ page }) => {
     const hero = page.locator(HERO);
     const firstSlide = hero.locator("[data-js-carousel-slide]").first();
     const video = firstSlide.locator("video[data-hero-video]");
 
-    await expect(firstSlide.locator(".hb-hero__poster")).toHaveAttribute("src", "imgs/hero-banners/vem-ser-hb.webp");
-    await expect(video).toHaveAttribute("src", "imgs/hero-banners/vem-ser-hb.mp4");
+    await expect(firstSlide.locator(".hb-hero__poster")).toHaveAttribute("src", "imgs/hero-banners/vem-ser-hb-inicio.webp");
+    // O próprio HTML pede o vídeo, sem esperar o script nem o resto da página.
+    await expect(video).toHaveAttribute("autoplay", "");
+    await expect.poll(() => video.evaluate((element) => element.currentSrc)).toContain("/vem-ser-hb.mp4");
     await expect(firstSlide).toHaveClass(/\bis-video-playing\b/, { timeout: 8000 });
     await expect.poll(() => video.evaluate((element) => ({
       playing: !element.paused && element.currentTime > 0.05,
@@ -235,8 +237,8 @@ test.describe("controlador compartilhado de carrossel", () => {
 
     await page.setViewportSize({ width: 390, height: 844 });
     await page.reload();
-    await expect(page.locator(HERO).locator("[data-js-carousel-slide]").first().locator("video[data-hero-video]"))
-      .toHaveAttribute("src", "imgs/hero-banners/vem-ser-hb-mobile.mp4", { timeout: 8000 });
+    await expect.poll(() => page.locator(HERO).locator("[data-js-carousel-slide]").first().locator("video[data-hero-video]")
+      .evaluate((element) => element.currentSrc), { timeout: 8000 }).toContain("/vem-ser-hb-mobile.mp4");
   });
 
   test("pausa a rotação, a barrinha e o vídeo quando o banner sai da tela", async ({ page }) => {

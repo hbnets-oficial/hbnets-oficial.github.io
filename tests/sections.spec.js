@@ -980,6 +980,9 @@ test.describe("seções semânticas da home", () => {
   });
 
   test("reproduz a composição panorâmica da CTA final", async ({ page }) => {
+    // Mede o desenho normal dos botões, sem a neve e o gorro do tema de Natal.
+    await page.evaluate(() => localStorage.setItem("hb_natal", "nao"));
+    await page.reload();
     await page.setViewportSize({ width: 2172, height: 1000 });
     await page.reload();
 

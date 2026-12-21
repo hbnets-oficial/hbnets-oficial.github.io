@@ -114,7 +114,7 @@
     </script>
     <link rel="icon" type="image/webp" href="imgs/hbicon-transparent.webp?v=20260911-2">
     <link rel="preload" href="imgs/hbnets-logo.webp?v=20260928-15" as="image" type="image/webp">
-    <link rel="preload" href="imgs/hero-banners/vem-ser-hb.webp" as="image" type="image/webp" fetchpriority="high">
+    <link rel="preload" href="imgs/hero-banners/vem-ser-hb-inicio.webp" as="image" type="image/webp" fetchpriority="high">
     <script src="site-boot.js?v=20261004-02"></script>
     <noscript><style>.site-booting .hb-plan-grid{opacity:1}</style></noscript>
     <link rel="stylesheet" href="styles.css?v=20261118-06">
@@ -134,11 +134,12 @@
           <div class="hb-hero__slide hb-hero__slide--preco is-active" data-js-carousel-slide role="group" aria-roledescription="slide" aria-label="1 de 4">
             <div class="hb-hero__stage" aria-hidden="true">
               <div class="hb-hero__media">
-                <img class="hb-hero__poster" src="imgs/hero-banners/vem-ser-hb.webp" width="1280" height="720" alt="" fetchpriority="high" decoding="async">
-                <video class="hb-hero__video" width="1280" height="720" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback tabindex="-1" data-hero-video>
-                  <source data-src="imgs/hero-banners/vem-ser-hb-mobile.mp4" type="video/mp4" data-hero-source="mobile">
-                  <source data-src="imgs/hero-banners/vem-ser-hb.mp4" type="video/mp4" data-hero-source="desktop">
+                <img class="hb-hero__poster" src="imgs/hero-banners/vem-ser-hb-inicio.webp" width="1280" height="720" alt="" fetchpriority="high" decoding="async">
+                <video class="hb-hero__video" width="1280" height="720" autoplay muted loop playsinline preload="auto" disablepictureinpicture disableremoteplayback tabindex="-1" data-hero-video>
+                  <source src="imgs/hero-banners/vem-ser-hb-mobile.mp4" type="video/mp4" media="(max-width: 767px) and (prefers-reduced-motion: no-preference)" data-hero-source="mobile">
+                  <source src="imgs/hero-banners/vem-ser-hb.mp4" type="video/mp4" media="(min-width: 768px) and (prefers-reduced-motion: no-preference)" data-hero-source="desktop">
                 </video>
+                <script>/* Toca assim que houver o primeiro pedaço do vídeo, sem esperar o arquivo inteiro. */document.currentScript.previousElementSibling.play().catch(function(){})</script>
               </div>
             </div>
             <div class="hb-hero__content">

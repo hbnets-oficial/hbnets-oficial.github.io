@@ -598,6 +598,8 @@ test.describe("planos", () => {
   });
 
   test("mantém proporção vertical entre planos e cobertura no celular", async ({ page }) => {
+    // Mede o desenho normal: com o tema de Natal o card fica 20 px mais alto para a neve não cobrir o preço.
+    await page.addInitScript(() => localStorage.setItem("hb_natal", "nao"));
     await page.setViewportSize({ width: 390, height: 844 });
     await page.reload();
     await page.waitForTimeout(120);

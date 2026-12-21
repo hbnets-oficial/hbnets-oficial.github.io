@@ -94,6 +94,12 @@
   opacity: 1;
 }
 
+/* Começa com a página: aparece direto por cima da imagem, que é o primeiro quadro dele. */
+.hb-hero__video[autoplay] {
+  opacity: 1;
+  transition: none;
+}
+
 .hb-hero__slide--preco { --hb-hero-focus: 62% 42%; }
 .hb-hero__slide--tv { --hb-hero-focus: 50% 62%; }
 .hb-hero__slide--wifi { --hb-hero-focus: 55% 50%; }

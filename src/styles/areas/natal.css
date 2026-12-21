@@ -1,0 +1,104 @@
+/* Tema de Natal (src/js/natal): só existe na página enquanto o script do tema está ligado. */
+.tem-natal {
+  position: relative;
+  overflow: visible;
+}
+
+/* Neve e gorro num elemento só. A imagem da neve tem 4 px de folga em volta. */
+.hb-natal {
+  --natal-gorro: 60px;
+  --natal-gorro-topo: 5px;
+  --natal-sobra: 18px;
+  position: absolute;
+  z-index: 3;
+  top: -42px;
+  right: calc(-1 * var(--natal-sobra));
+  left: -4px;
+  height: 76px;
+  background-image: url("/imgs/natal/gorro.webp"), var(--natal-neve);
+  background-repeat: no-repeat;
+  background-position: right 0 top var(--natal-gorro-topo), left var(--natal-recuo) top 22px;
+  background-size: var(--natal-gorro) auto, calc(100% + 4px - var(--natal-sobra) - 2 * var(--natal-recuo)) 36px;
+  pointer-events: none;
+}
+
+/* Botões com texto comprido, que chega perto do gorro. */
+.platform-button .hb-natal,
+.home-cta-button .hb-natal,
+.hb-error-secondary .hb-natal {
+  --natal-gorro: 52px;
+  --natal-gorro-topo: 11px;
+}
+
+@media (max-width: 767px) {
+  .natal-ligado .home-page .home-cta-actions {
+    margin-top: 14px;
+  }
+
+  .hb-natal {
+    --natal-sobra: 13px;
+  }
+}
+
+/* Espaço para a neve e o gorro não encostarem no texto de cima (preço, descrição, outro botão). */
+.natal-ligado { --natal-card: 558px; }
+.natal-ligado .hb-hero__cta { margin-top: 38px; }
+.natal-ligado .hb-plan.hb-card.hb-plan .hb-plan__subscribe-btn { margin-top: 28px; }
+.natal-ligado #planos .hb-plan.hb-card { height: var(--natal-card); min-height: var(--natal-card); max-height: var(--natal-card); }
+.natal-ligado .home-reviews__platform-deck { row-gap: 32px; margin-top: 26px; }
+.natal-ligado .home-page .home-practicality-actions { margin-top: 36px; }
+.natal-ligado .home-page .home-cta-actions { row-gap: 32px; }
+.natal-ligado .footer-brand__cta { margin-top: 32px; }
+.natal-ligado .career-action > .hb-button { margin-top: 32px; }
+.natal-ligado .career-about-cta__shell { row-gap: 40px; }
+.natal-ligado .help-channel-card__content { row-gap: 24px; }
+.natal-ligado .legal-contact-actions { margin-top: 34px; }
+.natal-ligado .hb-error-actions,
+.natal-ligado .about-simple-cta__actions { row-gap: 32px; }
+
+/* O fundo de mapa é mais largo que o botão: aqui ele é recortado nele mesmo. */
+.hb-contact-summary__action--routes.tem-natal::before,
+.career-in-person.tem-natal::before,
+.help-channel-link--maps.tem-natal::before {
+  clip-path: inset(0 14px round 6px);
+}
+
+/* Dentro do cabeçalho há pouco espaço acima do botão. */
+.header-signup-btn .hb-natal {
+  --natal-gorro: 42px;
+  --natal-gorro-topo: 0px;
+  top: -11px;
+  right: -20px;
+  height: 44px;
+  background-position: right 0 top 0, left 0 top 1px;
+  background-size: var(--natal-gorro) auto, calc(100% - 16px) 26px;
+}
+
+@media (max-width: 1100px) {
+  .header-signup-btn .hb-natal {
+    --natal-gorro: 34px;
+    right: -16px;
+  }
+}
+
+.form-page__start.tem-natal::after {
+  display: none;
+}
+
+/* Bolinhas: começam na borda de baixo do cabeçalho e ficam atrás dos menus. */
+.hb-natal-bolinhas {
+  position: fixed;
+  z-index: 79;
+  left: 0;
+  display: block;
+  width: 100%;
+  pointer-events: none;
+}
+
+.hb-natal-bolinhas[hidden] {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .natal-ligado { --natal-card: 540px; }
+}

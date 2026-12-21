@@ -1,5 +1,9 @@
 const { expect, test } = require("./support/fixtures");
 
+// As fotos comparam o site sem o tema de Natal, que é temporário (ele tem os testes dele em natal.spec.js).
+const port = Number(process.env.HB_TEST_PORT || 4173);
+test.use({ storageState: { cookies: [], origins: [{ origin: `http://127.0.0.1:${port}`, localStorage: [{ name: "hb_natal", value: "nao" }] }] } });
+
 const themes = ["light"];
 const homeViewports = [
   [360, 800],

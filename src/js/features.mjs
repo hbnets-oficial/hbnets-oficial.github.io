@@ -44,5 +44,8 @@ export const features = [
   { file: "components/platform-destination.mjs", when: /id="combo-/ },
   { file: "components/combo-apps-dialog.mjs", when: /data-js-plan[\s>=]/ },
   { file: "components/plan-carousel-focus.mjs", when: /data-js-plan-carousel/ },
-  { file: "components/combo-app-tooltip.mjs", when: /hb-plans--combos/ }
+  { file: "components/combo-app-tooltip.mjs", when: /hb-plans--combos/ },
+
+  { file: "natal/botoes.mjs" },
+  { file: "natal/bolinhas.mjs" }
 ];
