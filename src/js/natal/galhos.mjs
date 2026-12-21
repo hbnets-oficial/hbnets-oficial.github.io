@@ -20,7 +20,7 @@ const LEFT = {
   ]
 };
 const RIGHT = {
-  side: "right", src: "/imgs/natal/galho-direito.webp", wide: 290, narrow: 178,
+  side: "right", src: "/imgs/natal/galho-direito.webp", wide: 250, narrow: 172,
   balls: [
     { at: [0.68, 0.52], color: MAGENTA, size: 0.158, cord: 0.118 },
     { at: [0.412, 0.265], color: PURPLE, size: 0.138, cord: 0.133 },
@@ -54,9 +54,12 @@ function readOutline(image) {
 function readTexts(top) {
   const range = document.createRange();
   return Array.from(document.querySelectorAll("main :is(h1, h2, p, input, a, button, li, img)")).slice(0, 80).flatMap((element) => {
+    // Título sendo digitado: mede com o texto inteiro (guardado no aria-label) e devolve em seguida.
+    const typed = element.matches(".hero-slide__title[aria-label]") ? Array.from(element.childNodes) : null;
+    if (typed) element.textContent = element.getAttribute("aria-label");
     range.selectNodeContents(element);
     const lines = element.matches("input, button, img") ? [] : Array.from(range.getClientRects());
-    // Título sendo digitado ainda não tem linhas: vale a caixa dele.
+    if (typed) element.replaceChildren(...typed);
     const boxes = lines.length ? lines : [element.getBoundingClientRect()];
     if (element.matches("img") && boxes[0].width > 200) return [];
     return boxes.filter((box) => box.width > 0).map((box) => ({
@@ -106,18 +109,25 @@ function setupGarland(plan, branch, sprite) {
     };
   }
 
-  function touchesText(option, texts) {
+  // O galho não pode encostar em texto. A bolinha que encostar fica de fora.
+  function fitToTexts(option, texts) {
     const origin = isRight ? screen - option.width : 0;
-    return texts.some((box) => {
-      const left = box.left - origin;
-      const right = box.right - origin;
+    const boxes = texts.map((box) => ({ left: box.left - origin, right: box.right - origin, top: box.top }));
+    const branchTouches = boxes.some(({ left, right, top }) => {
       if (right < 0 || left > option.width) return false;
       const first = Math.max(0, Math.floor(left / option.width * outline.length));
       const last = Math.min(outline.length - 1, Math.floor(right / option.width * outline.length));
-      for (let column = first; column <= last; column += 1) if (outline[column] * option.height + 4 > box.top) return true;
-      return option.balls.some((ball) => ball.x + ball.diameter / 2 + 6 > left && ball.x - ball.diameter / 2 - 6 < right
-        && ball.y + ball.length + ball.diameter * BALLS.ratio + 4 > box.top);
+      for (let column = first; column <= last; column += 1) if (outline[column] * option.height + 4 > top) return true;
+      return false;
     });
+    if (branchTouches) return null;
+    return {
+      ...option,
+      balls: option.balls.filter((ball) => !boxes.some(({ left, right, top }) => (
+        ball.x + ball.diameter / 2 + 6 > left && ball.x - ball.diameter / 2 - 6 < right
+        && ball.y + ball.length + ball.diameter * BALLS.ratio + 4 > top
+      )))
+    };
   }
 
   function build() {
@@ -126,7 +136,10 @@ function setupGarland(plan, branch, sprite) {
     // No celular só cabe um galho.
     const base = screen < 768 ? plan.narrow : Math.min(plan.wide, screen * 0.3);
     const texts = readTexts(headerBottom);
-    const option = base && SCALES.map((scale) => layout(base, scale)).find((item) => !touchesText(item, texts));
+    // De preferência com todas as bolinhas; sem espaço para todas, o maior galho que fique com ao menos duas.
+    const options = base ? SCALES.map((scale) => fitToTexts(layout(base, scale), texts)) : [];
+    const option = options.find((item, index) => item?.balls.length === plan.balls.length && SCALES[index] > 0.7)
+      ?? options.find((item) => item?.balls.length > 1);
     canvas.hidden = !option;
     if (!option) { balls = []; return false; }
     width = option.width;

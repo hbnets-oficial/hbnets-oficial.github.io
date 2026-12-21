@@ -80,6 +80,34 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
   });
 }
 
+test("os galhos não encostam no título digitado e aparecem também em notebook pequeno", async ({ page }) => {
+  await page.setViewportSize({ width: 1024, height: 768 });
+  await open(page, "/tv-e-streaming/");
+  const title = page.locator("h1.is-typing-done");
+  await expect(title).toHaveCount(1);
+  await expect.poll(() => paintedPixels(page), { timeout: 6000 }).toBeGreaterThan(4000);
+  // Conta o que foi pintado do enfeite por cima das letras.
+  const covered = () => title.evaluate((element) => {
+    const range = document.createRange();
+    range.selectNodeContents(element);
+    const lines = Array.from(range.getClientRects()).filter((box) => box.width);
+    return Array.from(document.querySelectorAll(".hb-natal-galho")).reduce((total, canvas) => {
+      const box = canvas.getBoundingClientRect();
+      const density = canvas.width / box.width;
+      return total + lines.reduce((sum, line) => {
+        const { data } = canvas.getContext("2d").getImageData((line.left - box.left) * density,
+          (line.top + line.height * 0.15 - box.top) * density, line.width * density, line.height * 0.7 * density);
+        return sum + data.filter((value, index) => index % 4 === 3 && value > 90).length;
+      }, 0);
+    }, 0);
+  });
+  await expect.poll(covered, { timeout: 9000, intervals: [500] }).toBe(0);
+
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await open(page, "/");
+  await expect(page.locator(".hb-natal-galho:visible")).toHaveCount(2);
+});
+
 test("depois da época o site volta ao normal sozinho", async ({ page }) => {
   await open(page, "/", new Date("2027-01-07T12:00:00-03:00"));
   await page.locator(".hb-plan__subscribe-btn").first().scrollIntoViewIfNeeded();
