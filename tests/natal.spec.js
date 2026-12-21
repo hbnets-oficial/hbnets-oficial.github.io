@@ -108,12 +108,31 @@ test("os galhos não encostam no título digitado e aparecem também em notebook
   await expect(page.locator(".hb-natal-galho:visible")).toHaveCount(2);
 });
 
-test("depois da época o site volta ao normal sozinho", async ({ page }) => {
-  await open(page, "/", new Date("2027-01-07T12:00:00-03:00"));
-  await page.locator(".hb-plan__subscribe-btn").first().scrollIntoViewIfNeeded();
-  await expect(page.locator(".hb-natal-galho, .hb-natal-neve, .hb-natal")).toHaveCount(0);
-  await expect(page.locator("html")).not.toHaveClass(/natal-ligado/);
-});
+// Horário de Brasília: um minuto antes e o primeiro minuto de cada virada, em anos diferentes.
+for (const [moment, on] of [
+  ["2027-11-30T23:59:00-03:00", false],
+  ["2027-12-01T00:00:00-03:00", true],
+  ["2028-12-31T23:59:00-03:00", true],
+  ["2029-01-01T00:00:00-03:00", false],
+  ["2027-06-15T12:00:00-03:00", false]
+]) {
+  test(`${moment.slice(0, 16)}: ${on ? "com o tema de Natal" : "site normal"}`, async ({ page }) => {
+    const art = [];
+    page.on("request", (request) => { if (request.url().includes("/imgs/natal/")) art.push(request.url()); });
+    await open(page, "/", new Date(moment));
+    await page.locator(".hb-plan__subscribe-btn").first().scrollIntoViewIfNeeded();
+    if (on) {
+      await expect(page.locator("html")).toHaveClass(/natal-ligado/);
+      await expect(page.locator(".hb-natal-neve")).toHaveCount(1);
+      await expect(page.locator(".hb-natal-galho")).toHaveCount(2);
+      await expect.poll(() => art.length).toBeGreaterThan(0);
+      return;
+    }
+    await expect(page.locator("html")).not.toHaveClass(/natal-ligado/);
+    await expect(page.locator(".hb-natal-galho, .hb-natal-neve, .hb-natal")).toHaveCount(0);
+    expect(art).toEqual([]);
+  });
+}
 
 test("com movimento reduzido o galho aparece parado e não neva", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
