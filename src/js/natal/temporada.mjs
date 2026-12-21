@@ -1,4 +1,4 @@
-// Tema de Natal: bolinhas no topo, neve e gorro nos botões.
+// Tema de Natal: galhos com bolinhas no topo, neve caindo, neve e gorro nos botões.
 // Some sozinho depois desta data. Para usar de novo, basta trocar o ano; para tirar antes, use uma data passada.
 const LAST_DAY = "2027-01-06";
 

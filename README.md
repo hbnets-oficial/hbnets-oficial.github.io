@@ -66,9 +66,11 @@ Nos testes, nunca deixe o navegador chegar a `script.google.com`: isso gravaria 
 
 ## Tema de Natal
 
-Bolinhas com física no topo, neve e gorro nos botões. Fica em `src/js/natal/`, `src/styles/areas/natal.css` e `imgs/natal/`.
+Galhos de pinheiro com bolinhas penduradas (`galhos.mjs`, com física; no celular só um galho), neve caindo na página (`neve.mjs`) e neve com gorro nos botões (`botoes.mjs`). Fica em `src/js/natal/`, `src/styles/areas/natal.css` e `imgs/natal/`.
 
 - **Some sozinho depois de 6 de janeiro de 2027.** Para tirar antes ou ligar de novo em outro ano, troque a data `LAST_DAY` em `src/js/natal/temporada.mjs`.
+- A neve não cai no formulário, não aparece para quem pediu menos movimento no aparelho e usa menos flocos no celular e em aparelho simples. A animação roda na placa de vídeo, sem código por quadro.
+- O galho encolhe, ou não aparece, quando encostaria em um texto do começo da página.
 - Botão novo que deva ganhar neve e gorro: inclua a classe na lista de `src/js/natal/botoes.mjs`. O botão Continuar do formulário fica de fora de propósito (a barra dele é recortada no iPhone).
 - Para ver o site sem o tema em um navegador: `localStorage.setItem("hb_natal", "nao")` e recarregar.
 

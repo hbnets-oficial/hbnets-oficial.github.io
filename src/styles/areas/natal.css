@@ -85,18 +85,43 @@
   display: none;
 }
 
-/* Bolinhas: começam na borda de baixo do cabeçalho e ficam atrás dos menus. */
-.hb-natal-bolinhas {
+/* Galhos com bolinhas: saem de trás do cabeçalho, nos cantos, e ficam atrás dos menus. */
+.hb-natal-galho {
   position: fixed;
   z-index: 79;
-  left: 0;
   display: block;
-  width: 100%;
   pointer-events: none;
 }
 
-.hb-natal-bolinhas[hidden] {
+.hb-natal-galho--left { left: 0; }
+.hb-natal-galho--right { right: 0; }
+
+.hb-natal-galho[hidden] {
   display: none;
+}
+
+/* Neve caindo na página: por cima do conteúdo, por baixo do cabeçalho, dos menus e das janelas. */
+.hb-natal-neve {
+  position: fixed;
+  z-index: 78;
+  top: 0;
+  left: 0;
+  display: block;
+  width: 100%;
+  height: 100vh;
+  height: 100lvh;
+  overflow: hidden;
+  contain: strict;
+  pointer-events: none;
+}
+
+/* Floco macio e levemente azulado, para também aparecer em fundo branco. */
+.hb-natal-neve i {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle closest-side, #fff, rgba(238, 243, 255, .95) 35%, rgba(206, 218, 246, .55) 65%, rgba(180, 196, 236, 0));
 }
 
 @media (max-width: 767px) {

@@ -14,7 +14,7 @@ async function open(page, route, date = IN_SEASON) {
 }
 
 function paintedPixels(page) {
-  return page.locator(".hb-natal-bolinhas").evaluate((canvas) => {
+  return page.locator(".hb-natal-galho--right").evaluate((canvas) => {
     const { data } = canvas.getContext("2d").getImageData(0, 0, canvas.width, canvas.height);
     let painted = 0;
     for (let index = 3; index < data.length; index += 4) if (data[index]) painted += 1;
@@ -26,9 +26,11 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
   test.describe(`Natal em ${viewport.width}px`, () => {
     test.use({ viewport });
 
-    test("as bolinhas caem na entrada, somem ao descer e voltam no topo", async ({ page }) => {
+    test("os galhos com bolinhas descem na entrada, somem ao rolar e voltam no topo", async ({ page }) => {
       await open(page, "/");
-      await expect(page.locator(".hb-natal-bolinhas")).toHaveCSS("pointer-events", "none");
+      // No celular só cabe um galho.
+      await expect(page.locator(".hb-natal-galho")).toHaveCount(viewport.width < 768 ? 1 : 2);
+      await expect(page.locator(".hb-natal-galho--right")).toHaveCSS("pointer-events", "none");
       await expect.poll(() => paintedPixels(page), { timeout: 6000 }).toBeGreaterThan(4000);
 
       await page.evaluate(() => window.scrollTo({ top: 1500, behavior: "instant" }));
@@ -36,6 +38,21 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
 
       await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
       await expect.poll(() => paintedPixels(page), { timeout: 6000 }).toBeGreaterThan(4000);
+    });
+
+    test("neva na página sem atrapalhar os cliques, menos no formulário", async ({ page }) => {
+      await open(page, "/");
+      const snow = page.locator(".hb-natal-neve");
+      await expect(snow).toHaveCSS("pointer-events", "none");
+      const flakes = snow.locator("i");
+      expect(await flakes.count()).toBeLessThanOrEqual(viewport.width < 768 ? 20 : 44);
+      const places = () => flakes.evaluateAll((items) => items.map((item) => Math.round(item.getBoundingClientRect().top)).join());
+      const before = await places();
+      await expect.poll(places).not.toBe(before);
+
+      await open(page, "/formulario/");
+      await expect(page.locator("html")).toHaveClass(/natal-ligado/);
+      await expect(snow).toHaveCount(0);
     });
 
     test("a neve e o gorro vestem os botões sem cobrir o preço nem criar rolagem lateral", async ({ page }) => {
@@ -66,15 +83,16 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
 test("depois da época o site volta ao normal sozinho", async ({ page }) => {
   await open(page, "/", new Date("2027-01-07T12:00:00-03:00"));
   await page.locator(".hb-plan__subscribe-btn").first().scrollIntoViewIfNeeded();
-  await expect(page.locator(".hb-natal-bolinhas, .hb-natal")).toHaveCount(0);
+  await expect(page.locator(".hb-natal-galho, .hb-natal-neve, .hb-natal")).toHaveCount(0);
   await expect(page.locator("html")).not.toHaveClass(/natal-ligado/);
 });
 
-test("com movimento reduzido as bolinhas já aparecem penduradas e paradas", async ({ page }) => {
+test("com movimento reduzido o galho aparece parado e não neva", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await open(page, "/");
   await expect.poll(() => paintedPixels(page)).toBeGreaterThan(4000);
-  const picture = () => page.locator(".hb-natal-bolinhas").evaluate((canvas) => canvas.toDataURL());
+  await expect(page.locator(".hb-natal-neve")).toHaveCount(0);
+  const picture = () => page.locator(".hb-natal-galho--right").evaluate((canvas) => canvas.toDataURL());
   const before = await picture();
   await page.waitForTimeout(300);
   expect(await picture()).toBe(before);

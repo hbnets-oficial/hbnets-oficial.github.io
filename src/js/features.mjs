@@ -47,5 +47,6 @@ export const features = [
   { file: "components/combo-app-tooltip.mjs", when: /hb-plans--combos/ },
 
   { file: "natal/botoes.mjs" },
-  { file: "natal/bolinhas.mjs" }
+  { file: "natal/neve.mjs" },
+  { file: "natal/galhos.mjs" }
 ];
